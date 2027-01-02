@@ -12,7 +12,7 @@ extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self);
 struct hclStaticShadowBufferDefinition {
     void* vtable;
     uint64_t unk08;
-    void* vtable10;
+    void* m_name;
 };
 
 extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShadowBufferDefinition* p)
@@ -21,7 +21,7 @@ extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShado
         return;
     }
     p->vtable = &hclBufferDefinition_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->vtable10);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->m_name);
     p->vtable = &hclStaticShadowBufferDefinition_vftable;
 }
 }   // namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition

@@ -80,7 +80,7 @@ namespace BSScript
             ARRAY_TYPE_START = 10,
             ARRAY_OBJECT = 11,
             ARRAY_STRUCT = 17,
-            COMPLEX_START = 18
+            ARRAY_TYPE_MAX = 18
         };
 
         TypeInfo(RawType aeType)
@@ -94,7 +94,7 @@ namespace BSScript
         bool IsArray() const
         {
             unsigned int uiType = (unsigned int)uData.uiRawType;
-            return (uiType >= ARRAY_OBJECT && uiType <= ARRAY_STRUCT) || (uiType >= COMPLEX_START && (uData.uiRawType & 1) != 0);
+            return (uiType >= ARRAY_OBJECT && uiType <= ARRAY_STRUCT) || (uiType >= ARRAY_TYPE_MAX && (uData.uiRawType & 1) != 0);
         }
 
         bool operator!=(const TypeInfo& arOther) const { return uData.uiRawType != arOther.uData.uiRawType; }
@@ -172,15 +172,15 @@ namespace BSScript
         public:
             enum Type
             {
-                kNone = 0,
-                kIdentifier = 1,
-                kString = 2,
-                kInt = 3,
-                kFloat = 4,
-                kBool = 5,
-                kLocalVar = 6,
-                kMemberVar = 7,
-                kStackSelf = 8
+                None = 0,
+                Var = 1,
+                StringLit = 2,
+                IntLit = 3,
+                FloatLit = 4,
+                BoolLit = 5,
+                LocalVar = 6,
+                MemberVar = 7,
+                TypeName = 8
             };
 
             Argument()
@@ -190,7 +190,7 @@ namespace BSScript
             }
             ~Argument()
             {
-                if (kType == kIdentifier || kType == kString || kType == kStackSelf)
+                if (kType == Var || kType == StringLit || kType == TypeName)
                     reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
             }
 
@@ -258,7 +258,7 @@ namespace BSScript
         public:
             enum ResumeReason
             {
-                RR_NONE = 0
+                NOT_RESUMING = 0
             };
 
             struct ThisLambda

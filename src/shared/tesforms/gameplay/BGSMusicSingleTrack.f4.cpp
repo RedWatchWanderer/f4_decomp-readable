@@ -41,7 +41,7 @@ public:
 
     ID unk18;
     void* unk28;
-    CueArray cues;
+    CueArray CuePointsA;
     void* unk48;
     uint32_t uiLastKnownPlaybackPosition;
     void* pLoopData;
@@ -59,7 +59,7 @@ static inline void Reset(BSSoundHandle* t)
 BGSMusicSingleTrack::BGSMusicSingleTrack()
 {
     unk28 = 0;
-    CueArray* c = &cues;
+    CueArray* c = &CuePointsA;
     BSTArrayHeapAllocator_ctor(c->allocator);
     BSTArrayBase_ctor(c->base);
     c->base.size = 0;

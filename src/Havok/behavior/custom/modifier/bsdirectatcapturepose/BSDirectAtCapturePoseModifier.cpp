@@ -47,7 +47,7 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_43[0x43 - 0x08];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -63,7 +63,7 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(hkFinishLoadedObjec
 {
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x81;
+        m_type = 0x81;
     }
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag
@@ -145,11 +145,11 @@ void hkMapBase_insert_uint64(void* context, void* set, int64_t bone, int count);
 
 // src: RTTI (slot 21 of BSDirectAtCapturePoseModifier's vtable). Registers the
 // modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_uint64.
-void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier* object, void* context)
+void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier* object, void* activeEvents)
 {
     int bone = *reinterpret_cast<int*>(reinterpret_cast<char*>(object) + 0x58);
     if (bone >= 0) {
-        hkMapBase_insert_uint64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
+        hkMapBase_insert_uint64(activeEvents, &hkContainerHeapAllocator_s_alloc, bone, 1);
     }
 }
 
@@ -201,14 +201,14 @@ struct hkbNode
 
 struct __declspec(align(8)) hkbModifier : hkbNode
 {
-    uint8_t m_bFlag50;      // 0x50
+    uint8_t m_enable;      // 0x50
     uint8_t m_auPadding[7]; // 0x51..0x57
 
     hkbModifier(const hkbModifier& other)
         : hkbNode(other)
     {
         *(char**)this = hkbModifier_vftable;
-        m_bFlag50 = other.m_bFlag50;
+        m_enable = other.m_enable;
     }
 };
 

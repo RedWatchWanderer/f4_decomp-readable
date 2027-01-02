@@ -118,22 +118,22 @@ struct Cls {
     uint8_t bSucceeded;
 };
 
-extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
+extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* aRequest)
 {
-    PathingRequest_ctor_2(self, other);
+    PathingRequest_ctor_2(self, aRequest);
     *reinterpret_cast<void**>(self) = &PathingRequestClosePoint_vftable;
-    self->spValidGoalFunc = other->spValidGoalFunc;
-    void* rax = other->spValidGoalFunc;
+    self->spValidGoalFunc = aRequest->spValidGoalFunc;
+    void* rax = aRequest->spValidGoalFunc;
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_2(&self->MinDistLoc, &other->MinDistLoc);
-    self->fMinDistance = other->fMinDistance;
-    self->fMaxDistance = other->fMaxDistance;
-    self->bPreferredTrisOnly = other->bPreferredTrisOnly;
-    self->NonPreferredTrisOnly = other->NonPreferredTrisOnly;
-    self->bStochastic = other->bStochastic;
-    self->bSucceeded = other->bSucceeded;
+    BSPathingLocation_ctor_2(&self->MinDistLoc, &aRequest->MinDistLoc);
+    self->fMinDistance = aRequest->fMinDistance;
+    self->fMaxDistance = aRequest->fMaxDistance;
+    self->bPreferredTrisOnly = aRequest->bPreferredTrisOnly;
+    self->NonPreferredTrisOnly = aRequest->NonPreferredTrisOnly;
+    self->bStochastic = aRequest->bStochastic;
+    self->bSucceeded = aRequest->bSucceeded;
     return self;
 }
 
@@ -179,7 +179,7 @@ struct GraphBase {
 };
 
 struct GraphData : GraphBase {
-    void PathingRequestClosePoint_CopyTo(GraphData* target);
+    void PathingRequestClosePoint_CopyTo(GraphData* apDest);
 
     __forceinline void SetFirst(bool value) {
         bPreferredTrisOnly = value;
@@ -205,16 +205,16 @@ struct GraphData : GraphBase {
 };
 
 // Copies this graph's data into another.
-void GraphData::PathingRequestClosePoint_CopyTo(GraphData* target) {
-    BSPathingRequest_CopyTo(target);
-    target->graph = graph;
-    target->MinDistLoc.BSPathingLocation_operator_assign(MinDistLoc);
-    target->fMinDistance = fMinDistance;
-    target->fMaxDistance = fMaxDistance;
-    target->SetFirst(bPreferredTrisOnly);
-    target->SetSecond(NonPreferredTrisOnly);
-    target->bStochastic = bStochastic;
-    target->bSucceeded = bSucceeded;
+void GraphData::PathingRequestClosePoint_CopyTo(GraphData* apDest) {
+    BSPathingRequest_CopyTo(apDest);
+    apDest->graph = graph;
+    apDest->MinDistLoc.BSPathingLocation_operator_assign(MinDistLoc);
+    apDest->fMinDistance = fMinDistance;
+    apDest->fMaxDistance = fMaxDistance;
+    apDest->SetFirst(bPreferredTrisOnly);
+    apDest->SetSecond(NonPreferredTrisOnly);
+    apDest->bStochastic = bStochastic;
+    apDest->bSucceeded = bSucceeded;
 }
 
 // @f4 0x14078e7e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:138
@@ -438,7 +438,7 @@ public:
 void PathingRequest_Read();
 void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* apArg1)
+void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* arStream)
 {
 	PathingRequest_Read();
 	Type2_140* p1402 = apThis->spValidGoalFunc;
@@ -450,118 +450,14 @@ void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* apArg1)
 	delete p1402;
 	}
 	}
-	apArg1->DoRead(&apThis->fMinDistance);
-	apArg1->DoRead(&apThis->fMaxDistance);
-	apArg1->V10(&apThis->bPreferredTrisOnly);
-	apArg1->V10(&apThis->NonPreferredTrisOnly);
-	BSPathingLocation_Read(&apThis->MinDistLoc, apArg1);
-	apArg1->V10(&apThis->bStochastic);
-	apArg1->V10(&apThis->k183);
+	arStream->DoRead(&apThis->fMinDistance);
+	arStream->DoRead(&apThis->fMaxDistance);
+	arStream->V10(&apThis->bPreferredTrisOnly);
+	arStream->V10(&apThis->NonPreferredTrisOnly);
+	BSPathingLocation_Read(&apThis->MinDistLoc, arStream);
+	arStream->V10(&apThis->bStochastic);
+	arStream->V10(&apThis->k183);
 }
-
-// @f4 0x14078e9e0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingRequestClosePoint {
-class PathingRequestClosePoint;
-
-template<class Goal, class Search> class CombatPathingRequestGeneric;
-
-struct CreatorTable {};
-struct PathingFactoryManager
-{
-    void* dispatch;
-    CreatorTable creators;
-};
-
-template<class Request, unsigned Capacity> class BSTSmartPointerPathingFactoryManager;
-
-PathingFactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-template<class Creator, class Manager>
-class AutoRegisterFactory
-{
-public:
-    virtual BSPathingRequest* Create();
-
-    explicit AutoRegisterFactory(const uint32_t& type)
-    {
-        AutoRegisterFactory* factory = this;
-        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->creators, &type, &factory);
-    }
-
-private:
-    friend void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(CreatorTable*, const uint32_t*, AutoRegisterFactory**);
-};
-
-template<class Request, class Manager>
-struct AutoRegisterCreator : public AutoRegisterFactory<BSTDerivedCreator<Request, BSPathingRequest>, Manager>
-{
-    typedef AutoRegisterFactory<BSTDerivedCreator<Request, BSPathingRequest>, Manager> Base;
-public:
-    virtual BSPathingRequest* Create();
-    explicit AutoRegisterCreator(const uint32_t& type) : Base(type) {}
-};
-
-typedef BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64> PathingManager;
-typedef AutoRegisterCreator<PathingRequestClosePoint, PathingManager> ClosePointCreator;
-
-ClosePointCreator* AutoRegisterCreator_ctor_PathingRequestClosePoint(ClosePointCreator* creator, const uint32_t& arIdentifier)
-{
-    creator->ClosePointCreator::AutoRegisterCreator(arIdentifier);
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingRequestClosePoint
-
-// @f4 0x14078ea30  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingRequestClosePoint {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestClosePoint;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingRequestClosePoint
 
 // @f4 0x14078ea80  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint {
@@ -620,17 +516,17 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequest
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -747,56 +643,11 @@ extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(layout::PathingRe
 }
 }   // namespace ns_PathingRequestClosePoint_scalar_deleting_dtor
 
-// @f4 0x14078ee70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Create {
-class PathingRequestClosePoint;
-class BSPathingRequest;
-
-extern PathingRequestClosePoint* PathingRequestClosePoint_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual PathingRequestClosePoint* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-PathingRequestClosePoint* BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x188;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return PathingRequestClosePoint_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Create
-
-// @f4 0x14078eec0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
 // @f4 0x14078eee0  shared/pathfinding/searches/PathingRequestClosePoint.h:67
 
-extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(layout::PathingRequestClosePoint* self, RefCounted** src)
+extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(layout::PathingRequestClosePoint* self, RefCounted** aspFunctor)
 {
-    RefCounted* incoming = *src;
+    RefCounted* incoming = *aspFunctor;
     RefCounted* current = reinterpret_cast<RefCounted*>(self->spValidGoalFunc.pPtr);
     if (incoming == current) {
         return;

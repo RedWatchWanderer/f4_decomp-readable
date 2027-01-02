@@ -33,10 +33,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* DebrisRenderer_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* DebrisRenderer_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -50,16 +50,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool DebrisRenderer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool DebrisRenderer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::DebrisRenderer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::DebrisRenderer_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -692,14 +692,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const NiPointer_NVFlex_DebrisNode* value);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_NVFlex_DebrisNode* aValue);
 };
 
 // src: PC_PDB_2019 0x1402645c0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_NVFlex_DebrisNode* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_NVFlex_DebrisNode* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -716,11 +716,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCE
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DebrisNode(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DebrisNode(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -798,7 +798,7 @@ Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue,
 
 // @f4 0x140267230  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DebrisNode {
-// addr: 0x140364e60
+// addr: 0x140267230
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
@@ -1282,20 +1282,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiP
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DebrisNode(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DebrisNode(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

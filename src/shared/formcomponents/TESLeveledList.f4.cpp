@@ -399,7 +399,7 @@ struct CALCED_OBJECT
     TESBoundObject* pObject;
     const char* pOverrideName;
     int iCount;
-    ContainerItemExtra ExtraData;
+    ContainerItemExtra ItemExtra;
     INSTANCE_FILTER InstanceFilter;
 };
 
@@ -527,7 +527,7 @@ TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arC
     for (uint32_t i = 0; i < arCont.QSize(); ++i)
     {
         if (arCont[i].pObject == apObject
-            && ((!apExtra && arCont[i].ExtraData.IsDefault()) || !arCont[i].ExtraData.Compare(apExtra))
+            && ((!apExtra && arCont[i].ItemExtra.IsDefault()) || !arCont[i].ItemExtra.Compare(apExtra))
             && (!apOverrideName || arCont[i].pOverrideName == apOverrideName))
         {
             CALCED_OBJECT& rCalced = arCont[i];
@@ -548,7 +548,7 @@ TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arC
         if (apInstanceFilter)
             temp.InstanceFilter = *apInstanceFilter;
         if (apExtra)
-            temp.ExtraData.Copy(apExtra);
+            temp.ItemExtra.Copy(apExtra);
         arCont.Add(temp);
         if (apObject->cFormType == WEAP_ID)
             pretLevList = static_cast<TESObjectWEAP*>(apObject)->WeaponData.pNPCAddAmmoList;

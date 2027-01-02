@@ -321,7 +321,6 @@ class BSPathingAvoidNodeArray;
 class TESPackage;
 class TESObjectREFR;
 
-
 template <unsigned A, unsigned B>
 class BSUntypedPointerHandle {
 public:
@@ -417,7 +416,6 @@ extern bool Actor_IsPathingComplete(const class Actor *self);
 extern bool Actor_DidPathingFail(const class Actor *self);
 extern bool Actor_IsPathValid(const class Actor *self);
 unsigned *AIProcess_GetCurrentFurnitureHandle(void *, unsigned *);
-
 
 class IAIWorldLocation {
 public:
@@ -711,7 +709,6 @@ public:
     long uiRefCount;
 };
 
-
 struct BSPathingGoal
 {
     uint64_t uiUnknown00;   // meaning unknown
@@ -729,11 +726,6 @@ struct BSPathingGoal
     uint64_t uiUnknown40;   // meaning unknown
     uint64_t uiUnknown48;   // meaning unknown
 };
-
-
-
-
-
 
 struct BSPathingStartArray;
 
@@ -783,20 +775,12 @@ public:
     virtual bool GetPathingShouldOrientAtEnd() const;
 };
 
-
-
-
 class TESFileArray;
-
-
-
-
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class BGSInventoryList;
-
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -819,7 +803,6 @@ public:
     bool bPredestroyed;
 };
 
-
 class ActorState
 {
 public:
@@ -827,7 +810,6 @@ public:
     uint32_t uiUnknown08;   // meaning unknown; bits 14-16 are the flight state
     uint32_t uiUnknown0C;   // meaning unknown
 };
-
 
 class bhkNonSupportContactEvent;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
@@ -898,7 +880,6 @@ class BGSProcedureBase
 public:
     static bool MountOrDismountHorse(BGSProcessContext& arContext, bool abRideHorse);
 };
-
 
 class BGSProcedureTravelExecState : public IProcedureTreeExecState
 {
@@ -979,53 +960,3 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
     }
 }
 }   // namespace ns_BGSProcedureTravelExecState_ProcessLow
-
-// @f4 0x140705540  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureTravel_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureTravel : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureTravel();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureTravel_IProcedure_Create()
-{
-    return new BGSProcedureTravel();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureTravel_IProcedure_Create

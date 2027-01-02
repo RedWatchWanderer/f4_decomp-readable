@@ -952,9 +952,9 @@ public:
     float fVolumeMult;
 };
 
-void BGSSoundCategory_LoadVolumeFromSettings(AudioState* state, float value)
+void BGSSoundCategory_LoadVolumeFromSettings(AudioState* state, float aSettingValue)
 {
-    state->fVolumeMult = value;
+    state->fVolumeMult = aSettingValue;
 }
 
 // @f4 0x1404bd910  shared/tesforms/gameplay/BGSSoundCategory.cpp:65

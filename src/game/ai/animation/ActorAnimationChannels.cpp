@@ -751,16 +751,16 @@ struct Subject {
     SubjectHelper helper;
 };
 
-void ActorWardHealthChannel_Actor_float_operator_call(int category, int kind, int flags, Subject* subject, float* result)
+void ActorWardHealthChannel_Actor_float_operator_call(int category, int kind, int flags, Subject* arActorC, float* arfWardHealth)
 {
-    float ffullHealth = Actor_GetMaxWardPower(subject);
+    float ffullHealth = Actor_GetMaxWardPower(arActorC);
     float output = 0.0f;
     if (ffullHealth > 0.0f) {
         GlobalsBlock* globals = static_cast<GlobalsBlock*>(BSTSingletonImplicit_ActorValue_QInstance());
-        float value = subject->helper.GetActorValue(globals->context);
+        float value = arActorC->helper.GetActorValue(globals->context);
         output = value / ffullHealth;
     }
-    *result = output;
+    *arfWardHealth = output;
 }
 
 // @f4 0x140f63310  game/ai/animation/ActorAnimationChannels.cpp:386
@@ -783,9 +783,9 @@ struct ActorCopyGraphVariableChannel_Actor_float_operator_call_Target
 };
 
 // Reasoned: a forwarding callback (the first and third arguments are not used).
-void* ActorCopyGraphVariableChannel_Actor_float_operator_call(void*, void* a, void*, ActorCopyGraphVariableChannel_Actor_float_operator_call_Target* target, void* b)
+void* ActorCopyGraphVariableChannel_Actor_float_operator_call(void*, void* arChannelName, void*, ActorCopyGraphVariableChannel_Actor_float_operator_call_Target* arActorC, void* arfVariableToSet)
 {
-    return target->handler.GetGraphVariableImpl(a, b);
+    return arActorC->handler.GetGraphVariableImpl(arChannelName, arfVariableToSet);
 }
 
 // @f4 0x140f63330  game/ai/animation/ActorAnimationChannels.cpp:397
@@ -1530,9 +1530,9 @@ template class PlayerControllerYRawChannel<Actor, float>;
 
 // @f4 0x140f63ff0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ActorAnimationChannels_lambda_d2ad92b6_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ActorAnimationChannels_lambda_d2ad92b6_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

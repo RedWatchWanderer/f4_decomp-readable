@@ -7,10 +7,10 @@
 
 void BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSEventOnDeactivateModifier(void* apThis)
+void finishLoadedObjectBSEventOnDeactivateModifier(void* p)
 {
-	if (apThis)
-		BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1270  Havok/behavior/custom/classes/reflections/BSEventOnDeactivateModifierReflection.cpp:86

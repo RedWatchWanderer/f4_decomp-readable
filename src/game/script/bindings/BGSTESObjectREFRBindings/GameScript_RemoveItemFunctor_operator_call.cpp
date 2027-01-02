@@ -24,10 +24,10 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo = 0,
-            kWarning,
-            kError,
-            kFatal
+            ERR_INFO = 0,
+            ERR_WARNING,
+            ERR_ERROR,
+            ERR_FATAL
         };
     };
 
@@ -212,7 +212,7 @@ BSScript::Variable GameScript::RemoveItemFunctor::operator()()
             if (pitemRef)
             {
                 if (iCount != 1)
-                    pVM->PostErrorToLogger("Forcing item count to 1 - cannot remove more than one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
+                    pVM->PostErrorToLogger("Forcing item count to 1 - cannot remove more than one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::ERR_WARNING);
                 RemoveRefItem(pcontainer, pitemRef, 0, bSilent, pdestContainer, uiStackID, pVM);
             }
             else
@@ -223,18 +223,18 @@ BSScript::Variable GameScript::RemoveItemFunctor::operator()()
         else if (usUniqueID)
         {
             if (iCount != 1)
-                pVM->PostErrorToLogger("Forcing item count to 1 - cannot remove more than one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
+                pVM->PostErrorToLogger("Forcing item count to 1 - cannot remove more than one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::ERR_WARNING);
             RemoveRefItem(pcontainer, 0, usUniqueID, bSilent, pdestContainer, uiStackID, pVM);
         }
         else
         {
-            pVM->PostErrorToLogger("Cannot remove a None item from a container", uiStackID, BSScript::ErrorLogger::kError);
+            pVM->PostErrorToLogger("Cannot remove a None item from a container", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
         SendUIMessage::SendInventoryUpdateMessage(pcontainer->GetHandle(), 0);
     }
     else
     {
-        pVM->TraceStack("Cannot remove items from a None container", uiStackID, BSScript::ErrorLogger::kError);
+        pVM->TraceStack("Cannot remove items from a None container", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))

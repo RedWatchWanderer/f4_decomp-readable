@@ -888,7 +888,7 @@ struct BGSAcousticSpace {
     unsigned char bIsInterior;
 };
 
-void BGSAcousticSpace_SetIsInterior(BGSAcousticSpace* self, unsigned char v) { self->bIsInterior = v; }
+void BGSAcousticSpace_SetIsInterior(BGSAcousticSpace* self, unsigned char abIsInterior) { self->bIsInterior = abIsInterior; }
 
 // @f4 0x14049f2f0  shared/tesforms/gameplay/BGSAcousticSpace.h:42
 namespace ns_BGSAcousticSpace_SetLoopingSound {

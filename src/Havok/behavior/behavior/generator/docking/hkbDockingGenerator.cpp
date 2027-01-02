@@ -149,21 +149,21 @@ struct GeneratorData
 void hkStringPtr_operator_assign_char(void* context, const char* message);
 int hkQuaternionf_isOk(float* rotation, float tolerance);
 
-bool hkbDockingGenerator_isValid(GeneratorData* data, void* unused, void* context)
+bool hkbDockingGenerator_isValid(GeneratorData* data, void* character, void* errorString)
 {
     __m128 position = _mm_load_ps(data->position);
     if ((_mm_movemask_ps(_mm_cmpord_ps(position, position)) & 7) != 7) {
-        hkStringPtr_operator_assign_char(context, "The model space offset position is invalid");
+        hkStringPtr_operator_assign_char(errorString, "The model space offset position is invalid");
         return false;
     }
 
     if (!hkQuaternionf_isOk(data->m_rotationOffset, 0.001f)) {
-        hkStringPtr_operator_assign_char(context, "The model space offset rotation is invalid");
+        hkStringPtr_operator_assign_char(errorString, "The model space offset rotation is invalid");
         return false;
     }
 
     if (data->m_child == 0) {
-        hkStringPtr_operator_assign_char(context, "There needs to be a child generator");
+        hkStringPtr_operator_assign_char(errorString, "There needs to be a child generator");
         return false;
     }
 
@@ -391,12 +391,12 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbDockingGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbDockingGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }

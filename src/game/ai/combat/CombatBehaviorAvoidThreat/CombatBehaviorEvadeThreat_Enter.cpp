@@ -142,7 +142,7 @@ public:
 };
 class CombatAnimation {
 public:
-  enum ANIM { ANIM_EVADE = 0x1e };
+  enum ANIM { EVADE = 0x1e };
   CombatAnimation(Actor *apActor, ANIM aeAnim, ActionInput::Data aData);
   ~CombatAnimation();
   bool FindAnimation();
@@ -157,7 +157,7 @@ struct CombatPathData {
 };
 class CombatPath {
 public:
-  enum SPEED { SPEED_5 = 5 };
+  enum SPEED { SPEED_RUN = 5 };
   enum DIRECTION { LEFT = 2, RIGHT = 3 };
   virtual ~CombatPath();
   virtual void DeleteThis();
@@ -414,8 +414,8 @@ void CombatBehaviorEvadeThreat::Enter() {
                 float fminDistanceArray[2] = {fCombatEvadeMinDistanceMult.Float() * fCombatEvadeDistance.Float(),
                                               fCombatEvadeMinDistanceMult.Float() * fCombatEvadeDistance.Float()};
                 CombatAnimation evadeAnimationArray[2] = {
-                    CombatAnimation(attacker, CombatAnimation::ANIM_EVADE, 0),
-                    CombatAnimation(attacker, CombatAnimation::ANIM_EVADE, 1)};
+                    CombatAnimation(attacker, CombatAnimation::EVADE, 0),
+                    CombatAnimation(attacker, CombatAnimation::EVADE, 1)};
                 bool bCrippled = Actor_GetMobilityCrippled(attacker) != 0;
                 float fBestScore = 3.402823466e+38f;
                 for (unsigned i = 0; i < 2; ++i) {
@@ -438,7 +438,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                       ftime = fevadeAnimationTime;
                     else
                       ftime = vec.Length() /
-                              CombatPath::CalculateSpeed(attacker, CombatPath::SPEED_5,
+                              CombatPath::CalculateSpeed(attacker, CombatPath::SPEED_RUN,
                                                          iIndex == 1 ? CombatPath::LEFT : CombatPath::RIGHT);
                     CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
                     CombatMathUtilities::CreateMovingCapsule(attacker, vec, movingActorCapsule);
@@ -459,7 +459,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                                   reinterpret_cast<CombatTargetLocation *>(CombatPathUtilities::CreateStraightPath(
                                       attacker, evadeLocationArray[iBest], CombatPath_DEFAULT_RADIUS, 5)));
                     spPath->SetAccelerationDecelerationMult(fCombatEvadeAccelerationMult_uValue_str, fCombatEvadeDecelerationMult_uValue_str);
-                    spPath->SetSpeed(CombatPath::GetNormalizedSpeed(CombatPath::SPEED_5));
+                    spPath->SetSpeed(CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN));
                     spPath->Start();
                   } else if (evadeAnimationArray[iBest].Execute()) {
                     NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,

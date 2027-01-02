@@ -1,18 +1,24 @@
 // BSScript::IStackCallbackFunctor: class
-// src: PC_PDB_2019 (the virtual functions in the order of the table; the members and the other methods are not declared here)
+// src: PDB 1.10.155 type record (bases, members, virtual functions, member functions). Declarations only.
 #pragma once
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+
+namespace BSScript { class Variable; }
 
 namespace BSScript {
-class IStackCallbackFunctor
+class IStackCallbackFunctor : public BSIntrusiveRefCounted
 {
 public:
+    // virtual functions of this class in vftable order
     virtual ~IStackCallbackFunctor();
-    virtual void CallQueued();
-    virtual void CallCanceled();
-    virtual void StartMultiDispatch();
-    virtual void EndMultiDispatch();
-    virtual void operator()(void *);   // BSScript::Variable by value
+    virtual void CallQueued() = 0;
+    virtual void CallCanceled() = 0;
+    virtual void StartMultiDispatch() = 0;
+    virtual void EndMultiDispatch() = 0;
+    virtual void operator()(BSScript::Variable) = 0;
     virtual bool CanSave() const;
-};
-}   // namespace BSScript
+};   // size 0x10
+}
+
+static_assert(sizeof(BSScript::IStackCallbackFunctor) == 0x10, "sizeof(BSScript::IStackCallbackFunctor)");

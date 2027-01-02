@@ -1,20 +1,15 @@
 // Functions of shared/ai/BGSProcedureForceGreet in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
-#include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
-#include "shared/PolymorphicObject.h"
 #include "BSHandleRefObject.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
@@ -39,10 +34,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureForceGreet_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureForceGreet_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -56,25 +51,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureForceGreet_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureForceGreet_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureForceGreet_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureForceGreet_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406e0c70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureForceGreet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureForceGreet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -121,27 +116,10 @@ bool BGSProcedureForceGreet_lambda_4b841932_operator_call(void* context, Entry**
 }
 }   // namespace ns_BGSProcedureForceGreet_lambda_4b841932_operator_call
 
-// @f4 0x1406e0d20  shared/ai/BGSProcedureForceGreet.cpp:62
-namespace ns_BGSProcedureForceGreet_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureForceGreet@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureForceGreet {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-    virtual bool BGSProcedureForceGreet_IsForceGreet();  // vtable slot 26
-};
-
-// Returns the constant 3 for this class.
-uint32_t BGSProcedureForceGreet::GetNumParamsExpected()
-{
-    return 3;
-}
-}   // namespace ns_BGSProcedureForceGreet_GetNumParamsExpected
-
 // @f4 0x1406e0d30  shared/ai/BGSProcedureForceGreet.cpp:81
 namespace ns_BGSProcedureForceGreet_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e0d30
+// src: public symbol name, PC_PDB_2019 0x1406e0d30
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -157,8 +135,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -285,14 +261,12 @@ struct NiPointerHolder
     }
 };
 
-
 struct BGSProcessParams
 {
     Actor* actor;        // 0x00
     uint64_t pQuest;      // 0x08
     TESPackage* package; // 0x10
 };
-
 
 class BGSProcessContext
 {
@@ -478,7 +452,6 @@ public:
 
 void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateExecState* pState, BGSProcessContext& arContext);
 
-
 struct BGSProcessParams
 {
     Actor* rProcessingActor;
@@ -523,114 +496,6 @@ void BGSProcedureForceGreet::BGSProcedureForceGreet_Process(BGSProcessContext& a
     }
 }
 }   // namespace ns_BGSProcedureForceGreet_Process
-
-// @f4 0x1406e1020  shared/ai/BGSProcedureForceGreet.cpp:69
-namespace ns_BGSProcedureForceGreet_InitSDM {
-class BGSProcedureForceGreet; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureForceGreet, IProcedure>   ProcedureForceGreetCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureForceGreet;
-extern "C" uint32_t      S14_BGSProcedureForceGreet;
-extern "C" void          atexit_BGSProcedureForceGreet_InitSDM_autoRegBGSProcedureForceGreet();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureForceGreetFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes.Assign( "ForceGreet" );
-
-    if ( ( S14_BGSProcedureForceGreet & 1 ) == 0 )
-    {
-        S14_BGSProcedureForceGreet |= 1;
-        void* self = new ( &autoRegBGSProcedureForceGreet )
-            AutoRegisterFactory<ProcedureForceGreetCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureForceGreet )
-            AutoRegisterCreator<BGSProcedureForceGreet, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureForceGreet_InitSDM_autoRegBGSProcedureForceGreet );
-    }
-}
-}   // namespace ns_BGSProcedureForceGreet_InitSDM
 
 // @f4 0x1406e1160  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureForceGreet_lambda_d1445dc6_operator_call {
@@ -882,379 +747,6 @@ int BGSProcedureForceGreet_lambda_37d78912_operator_call(TypeMatcher* matcher, F
 }
 }   // namespace ns_BGSProcedureForceGreet_lambda_37d78912_operator_call
 
-// @f4 0x1406e15a0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet {
-class BGSProcedureForceGreet;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureForceGreet, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureForceGreet, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureForceGreet, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureForceGreet, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureForceGreet, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureForceGreet, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet
-
-// @f4 0x1406e15f0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureForceGreet {
-class BGSProcedureForceGreet;
-
-
-template <class Key, class Product, int Buckets>
-class BSTCreateFactoryManager
-{
-public:
-    struct FactoryMap
-    {
-        void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(const Key& key, void* const& factory);
-    };
-
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-    void* dispatch;
-    FactoryMap factories;
-};
-
-template <class Creator, class Manager>
-class AutoRegisterFactory
-{
-public:
-    virtual ~AutoRegisterFactory() {}
-
-    AutoRegisterFactory(const BSFixedString& key)
-    {
-        void* factory = this;
-        Manager::BSTSingletonImplicit_QInstance_IProcedure()->factories.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, factory);
-    }
-
-    AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureForceGreet(const BSFixedString& key);
-};
-
-typedef AutoRegisterFactory<BSTDerivedCreator<BGSProcedureForceGreet, IProcedure>,
-    BSTCreateFactoryManager<BSFixedString, IProcedure, 256> > ForceGreetFactory;
-
-template <>
-ForceGreetFactory* ForceGreetFactory::AutoRegisterFactory_ctor_BGSProcedureForceGreet(const BSFixedString& aIdentifier)
-{
-    this->AutoRegisterFactory::AutoRegisterFactory(aIdentifier);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureForceGreet
-
-// @f4 0x1406e1640
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureForceGreetParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureForceGreetParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureForceGreetParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureForceGreetParamTypes_ctor
-
-// @f4 0x1406e16a0  shared/ai/BGSProcedureForceGreet.h:49
-namespace ns_BGSProcedureForceGreet_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureForceGreet)
-
-
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureForceGreet : public BGSProcedureBase
-{
-public:
-    BGSProcedureForceGreet();
-};
-
-BGSProcedureForceGreet::BGSProcedureForceGreet()
-{
-}
-}   // namespace ns_BGSProcedureForceGreet_ctor
-
-// @f4 0x1406e1740
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureForceGreet {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   AutoRegisterCreator<BGSProcedureForceGreet, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureForceGreet_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureForceGreet
-
-// @f4 0x1406e1790
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureForceGreet {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureForceGreet(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureForceGreet
-
-// @f4 0x1406e17e0
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes
-
-// @f4 0x1406e1840
-
-// Interface for factory creators producing objects of type T0.
-template <class T0>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   BSTDerivedCreator<BGSProcedureForceGreet, IProcedure>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_ScalarDeletingDestructor(IBSTCreator<IProcedure>* object, uint32_t flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-
-// @f4 0x1406e1890
-namespace ns_BGSProcedureForceGreet_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureForceGreet, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureForceGreet
-{
-public:
-	virtual ~BGSProcedureForceGreet() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureForceGreet_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureForceGreet::BGSProcedureForceGreet_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureForceGreet::~BGSProcedureForceGreet();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureForceGreet_scalar_deleting_dtor
-
-// @f4 0x1406e1990  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
-
-// @f4 0x1406e19b0  shared/ai/BGSProcedure.h:354
-extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];
-
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureForceGreetParamTypes(const void*, uint32_t index)
-{
-    return kProcedureForceGreetParamTypes[index].type;
-}
-
-// @f4 0x1406e19d0  shared/ai/BGSProcedureForceGreet.h:59
-namespace ns_BGSProcedureForceGreet_IsForceGreet {
-// src: RTTI .?AVBGSProcedureForceGreet@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureForceGreet {
-public:
-    virtual uint32_t BGSProcedureForceGreet_GetNumParamsExpected();  // vtable slot 17
-    virtual bool IsForceGreet();  // vtable slot 26
-};
-
-// Always answers true for this class.
-bool BGSProcedureForceGreet::IsForceGreet()
-{
-    return true;
-}
-}   // namespace ns_BGSProcedureForceGreet_IsForceGreet
-
 // @f4 0x1406e19e0  shared/ai/BGSPackageDataTopic.h:65
 struct BGSPackageDataTopic {
     uint64_t unk00;
@@ -1264,90 +756,6 @@ struct BGSPackageDataTopic {
 
 void* BGSPackageDataTopic_QData(BGSPackageDataTopic* self) {
     return self->Data;
-}
-
-// @f4 0x1406e19f0  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes {
-extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];
-
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureForceGreetParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes
-
-// @f4 0x1406e1a10  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureForceGreetParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureForceGreetParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureForceGreetParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x1406e1a30  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureForceGreetParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureForceGreetParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes(uint32_t iparamIndex)
-{
-    kProcedureForceGreetParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes
-
-// @f4 0x1406e1a50  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureForceGreetParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureForceGreetParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureForceGreetParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureForceGreetParamTypes_QType
-
-// @f4 0x1406e1a60  shared/ai/BGSProcedure.h:314
-// src: reasoned name
-
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes[];
-
-void* BGSProcedureTyped_BGSProcedureBase_kProcedureForceGreetParamTypes_QTypeS()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
 }
 
 // @f4 0x1406e1a70  game/dialogue/MenuTopic.h:145
@@ -1448,46 +856,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureForceGreet
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureForceGreet);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureForceGreet
-
-// @f4 0x142a5bc40  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet
-
-// @f4 0x142a5bc60  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureForceGreet {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureForceGreet();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureForceGreet()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureForceGreet);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureForceGreet
-
-// @f4 0x142a5bc80  shared/ai/BGSProcedure.h:361
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSProcedureForceGreet();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSProcedureForceGreet()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSProcedureForceGreet);
-}
 
 // @f4 0x142a5bca0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState_BGSProcedureForceGreet {
@@ -1865,34 +1233,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureForceGre
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureForceGreet
 
-// @f4 0x142bba6e0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueActivateParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureForceGreet
-
-// @f4 0x142bba6f0
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureForceGreet() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-
-// @f4 0x142bba700
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSProcedureForceGreet {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureForceGreetParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSProcedureForceGreet() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSProcedureForceGreet
-
 // @f4 0x142bba710
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState_BGSProcedureForceGreet {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>::TypeName'
@@ -1996,16 +1336,3 @@ extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureForceGreet() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
-
-// @f4 0x142bba7c0
-namespace ns_atexit_BGSProcedureForceGreet_InitSDM_autoRegBGSProcedureForceGreet {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureForceGreet::InitSDM::autoRegBGSProcedureForceGreet'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureForceGreet;
-
-void atexit_BGSProcedureForceGreet_InitSDM_autoRegBGSProcedureForceGreet()
-{
-    autoRegBGSProcedureForceGreet = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureForceGreet_InitSDM_autoRegBGSProcedureForceGreet

@@ -141,7 +141,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSQuestInstanceText::BGSQuestInstanceText(uint32_t instanceID) : uiID(instanceID), usJournalStage(0), ucJournalStageItem(0)
+BGSQuestInstanceText::BGSQuestInstanceText(uint32_t auiID) : uiID(auiID), usJournalStage(0), ucJournalStageItem(0)
 {
 }
 }   // namespace ns_BGSQuestInstanceText_ctor_uint
@@ -494,14 +494,14 @@ struct Table {
     uint32_t ValueDataA_iSize;
 };
 
-bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* key)
+bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* apGlobal)
 {
     bool found = false;
     Entry* it = table->ValueDataA_iSize == 0 ? nullptr : table->ValueDataA_pBuffer;
     Entry* end = table->ValueDataA_iSize == 0 ? nullptr : table->ValueDataA_pBuffer + table->ValueDataA_iSize;
     while (it != end) {
-        if (it->pGlobal == key) {
-            it->fValue = *(uint32_t *)&((fields::TESGlobal *)key)->fValue;
+        if (it->pGlobal == apGlobal) {
+            it->fValue = *(uint32_t *)&((fields::TESGlobal *)apGlobal)->fValue;
             found = true;
             break;
         }
@@ -720,9 +720,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSQuestInstanceText_lambda_e2162cf5_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BGSQuestInstanceText_lambda_e2162cf5_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1202,12 +1202,12 @@ void* InstanceDataParserFunc_GetAliasText(void* context, void* arg3, void* arg4)
 void* InstanceDataParserFunc_GetGlobalText(void* context, void* arg3, void* arg4);
 void* InstanceDataParserFunc_GetRelationshipText(void* context, void* arg3, void* arg4);
 
-void* InstanceDataParserFunc_operator_call(void* context, const char* name, void* apSubTag, void* apLabel)
+void* InstanceDataParserFunc_operator_call(void* context, const char* apTag, void* apSubTag, void* apLabel)
 {
     void* result = 0;
-    if (name != 0 && apLabel != 0) {
+    if (apTag != 0 && apLabel != 0) {
         BSFixedString tag;
-        BSFixedString_ctor_char(&tag, name);
+        BSFixedString_ctor_char(&tag, apTag);
         void* key = tag.pData;
         void* prettext;
         bool found = true;
@@ -1261,14 +1261,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[iindex];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return iindex;
@@ -1492,7 +1492,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 
     // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
+    bool __fastcall SetSize(uint32_t a_newSize);
 };
 
 extern "C" {
@@ -1510,7 +1510,7 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t aiNewSize) {
+bool __fastcall Array::SetSize(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         clear();
@@ -1780,12 +1780,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSQuestInstanceText()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSQuestInstanceText
 
 // @f4 0x142b6d7b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

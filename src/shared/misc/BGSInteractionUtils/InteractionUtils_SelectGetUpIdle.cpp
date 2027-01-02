@@ -86,7 +86,7 @@ class BGSAnimationSubGraphDataSingleton
   public:
     enum Role : int
     {
-        FurnitureRole = 2
+        SGR_FURNITURE = 2
     }; // Our name for the furniture role.
 };
 static_assert(sizeof(AnimationSystemUtils::UtilsClipData) == 0x20, "clip stride");
@@ -285,7 +285,7 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
     EVENT_COLLECT_FILTER filter(arMarker.AllowedAnimations);
     CollectInteractionData(arInteractingRace, aInteractingSex,
                            abForPlayer && furniture && TESFurniture::IsFirstOnly(arInteractionRef),
-                           BGSAnimationSubGraphDataSingleton::FurnitureRole, 0x8b, &arInteractingRef,
+                           BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8b, &arInteractingRef,
                            arInteractionRef, &filter, exitData);
 
     // Q14: Set rotation first for furniture and position first for the marker.

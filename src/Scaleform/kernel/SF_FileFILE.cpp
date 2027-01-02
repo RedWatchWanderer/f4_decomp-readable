@@ -54,9 +54,9 @@ struct DriveErrorMode
     uint32_t OldMode;
 };
 
-DriveErrorMode* Scaleform_SysErrorModeDisabler_ctor(DriveErrorMode* state, const char* path)
+DriveErrorMode* Scaleform_SysErrorModeDisabler_ctor(DriveErrorMode* state, const char* pfileName)
 {
-    if (path != 0 && path[0] != 0 && path[1] == ':')
+    if (pfileName != 0 && pfileName[0] != 0 && pfileName[1] == ':')
     {
         state->Disabled = 1;
         state->OldMode = SetErrorMode(1);
@@ -744,10 +744,10 @@ struct PositionObject {
 };
 
 // Returns the distance between the two positions, or -1 when either is unknown.
-int Scaleform_FILEFile_SkipBytes(PositionObject* self, int32_t arg)
+int Scaleform_FILEFile_SkipBytes(PositionObject* self, int32_t numBytes)
 {
     int64_t first = self->vtable->LTell(self);
-    int64_t second = self->vtable->LSeek(self, arg, 1);
+    int64_t second = self->vtable->LSeek(self, numBytes, 1);
 
     if (first == -1 || second == -1)
         return -1;

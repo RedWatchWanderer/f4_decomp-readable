@@ -209,13 +209,13 @@ void hkArrayUtil_destruct_hkbBoolVariableSequencedData_Sample()
 
 // @f4 0x1419cc1e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample {
-class hkBaseObject {
+class hkArrayUtil {
 public:
     virtual void hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample();
 };
 
 // src: PC_PDB_2019 0x1419cc1e0
-void hkBaseObject::hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample() {}
+void hkArrayUtil::hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample() {}
 }   // namespace ns_hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample
 
 // @f4 0x1419cc1f0  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -1075,7 +1075,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419ccb20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ccb20
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1103,7 +1103,7 @@ void hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate(ValueBuf
 
 // @f4 0x1419ccb80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ccb80
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1131,7 +1131,7 @@ void hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate(ValueBuff
 
 // @f4 0x1419ccbe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ccbe0
 // src: reasoned name
 
 class hkMemoryAllocator {

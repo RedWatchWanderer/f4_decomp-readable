@@ -29,10 +29,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSRefCollectionAlias_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSRefCollectionAlias_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -46,16 +46,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSRefCollectionAlias_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSRefCollectionAlias_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSRefCollectionAlias_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSRefCollectionAlias_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -170,7 +170,7 @@ struct AliasRecord
     uint8_t aliasState[0x48];
     uint8_t ucMaxInitialCount;
 
-    bool BGSRefCollectionAlias_Load(TESFile* reader);
+    bool BGSRefCollectionAlias_Load(TESFile* apFile);
 };
 
 uint32_t TESFile_GetTESChunk(TESFile* reader);
@@ -178,22 +178,22 @@ bool TESFile_NextChunk(TESFile* reader);
 bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
 bool BGSRefAlias_Load(AliasRecord* alias, TESFile* reader);
 
-bool AliasRecord::BGSRefCollectionAlias_Load(TESFile* reader)
+bool AliasRecord::BGSRefCollectionAlias_Load(TESFile* apFile)
 {
     bool advanced;
-    if (TESFile_GetTESChunk(reader) != 'SCLA')
+    if (TESFile_GetTESChunk(apFile) != 'SCLA')
         goto invalidTag;
-    advanced = TESFile_NextChunk(reader);
+    advanced = TESFile_NextChunk(apFile);
     if (!advanced)
         goto finished;
-    if (TESFile_GetTESChunk(reader) != 'IMLA')
+    if (TESFile_GetTESChunk(apFile) != 'IMLA')
         goto invalidTag;
-    TESFile_GetChunkData_uint(reader, &ucMaxInitialCount, sizeof(ucMaxInitialCount));
-    advanced = TESFile_NextChunk(reader);
+    TESFile_GetChunkData_uint(apFile, &ucMaxInitialCount, sizeof(ucMaxInitialCount));
+    advanced = TESFile_NextChunk(apFile);
     if (!advanced)
         goto finished;
-    if (TESFile_GetTESChunk(reader) == 'TSLA')
-        return BGSRefAlias_Load(this, reader);
+    if (TESFile_GetTESChunk(apFile) == 'TSLA')
+        return BGSRefAlias_Load(this, apFile);
 
 invalidTag:
     advanced = false;
@@ -359,17 +359,17 @@ struct SearchValue
     uint32_t value;
 };
 
-int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex,
+int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex] == target->value)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex] == arValue->value)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -932,19 +932,19 @@ public:
     uint32_t pad14;
     BSTArrayBase base;
 
-    void BSTArray_Remove_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t index, uint32_t count);
+    void BSTArray_Remove_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t aiIndex, uint32_t aiHowMany);
 };
 
-void IntArray::BSTArray_Remove_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t index, uint32_t count)
+void IntArray::BSTArray_Remove_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    if (count == base.size)
+    if (aiHowMany == base.size)
     {
         if (pBuffer)
             base.size = 0;
         return;
     }
-    base.MoveItems(pBuffer, index, index + count, base.size - index - count, 4);
-    base.size -= count;
+    base.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, 4);
+    base.size -= aiHowMany;
 }
 
 // @f4 0x1429bfa40  shared/tesforms/character/BGSRefCollectionAlias.cpp:20

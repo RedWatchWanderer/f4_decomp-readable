@@ -670,18 +670,18 @@ struct BSCompanionConnection
     virtual void RegisterOnDisconnect();
     virtual void UnregisterOnDisconnect();
     virtual void SendCore(void* data, uint64_t size);
-    void SyncSendMessage(void* data, uint64_t size, uint8_t flag);
+    void SyncSendMessage(void* apMessage, uint64_t aSize, uint8_t aType);
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* holder, uint32_t count, uint32_t itemSize);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* holder);
 
-void BSCompanionConnection::SyncSendMessage(void* apMessage, uint64_t aSize, uint8_t flag)
+void BSCompanionConnection::SyncSendMessage(void* apMessage, uint64_t aSize, uint8_t aType)
 {
     AutoScrapBuffer temporaryHeader;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&temporaryHeader, 5, 8);
     ItemBuffer* __restrict buffer = temporaryHeader.pPtr;
-    buffer->unk04 = flag;
+    buffer->unk04 = aType;
     uint32_t packed = (uint32_t)aSize;
     memcpy_s(buffer, 5, &packed, 4);
     SendCore(buffer, 5);
@@ -859,9 +859,9 @@ struct Tagged {
 };
 
 // src: CRT import (memcpy_s); writes the tag and copies the 32-bit value in front of it. Name unknown.
-void BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char tag, unsigned int aMessageSize, Tagged* apHeaderArray)
+void BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char aMessageType, unsigned int aMessageSize, Tagged* apHeaderArray)
 {
-    apHeaderArray->tag = tag;
+    apHeaderArray->tag = aMessageType;
     unsigned int local = aMessageSize;
     memcpy_s(apHeaderArray, 5, &local, 4);
 }
@@ -872,11 +872,11 @@ namespace ns_BSCompanionConnection_ParseHeader {
 class BSCompanionConnection;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void BSCompanionConnection_ParseHeader(const BSCompanionConnection* unused, const unsigned char* src, uint64_t* arLength, uint8_t* arMessageFormat)
+extern "C" void BSCompanionConnection_ParseHeader(const BSCompanionConnection* unused, const unsigned char* apHeaderArray, uint64_t* arLength, uint8_t* arMessageFormat)
 {
-    *arMessageFormat = src[4];
+    *arMessageFormat = apHeaderArray[4];
     uint32_t value;
-    memcpy_s(&value, 8, src, 4);
+    memcpy_s(&value, 8, apHeaderArray, 4);
     *arLength = value;
 }
 }   // namespace ns_BSCompanionConnection_ParseHeader
@@ -1868,13 +1868,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
-void* Allocate24ByteElements(GameAllocator*, size_t count)
+void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 {
     const size_t elementSize = 24;
     void* memory = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
-            memory = operator new(count * elementSize);
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
+            memory = operator new(_Count * elementSize);
         }
         if (!memory) {
             std::_Xbad_alloc();

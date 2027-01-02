@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "NewOverloads.h"
 #include <intrin.h>
+#include "enums/BSResource_ErrorCode.h"
+#include "enums/MEM_CONTEXT.h"
 
 // Names from the 2019 symbol set for what this constructor calls and reads.
 void BSsprintf_char_uint64(char* apBuffer, uint64_t auiBufferSize, const char* apFormat, ...); // BSsprintf
@@ -18,10 +20,6 @@ extern const char* pStringsFileDirPathC;      // directory the strings files liv
 extern BSFixedString BSFixedString_QEmptyString_empty;    // the shared empty string
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;         // guard of the shared empty string
 
-enum MEM_CONTEXT
-{
-    MC_UNKNOWN = 0
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
@@ -40,11 +38,6 @@ public:
 // The engine's resource stream, as much of it as the constructor touches.  src: PC_PDB_2019
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0,
-        kError = 1
-    };
 
     enum SeekMode
     {
@@ -162,12 +155,12 @@ namespace
                 uiFlags = pStream->uiFlags;
             } while ((uint32_t)_InterlockedCompareExchange((long*)&pStream->uiFlags, (long)(uiFlags | uiOpenFlags), (long)uiFlags) != uiFlags);
 
-            bReadOK = pStream->DoOpen() == BSResource::kNone
+            bReadOK = pStream->DoOpen() == BSResource::EC_NONE
                    && (this->spStream->uiFlags & 1) == 0
-                   && this->spStream->DoRead(&uinumEntries, 4, ui64read) == BSResource::kNone
+                   && this->spStream->DoRead(&uinumEntries, 4, ui64read) == BSResource::EC_NONE
                    && ui64read == 4
                    && (this->spStream->uiFlags & 1) == 0
-                   && this->spStream->DoRead(&uistringBlockSize, 4, ui64read) == BSResource::kNone
+                   && this->spStream->DoRead(&uistringBlockSize, 4, ui64read) == BSResource::EC_NONE
                    && ui64read == 4;
         }
 
@@ -178,7 +171,7 @@ namespace
         const uint64_t uiEntryBytes = uinumEntries * sizeof(Entry);
         const bool bEntriesReadOK = bReadOK
                                  && (this->spStream->uiFlags & 1) == 0
-                                 && this->spStream->DoRead(this->pEntryArray, uiEntryBytes, ui64read) == BSResource::kNone
+                                 && this->spStream->DoRead(this->pEntryArray, uiEntryBytes, ui64read) == BSResource::EC_NONE
                                  && ui64read == uiEntryBytes;
 
         uint64_t ui64StringBlockPos = 0;
@@ -191,7 +184,7 @@ namespace
             const uint64_t uiBlockBytes = uistringBlockSize;
             if (bEntriesReadOK
                 && (this->spStream->uiFlags & 1) == 0
-                && this->spStream->DoRead(pBlock, uiBlockBytes, ui64read) == BSResource::kNone
+                && this->spStream->DoRead(pBlock, uiBlockBytes, ui64read) == BSResource::EC_NONE
                 && ui64read == uiBlockBytes)
             {
                 this->pStringBlock = pBlock;

@@ -2906,7 +2906,7 @@ struct ActivateHandler
 	BSInputEnableLayer* spInputLayer;
 	char pad30[0x4];
 	unsigned char bProcessingLoopingActivate;
-    void HandleLoopingActivate(ButtonEvent* apArg1);
+    void HandleLoopingActivate(ButtonEvent* apEvent);
 };
 
 struct Type
@@ -2937,19 +2937,19 @@ void BSInputEnableManager_AllocateNewLayer(unsigned __int64, void*, void*);
 void BSInputEnableManager_EnableUserEvent(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
 void ActivateHandler_ReenableInput(ActivateHandler*);
 
-void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
+void ActivateHandler::HandleLoopingActivate(ButtonEvent* apEvent)
 {
 	Local10 kLocal10;
-	if (0.0f != apArg1->fValue)
+	if (0.0f != apEvent->fValue)
 	{
-	if (0.0f == apArg1->fHeldDownSecs)
+	if (0.0f == apEvent->fHeldDownSecs)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_BEGIN_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 1;
 	Type* player = pPlayer;
 	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
 	player->hLoopingActivateRef = activatePickRef->iBits;
-	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
+	apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{
 	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Activation Handler Disable");
@@ -2961,14 +2961,14 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	}
 	}
 	}
-	if (0.0f == apArg1->fValue)
+	if (0.0f == apEvent->fValue)
 	{
-	if (0.0f <= apArg1->fHeldDownSecs)
+	if (0.0f <= apEvent->fHeldDownSecs)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_END_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 0;
 	pPlayer->hLoopingActivateRef = BSUntypedPointerHandle_21_5_hNull;
-	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
+	apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 	ActivateHandler_ReenableInput(this);
 	}
 	}

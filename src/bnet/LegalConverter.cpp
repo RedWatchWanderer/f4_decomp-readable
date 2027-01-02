@@ -1,6 +1,7 @@
 // Functions of bnet/LegalConverter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426db360
 // The SDK's allocation and free hooks (StdAllocator calls through them).
@@ -217,10 +218,6 @@ public:
     Deleter m_pDeleter;
 };
 
-// The SDK's error codes.
-enum BNetError : unsigned __int64 {
-    BNET_OK = 0
-};
 
 }  // namespace bnet
 

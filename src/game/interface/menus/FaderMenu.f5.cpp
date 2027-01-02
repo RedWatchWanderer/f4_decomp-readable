@@ -9,7 +9,7 @@ class Value
 {
 public:
     enum ValueType {
-        TypeUndefined = 0, TypeNumber = 5, TypeDisplayObject = 10, ManagedFlag = 0x40, TypeMask = 0x8f
+        VT_Undefined = 0, VT_Number = 5, VT_DisplayObject = 10, ManagedFlag = 0x40, TypeMask = 0x8f
     };
     class ObjectInterface
     {
@@ -19,14 +19,14 @@ public:
         void ObjectRelease(Value* val, void* pobj);
     };
 
-    Value() : pObjectInterface(0), Type(TypeUndefined) {}
-    Value(double v) : pObjectInterface(0), Type(TypeNumber) { mValue.NValue = v; }
+    Value() : pObjectInterface(0), Type(VT_Undefined) {}
+    Value(double v) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = v; }
     ~Value()
     {
         if (IsManagedValue())
             ReleaseManagedValue();
     }
-    bool IsUndefined() const { return GetType() == TypeUndefined; }
+    bool IsUndefined() const { return GetType() == VT_Undefined; }
     double GetNumber() const { return mValue.NValue; }
     bool Invoke(const char* methodName, Value* presult, const Value* pargs, unsigned __int64 nargs)
     {
@@ -47,7 +47,7 @@ protected:
 private:
     ValueType GetType() const { return ValueType(Type & TypeMask); }
     bool IsManagedValue() const { return (Type & ManagedFlag) != 0; }
-    bool IsDisplayObject() const { return GetType() == TypeDisplayObject; }
+    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
     union ValueUnion { double NValue; void* pData; };
     ObjectInterface* pObjectInterface;
     ValueType Type;

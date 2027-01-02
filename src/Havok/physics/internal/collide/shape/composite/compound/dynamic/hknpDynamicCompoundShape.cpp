@@ -249,7 +249,7 @@ struct Record {
 };
 
 struct hkAabb {
-    __m128 head;
+    __m128 m_min;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
@@ -297,7 +297,7 @@ void hknpDynamicCompoundShape_getInstanceAabb(const hknpDynamicCompoundShape* so
     __m128i tail = _mm_load_si128(reinterpret_cast<const __m128i*>(&value.unk10));
     _mm_store_ps(reinterpret_cast<float*>(&aabbOut.unk10),
                  _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(tail, 4), 4)));
-    aabbOut.head = value.head;
+    aabbOut.m_min = value.m_min;
 }
 }   // namespace ns_hknpDynamicCompoundShape_getInstanceAabb
 
@@ -1193,7 +1193,6 @@ protected:
 public:
     hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
-class hkRefCountedProperties;
 struct hknpShapeInstanceIdDiscriminant
 {
 };
@@ -2186,12 +2185,12 @@ void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(hknpCollisio
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_hknpDynamicCompoundShape(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x1415261d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:409
@@ -18462,7 +18461,6 @@ public:
   __declspec(align(16)) hkArray<hknpShapeInstance> m_instances;
 };
 class hknpDynamicCompoundShape : public hknpCompoundShape {};
-struct hknpShapeKeyMask;
 struct hknpDynamicCompoundShapeInternals;
 template <class Internals> class hknpCompoundShapeInternals {
 public:
@@ -18995,7 +18993,6 @@ public:
   __declspec(align(16)) hkArray<hknpShapeInstance> m_instances;
 };
 class hknpDynamicCompoundShape : public hknpCompoundShape {};
-struct hknpShapeKeyMask;
 struct hknpDynamicCompoundShapeInternals;
 template <class Internals> class hknpCompoundShapeInternals {
 public:
@@ -25358,8 +25355,8 @@ hknpDynamicCompoundShapeTree* hknpDynamicCompoundShape::hknpDynamicCompoundShape
 
 // @f4 0x14153d160  Havok/common/base/math/vector/sse/hksseintvector.inl:210
 // src: PDB 1.10.155 name hkIntVector::getU32; description (ours): reads a 32-bit element at a signed index.
-uint32_t hkIntVector_getU32(const uint32_t* values, int32_t index) {
-    return values[index];
+uint32_t hkIntVector_getU32(const uint32_t* values, int32_t idx) {
+    return values[idx];
 }
 
 // @f4 0x14153d170  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:397

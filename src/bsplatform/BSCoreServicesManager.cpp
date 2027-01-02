@@ -430,7 +430,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSExternalServerStatusInfo {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -2073,7 +2073,7 @@ struct Captures {
 };
 
 // Stores the result code; on success (0) also stores the value it is given.
-void std_Func_impl_Do_call_lambda_d63480f7(Captures* captures, const int* code, void* unused, void* const* value)
+void std_Func_impl_Do_call_lambda_d63480f7(Captures* captures, const int* code, void* _V1, void* const* value)
 {
     int result = *code;
     *captures->_Callee__Object_eresult = result;
@@ -2283,10 +2283,10 @@ void* std_allocator_allocate_lambda_b868380e(void* self, size_t _Count) {
 static inline void* Alloc32(size_t n) {
     return operator new(n * 32);
 }
-void* std_allocator_allocate_BSExternalServerStatusInfo(void* self, size_t count) {
+void* std_allocator_allocate_BSExternalServerStatusInfo(void* self, size_t _Count) {
     void* ptr = 0;
-    if (count) {
-        if (count > 0x7ffffffffffffffULL || (ptr = Alloc32(count)) == 0) {
+    if (_Count) {
+        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }

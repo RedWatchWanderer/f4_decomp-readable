@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 namespace BSStorageDefs {
 enum ErrorCode { NONE = 0 };
@@ -48,9 +49,6 @@ public:
     bool UseStreamBuffer;                          // +0x18
 };
 
-namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
-}
 
 namespace BSScript {
 class Object;
@@ -103,8 +101,8 @@ struct AttachedScriptArray {   // BSTSmallSharedArray<AttachedScript>
     BSContainer::ForEachResult ForEach(F& arF) const
     {
         const AttachedScript* pData = data();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::Continue; ++i)
             eResult = arF.BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(pData[i]);
         return eResult;
     }
@@ -177,8 +175,8 @@ struct AttachedMap {
     {
         iterator it = begin();
         iterator e = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != e && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != e && eResult == BSContainer::Continue; ++it)
             eResult = arF(*it);
         return eResult;
     }
@@ -212,10 +210,10 @@ struct DetachedArray {   // BSTArray<BSTSmartPointer<Object>>
     __forceinline BSContainer::ForEachResult ForEach(F& arF) const
     {
         for (T* p = begin(), *e = end(); p != e; ++p) {
-            if (arF.BSScript_Internal_WriteDetachedObjectTableFunctor_operator_call(*p) != BSContainer::kContinue)
-                return BSContainer::kStop;
+            if (arF.BSScript_Internal_WriteDetachedObjectTableFunctor_operator_call(*p) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     T* pData;                // +0x00
     unsigned int uiCapacity; // +0x08
@@ -276,7 +274,7 @@ struct SaveEntryFunctor {
             rbOk = true;
         else
             rbOk = false;
-        return rbOk ? BSContainer::kContinue : BSContainer::kStop;
+        return rbOk ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 

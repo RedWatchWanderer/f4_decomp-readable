@@ -25,7 +25,7 @@ class TESObjectREFR;
 
 class ActionInput {
 public:
-    enum ACTIONPRIORITY { Normal = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
     struct Data {
         union {
             float f;
@@ -169,7 +169,7 @@ void JetpackEffect::JetpackStart()
         fVelocityModAccumulated = 0.0f;
     }
     BGSAction* paction = JetpackUtils_GetActionJetpack();
-    TESActionData actionData(ActionInput::Normal, ptarget, paction, 0, ActionInput::Data(0));
+    TESActionData actionData(ActionInput::AP_TRY, ptarget, paction, 0, ActionInput::Data(0));
     actionData.DoIt();
     pcon->iFlags |= 0x8000;
     pcon->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_1;

@@ -3500,9 +3500,9 @@ bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, layout::BSRe
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESScriptCompiler_lambda_cb9107cb_operator_call(void*, void* entry)
+bool TESScriptCompiler_lambda_cb9107cb_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -3621,10 +3621,10 @@ bool TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& a
 int BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(element, functor->first, functor->second);
         if (result != 1)
             break;
     }

@@ -1245,12 +1245,12 @@ struct Object
 	unsigned __int64 afDirectionThreshold;
 };
 
-Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 _AfMinDistance, unsigned __int64 _AfMaxDistance, unsigned __int64 _AfDirection, unsigned __int64 _AfDirectionThreshold)
 {
-	apThis->afMinDistance = auiArg1;
-	apThis->afMaxDistance = auiArg2;
-	apThis->afDirectionThreshold = auiArg4;
-	apThis->afDirection = auiArg3;
+	apThis->afMinDistance = _AfMinDistance;
+	apThis->afMaxDistance = _AfMaxDistance;
+	apThis->afDirectionThreshold = _AfDirectionThreshold;
+	apThis->afDirection = _AfDirection;
 	return apThis;
 }
 
@@ -1284,10 +1284,10 @@ bool CombatAnimation_lambda_628fd897_operator_call(unsigned int* apValue, layout
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAnimation_lambda_f7961602_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool CombatAnimation_lambda_f7961602_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1898,12 +1898,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAnimation()
 }
 
 // @f4 0x142be9df0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

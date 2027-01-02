@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include "NewOverloads.h"
+#include "enums/FutErrorCodeE.h"
 
 template <class T>
 class FR2MatrixVTC
@@ -45,10 +46,6 @@ struct FanFgFileDataS
 	std::vector<unsigned char> detailTexJpeg;
 };
 
-enum FutErrorCodeE
-{
-	futErrorFileFormat = 6
-};
 
 void futSetLastError(FutErrorCodeE code, std::string message);
 
@@ -155,7 +152,7 @@ bool fanWriteFgToBuffer(std::vector<char>& buffer, const FanFgFileDataS& fgData)
 					unsigned int sz = fgData.residualCtrls[i].resMode[a][b].numCols();
 					if (sz != fgData.coord[a][b].numRows())
 					{
-						futSetLastError(futErrorFileFormat, "string buffer");
+						futSetLastError(FUTERR_FILE_WRITE_ERROR, "string buffer");
 						return false;
 					}
 					tmpVect.resize(sz);

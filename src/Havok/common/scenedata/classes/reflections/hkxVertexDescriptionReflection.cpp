@@ -41,9 +41,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkxVertexDescriptionElementDecl(Object* apArg1)
+void cleanupLoadedObjecthkxVertexDescriptionElementDecl(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&p->m10);
 }
 
 // @f4 0x141ab4a50  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:161

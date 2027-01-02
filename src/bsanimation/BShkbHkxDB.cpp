@@ -1,4 +1,14 @@
 // Functions of bsanimation/BShkbHkxDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string>
@@ -45,6 +55,10 @@
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 #include "BSTScatterTable.h"
+#include "BSTCreateFactory.h"
+#include "types/LoadedBehavior.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 namespace BSResource { struct ID; }
 
@@ -76,13 +90,13 @@ BSAnimationDBData::~BSAnimationDBData()
 namespace ns_BShkbHkxDBUtils_QHKXExtension {
 extern char HkxExtensionSC;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QHKXExtension() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKXExtension() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QHKXExtension() const
 {
     return &HkxExtensionSC;
 }
@@ -92,13 +106,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKXExtension() const
 namespace ns_BShkbHkxDBUtils_QHKTExtension {
 extern char HktExtensionSC;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QHKTExtension() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKTExtension() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QHKTExtension() const
 {
     return &HktExtensionSC;
 }
@@ -108,13 +122,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKTExtension() const
 namespace ns_BShkbHkxDBUtils_QTXTExtension {
 extern char TxtExtensionSC;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QTXTExtension() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QTXTExtension() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QTXTExtension() const
 {
     return &TxtExtensionSC;
 }
@@ -124,13 +138,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QTXTExtension() const
 namespace ns_BShkbHkxDBUtils_QhkxDBDataName {
 extern char hkxDBDataName;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QhkxDBDataName() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QhkxDBDataName() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QhkxDBDataName() const
 {
     return &hkxDBDataName;
 }
@@ -140,13 +154,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QhkxDBDataName() const
 namespace ns_BShkbHkxDBUtils_QProjecthkxDBDataName {
 extern char ProjecthkxDBDataName;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QProjecthkxDBDataName() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QProjecthkxDBDataName() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QProjecthkxDBDataName() const
 {
     return &ProjecthkxDBDataName;
 }
@@ -2161,7 +2175,7 @@ void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(BSResource_EntryBucketQ
 
 // @f4 0x1414a8a40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b {
-// addr: 0x141c9e280
+// addr: 0x1414a8a40
 // src: reasoned name
 
 extern "C" {
@@ -2269,15 +2283,15 @@ struct ScatterTablea8b60
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -2288,11 +2302,11 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -2328,25 +2342,25 @@ struct EntryOwner
     void* pTable;
 };
 
-unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
 
-    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
     unsigned int index = slot;
-    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, item, arg3, arg4);
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAnimationDBData(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
 
 // @f4 0x1414a8df0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ProjectDBData {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BShkbHkxDB::ProjectDBData, BSAnimationDBData>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_ProjectDBData[];
 extern const void* const AutoRegisterCreator_vftable_ProjectDBData[];
 
@@ -2359,14 +2373,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BShkbHkxDB::ProjectDBData, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_ProjectDBData(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ProjectDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_ProjectDBData;
@@ -2379,8 +2393,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pro
 
 // @f4 0x1414a8e40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_hkxDBData {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_hkxDBData[];
 extern const void* const AutoRegisterCreator_vftable_hkxDBData[];
 
@@ -2393,14 +2407,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BShkbHkxDB::hkxDBData, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_hkxDBData(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_hkxDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_hkxDBData;
@@ -2528,16 +2542,7 @@ void* BSTArray_ctor_BShkbHkxDB_48(Object* obj)
 }   // namespace ns_BSTArray_ctor_BShkbHkxDB_48
 
 // @f4 0x1414a8fb0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor
+template BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::BSTArray();
 
 // @f4 0x1414a8fe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSAnimationDBData {
@@ -4505,7 +4510,7 @@ enum ErrorCode { ERROR_OK = 0 };
 
 class EntryDBBaseUtil {
 public:
-    enum RequestAction { REQUEST_NONE = 0, REQUEST_ONE = 1 };
+    enum RequestAction { RA_NONE = 0, RA_LOAD = 1 };
 public:
     ErrorCode DemandEntryAction(char const*, EntryBase*, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>&, RequestAction&, bool) const throw();
     static void PostDemandEntryAction(EntryBase*) throw();
@@ -4533,10 +4538,10 @@ public:
 BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DemandEntry(char const* apNameText, MyEntry* apEntry, MyHandle& arResult, BShkbHkxDB::DBTraits::ArgsType const& arUserArgs, bool abSearchIfNoStream) throw()
 {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
-    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::REQUEST_NONE;
+    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::RA_NONE;
     BSResource::ErrorCode eresult = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)apNameText, apEntry, (void*)&spStream, (void*)&eaction, (int)abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BShkbHkxDB(&arResult, apEntry);
-    if (eaction == BSResource::EntryDBBaseUtil::REQUEST_ONE)
+    if (eaction == BSResource::EntryDBBaseUtil::RA_LOAD)
     {
         BSFixedString streamName;
         char const* pcurr = apNameText;
@@ -4612,31 +4617,15 @@ void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFi
 
 // @f4 0x1414ac1f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+namespace BShkbHkxDB { class ProjectDBData; }
+template void BSTDerivedCreator<BShkbHkxDB::ProjectDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x1414ac210  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+namespace BShkbHkxDB { class hkxDBData; }
+template void BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x1414ac230  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSResource {
@@ -4679,12 +4668,12 @@ void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_int()
 namespace ns_BSTScatterTableKernel_DestructEntry_BSAnimationDBData {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_BSAnimationDBData();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BSAnimationDBData()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_BSAnimationDBData()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

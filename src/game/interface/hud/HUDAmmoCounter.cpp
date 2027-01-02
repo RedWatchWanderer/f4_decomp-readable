@@ -58,10 +58,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* HUDAmmoCounter_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* HUDAmmoCounter_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -75,16 +75,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool HUDAmmoCounter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool HUDAmmoCounter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::HUDAmmoCounter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::HUDAmmoCounter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -543,7 +543,7 @@ unsigned int HUDExplosiveAmmoCounter_ProcessEvent(HUDExplosiveAmmoCounter* apThi
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
 
 // @f4 0x140a0ed80  game/interface/hud/HUDAmmoCounter.cpp:61
-void* HUDAmmoCounter_lambda_31be82fb_ctor(void** self, void* value) { *self = value; return self; }
+void* HUDAmmoCounter_lambda_31be82fb_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x140a0ed90  game/interface/hud/HUDAmmoCounter.cpp:61
 namespace ns_HUDAmmoCounter_lambda_31be82fb_operator_call {
@@ -2788,10 +2788,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairMod
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, aArg1);
     }
 }
 
@@ -7112,7 +7112,7 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-enum CrosshairMode { kCrosshairModeNone = 0 };
+enum CrosshairMode { INVALID = 0 };
 
 template <class T>
 class BSTOptional {
@@ -9157,42 +9157,42 @@ struct StaticString {
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
-    bool Set(const char* src, size_t maxLen);
+    bool Set(const char* apString, size_t auiMaxLen);
 };
 
 
-bool StaticString::Set(const char* src, size_t maxLen) {
-    size_t slen = src ? strlen(src) : 0;
-    if (!maxLen) {
-        maxLen = slen + 1;
+bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+    size_t slen = apString ? strlen(apString) : 0;
+    if (!auiMaxLen) {
+        auiMaxLen = slen + 1;
     } else {
-        ++maxLen;
+        ++auiMaxLen;
     }
-    if (maxLen > sMaxLen) {
+    if (auiMaxLen > sMaxLen) {
         pString = pMemberString;
         sMaxLen = 0x40;
-        if (maxLen > 0x40) {
-            maxLen = 0x40;
+        if (auiMaxLen > 0x40) {
+            auiMaxLen = 0x40;
         }
     }
-    if (maxLen <= slen) {
-        slen = maxLen - 1;
+    if (auiMaxLen <= slen) {
+        slen = auiMaxLen - 1;
     }
     if (pString) {
-        if (src) {
+        if (apString) {
             if (sMaxLen >= 1) {
                 size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
-                if (src + slen > pString && pString + copyCap > src) {
-                    memmove_s(pString, copyCap, src, slen);
+                if (apString + slen > pString && pString + copyCap > apString) {
+                    memmove_s(pString, copyCap, apString, slen);
                 } else {
-                    memcpy_s(pString, copyCap, src, slen);
+                    memcpy_s(pString, copyCap, apString, slen);
                 }
                 pString[slen] = '\0';
                 sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
                 sLen = 0;
             }
-        } else if (maxLen) {
+        } else if (auiMaxLen) {
             *pString = '\0';
             sLen = 0;
         } else {
@@ -9353,12 +9353,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter()
 }
 
 // @f4 0x142bc8030
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -8,6 +8,7 @@
 #include "SEX.h"
 #include "types/BGSDialogueBranch.h"
 #include "BSFixedString.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
 
 namespace BSStringPool
 {
@@ -66,11 +67,6 @@ enum DIALOGUE_TYPE
     DT_FAVORS = 4
 };
 
-enum DIALOGUE_SUBTYPE
-{
-    kSubtype_Refuse = 0x14,
-    kSubtype_RefuseOwned = 0x16
-};
 
 
 class BGSAnimationSubGraphDataSingleton
@@ -78,7 +74,7 @@ class BGSAnimationSubGraphDataSingleton
 public:
     enum Role
     {
-        kRole_Furniture = 2
+        SGR_FURNITURE = 2
     };
 };
 
@@ -139,7 +135,7 @@ public:
         bool abArg8,
         bool abArg9);
 
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool abFired);
 };
 
 class TESObjectREFR : public TESForm
@@ -257,7 +253,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (abOwned && (iFurnFlags & 0x80000000u) > 0)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, DT_FAVORS, kSubtype_RefuseOwned, pPlayer, 0, false, false, true, false);
+            apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, 0, false, false, true, false);
     }
     else if (TESObjectACTI::GetCanInteract(*apActor, *apItemActivated) && apItemActivated->HasFreeMarker(true))
     {
@@ -270,7 +266,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
                     *pactorRace,
                     apActor->GetAnimationSex(),
                     false,
-                    BGSAnimationSubGraphDataSingleton::kRole_Furniture,
+                    BGSAnimationSubGraphDataSingleton::SGR_FURNITURE,
                     0x8a,
                     apActor,
                     *apItemActivated,
@@ -285,8 +281,8 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (brefuse)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, DT_FAVORS, kSubtype_Refuse, pPlayer, 0, false, false, true, false);
-        apActor->pCurrentProcess->SetPCapLineFired(false);
+            apActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, false, false, true, false);
+        apActor->pCurrentProcess->SetDoingCommand(false);
         eResult = COMMAND_REFUSAL_IMPOSSIBLE;
     }
 

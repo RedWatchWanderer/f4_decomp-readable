@@ -1539,7 +1539,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 private:
     template <class A1, class A2, class A3, class A4, class A5>
-    void ConstructItems(uint32_t index, uint32_t count, A1&& a1, A2&& a2, A3&& a3, A4&& a4, A5&& a5);
+    void ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, A1&& aP0, A2&& aP1, A3&& aP2, A4&& aP3, A5&& aP4);
 };
 
 // src: PC_PDB_2019 0x1416a94f0

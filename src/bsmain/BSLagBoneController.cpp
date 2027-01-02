@@ -151,12 +151,12 @@ void NiTimeController_SaveBinary(BSLagBoneControllerStreamView* object, NiStream
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSLagBoneController) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void SaveBinary(BSLagBoneControllerStreamView* object, NiStream& stream)
+void SaveBinary(BSLagBoneControllerStreamView* object, NiStream& arStream)
 {
-    NiTimeController_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->fLinVelocity);
-    PairSaveBinary(stream, object->fRotVelocity);
-    PairSaveBinary(stream, object->fMaxDistance);
+    NiTimeController_SaveBinary(object, arStream);
+    PairSaveBinary(arStream, object->fLinVelocity);
+    PairSaveBinary(arStream, object->fRotVelocity);
+    PairSaveBinary(arStream, object->fMaxDistance);
 }
 
 // @f4 0x141cfec90  bsmain/BSLagBoneController.cpp:36

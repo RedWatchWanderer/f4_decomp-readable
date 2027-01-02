@@ -24,10 +24,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3a780  bsmain/BSModelDB.h:365
-TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -41,16 +41,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -442,133 +442,6 @@ bool MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl(ManagedO
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl
 
-// @f4 0x140f3ad80  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementHandlerAgentStairsHelper;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper
-
-// @f4 0x140f3add0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementHandlerAgentStairsHelper;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper
-
 // @f4 0x140f3ae20  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper_ctor {
 // Vtables stored into the object during construction.
@@ -879,26 +752,6 @@ MovementHandlerAgentStairsHelper* StairsHelperCreator::Create()
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Create
 
-// @f4 0x140f3b120  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Destroy {
-class MovementHandlerAgentStairsHelper;
-
-
-
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>* creator, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Destroy
-
 // @f4 0x142aaf330  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -1067,12 +920,12 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper
 
 // @f4 0x142be53c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

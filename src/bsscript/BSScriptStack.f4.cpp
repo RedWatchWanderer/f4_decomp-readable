@@ -379,16 +379,16 @@ void BSScript_Variable_PreSave(void* a);
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* a, void* b);
 void BSScript_StackFrame_PreSave(Node* n, Visitor* v, void* c);
 
-void BSScript_Stack_PreSave(BSScript::Stack* self, Visitor* v, void* c)
+void BSScript_Stack_PreSave(BSScript::Stack* self, Visitor* akSaveLoadInterface, void* akVM)
 {
     BSScript_Variable_PreSave(self->lock);
     if (self->kObjToUnbind)
     {
         Ref p(self->kObjToUnbind->pType);
-        BSScript_Internal_WritableStringTable_AddToStringTable(v->GetWritableStringTable(), p.ptr->data);
+        BSScript_Internal_WritableStringTable_AddToStringTable(akSaveLoadInterface->GetWritableStringTable(), p.ptr->data);
     }
     for (Node* pcurFrame = self->pTop; pcurFrame; pcurFrame = pcurFrame->pPreviousFrame)
-        BSScript_StackFrame_PreSave(pcurFrame, v, c);
+        BSScript_StackFrame_PreSave(pcurFrame, akSaveLoadInterface, akVM);
 }
 
 // @f4 0x142704a50  bsscript/BSScriptStack.cpp:1032

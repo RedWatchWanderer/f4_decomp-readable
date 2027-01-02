@@ -1126,7 +1126,7 @@ namespace BSStorageDefs
 {
 	enum ErrorCode
 	{
-		kSuccess = 0,
+		NONE = 0,
 		FAILED = 1,
 	};
 
@@ -1154,7 +1154,7 @@ public:
 
 	__forceinline BSStorageDefs::ErrorCode FlushStreamBuffer()
 	{
-		BSStorageDefs::ErrorCode error = BSStorageDefs::kSuccess;
+		BSStorageDefs::ErrorCode error = BSStorageDefs::NONE;
 		if (upStreamBuffer->pHead - upStreamBuffer->Buffer)
 		{
 			UseStreamBuffer = false;
@@ -1177,7 +1177,7 @@ public:
 // src: PC_PDB_2019 0x140466520
 BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 {
-	BSStorageDefs::ErrorCode result = BSStorageDefs::kSuccess;
+	BSStorageDefs::ErrorCode result = BSStorageDefs::NONE;
 	if (upStreamBuffer->Remaining() < aSize)
 	{
 		result = FlushStreamBuffer();
@@ -1205,14 +1205,14 @@ void BSFixedString_operator_assign_2(FixedString* destination, FixedString* sour
 void BSFixedString_dtor(FixedString* string);
 void BSFixedStringCS_dtor(WideFixedString* string);
 
-uint32_t BSStorage_ReadString_BSFixedString(BinaryReader* reader, FixedString* destination, bool wideLength)
+uint32_t BSStorage_ReadString_BSFixedString(BinaryReader* reader, FixedString* arkValue, bool abUseShortStrLen)
 {
     WideFixedString wideString;
     BSFixedStringCS_ctor(&wideString);
-    const uint32_t eretVal = BSStorage_ReadString_BSFixedStringCS(reader, &wideString, wideLength);
+    const uint32_t eretVal = BSStorage_ReadString_BSFixedStringCS(reader, &wideString, abUseShortStrLen);
 
     FixedString converted;
-    BSFixedString_operator_assign_2(destination, BSFixedString_ctor_BSFixedStringCS(&converted, &wideString));
+    BSFixedString_operator_assign_2(arkValue, BSFixedString_ctor_BSFixedStringCS(&converted, &wideString));
     BSFixedString_dtor(&converted);
     BSFixedStringCS_dtor(&wideString);
     return eretVal;

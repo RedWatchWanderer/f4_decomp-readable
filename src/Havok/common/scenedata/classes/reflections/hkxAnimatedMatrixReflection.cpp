@@ -71,7 +71,7 @@ hkxAnimatedMatrix* hkxAnimatedMatrix_ctor(hkxAnimatedMatrix* apArg1)
 
 // @f4 0x141ab98f0
 namespace ns_hkxAnimatedMatrix_dtor {
-// addr: 0x1415d86a0
+// addr: 0x141ab98f0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
 class hkMemoryAllocator {

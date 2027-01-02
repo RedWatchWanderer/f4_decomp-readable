@@ -112,14 +112,14 @@ struct Object
 extern void* NiPSysGrowFadeModifier_vftable[];
 void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
-Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, unsigned short auiArg3, float afArg4, unsigned short auiArg5, float afArg6)
+Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* pcName, float fGrowTime, unsigned short usGrowGeneration, float fFadeTime, unsigned short usFadeGeneration, float fBaseScale)
 {
-	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
-	apThis->m_usGrowGeneration = auiArg3;
-	apThis->m_fGrowTime = afArg2;
-	apThis->m_fFadeTime = afArg4;
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(pcName), 0xbb8);
+	apThis->m_usGrowGeneration = usGrowGeneration;
+	apThis->m_fGrowTime = fGrowTime;
+	apThis->m_fFadeTime = fFadeTime;
 	apThis->pVtable = NiPSysGrowFadeModifier_vftable;
-	apThis->m_fBaseScale = afArg6;
-	apThis->m_usFadeGeneration = auiArg5;
+	apThis->m_fBaseScale = fBaseScale;
+	apThis->m_usFadeGeneration = usFadeGeneration;
 	return apThis;
 }

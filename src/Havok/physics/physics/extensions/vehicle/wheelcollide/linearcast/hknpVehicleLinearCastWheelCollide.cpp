@@ -50,7 +50,7 @@ class hknpUnaryAction
 {
 public:
     char m_pad00[0x18];
-    hknpBodyId m_body;          // 0x18
+    hknpBodyId m_bodyId;          // 0x18
 };
 
 class hknpVehicleInstance : public hknpUnaryAction
@@ -107,7 +107,7 @@ void hknpVehicleLinearCastWheelCollide::init(const hknpVehicleInstance* vehicle)
         updateWheelState(vehicle, i);
     }
 
-    m_chassisBody = vehicle->m_body;
+    m_chassisBody = vehicle->m_bodyId;
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1280,26 +1280,26 @@ struct Context
     LargeEntry* m_wheelsInfo_m_data;
 };
 
-void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused, Context* context, uint8_t index, Output* out)
+void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused, Context* vehicle, uint8_t wheelNum, Output* cdInfo)
 {
-    Table* table = context->m_suspension;
+    Table* table = vehicle->m_suspension;
     __m128 mask = _mm_setzero_ps();
-    float scale = table->m_wheelParams_m_data[index].m_length;
+    float scale = table->m_wheelParams_m_data[wheelNum].m_length;
     mask = _mm_castsi128_ps(_mm_insert_epi16(_mm_castps_si128(mask), 0x8000, 1));
-    LargeEntry* element = &context->m_wheelsInfo_m_data[index];
-    out->m_contactBodyId = 0x7fffffff;
-    uint32_t zero = out->m_contactBodyId ^ 0x7fffffff;
+    LargeEntry* element = &vehicle->m_wheelsInfo_m_data[wheelNum];
+    cdInfo->m_contactBodyId = 0x7fffffff;
+    uint32_t zero = cdInfo->m_contactBodyId ^ 0x7fffffff;
     __m128 broadcast = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(mask), 0));
-    out->m_currentSuspensionLength = scale;
-    out->m_suspensionClosingSpeed = zero;
-    out->m_contactPoint_m_position = element->m_rayEndPointWs;
+    cdInfo->m_currentSuspensionLength = scale;
+    cdInfo->m_suspensionClosingSpeed = zero;
+    cdInfo->m_contactPoint_m_position = element->m_rayEndPointWs;
     __m128 shifted = _mm_xor_ps(broadcast, element->m_suspensionDirectionWs);
-    __m128 unpacked = _mm_unpackhi_ps(shifted, (&out->m_contactPoint_m_separatingNormal.m_quad)[0]);
+    __m128 unpacked = _mm_unpackhi_ps(shifted, (&cdInfo->m_contactPoint_m_separatingNormal.m_quad)[0]);
     __m128 result = _mm_shuffle_ps(shifted, unpacked, 0xc4);
-    out->m_contactPoint_m_separatingNormal.m_quad = result;
-    out->m_contactFriction = zero;
-    (&out->m_suspensionScalingFactor)[0] = 1.0f;
-    out->m_contactPoint_m_separatingNormal.values.value1c = scale;
+    cdInfo->m_contactPoint_m_separatingNormal.m_quad = result;
+    cdInfo->m_contactFriction = zero;
+    (&cdInfo->m_suspensionScalingFactor)[0] = 1.0f;
+    cdInfo->m_contactPoint_m_separatingNormal.values.value1c = scale;
 }
 
 // @f4 0x141f9d0f0  Havok/common/base/container/array/hkarray.inl:76
@@ -1320,7 +1320,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -1328,7 +1328,7 @@ LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x80);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 0x80);
     }
     else
     {

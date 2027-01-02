@@ -16,10 +16,10 @@
 
 void hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpWorldSnapshot(void* apThis)
+void finishLoadedObjecthknpWorldSnapshot(void* p)
 {
-	if (apThis)
-		hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e0a100  Havok/physics/physics/classes/reflections/hknpWorldSnapshotReflection.cpp:84

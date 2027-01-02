@@ -58,7 +58,7 @@ public:
         Error(ErrorID id, VM& vm);
     };
 
-    void ThrowUninitializedError(const Error& err);
+    void ThrowTypeError(const Error& err);
 };
 
 template <int Stat>
@@ -167,7 +167,7 @@ void Rectangle::containsRect(bool& result, Rectangle* rect)
     if (!rect)
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::NullReference, vm));
+        vm.ThrowTypeError(VM::Error(VM::NullReference, vm));
         return;
     }
 

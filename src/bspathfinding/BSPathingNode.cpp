@@ -288,7 +288,7 @@ public:
 };
 
 struct SavedVector {
-    void BSPathingNode_Write(BSPathingStreamWrite* stream);
+    void BSPathingNode_Write(BSPathingStreamWrite* arStream);
 
     uint8_t unk00[0x30];
     SavedChild* child;
@@ -300,17 +300,17 @@ struct SavedVector {
 void BSPathingLocation_Write(SavedVector* object, BSPathingStreamWrite* stream);
 
 // Saves the base part, the three components, then the child's type and data (type 0 when there is none).
-void SavedVector::BSPathingNode_Write(BSPathingStreamWrite* stream) {
-    BSPathingLocation_Write(this, stream);
-    stream->DoWrite(x);
-    stream->DoWrite(y);
-    stream->DoWrite(z);
+void SavedVector::BSPathingNode_Write(BSPathingStreamWrite* arStream) {
+    BSPathingLocation_Write(this, arStream);
+    arStream->DoWrite(x);
+    arStream->DoWrite(y);
+    arStream->DoWrite(z);
     if (child) {
         uint32_t type = child->GetType();
-        stream->WriteUInt32(type);
-        child->Write(stream);
+        arStream->WriteUInt32(type);
+        child->Write(arStream);
     } else {
-        stream->WriteUInt32(0);
+        arStream->WriteUInt32(0);
     }
 }
 
@@ -366,9 +366,9 @@ struct Counted {
 
 // Assigns a reference-counted pointer to the member at +0x30: takes a reference on the new object and releases the
 // old one (the last reference destroys it).
-void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
+void BSPathingNode_SetActionAtNode(char* object, Counted* const* aspActionAtNode)
 {
-    Counted* incoming = *source;
+    Counted* incoming = *aspActionAtNode;
     Counted* old = reinterpret_cast<Counted*&>(reinterpret_cast<BSPathingNode*>(object)->spActionAtNode);
     if (incoming != old) {
         if (incoming) {

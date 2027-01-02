@@ -26,11 +26,11 @@ extern uint32_t hkDebugDisplayProcess_m_tag;
 void hkDebugDisplay_displayLine(void* table, uint64_t* first, uint64_t* second,
                    uint32_t value, uint32_t flags, uint32_t fallback);
 
-void hkDebugCommandProcessor_exec(void* unused, LocalizationRecord* record)
+void hkDebugCommandProcessor_exec(void* unused, LocalizationRecord* command)
 {
-    if (record->m_secondaryType == 0) {
-        hkDebugDisplay_displayLine(hkSingleton_hkDebugDisplay_s_instance, record->unk10, record->unk20,
-                      record->unk08, 0, hkDebugDisplayProcess_m_tag);
+    if (command->m_secondaryType == 0) {
+        hkDebugDisplay_displayLine(hkSingleton_hkDebugDisplay_s_instance, command->unk10, command->unk20,
+                      command->unk08, 0, hkDebugDisplayProcess_m_tag);
     }
 }
 

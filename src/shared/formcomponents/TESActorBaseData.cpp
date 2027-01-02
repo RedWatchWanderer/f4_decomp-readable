@@ -163,7 +163,6 @@ public:
     };
 };
 
-
 template<> class BSTArray<FACTION_RANK, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
@@ -773,7 +772,7 @@ protected:
 
 // Which part of an actor base a template form supplies.
 enum TEMPLATE_USE_FLAG {
-    TEMPLATE_USE_FLAG_COUNT = 13
+    TU_COUNT = 13
 };
 
 class TESLevItem;
@@ -797,7 +796,7 @@ private:
 // first use and released again once every slot is empty.
 void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEMPLATE_USE_FLAG aeFlag)
 {
-    if (aeFlag >= TEMPLATE_USE_FLAG_COUNT)
+    if (aeFlag >= TU_COUNT)
         return;
 
     if (apTemplate != nullptr)
@@ -805,8 +804,8 @@ void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEM
         if (ppTemplateFormA == nullptr)
         {
             ppTemplateFormA = (TESForm**)LocalMemoryManager::GetSingleton().Allocate(
-                sizeof(TESForm*) * TEMPLATE_USE_FLAG_COUNT, 0, false);
-            memset(ppTemplateFormA, 0, sizeof(TESForm*) * TEMPLATE_USE_FLAG_COUNT);
+                sizeof(TESForm*) * TU_COUNT, 0, false);
+            memset(ppTemplateFormA, 0, sizeof(TESForm*) * TU_COUNT);
         }
         ppTemplateFormA[aeFlag] = apTemplate;
         return;
@@ -817,7 +816,7 @@ void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEM
 
     ppTemplateFormA[aeFlag] = nullptr;
     bool bkeep = false;
-    for (uint32_t i = 0; i < TEMPLATE_USE_FLAG_COUNT && !bkeep; ++i)
+    for (uint32_t i = 0; i < TU_COUNT && !bkeep; ++i)
         bkeep = (ppTemplateFormA[i] != nullptr);
     if (bkeep)
         return;
@@ -844,7 +843,6 @@ enum ENUM_FORM_ID
 {
     LVLN_ID = 0x2E
 };
-
 
 // src: PDB 1.10.155 (member)
 struct ACTOR_BASE_DATA
@@ -935,11 +933,11 @@ struct AttachmentSet
 };
 
 // True when the primary (for an all-slots mask) or any slot selected by mask holds a type 0x2e object.
-bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
+bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t aCheckFlags)
 {
     if (set->actorData_sTemplateUseFlags)
     {
-        if (mask == 0xffffffff && set->pBaseTemplateForm && set->pBaseTemplateForm->cFormType == 0x2e)
+        if (aCheckFlags == 0xffffffff && set->pBaseTemplateForm && set->pBaseTemplateForm->cFormType == 0x2e)
             return true;
 
         AttachedObject** slots = set->ppTemplateFormA;
@@ -952,7 +950,7 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
             {
                 if (blev)
                     break;
-                blev = (mask & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
+                blev = (aCheckFlags & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
                 bit = _rotl(bit, 1);
                 ++slots;
             }
@@ -1298,9 +1296,9 @@ struct TESActorBaseData_SetFlags_Part
     uint32_t actorData_iActorBaseFlags; // 0x08
 };
 
-void TESActorBaseData_SetFlags(TESActorBaseData_SetFlags_Part* part, uint32_t value)
+void TESActorBaseData_SetFlags(TESActorBaseData_SetFlags_Part* part, uint32_t aiNewFlags)
 {
-    part->actorData_iActorBaseFlags = value;
+    part->actorData_iActorBaseFlags = aiNewFlags;
     TESActorBaseData_SetFlags_Outer* outer = reinterpret_cast<TESActorBaseData_SetFlags_Outer*>(reinterpret_cast<char*>(part) - 0x68);
     if (outer)
         outer->Notify(2);
@@ -1446,9 +1444,9 @@ unsigned short TESActorBaseData::GetLevel() const
 // @f4 0x140149870  shared/formcomponents/TESActorBaseData.cpp:1186
 // src: PDB 1.10.155 name TESActorBaseData::SetLevel; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t asValue) {
   layout::TESActorBaseData* data = component;
-  data->actorData.sLevel = value;
+  data->actorData.sLevel = asValue;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1460,9 +1458,9 @@ void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t val
 // @f4 0x140149890  shared/formcomponents/TESActorBaseData.cpp:1123
 // src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMin; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint16_t asVal) {
   layout::TESActorBaseData* data = component;
-  data->actorData.usCalcLevelMin = value;
+  data->actorData.usCalcLevelMin = asVal;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1474,9 +1472,9 @@ void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint1
 // @f4 0x1401498b0  shared/formcomponents/TESActorBaseData.cpp:1132
 // src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMax; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint16_t asVal) {
   layout::TESActorBaseData* data = component;
-  data->actorData.usCalcLevelMax = value;
+  data->actorData.usCalcLevelMax = asVal;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1488,9 +1486,9 @@ void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint1
 // @f4 0x1401498d0  shared/formcomponents/TESActorBaseData.cpp:1141
 // src: PDB 1.10.155 name TESActorBaseData::SetBaseDisposition; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, uint16_t asVal) {
   layout::TESActorBaseData* data = component;
-  data->actorData.usBaseDisposition = value;
+  data->actorData.usBaseDisposition = asVal;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1502,9 +1500,9 @@ void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, ui
 // @f4 0x1401498f0  shared/formcomponents/TESActorBaseData.cpp:1197
 // src: PDB 1.10.155 name TESActorBaseData::SetXPValueOffset; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetXPValueOffset(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetXPValueOffset(layout::TESActorBaseData* component, uint16_t asXPValue) {
   layout::TESActorBaseData* data = component;
-  data->actorData.sXPValueOffset = value;
+  data->actorData.sXPValueOffset = asXPValue;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1542,15 +1540,10 @@ public:
     }
 };
 
-
-
-
-
 struct FACTION_RANK {
     TESFaction* pFaction;
     signed char cRank;
 };
-
 
 class TESActorBase;
 
@@ -1829,7 +1822,6 @@ public:
 };
 #pragma pack(pop)
 
-
 struct FACTION_RANK {
     TESForm* faction;
     signed char rank;
@@ -2085,7 +2077,6 @@ void TESActorBaseData_ClearFactions(GuardObject* self)
 namespace ns_TESActorBaseData_CopyFactions {
 extern __declspec(thread) int32_t etMemContextS;
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -2110,7 +2101,6 @@ struct ACTOR_BASE_DATA {
     uint16_t baseDisposition;
     uint16_t templateFlags;
 };
-
 
 class TESLevItem;
 class BGSVoiceType;
@@ -2517,67 +2507,6 @@ bool BSTArray_CopyTo_FACTION_RANK(const Unknown_Array* source, Unknown_Array* ar
 }
 }   // namespace ns_BSTArray_CopyTo_FACTION_RANK
 
-// @f4 0x14014ab00  bscore/bstarrayalg.h:197
-uint32_t Find_TESFaction(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<TESFaction*,TESFaction*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 0x408);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-// @f4 0x14014ab60  bscore/bstarrayalg.h:220
-namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction {
-struct TESFaction;  // src: PDB 1.10.155
-
-// BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>> // src: PDB 1.10.155
-struct BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024 {
-    union {
-        struct {
-            uint32_t uiAllocSize : 31;
-            uint32_t uiUsingInternalBuffer : 1;
-            union {
-                unsigned char InternalA[8];
-                void* pExternal;
-            } Buffer;
-        } Core;
-        unsigned char BufferSpaceExtension[1032];
-    } ExtendedBuffer;
-    uint32_t iSize;
-};
-
-// Find<TESFaction*, BSTSmallArrayHeapAllocator<1024>, TESFaction*>  // src: PDB 1.10.155
-int Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(const BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024* arArray, TESFaction* const* arValue)
-{
-    uint32_t iSize = arArray->iSize;
-    int result = -1;
-    uint32_t i = 0;
-
-    if (iSize != 0) {
-        void** pBuffer;
-        do {
-            if (result != -1)
-                break;
-            if (arArray->ExtendedBuffer.Core.uiUsingInternalBuffer)
-                pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.InternalA;
-            else
-                pBuffer = (void**)arArray->ExtendedBuffer.Core.Buffer.pExternal;
-            if (pBuffer[i] == (void*)*arValue)
-                result = (int)i;
-            ++i;
-        } while (i < iSize);
-    }
-    return result;
-}
-}   // namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction
-
 // @f4 0x14014abc0  bscore/BSTScatterTable.h:342
 template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, unsigned int, TESLevCharacter* const&, TESForm*&) const;
 
@@ -2619,38 +2548,6 @@ bool TESForm_InitItemTT_TESGlobal_TESForm_DefaultFormIDResolver_TESGlobal(FormRe
 }   // namespace ns_TESForm_InitItemTT_TESGlobal_TESForm_DefaultFormIDResolver_TESGlobal
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESGlobal_DEFINED")
-
-// @f4 0x14014acc0  bscore/bstarrayalg.h:305
-bool IsInArray_TESFaction(uint8_t* arr, const uint64_t* key, const ArrayEqualFunctor<TESFaction*,TESFaction*>& arFunctor)
-{
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x408);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx != static_cast<uint32_t>(-1);
-}
-
-// @f4 0x14014ad30  bscore/bstarrayalg.h:310
-bool IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(uint8_t* arr, const uint64_t* key)
-{
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 1032);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx != static_cast<uint32_t>(-1);
-}
 
 // @f4 0x14014ada0  bscore/BSTScatterTable.h:962
 template void BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::KillTable(void (&)(TESLevCharacter* const&, TESForm* const&), bool);
@@ -3162,98 +3059,8 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_dtor(TESActorBaseData* self, 
 }
 }   // namespace ns_TESActorBaseData_scalar_deleting_dtor
 
-// @f4 0x14014b9d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<1024> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 128 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x408
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Add
-
-// @f4 0x14014ba50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x400>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x400> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_AddUninitialized
-
-// @f4 0x14014ba90  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 1024); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate
-
 // @f4 0x14014baa0  bscore/bstscraphashmap.h:38
 template BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>* BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
-
-// @f4 0x14014bac0  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_1024_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_1024_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x400);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_1024_Allocate
 
 // @f4 0x14014bad0  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Allocate {
@@ -3371,28 +3178,25 @@ void TESActorBaseData_CopyFromTemplateForms()
 {
 }
 
-// @f4 0x14014bbe0  bscore/BSTArray.h:847
-struct Self {
-    long long unk00;
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* p);
-
-// src: reasoned — tail-call BSTSmallArrayHeapAllocatorCore_Deallocate with the pointer field at offset 8
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Deallocate(Self* self)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(self->pAllocator);
-}
-
 // @f4 0x14014bbf0  bscore/bstscraphashmap.h:43
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14014bc10  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void DFALL_NiTMapItem_TESForm_bool_Deallocate(void*, void* p)
 {
-    operator delete(p);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate
 
@@ -3541,7 +3345,6 @@ namespace ns_TESActorBaseData_GetIsGhost {
 // Tells whether the actor base is a ghost: actor base flag bit 29.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types; fields after CommonLibF4 FormComponents.h.
 struct ACTOR_BASE_DATA
 {
@@ -3619,36 +3422,11 @@ unsigned int NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_KeyToHashInde
 	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
-// @f4 0x14014c0c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_MoveItems {
-extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct Array {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    uint8_t unk10[0x3F8];
-    BSTArrayBase base;
-};
-
-extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_MoveItems(Array* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* items;
-    if ((self->flags & 0x80000000U) != 0) {
-        items = &self->data;
-    } else {
-        items = self->data;
-    }
-    BSTArrayBase_MoveItems(&self->base, items, aiDestIndex, aiSrcIndex, aiCount, 8);
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_MoveItems
-
 // @f4 0x14014c100  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_TESForm_bool_NewItem {
 
 template <class Key, class Value>
 class NiTMap;
-
 
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<TESForm*, bool>* NiTMap_TESForm_bool_NewItem(NiTMap<TESForm*, bool>*)
@@ -3665,53 +3443,6 @@ int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_QAllocSize(int* record)
 {
     return record[2];
 }
-
-// @f4 0x14014c160  bscore/BSTSmallArray.inl:28
-unsigned BSTSmallArrayHeapAllocator_1024_QAllocSize(unsigned* value) {
-    return *value & 0x7FFFFFFFu;
-}
-
-// @f4 0x14014c170  bscore/BSTSmallArray.inl:68
-namespace ns_BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData
-
-// @f4 0x14014c190  bscore/BSTSmallArray.inl:77
-namespace ns_BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2
 
 // @f4 0x14014c1b0  shared/formcomponents/TESActorBaseData.h:166
 struct Record
@@ -3796,20 +3527,6 @@ void __thiscall NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMa
     this->m_kAllocator_m_uiCount = 0;
 }
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll
-
-// @f4 0x14014c400  bscore/BSTArray.inl:1146
-// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x408);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x8);
-    entries->size -= count;
-}
 
 // @f4 0x14014c4a0  bscore/BSTArray.inl:451
 template bool BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

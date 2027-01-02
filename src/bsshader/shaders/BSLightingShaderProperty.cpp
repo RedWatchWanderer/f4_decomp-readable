@@ -472,9 +472,9 @@ struct Vtbl2 {
     void* (__fastcall* fnE8)(void* self, void* arg);
 };
 
-extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* arg)
+extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* kStream)
 {
-    if (!BSShaderProperty_RegisterStreamables(self, arg)) {
+    if (!BSShaderProperty_RegisterStreamables(self, kStream)) {
         return false;
     }
     void* p = self->pMaterial;
@@ -482,11 +482,11 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x78);
         if (q != nullptr) {
             Vtbl2* vtbl = *reinterpret_cast<Vtbl2**>(q);
-            vtbl->fnE8(q, arg);
+            vtbl->fnE8(q, kStream);
         }
     }
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->RegisterFixedString(arg, &self->rootName);
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(kStream);
+    vtbl->RegisterFixedString(kStream, &self->rootName);
     return true;
 }
 
@@ -673,11 +673,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void BSShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) throw();
 
-void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) {
+void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* kStream) {
     const unsigned int kShaderPropertyContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderPropertyContext;
-    BSShaderProperty_PostLinkObject(property, stream);
+    BSShaderProperty_PostLinkObject(property, kStream);
     etMemContextS = previousContext;
 }
 
@@ -1425,14 +1425,14 @@ struct LightingShaderProperty
 };
 
 // Visits the material's textures and then the extra ones; stops at the first result <= 0 and returns it.
-int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, TextureVisitor* visitor)
+int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, TextureVisitor* arVisitor)
 {
     int ires = 1;
     ShaderTexture* ptex[20];
     uint32_t uicount = property->pMaterial->GetTextures(ptex, 20);
     for (uint32_t i = 0; i < uicount; ++i)
     {
-        ires = visitor->Visit(ptex[i]);
+        ires = arVisitor->Visit(ptex[i]);
         if (ires <= 0)
             return ires;
     }
@@ -1442,19 +1442,19 @@ int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, Te
     {
         if (pesd->spBaseTexture)
         {
-            ires = visitor->Visit(pesd->spBaseTexture);
+            ires = arVisitor->Visit(pesd->spBaseTexture);
             if (ires <= 0)
                 return ires;
         }
         if (pesd->spPaletteTexture)
         {
-            ires = visitor->Visit(pesd->spPaletteTexture);
+            ires = arVisitor->Visit(pesd->spPaletteTexture);
             if (ires <= 0)
                 return ires;
         }
         if (pesd->spBlockOutTexture)
         {
-            ires = visitor->Visit(pesd->spBlockOutTexture);
+            ires = arVisitor->Visit(pesd->spBlockOutTexture);
             if (ires <= 0)
                 return ires;
         }
@@ -1643,9 +1643,9 @@ bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValu
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLightingShaderProperty_lambda_a8c97048_operator_call(void*, void** handle)
+bool BSLightingShaderProperty_lambda_a8c97048_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

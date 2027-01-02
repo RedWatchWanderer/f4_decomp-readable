@@ -194,7 +194,6 @@ uint32_t PathingLockData_GetType(const PathingLockData* unused)
 // @f4 0x140779e20  shared/pathfinding/pathing/PathingLockData.cpp:53
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-
 uint32_t PathingLockData_GetClassType()
 {
     uint32_t icrc;
@@ -286,8 +285,6 @@ struct BSPointerHandle_Actor
 };
 
 struct Object;
-
-
 
 struct BSPathingStreamRead
 {
@@ -522,11 +519,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_PathingLockData(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_PathingLockData(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -537,11 +534,11 @@ bool BSTScatterTableKernel_SetAt_PathingLockData(BSTScatterTableKernel* table, B
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingLockData(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingLockData(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -581,132 +578,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData
-
-// @f4 0x14077a7e0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingLockData {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingLockData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(uint32_t& key, IBSTCreator<BSPathingLockData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > > : public BSTDerivedCreator<PathingLockData, BSPathingLockData > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingLockData>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingLockData()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<PathingLockData, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<PathingLockData, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingLockData
-
-// @f4 0x14077a830  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingLockData {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingLockData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(uint32_t& key, IBSTCreator<BSPathingLockData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingLockData>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingLockData()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingLockData
 
 // @f4 0x14077aa70  bscore/BSTScatterTable.h:1024
 void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData(char* entry, void** value);
@@ -947,22 +818,6 @@ PathingLockData* BSTDerivedCreator_PathingLockData_BSPathingLockData_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create
 
-// @f4 0x14077aec0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingLockData_DESTRUCTOR_DECLARED
-#define BSPathingLockData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy(void*, BSPathingLockData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy
-#pragma pop_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
-
 // @f4 0x14077aee0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSPathingLockData(void* apEntry)
 {
@@ -1020,7 +875,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData()
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingLockData>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingLockData;
@@ -1203,21 +1057,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(BSTScat
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_PathingLockData_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_PathingLockData_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingLockData(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingLockData(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1242,7 +1096,6 @@ bool BSTScatterTableKernel_SetAt_PathingLockData_2(BSTScatterTableKernel* table,
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2 {
 struct BSTScatterTableEntry;
 struct IBSTCreatorBase;
-
 
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const*,
 //   BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>,
@@ -1448,12 +1301,12 @@ void init_bhkConvert_vHk2BSScaleSC_PathingLockData()
 }
 
 // @f4 0x142bbe170
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

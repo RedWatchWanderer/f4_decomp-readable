@@ -945,9 +945,9 @@ void* hkDataWorldDict_setClassMemberDefault(hkDataWorldDict* apArg1, hkDataClass
 }   // namespace ns_hkDataWorldDict_setClassMemberDefault
 
 // @f4 0x1417cbab0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3424
-int64_t * hkDataWorldDict_findObject(uint64_t argument1,int64_t *argument2,hkDataObject_Handle* argument3)
+int64_t * hkDataWorldDict_findObject(uint64_t argument1,int64_t *argument2,hkDataObject_Handle* handle)
 {
-  int64_t value1 = reinterpret_cast<int64_t>(argument3->p0);
+  int64_t value1 = reinterpret_cast<int64_t>(handle->p0);
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
@@ -1498,14 +1498,14 @@ class hkDataClassDict;
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<hkDataClassDict*>(hkDataClassDict** elements, int numElements)
+void hkDeallocateStack<hkDataClassDict*>(hkDataClassDict** ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkDataClassDict*)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkDataClassDict
 
@@ -1547,14 +1547,14 @@ class hkDataObjectDict;
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<hkDataObjectDict*>(hkDataObjectDict** elements, int numElements)
+void hkDeallocateStack<hkDataObjectDict*>(hkDataObjectDict** ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkDataObjectDict*)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkDataObjectDict
 
@@ -2032,12 +2032,12 @@ extern unsigned char BasicArrayImplementation_unsigned_char_vftable[];
 void* BasicArrayImplementation_unsigned_char_dtor(BasicArrayImplementation_unsigned_char* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_unsigned_char_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (0 <= value2)
     {
-        value3->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
+        allocator->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2068,13 +2068,13 @@ extern unsigned char BasicArrayImplementation_hkDataArrayImpl_vftable[];
 void* BasicArrayImplementation_hkDataArrayImpl_dtor(BasicArrayImplementation_hkDataArrayImpl_ptr* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_hkDataArrayImpl_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (value2 >= 0)
     {
         auto t1 = apArg1->m_data_m_data;
-        value3->bufFree(t1, 8 * (value2 & 0x3fffffff));
+        allocator->bufFree(t1, 8 * (value2 & 0x3fffffff));
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2120,13 +2120,13 @@ extern unsigned char BasicArrayImplementation_hkDataObjectImpl_vftable[];
 void* BasicArrayImplementation_hkDataObjectImpl_dtor(BasicArrayImplementation_hkDataObjectImpl_ptr* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_hkDataObjectImpl_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (value2 >= 0)
     {
         auto t1 = apArg1->m_data_m_data;
-        value3->bufFree(t1, 8 * (value2 & 0x3fffffff));
+        allocator->bufFree(t1, 8 * (value2 & 0x3fffffff));
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2728,12 +2728,12 @@ extern unsigned char BasicArrayImplementation_unsigned_char_vftable[];
 void* ByteArrayImplementation_dtor(ByteArrayImplementation* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_unsigned_char_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (0 <= value2)
     {
-        value3->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
+        allocator->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -6329,7 +6329,7 @@ __int64 hkString_strDup(__int64);
 __int64 hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(__int64, __int64, int, __int64);
 __int64 hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(__int64, __int64, __int64);
 
-__int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
+__int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 name)
 {
     __int64 value3;
     __int64 strDup;
@@ -6341,11 +6341,11 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     __int64 ptr = *(__int64*)(obj + 0x10);
     __int64 ptr2 = *(__int64*)(ptr + 0x10);
     __int64 tracker = *(__int64*)(ptr2 + 0x10);
-    if (value != 0) {
-        ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(tracker + 120, value, 0, ptr2);
+    if (name != 0) {
+        ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(tracker + 120, name, 0, ptr2);
         value3 = ptr;
         if (ptr == 0) {
-            strDup = hkString_strDup(value);
+            strDup = hkString_strDup(name);
             value3 = strDup;
             ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(tracker + 120, strDup, strDup);
         }
@@ -8829,8 +8829,6 @@ public:
     };
 };
 
-class hkDataWorldDict;
-
 class hkDataClassDict
 {
 public:
@@ -9400,12 +9398,12 @@ void VariableIntArrayImplementation_clear(VariableIntArrayImplementation* apArg1
 {
     hkDataWorldDict* value = apArg1->m_world;
     apArg1->m_int32Array_m_size = 0;
-    hkMemoryAllocator* value3 = value->m_allocator;
+    hkMemoryAllocator* allocator = value->m_allocator;
     int value2 = (&apArg1->m_int64Array_m_capacityAndFlags)[0];
     apArg1->m_int64Array_m_size = 0;
     if (value2 >= 0)
     {
-        value3->bufFree(apArg1->m_int64Array_m_data, (value2 & 0x3fffffff) * 8);
+        allocator->bufFree(apArg1->m_int64Array_m_data, (value2 & 0x3fffffff) * 8);
     }
     apArg1->m_int64Array_m_data = 0;
     apArg1->m_int64Array_m_capacityAndFlags = 0x80000000;

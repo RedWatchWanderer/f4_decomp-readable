@@ -428,20 +428,20 @@ struct Output
     float State_Angle_y;         // 0x54
     float State_Angle_z;         // 0x58
 
-    void MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream);
+    void MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* arStream);
 };
 
-void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream)
+void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* arStream)
 {
     struct V3 { float x, y, z; } v; float fspeed;
-    stream->DoRead(&v.x);
-    stream->DoRead(&v.y);
-    stream->DoRead(&v.z);
-    stream->DoRead(&fspeed);
+    arStream->DoRead(&v.x);
+    arStream->DoRead(&v.y);
+    arStream->DoRead(&v.z);
+    arStream->DoRead(&fspeed);
     State_Translation_EulerAngles_x = v.x; State_Translation_EulerAngles_y = v.y; State_Translation_EulerAngles_z = v.z; State_Translation_fSpeed = fspeed;
-    stream->DoRead(&e);
-    stream->DoRead(&State_Angle_y);
-    stream->DoRead(&State_Angle_z);
+    arStream->DoRead(&e);
+    arStream->DoRead(&State_Angle_y);
+    arStream->DoRead(&State_Angle_z);
 }
 
 // @f4 0x142550e80  bssystem/bstcreatefactory.h:124

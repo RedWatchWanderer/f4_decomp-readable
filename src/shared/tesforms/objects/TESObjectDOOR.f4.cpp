@@ -1205,13 +1205,11 @@ public:
     TESForm* pObjectReference;
 };
 
-class TaskQueueInterface;
-
 class IFadeDoneCallback;
 
 namespace SendUIMessage
 {
-    void StartLoadingScreenFade(bool abFadeIn, float afFadeTime, IFadeDoneCallback* apCallback, float afDelay);
+    void StartLoadingScreenFade(bool abFadeOut, float afFadeDuration, IFadeDoneCallback* apCallback, float afMinSeconds);
 }
 
 namespace BSPrecomputedVisibility
@@ -1774,7 +1772,7 @@ class TESObjectLAND;
 int BSsprintf(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 namespace BSContainer {
-enum ForEachResult { STOP = 0, CONTINUE = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BSVisit {
@@ -2040,7 +2038,7 @@ public:
 
 class bhkWorld {
 public:
-    bool AddObjects(NiAVObject* apObject, bool abRecurse, bool abForce, unsigned int auiGroup, bool abActivate,
+    bool AddObjects(NiAVObject* apObject, bool abRecurse, bool abNotify, unsigned int aiGroup, bool abForce,
                     const bhkIAddToWorld* apAddToWorld);
 };
 
@@ -2271,7 +2269,7 @@ struct AttachReferenceFunctor {
                 rpWorld->AddObjects(spclone, true, true, 0, true, nullptr);
             }
         }
-        return BSContainer::CONTINUE;
+        return BSContainer::Continue;
     }
 
     NiTransform& rDeltaTransform;
@@ -3231,8 +3229,8 @@ struct PayloadResult {
 // src: reasoned — constructs a result payload in place and marks the result
 // ready.
 void BSTOptional_AutoLoadDoorRolloverData_Create(PayloadResult *destination,
-                                const PayloadResult *source) {
-  new (&destination->payload) CopiedPayload(source->payload);
+                                const PayloadResult *arValue) {
+  new (&destination->payload) CopiedPayload(arValue->payload);
   destination->ready = true;
 }
 

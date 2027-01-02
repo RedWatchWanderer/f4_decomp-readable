@@ -17,8 +17,8 @@
 
 // @f4 0x14239bc70  Scaleform/kernel/SF_RefCount.h:430
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt0Equals(const layout::Ptr_Bundle* fields, uint64_t expected) {
-    return reinterpret_cast<uint64_t>(fields->pObject) == expected;
+bool QwordAt0Equals(const layout::Ptr_Bundle* fields, uint64_t pother) {
+    return reinterpret_cast<uint64_t>(fields->pObject) == pother;
 }
 
 // @f4 0x14239bc80  Scaleform/kernel/sf_array.h:457
@@ -1026,7 +1026,7 @@ struct BundleEntryRange {
 }
 }
 
-void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* list, uint32_t offset)
+void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* list, uint32_t topDepth)
 {
     TrackNode* node = list->pFirst;
     if (!node)
@@ -1038,7 +1038,7 @@ void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::Bun
         TrackNode** link = &node->pChain;
         if (node->pChain) {
             do {
-                if (cur->ChainHeight > (uint32_t)cur->pSourceNode->Depth - offset)
+                if (cur->ChainHeight > (uint32_t)cur->pSourceNode->Depth - topDepth)
                     break;
                 cur = *link;
                 link = &cur->pChain;
@@ -1227,7 +1227,7 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Scaleform_Render_Bu
 
 // @f4 0x14239c740  Scaleform/render/Render_Bundle.cpp:358
 // src: PDB 1.10.155 name Scaleform::Render::Bundle::findEntryIndex; description (ours): pointer lookup with a validated 16-bit cached index.
-bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collection, uint64_t *index,
+bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collection, uint64_t *pindex,
                             void *entry) {
   const layout::Render_Bundle* data = collection;
   uint16_t *cached = reinterpret_cast<uint16_t *>(
@@ -1236,7 +1236,7 @@ bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collect
   uint64_t count = data->Entries.Data.Size;
   if (cachedIndex < count &&
       reinterpret_cast<void**>(data->Entries.Data.Data)[cachedIndex] == entry) {
-    *index = cachedIndex;
+    *pindex = cachedIndex;
     return true;
   }
   uint64_t found = 0;
@@ -1246,7 +1246,7 @@ bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collect
     do {
       if (*entries == entry) {
         *cached = static_cast<uint16_t>(found);
-        *index = found;
+        *pindex = found;
         return true;
       }
       ++found;
@@ -1287,13 +1287,13 @@ struct BundleEntryRangeMatcher {
 }
 }
 
-void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::BundleEntryRangeMatcher* array, uint64_t index, uint64_t value)
+void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::BundleEntryRangeMatcher* array, uint64_t index, uint64_t entry)
 {
     uint64_t count = array->LastEntryCount;
 
     if (index < count)
     {
-        array->pLastEntries[index] = value;
+        array->pLastEntries[index] = entry;
         return;
     }
 
@@ -1310,7 +1310,7 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::Bu
     }
 
     ++array->LastEntryCount;
-    array->pLastEntries[index] = value;
+    array->pLastEntries[index] = entry;
 }
 
 // @f4 0x142b319f0  Scaleform/kernel/sf_array.h:61

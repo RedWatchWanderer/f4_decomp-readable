@@ -1135,13 +1135,13 @@ LocalRefCountedNode** BSFixedStringCS_operator_assign(LocalRefCountedNode** hand
 // @f4 0x141b428c0  bssystem/BSFixedString.cpp:1378
 extern "C" void BSStringPool_Entry_Release(void* self);
 
-extern "C" void* BSFixedStringCS_operator_assign_2(layout::BSFixedStringCS* self, void** other)
+extern "C" void* BSFixedStringCS_operator_assign_2(layout::BSFixedStringCS* self, void** aRhs)
 {
-    void* value = *other;
+    void* value = *aRhs;
     if (value != self->pData) {
         BSStringPool_Entry_Release(self);
-        self->pData = reinterpret_cast<layout::BSStringPool_Entry*>(*other);
-        *other = nullptr;
+        self->pData = reinterpret_cast<layout::BSStringPool_Entry*>(*aRhs);
+        *aRhs = nullptr;
     }
     return self;
 }

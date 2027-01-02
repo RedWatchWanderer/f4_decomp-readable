@@ -297,9 +297,9 @@ void HUDModes_OnHUDModesChanged(void* collection, void* item);  // adds the item
 void HUDQuickContainerDataModel_UpdateRolloverSuppressed(void* owner);  // the follow-up on the containing object
 
 // src: reasoned name. Adds the held item to the collection at +0x218, runs the follow-up on the containing object (-0x18) and returns 0.
-uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, void* const* item)
+uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, void* const* arEvent)
 {
-    HUDModes_OnHUDModesChanged(&record->collection, *item);
+    HUDModes_OnHUDModesChanged(&record->collection, *arEvent);
     HUDQuickContainerDataModel_UpdateRolloverSuppressed(reinterpret_cast<char*>(record) - 0x18);
     return Continue;
 }
@@ -334,9 +334,9 @@ Manager* BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor(char*
 void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(Part* part, QuickContainerStateRequiresUpdate* request);
 
 // On an unhandled event, sends a request to the manager (created on first use); always continues.
-int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, MenuModeChangeEvent* event)
+int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, MenuModeChangeEvent* arEvent)
 {
-    if (!event->bEnteringMenuMode) {
+    if (!arEvent->bEnteringMenuMode) {
         QuickContainerStateRequiresUpdate request = { true, true };
         Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
         if (!manager) {

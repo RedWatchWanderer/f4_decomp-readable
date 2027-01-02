@@ -150,9 +150,13 @@ public:
 class MovieRoot
 {
 public:
-    virtual int GetAVMVersion() const;
+    virtual ~MovieRoot();
+    int GetAVMVersion() const { return AVMVersion; }
+
     unsigned char pad[8];
     MovieImpl* pMovieImpl;
+    unsigned char pad18[8];
+    unsigned char AVMVersion;   // 0x20
 };
 
 class DisplayObject

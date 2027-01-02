@@ -484,7 +484,6 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-
 class TESObjectREFR {
 public:
     void UnregisterInventoryEventSink(BSTEventSink<BGSInventoryListEvent::Event>* sink);
@@ -492,7 +491,6 @@ public:
 
 class PlayerCharacter : public TESObjectREFR {
 };
-
 
 extern NiPointer<PlayerCharacter> pPlayer;  // the player
 
@@ -570,7 +568,6 @@ public:
     virtual ~BSTEventSink();
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
 };
-
 
 class UI
 {
@@ -690,7 +687,12 @@ public:
     char pad1b[0x68 - 0x1b];
 };
 
-
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
+};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -818,7 +820,6 @@ namespace InventoryInterface { class Handle; }
 class FavoritesManager;
 class PipboyObject;
 
-
 class TESBoundObject;
 class BGSInventoryItem {
 public:
@@ -915,7 +916,6 @@ namespace UIUtils
 {
     void PlayMenuSound(const char* apSoundName);
 }
-
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1512,7 +1512,6 @@ bool FavoritesManager::DoesItemProvideComponentForFavoritedItem(const TESBoundOb
 // @f4 0x141270960  game/interface/menus/FavoritesMenu.cpp:536
 namespace ns_FavoritesManager_SaveGame {
 
-
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
 {
@@ -1829,7 +1828,6 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace InventoryInterface { struct FavoriteChangedEvent; }
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
 
-
 class FavoritesManager :
     public BSInputEventSingleUser,
     public BSTEventSink<BGSInventoryListEvent::Event>,
@@ -2092,7 +2090,6 @@ public:
 // The favorites manager.  src: PC_PDB_2019 (FavoritesManager* pinstanceS)
 extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
-
 // The base of the game's menus.  src: PC_PDB_2019 (class name)
 class GameMenuBase : public IMenu {
 };
@@ -2321,7 +2318,6 @@ public:
 
 extern BSFixedString PipboyInventoryData_FavoriteKeySC;
 
-
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
 public:
@@ -2511,8 +2507,8 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 {
-    char* v2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
-    BGSSaveGameBuffer_SaveFormID_TESForm(v2, pForm, 0);
+    char* saveGameBuffer = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    BGSSaveGameBuffer_SaveFormID_TESForm(saveGameBuffer, pForm, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call
@@ -3135,7 +3131,6 @@ public:
     }
 };
 
-
 // The lambda passed to ForEach (captures the buffer by reference): save every recipe's form ID.
 struct SaveRecipeFunctor
 {
@@ -3413,7 +3408,6 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the
 // data at +8, its capacity at +0x10, the bytes written at +0x14)
 class BGSSaveGameBuffer {
@@ -3530,11 +3524,9 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A form.  src: RTTI
 
 // A recipe for crafting.  src: RTTI
-
 
 // A hash table: a set of recipes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -3825,14 +3817,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* unusedVal);
+    bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue);
 };
 
 // src: PC_PDB_2019 0x1403e6220
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -3847,11 +3839,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyV
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSConstructibleObject_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSConstructibleObject_BSTSetKeyValuePolicy(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
@@ -3913,11 +3905,11 @@ inline BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* Find(BSTScatterTabl
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_FavoritesMenu(BSTScatterTableKernel* table, BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_FavoritesMenu(BSTScatterTableKernel* table, BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -3928,11 +3920,11 @@ bool BSTScatterTableKernel_SetAt_FavoritesMenu(BSTScatterTableKernel* table, BST
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_FavoritesMenu(table, entries);
+                BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_FavoritesMenu(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
@@ -3958,36 +3950,6 @@ template bool BSTSet<BGSConstructibleObject const*>::TableBase::SetAtImpl(const 
 
 // @f4 0x141273f20  bscore/BSTScatterTable.h:1058
 template bool BSTDefaultScatterTable<TESBoundObject const*, unsigned int>::TableBase::SetAtImpl(const TESBoundObject* const&, const unsigned int&, BSTDefaultScatterTable<TESBoundObject const*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
-
-// @f4 0x141273fb0  bscore/BSTArray.inl:72
-namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor {
-void BSTArrayBase_ctor(char*);
-uint8_t BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(char* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    struct Local20 {
-        char* f0;
-        char* f8;
-    };
-    Local20 out1;
-    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
-    BSTArrayBase_ctor((self + 0x38));
-    uint32_t value2 = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    *reinterpret_cast<uint32_t*>((self + 0x38)) = 0;
-    out1.f8 = self;
-    uint8_t result3 = BSTArrayBase_InitialReserve((self + 0x38), &out1, value2, 4);
-    if (result3 != 0) {
-        if (aiInitialSize != 0) {
-            *reinterpret_cast<uint32_t*>((self + 0x38)) = aiInitialSize;
-        }
-    }
-    return self;
-}
-}   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor
 
 // @f4 0x141274040  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_FavoriteMgr_Events {
@@ -4338,33 +4300,6 @@ template BSTScatterTableEntry<BGSConstructibleObject const*, BGSConstructibleObj
 // @f4 0x141274ba0  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<TESBoundObject const*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
-// @f4 0x141274c70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_Clear {
-struct BSTArray_int_BSTSmallArrayHeapAllocator_48
-{
-    uint32_t sizeAndFlags;
-    uint32_t pad04;
-    char* heapData;
-    char padding10[0x28];
-    uint32_t iSize;
-
-    const char* GetData() const { return (sizeAndFlags & 0x80000000) ? reinterpret_cast<const char*>(&heapData) : heapData; }
-    void Clear(bool release);
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_int_BSTSmallArrayHeapAllocator_48* str);
-
-// src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_int_BSTSmallArrayHeapAllocator_48::Clear(bool abFreeMemory)
-{
-    if (GetData()) {
-        if (abFreeMemory)
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_Clear
-
 // @f4 0x141274cb0  bscore/BSTArray.inl:1188
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
 template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>::Clear(bool);
@@ -4395,35 +4330,6 @@ template BSTDefaultScatterTable<TESBoundObject const*, unsigned int>::TableEntry
 
 // @f4 0x141275290  bscore/BSTScatterTable.h:1634
 template unsigned int BSTScatterTableDefaultHashPolicy<TESBoundObject const*>::Hash(const TESBoundObject* const&) const;
-
-// @f4 0x141275350  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialReserve {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x38), callback, aiReserveSize, 0x4);
-}
-}   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialReserve
-
-// @f4 0x141275390  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x38);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x4) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialSetup
 
 // @f4 0x141275430  bscore/BSTScatterTable.h:148
 template void BSTSet<BGSConstructibleObject const*>::TableKernel::NoOpFunctor(const BGSConstructibleObject* const&, const BGSConstructibleObject* const&);
@@ -4962,72 +4868,6 @@ template bool BSTSet<BGSConstructibleObject const*>::TableBase::SetAtImpl(const 
 // @f4 0x1412765a0  bscore/BSTScatterTable.h:1077
 template bool BSTDefaultScatterTable<TESBoundObject const*, unsigned int>::TableBase::SetAtImpl(const TESBoundObject* const&, const unsigned int&);
 
-// @f4 0x141276630  bscore/BSTArray.inl:380
-namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_SetSize {
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<int, BSTSmallArrayHeapAllocator<48>>
-struct IntArraySmall48 : BSTSmallArrayHeapAllocator<48>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool IntArraySmall48::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 4  /* sizeof(int) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_SetSize
-
 // @f4 0x142ac8a90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FavoritesMenu {
 extern float DEG_1_FavoritesMenu;
@@ -5174,12 +5014,12 @@ void init_bhkConvert_vHk2BSScaleSC_FavoritesMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FavoritesMenu
 
 // @f4 0x142bf1850
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

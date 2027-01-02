@@ -260,25 +260,25 @@ struct FileStorage {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual uint32_t Read(uint64_t size, const void* buf);
+    virtual uint32_t Read(uint64_t aNumBytes, const void* apBytes);
 };
 
 uint32_t BSSystemFile_DoRead(uint32_t* flags, const void* buf, uint64_t size, uint64_t* done);
 
-uint32_t FileStorage::Read(uint64_t size, const void* buf)
+uint32_t FileStorage::Read(uint64_t aNumBytes, const void* apBytes)
 {
     if (ReadSupported) {
         bool hitEOF = false;
         uint64_t bytesRead = 0;
-        while (size != 0) {
+        while (aNumBytes != 0) {
             if (!FileIsGood || hitEOF)
                 break;
-            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)buf + bytesRead, size, &bytesRead);
+            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)apBytes + bytesRead, aNumBytes, &bytesRead);
             TheFile_uiFlags = (TheFile_uiFlags & 0x80000000) | r;
             FileIsGood = r == 0;
             if (bytesRead == 0)
                 hitEOF = true;
-            size -= bytesRead;
+            aNumBytes -= bytesRead;
         }
         if (!FileIsGood || hitEOF)
             return BSStorageDefs::FAILED;

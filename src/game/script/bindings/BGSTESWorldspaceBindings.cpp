@@ -16,16 +16,16 @@ struct Holder {
 };
 
 // Reports entry 74 as "WorldSpace".  src: STRING "WorldSpace"
-void GameScript_BindTESWorldSpaceTypeToScript(Holder* holder)
+void GameScript_BindTESWorldSpaceTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(74, "WorldSpace");
+    apVM->pPtr->RegisterObjectType(74, "WorldSpace");
 }
 
 // @f4 0x141451800  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSTESWorldspaceBindings_lambda_f8d482c0_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTESWorldspaceBindings_lambda_f8d482c0_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

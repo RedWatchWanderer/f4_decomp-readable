@@ -35,10 +35,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESRaceForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESRaceForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -71,7 +71,7 @@ void TESRaceForm_ClearDataComponent()
 
 // @f4 0x140164d20  shared/formcomponents/TESRaceForm.cpp:65
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
-class TESRaceForm:public BaseFormComponent{public:void* pFormRace;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* pcopy=dynamic_cast<TESRaceForm*>(value);if(pcopy)pFormRace=pcopy->pFormRace;}
+class TESRaceForm:public BaseFormComponent{public:void* pFormRace;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* apCopyFC){TESRaceForm* pcopy=dynamic_cast<TESRaceForm*>(apCopyFC);if(pcopy)pFormRace=pcopy->pFormRace;}
 
 // @f4 0x140164d70  shared/formcomponents/TESRaceForm.cpp:115
 namespace ns_TESRaceForm_InitComponent {
@@ -153,9 +153,9 @@ bool TESRaceForm_SwitchRace(Record* record, unsigned __int64 apRace)
 
 // @f4 0x140164ed0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESRaceForm_lambda_5f87a540_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESRaceForm_lambda_5f87a540_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -181,10 +181,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESRaceForm_lambda_fa3fd6e2_operator_call(const uint32_t& key, void* const& item)
+bool TESRaceForm_lambda_fa3fd6e2_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }

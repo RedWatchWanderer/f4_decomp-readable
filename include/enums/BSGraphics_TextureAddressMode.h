@@ -1,0 +1,15 @@
+// BSGraphics::TextureAddressMode
+// src: PDB
+#pragma once
+
+namespace BSGraphics {
+enum TextureAddressMode
+{
+    TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
+    TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
+    TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
+    TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3,
+    TEXTURE_ADDRESS_MODE_COUNT = 4,
+    TEXTURE_ADDRESS_MODE_DEFAULT = 0,
+};
+}

@@ -733,16 +733,16 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 
 // @f4 0x14287bc60  bsshader/shaders/BSSkyShader.cpp:499
 // Returns argument 1 unchanged.
-int BSSkyShader_GetTechniqueID(int value) { return value; }
+int BSSkyShader_GetTechniqueID(int auiPass) { return auiPass; }
 
 // @f4 0x14287bc70  bsshader/shaders/BSSkyShader.cpp:493
 int BSSkyShader_GetTechniqueCount(void* self) { return 9; }
 
 // @f4 0x14287bc80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSSkyShader_lambda_d82c530f_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSSkyShader_lambda_d82c530f_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -764,9 +764,9 @@ bool BSSkyShader_lambda_d82c530f_operator_call(unsigned int* apValue, layout::BS
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSSkyShader_lambda_fdbdf0e6_operator_call(void*, void** handle)
+bool BSSkyShader_lambda_fdbdf0e6_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

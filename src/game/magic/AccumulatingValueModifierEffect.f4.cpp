@@ -111,13 +111,13 @@ struct AllocationTagScope
     }
 };
 
-void* AccumulatingValueModifierEffect_Instantiate(void* owner, void* value, void* extra)
+void* AccumulatingValueModifierEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect)
 {
     AllocationTagScope scope(0x5c);
 
     void* memory = operator new(0xb8);
     if (memory) {
-        memory = AccumulatingValueModifierEffect_ctor(memory, owner, value, extra);
+        memory = AccumulatingValueModifierEffect_ctor(memory, apCaster, apSpell, apEffect);
     }
 
     return memory;

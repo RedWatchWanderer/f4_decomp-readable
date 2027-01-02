@@ -1093,10 +1093,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Container_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Container_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1107,10 +1107,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMod_Container_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Container_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1319,10 +1319,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Container_lambda_8b4cec35_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Container_lambda_8b4cec35_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1333,10 +1333,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Container_lambda_91d20124_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Container_lambda_91d20124_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1347,10 +1347,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMod_Container_lambda_b9324350_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Container_lambda_b9324350_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -1383,9 +1383,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSMod_Container_lambda_205a75fc_operator_call(void* context, void* const& item)
+bool BGSMod_Container_lambda_205a75fc_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1541,18 +1541,18 @@ struct SearchValue
     uint32_t key;
 };
 
-int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex,
+int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTTuple<BGSKeyword const*,unsigned int>,BSTTuple<BGSKeyword const*,unsigned int> >& arFunctor)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex].value == target->value &&
-            object->entries[startIndex].key == target->key)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex].value == arValue->value &&
+            arArray->entries[aiStartIndex].key == arValue->key)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -2481,8 +2481,8 @@ int Container::BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6(RecordFixup& 
 
 // @f4 0x14004d4d0  shared/formcomponents/BGSMod_Container.h:269
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_95fc2f7a {
-// addr: 0x14004d570
-// src: reasoned, PC_PDB_2019 0x14004d570
+// addr: 0x14004d4d0
+// src: reasoned, PC_PDB_2019 0x14004d4d0
 // BGSMod::Container::ForEachPropertyMod, instantiated for the mod-saving functor
 
 namespace BSContainer
@@ -3334,10 +3334,10 @@ template void BSTArray<BSTTuple<BGSKeyword const*,unsigned int>, BSScrapArrayAll
 // @f4 0x14004e3c0  bscore/BSTArray.inl:1188
 extern "C" void BSScrapArrayAllocator_Deallocate(void* a);
 
-void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear(char* self, bool b)
+void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear(char* self, bool abFreeMemory)
 {
     if (*(void**)(self + 8)) {
-        if (b)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(self);
         *(uint32_t*)(self + 0x18) = 0;
     }

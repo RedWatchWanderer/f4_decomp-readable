@@ -73,7 +73,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
 
 // @f4 0x141fae520  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:367
 // Same code as 0x142302720 (matched). Original: hkbCpuBehaviorJob::processGenerateNodesJob
-int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
+int hkbCpuBehaviorJob_processGenerateNodesJob(void* jobQueue) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
 
 // @f4 0x141fae530  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:1082
 namespace ns_hkbCpuBehaviorJob_processUpdateCharacterJob {
@@ -234,7 +234,7 @@ public:
   char m_pad[0xc8];
   hkbBehaviorGraphData *m_data;
   char m_pad2[0x168 - 0xd0];
-  hkArray<void *> m_modifierInfoBuffers;
+  hkArray<void *> m_allPartitionMemory;
 };
 extern hkbNode *hkbBehaviorGraph_getNodeClone(const hkbBehaviorGraph *self, hkbNode *nodeTemplate) throw();
 extern int hkbBehaviorGraph_getNumAttributes(const hkbBehaviorGraph *self) throw();
@@ -310,7 +310,7 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
       nodeSetup.m_dataSizeBytes = numModifiers * sizeof(hkbModifierInfo);
       hkbModifierInfo *infos = static_cast<hkbModifierInfo *>(hkMemoryRouter_easyAlloc(hkMemoryRouter::getInstance().temp(), nodeSetup.m_dataSizeBytes));
       nodeSetup.m_data = infos;
-      pushBackPtr(data.m_behaviorGraph.m_modifierInfoBuffers, infos);
+      pushBackPtr(data.m_behaviorGraph.m_allPartitionMemory, infos);
       for (int i = 0; i < numModifiers; i++) {
         hkbModifier *modifier = modifiers[i];
         infos[i].m_modifier = modifier;
@@ -404,14 +404,14 @@ class hkbModifier;
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<hkbModifier*>(hkbModifier** elements, int numElements)
+void hkDeallocateStack<hkbModifier*>(hkbModifier** ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkbModifier*)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkbModifier
 

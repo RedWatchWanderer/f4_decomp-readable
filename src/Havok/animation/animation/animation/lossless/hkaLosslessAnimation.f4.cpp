@@ -68,9 +68,9 @@ class hkaLosslessCompressedAnimation : public hkaAnimation
   private:
     enum LosslessTrackType
     {
-        REFERENCE_TRACK,
-        STATIC_TRACK,
-        DYNAMIC_TRACK
+        TRACK_TYPE_CLEAR,
+        TRACK_TYPE_STATIC,
+        TRACK_TYPE_DYNAMIC
     };
     LosslessTrackType compare(const hkVector4f &, const hkVector4f &, const hkVector4f &, int, float);
     LosslessTrackType compare(const hkQuaternionf &, const hkQuaternionf &, const hkQuaternionf &, float);
@@ -101,7 +101,7 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
         hkQsTransformf firstFrame;
         LosslessTrackType translationTrackTypes[3];
         LosslessTrackType scaleTrackTypes[3];
-        LosslessTrackType rotationTrackType = REFERENCE_TRACK;
+        LosslessTrackType rotationTrackType = TRACK_TYPE_CLEAR;
         for (int frame = 0; frame < animation.getNumOriginalFrames(); ++frame)
         {
             if (frame == 0)
@@ -139,17 +139,17 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
                     LosslessTrackType type = compare(firstFrame.m_translation, currentFrame.m_translation,
                                                      referenceTransform.m_translation, component, translationTolerance);
                     translationTrackTypes[component] =
-                        type == translationTrackTypes[component] ? translationTrackTypes[component] : DYNAMIC_TRACK;
+                        type == translationTrackTypes[component] ? translationTrackTypes[component] : TRACK_TYPE_DYNAMIC;
                 }
                 LosslessTrackType type = compare(firstFrame.m_rotation, currentFrame.m_rotation,
                                                  referenceTransform.m_rotation, rotationTolerance);
-                rotationTrackType = type == rotationTrackType ? rotationTrackType : DYNAMIC_TRACK;
+                rotationTrackType = type == rotationTrackType ? rotationTrackType : TRACK_TYPE_DYNAMIC;
                 for (int component = 0; component < 3; ++component)
                 {
                     LosslessTrackType scaleType = compare(firstFrame.m_scale, currentFrame.m_scale,
                                                           referenceTransform.m_scale, component, scaleTolerance);
                     scaleTrackTypes[component] =
-                        scaleType == scaleTrackTypes[component] ? scaleTrackTypes[component] : DYNAMIC_TRACK;
+                        scaleType == scaleTrackTypes[component] ? scaleTrackTypes[component] : TRACK_TYPE_DYNAMIC;
                 }
             }
         }
@@ -168,13 +168,13 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
             for (unsigned char component = 0; component < 3; ++component)
             {
                 LosslessTrackType type = getType(m_translationTypeAndOffsets.begin(), track, component);
-                if (frame == 0 && type == STATIC_TRACK)
+                if (frame == 0 && type == TRACK_TYPE_STATIC)
                 {
                     m_staticTranslations.pushBack(currentFrame.m_translation(component));
                     setOffset(m_translationTypeAndOffsets.begin(), track, component,
                               static_cast<unsigned short>(m_staticTranslations.getSize() - 1));
                 }
-                else if (type == DYNAMIC_TRACK)
+                else if (type == TRACK_TYPE_DYNAMIC)
                 {
                     m_dynamicTranslations.pushBack(currentFrame.m_translation(component));
                     if (frame == 0)
@@ -183,13 +183,13 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
                 }
             }
             LosslessTrackType rotationType = getType(m_rotationTypeAndOffsets.begin(), track, 0);
-            if (frame == 0 && rotationType == STATIC_TRACK)
+            if (frame == 0 && rotationType == TRACK_TYPE_STATIC)
             {
                 m_staticRotations.pushBack(currentFrame.m_rotation);
                 setOffset(m_rotationTypeAndOffsets.begin(), track, 0,
                           static_cast<unsigned short>(m_staticRotations.getSize() - 1));
             }
-            else if (rotationType == DYNAMIC_TRACK)
+            else if (rotationType == TRACK_TYPE_DYNAMIC)
             {
                 m_dynamicRotations.pushBack(currentFrame.m_rotation);
                 if (frame == 0)
@@ -199,13 +199,13 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
             for (unsigned char component = 0; component < 3; ++component)
             {
                 LosslessTrackType type = getType(m_scaleTypeAndOffsets.begin(), track, component);
-                if (frame == 0 && type == STATIC_TRACK)
+                if (frame == 0 && type == TRACK_TYPE_STATIC)
                 {
                     m_staticScales.pushBack(currentFrame.m_scale(component));
                     setOffset(m_scaleTypeAndOffsets.begin(), track, component,
                               static_cast<unsigned short>(m_staticScales.getSize() - 1));
                 }
-                else if (type == DYNAMIC_TRACK)
+                else if (type == TRACK_TYPE_DYNAMIC)
                 {
                     m_dynamicScales.pushBack(currentFrame.m_scale(component));
                     if (frame == 0)

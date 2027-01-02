@@ -148,9 +148,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x1403640e0
-LoadTask::LoadTask(GeometryHandle&& amHandle, unsigned int cellID, const ExtraCombinedRefs* apExtra, IO_TASK_PRIORITY aePriority)
+LoadTask::LoadTask(GeometryHandle&& amHandle, unsigned int aCellID, const ExtraCombinedRefs* apExtra, IO_TASK_PRIORITY aePriority)
     : ModelCollection(aePriority), KeyA(apExtra->KeyA), hData(static_cast<GeometryHandle&&>(amHandle)),
-      hVis(nullptr), loadContext(nullptr), CompletedTasks(0), CellID(cellID), PhysicsHandleIndex(-1) {}
+      hVis(nullptr), loadContext(nullptr), CompletedTasks(0), CellID(aCellID), PhysicsHandleIndex(-1) {}
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs
 
@@ -174,7 +174,7 @@ public:
 };
 
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_0 = 0
+    IO_TASK_PRIORITY_CRITICAL = 0
 };
 
 

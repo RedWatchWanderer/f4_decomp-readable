@@ -107,9 +107,9 @@ extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, 
 
 
 // src: string in the image (the fixed name "Queued resource collection"); copies it into the buffer and returns false. Name unknown.
-bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescription, unsigned int size)
+bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescription, unsigned int aiSize)
 {
-    imp_strncpy_s(apDescription, (unsigned long long)size + 1, "Queued resource collection", size);
+    imp_strncpy_s(apDescription, (unsigned long long)aiSize + 1, "Queued resource collection", aiSize);
     return false;
 }
 

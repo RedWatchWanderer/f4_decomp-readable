@@ -31,7 +31,6 @@ public:
     virtual ~MovementMessage();
 };
 
-
 // src: RTTI
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
 {
@@ -63,7 +62,6 @@ class MovementMessage : public BSIntrusiveRefCounted
 public:
     virtual ~MovementMessage();
 };
-
 
 // src: RTTI
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
@@ -110,7 +108,6 @@ public:
 MovementMessage::MovementMessage() : Base()
 {
 }
-
 
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
 {
@@ -298,99 +295,15 @@ extern "C" float IMovementState_DenormalizeSpeed(void* apActor, float aValue);
 
 // Returns the jump's current value through the result pointer.
 // src: reasoned name (MovementMessageJump virtual, vtable slot 10)
-bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float* result)
+bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* arUpdateData, float* arOutPrepareData)
 {
     (void)self;
 
-    IMovementValue* valueSource = *(IMovementValue**)((char*)msg->spRequest + 0x100);
+    IMovementValue* valueSource = *(IMovementValue**)((char*)arUpdateData->spRequest + 0x100);
     float fmaxSpeed = valueSource->GetMaxSpeed();
-    *result = IMovementState_DenormalizeSpeed(msg->rMovementState, fmaxSpeed);
+    *arOutPrepareData = IMovementState_DenormalizeSpeed(arUpdateData->rMovementState, fmaxSpeed);
     return true;
 }
-
-// @f4 0x142538dc0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementMessageJump {
-// BSTFactoryManager<unsigned int, IBSTCreator<MovementMessage>, 64, BSTSingletonImplicit>  // src: PDB 1.10.155
-struct FactoryManager
-{
-    void* singletonData;     // +0
-    char factories[1];       // +8 scatter table
-};
-
-// AutoRegisterCreator<MovementMessageJump, BSTSmartPointerPathingFactoryManager<MovementMessage,64> >  // src: PDB 1.10.155
-struct Creator
-{
-    const void* vftable;     // +0
-};
-
-extern const unsigned char AutoRegisterFactory_vftable_MovementMessageJump[];  // AutoRegisterFactory vftable  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterCreator_vftable_MovementMessageJump[];  // AutoRegisterCreator vftable  // src: PDB 1.10.155
-
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();  // QInstance  // src: PDB 1.10.155
-extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* table, unsigned int* id, Creator** outCreator);  // SetAtImpl  // src: PDB 1.10.155
-
-// AutoRegisterCreator<MovementMessageJump, BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::AutoRegisterCreator  // src: PDB 1.10.155
-Creator* AutoRegisterCreator_ctor_MovementMessageJump(Creator* thisObj, unsigned int* arIdentifier)
-{
-    thisObj->vftable = AutoRegisterFactory_vftable_MovementMessageJump;
-    Creator* registeredCreator = thisObj;
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementMessage();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(&instance->factories, arIdentifier, &registeredCreator);
-    thisObj->vftable = AutoRegisterCreator_vftable_MovementMessageJump;
-    return thisObj;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageJump
-
-// @f4 0x142538e10  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementMessageJump {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class MovementMessageJump;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementMessageJump, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageJump
 
 // @f4 0x142538e60  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageJump {
@@ -435,6 +348,12 @@ Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t
 
 // @f4 0x142538f80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageJump {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -450,7 +369,9 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -458,6 +379,12 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x142538fd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageJump {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -473,7 +400,9 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -481,6 +410,12 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x142539020
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageJump {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -496,7 +431,9 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -575,7 +512,6 @@ public:
     unsigned jumpState;
 };
 
-
 template <class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -589,20 +525,6 @@ MovementMessage* BSTDerivedCreator<MovementMessageJump, MovementMessage>::Create
     return new MovementMessageJump;
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Create
-
-// @f4 0x1425391b0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementMessage_DESTRUCTOR_DECLARED
-#define MovementMessage_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c750  bscore/bscoremath.h:47
 extern float DEG_1_MovementMessageJump;
@@ -691,7 +613,6 @@ void atexit_autoRegisterMovementMessageJump()
 }   // namespace ns_atexit_autoRegisterMovementMessageJump
 
 // @f4 0x142c03210
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDropDownLedgeMaxXYJumpDistance;

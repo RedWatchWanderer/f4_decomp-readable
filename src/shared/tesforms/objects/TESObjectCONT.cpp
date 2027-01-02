@@ -668,17 +668,17 @@ REFR_LOCK* TESObjectREFR_GetLock(void* target);
 bool TESObjectREFR_IsAnOwner(void* target, TESForm* actor, bool first, bool second);
 bool Actor_HasObjects(TESForm* actor, void* faction, void* unknown, int count, int mode, uint32_t* result);
 
-bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActivated, TESForm* form, bool abAllowLockpicking)
+bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActivated, TESForm* apActionRef, bool abAllowLockpicking)
 {
-    if (!form || !form->AsActor()) {
+    if (!apActionRef || !apActionRef->AsActor()) {
         return false;
     }
     REFR_LOCK* pLock = TESObjectREFR_GetLock(apItemActivated);
     if (!pLock || !(pLock->cFlags & 1)) {
         return true;
     }
-    TESForm* actor = form->AsActor();
-    if (form != TESObjectREFR_pPlayerRefr && TESObjectREFR_IsAnOwner(apItemActivated, actor, true, true)) {
+    TESForm* actor = apActionRef->AsActor();
+    if (apActionRef != TESObjectREFR_pPlayerRefr && TESObjectREFR_IsAnOwner(apItemActivated, actor, true, true)) {
         return true;
     }
     uint32_t euseItem = 0;
@@ -1091,9 +1091,9 @@ bool TESObjectCONT_lambda_acfab972_helper_func_cdecl(ManagedObject* const& aHand
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectCONT_lambda_2370a67e_operator_call(void*, void* entry)
+bool TESObjectCONT_lambda_2370a67e_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

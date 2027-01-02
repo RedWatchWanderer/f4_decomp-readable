@@ -7,5 +7,6 @@
 class PassengerInteraction : public RefrInteraction
 {
 public:
+    PassengerInteraction();
     virtual ~PassengerInteraction();
 };

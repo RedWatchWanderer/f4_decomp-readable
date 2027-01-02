@@ -81,8 +81,8 @@ static inline void clearRoute(Route& route) {
 
 // Finds the next door on a route and optionally measures the distance to the destination.
 bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arStartLoc, BSPathingLocation& arGoalLoc, void* arLockData,
-                   ObjectHandle* outHandle, unsigned aeDoorLockDisp, float* apfApproxDistOut) {
-    outHandle->iBits = BSUntypedPointerHandle_21_5_hNull;
+                   ObjectHandle* arRetDoor, unsigned aeDoorLockDisp, float* apfApproxDistOut) {
+    arRetDoor->iBits = BSUntypedPointerHandle_21_5_hNull;
     bool found = false, searchDoors = true;
     if (BSPathingLocation_ResolveNavMeshInfo(&arStartLoc) && BSPathingLocation_ResolveNavMeshInfo(&arGoalLoc)) {
         Route infoPath;
@@ -96,7 +96,7 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
                 for (unsigned i = 0; i < infoPath.Doors.count; ++i) {
                     if (infoPath.Doors.data[i]) {
                         ObjectHandle handle;
-                        *outHandle = *PathingDoor_QDoor(infoPath.Doors.data[i], &handle);
+                        *arRetDoor = *PathingDoor_QDoor(infoPath.Doors.data[i], &handle);
                         found = true;
                     }
                 }
@@ -113,7 +113,7 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
             if (telePath.Doors_iSize) {
                 Door* first = telePath.Doors_pBuffer[0].pDoor;
                 ObjectHandle handle;
-                *outHandle = *TESObjectREFR_GetHandle(first, &handle);
+                *arRetDoor = *TESObjectREFR_GetHandle(first, &handle);
                 found = true;
                 if (apfApproxDistOut) {
                     Point position = arStartLoc.Location;

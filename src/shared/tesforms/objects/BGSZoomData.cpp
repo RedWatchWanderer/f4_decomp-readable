@@ -405,16 +405,16 @@ struct BGSZoomData_Copy_Struct {
     uint64_t pISMod;
 };
 
-extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy_Struct* other)
+extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy_Struct* apCopy)
 {
-    if (other != nullptr) {
-        self->ZoomData_fFOVMult = other->ZoomData_fFOVMult;
-        self->ZoomData_uiOverlay = other->ZoomData_uiOverlay;
-        self->ZoomData_uiISModFormID = other->ZoomData_uiISModFormID;
-        self->ZoomData_CameraOffset_x = other->ZoomData_CameraOffset_x;
-        self->ZoomData_CameraOffset_y = other->ZoomData_CameraOffset_y;
-        self->ZoomData_CameraOffset_z = other->ZoomData_CameraOffset_z;
-        self->pISMod = other->pISMod;
+    if (apCopy != nullptr) {
+        self->ZoomData_fFOVMult = apCopy->ZoomData_fFOVMult;
+        self->ZoomData_uiOverlay = apCopy->ZoomData_uiOverlay;
+        self->ZoomData_uiISModFormID = apCopy->ZoomData_uiISModFormID;
+        self->ZoomData_CameraOffset_x = apCopy->ZoomData_CameraOffset_x;
+        self->ZoomData_CameraOffset_y = apCopy->ZoomData_CameraOffset_y;
+        self->ZoomData_CameraOffset_z = apCopy->ZoomData_CameraOffset_z;
+        self->pISMod = apCopy->pISMod;
         TESForm_CopyAllComponents(self);
     }
 }

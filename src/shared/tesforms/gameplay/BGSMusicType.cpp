@@ -247,7 +247,7 @@ public:
 // Reasoned: runs the item at the cursor (0x14) when it is in range (items at 0x30, count at 0x40).
 struct BGSMusicType_DoApplyDuckingAttenuation_List
 {
-    void BGSMusicType_DoApplyDuckingAttenuation(void* value);
+    void BGSMusicType_DoApplyDuckingAttenuation(void* ausDucking);
 
     uint8_t               unk00[0x14];
     uint32_t              cursor; // 0x14
@@ -257,10 +257,10 @@ struct BGSMusicType_DoApplyDuckingAttenuation_List
     uint32_t              count;  // 0x40
 };
 
-void BGSMusicType_DoApplyDuckingAttenuation_List::BGSMusicType_DoApplyDuckingAttenuation(void* value)
+void BGSMusicType_DoApplyDuckingAttenuation_List::BGSMusicType_DoApplyDuckingAttenuation(void* ausDucking)
 {
     if (cursor < count)
-        items[cursor]->DoSetDuckingAttenuation(value);
+        items[cursor]->DoSetDuckingAttenuation(ausDucking);
 }
 
 // @f4 0x1404bb800  shared/tesforms/gameplay/BGSMusicType.cpp:119
@@ -1236,8 +1236,8 @@ void* ConcreteFormFactory_BGSMusicType_113_GetFormName(ConcreteFormFactory_BGSMu
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t BSTArray_unsigned_int_BSTArrayHeapAllocator_GetIndex(const Entry* const* start, const Entry* const* finish) {
-    return finish[0] - start[0];
+ptrdiff_t BSTArray_unsigned_int_BSTArrayHeapAllocator_GetIndex(const Entry* const* start, const Entry* const* aWhere) {
+    return aWhere[0] - start[0];
 }
 
 // @f4 0x1404bc4c0  shared/formcomponents/TESForm.h:235

@@ -667,13 +667,13 @@ void BSGraphics_Renderer_SetSRGB(TextureHeader* desc, uint8_t format);
 bool BSGraphics_LoadTextureDataToArraySlice(Texture* target, const uint8_t* data, uint32_t size, uint32_t flags);
 
 // Reads a whole DDS stream, checks it against the target's description and loads its pixel data.
-bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* stream, Texture* apTexture, uint32_t auiSlice, TextureHeader* apOutSourceHeader)
+bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* apStream, Texture* apTexture, uint32_t auiSlice, TextureHeader* apOutSourceHeader)
 {
     NiBinaryStream_BufferInfo kfileinfo;
-    stream->GetBufferInfo(&kfileinfo);
+    apStream->GetBufferInfo(&kfileinfo);
     const uint32_t uifilesize = (uint32_t)kfileinfo.uiTotalSize;
     uint8_t* pbuffer = (uint8_t*)operator new[](uifilesize);
-    reinterpret_cast<NiBinaryStream*>(stream)->Read(pbuffer, uifilesize);
+    reinterpret_cast<NiBinaryStream*>(apStream)->Read(pbuffer, uifilesize);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
@@ -1608,8 +1608,8 @@ struct TextureHeader {
     uint16_t width;
     uint8_t mipCount;
     uint8_t format;
-    uint8_t flagsLo;
-    uint8_t flagsHi;
+    uint8_t uiFlags;
+    uint8_t uiTilemode;
 };
 void GetMipSizes(uint32_t* sizes, const TextureHeader& header);
 }
@@ -1628,8 +1628,8 @@ void BSGraphics::UnregisterD3DTexture(ID3D11Texture2D* apTexture)
     header.height = (uint16_t)desc.Height;
     uint8_t mipCount = (uint8_t)desc.MipLevels;
     header.mipCount = mipCount;
-    header.flagsLo = 0;
-    header.flagsHi = 0;
+    header.uiFlags = 0;
+    header.uiTilemode = 0;
     header.format = (uint8_t)desc.Format;
     uint32_t uimipSizes[20];
     GetMipSizes(uimipSizes, header);
@@ -1714,7 +1714,6 @@ struct Renderer {
   void Unlock();
 };
 } // namespace BSGraphics
-class BSD3DResourceCreator;
 struct RendererData {
   void *pShadowState;
   BSD3DResourceCreator *D3DResourceCreator;

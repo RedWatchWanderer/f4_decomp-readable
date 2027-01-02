@@ -4,6 +4,7 @@
 #include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
+#include "enums/MEM_CONTEXT.h"
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -35,10 +36,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
-enum MEM_CONTEXT : int
-{
-    kSubTex = 0x3b
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -108,7 +105,7 @@ private:
 // src: PC_PDB_2019 0x1428c6b10
 NiObject* BSPSysSimpleColorModifier::CreateClone(NiCloningProcess& kCloning)
 {
-    AutoMemContext context(kSubTex);
+    AutoMemContext context(MC_GB_SYSTEM);
     BSPSysSimpleColorModifier* pkObject = new BSPSysSimpleColorModifier;
     CopyMembers(pkObject, kCloning);
     return pkObject;

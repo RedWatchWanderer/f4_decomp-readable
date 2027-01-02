@@ -24,10 +24,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESAIForm_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
+PairB220* TESAIForm_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->bres = first;
-    self->__this = second;
+    self->bres = _Bres;
+    self->__this = _This;
     return self;
 }
 
@@ -530,12 +530,12 @@ typedef void (*BaseSlot13)(Base*, int);
 
 // Sets the mode bits and forwards to the base object when requested.
 // src: reasoned name
-void TESAIForm_SetConfidence(Flagged* self, uint8_t mode, bool apply)
+void TESAIForm_SetConfidence(Flagged* self, uint8_t acConfidence, bool abAddChange)
 {
     self->flags = (self->flags & 0xFFFFFFE3u) |
-                  ((static_cast<uint32_t>(mode) & 7u) << 2);
+                  ((static_cast<uint32_t>(acConfidence) & 7u) << 2);
 
-    if (apply)
+    if (abAddChange)
     {
         Base* base = reinterpret_cast<Base*>(reinterpret_cast<char*>(self) - 0xF8);
         if (base != NULL)
@@ -637,15 +637,15 @@ public:
     uint32_t flags;
 };
 
-void TESAIForm_SetMorality(ModeOwner* owner, uint8_t mode, bool notify)
+void TESAIForm_SetMorality(ModeOwner* owner, uint8_t acMorality, bool abAddChange)
 {
-    if (mode >= 4)
+    if (acMorality >= 4)
         return;
 
     owner->flags &= 0xFFFF9FFF;
-    owner->flags |= (uint32_t)(mode & 3) << 13;
+    owner->flags |= (uint32_t)(acMorality & 3) << 13;
 
-    if (notify)
+    if (abAddChange)
     {
         ModeOwner* self = (ModeOwner*)((uint8_t*)owner - 0xF8);
         if (self != 0)
@@ -830,13 +830,13 @@ uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t auiType)
 }
 
 // @f4 0x14014cef0  shared/formcomponents/TESAIForm.cpp:178
-extern "C" void TESAIForm_SetAggroRadius(void* self, uint32_t index, uint32_t value)
+extern "C" void TESAIForm_SetAggroRadius(void* self, uint32_t auiType, uint32_t auiRadius)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     uint16_t clamped = 0xFFFFU;
-    if (value < 0xFFFFU)
-        clamped = static_cast<uint16_t>(value);
-    *reinterpret_cast<uint16_t*>(base + (static_cast<uint64_t>(index) * 2) + 0xC) = clamped;
+    if (auiRadius < 0xFFFFU)
+        clamped = static_cast<uint16_t>(auiRadius);
+    *reinterpret_cast<uint16_t*>(base + (static_cast<uint64_t>(auiType) * 2) + 0xC) = clamped;
     if (self != nullptr) {
         uint8_t* obj = base - 0xF8;
         if (obj != nullptr) {
@@ -1115,10 +1115,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESAIForm_lambda_537554c4_operator_call(const uint32_t& key, void* const& item)
+bool TESAIForm_lambda_537554c4_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }

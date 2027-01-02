@@ -243,13 +243,13 @@ public:
     volatile long refCount;
 };
 
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries' // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionListener()
 {
     int count = 0x1FFFFF;
-    unsigned char* entry = BSTSingletonSDMBase_pinstanceS_Pathing;
+    unsigned char* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 16 * (1 << 21);
     do
     {
         entry -= 0x10;

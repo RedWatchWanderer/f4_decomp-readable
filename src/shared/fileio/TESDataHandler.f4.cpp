@@ -1647,8 +1647,8 @@ enum ENUM_FORM_ID : uint8_t {
     LIGH_ID = 0x22,
     NPC__ID = 0x2d,
     PROJ_ID = 0x33,
-    kHazard = 0x34,
-    kActorReference = 0x41,
+    HAZD_ID = 0x34,
+    ACHR_ID = 0x41,
     EXPL_ID = 0x5a,
 };
 

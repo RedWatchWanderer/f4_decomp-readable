@@ -899,10 +899,10 @@ hkSimdDouble64 hkQuaterniond::getAngleSr() const
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 // src: PC_PDB_2019 0x141aaf4e0
-void hkQuaterniond_setFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter axis)
+void hkQuaterniond_setFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter from)
 {
     hkVector4d perpendicular;
-    hkVector4dUtil::calculatePerpendicularVector(axis, perpendicular);
+    hkVector4dUtil::calculatePerpendicularVector(from, perpendicular);
     perpendicular.normalize<3>();
     perpendicular.setXYZ_0(perpendicular);
     rotation.m_vec = perpendicular;

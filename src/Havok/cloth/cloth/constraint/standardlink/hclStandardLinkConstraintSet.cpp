@@ -114,14 +114,14 @@ static inline void TimerCommand(hkMonitorStream* stream, const char* name)
 }
 
 // src: STRING "TtSolve Links" (timer around the link solver step)
-void hclStandardLinkConstraintSet_apply(hclStandardLinkConstraintSet* solver, TtLinkSolverInput* input, void* unused1, void* unused2, float stepSize)
+void hclStandardLinkConstraintSet_apply(hclStandardLinkConstraintSet* solver, TtLinkSolverInput* simClothInstance, void* clothInstance, void* index, float constraintStiffness)
 {
-    if (stepSize > 0.0f) {
-        void* links = input->links;
-        void* bodies = *reinterpret_cast<void**>(input->stepInfo + 0x38);
+    if (constraintStiffness > 0.0f) {
+        void* links = simClothInstance->links;
+        void* bodies = *reinterpret_cast<void**>(simClothInstance->stepInfo + 0x38);
         hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
         TimerCommand(stream, "TtSolve Links");
-        __m128 step = _mm_set1_ps(stepSize);
+        __m128 step = _mm_set1_ps(constraintStiffness);
         solveStandardLinkBatch_int_hkVector4f(solver->numLinks, links, bodies, solver->linkData, &step);
         TimerCommand(stream, "Et");
     }

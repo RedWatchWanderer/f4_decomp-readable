@@ -12,10 +12,10 @@
 
 void hkbLayer_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbLayer(void* apThis)
+void finishLoadedObjecthkbLayer(void* p)
 {
-	if (apThis)
-		hkbLayer_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbLayer_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de4cf0  Havok/behavior/behavior/classes/reflections/hkbLayerReflection.cpp:220

@@ -156,7 +156,7 @@ struct hkbPoweredRagdollControlsModifier
     void* m0;
     uint8_t pad8[0x78];
     hkbBoneIndexArray* m_bones;
-    uint8_t pad88[0x8];
+    uint8_t m_worldFromModelModeData[0x8];
     hkbBoneWeightArray* m_boneWeights;
 };
 
@@ -217,7 +217,7 @@ struct hkbPoweredRagdollControlsModifier
 {
     uint8_t pad0[0x80];
     hkbBoneIndexArray* m_bones; // +0x80
-    uint8_t pad88[0x8];
+    uint8_t m_worldFromModelModeData[0x8];
     hkbBoneWeightArray* m_boneWeights; // +0x90
 };
 
@@ -438,9 +438,9 @@ void hkbPoweredRagdollControlsModifier_cloneNode(uint64_t self)
 // @f4 0x141ef1fe0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:164
 void hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(void*, void*, void*);
 
-void hkbPoweredRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
+void hkbPoweredRagdollControlsModifier_modify(void* apArg1, void* context, void* inOut)
 {
-    hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(apArg1, apArg3, apArg3);
+    hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(apArg1, inOut, inOut);
 }
 
 // @f4 0x141ef1ff0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:71
@@ -453,9 +453,9 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_30[0x30 - 0x08];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_userData;
     unsigned char m_padding38_43[0x43 - 0x38];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -483,9 +483,9 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier(hkFinishLoa
 {
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x55;
+        m_type = 0x55;
     }
-    m_flags |= 1;
+    m_userData |= 1;
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -517,14 +517,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbPoweredRagdollControlsModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbPoweredRagdollControlsModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef20e0

@@ -70,7 +70,7 @@ struct BSPathingFaceTarget
 {
     enum FACE_TARGET_TYPE : uint32_t
     {
-        FACE_TARGET_TYPE_NONE = 0
+        FACE_TARGET_NONE = 0
     };
 
     FACE_TARGET_TYPE eType;

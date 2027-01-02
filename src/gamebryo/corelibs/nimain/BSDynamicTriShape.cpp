@@ -248,16 +248,16 @@ struct Record {
     char unknown000[0x170];
     uint32_t uiDynamicDataSize;
 
-    void BSDynamicTriShape_SaveBinary(File* file);
+    void BSDynamicTriShape_SaveBinary(File* kStream);
 };
 
 void BSTriShape_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSDynamicTriShape_SaveBinary(File* file)
+void Record::BSDynamicTriShape_SaveBinary(File* kStream)
 {
-    BSTriShape_SaveBinary(this, file);
-    Stream* s = file->m_pkOstr;
+    BSTriShape_SaveBinary(this, kStream);
+    Stream* s = kStream->m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->DoWrite(&uiDynamicDataSize, 4);
 }
 

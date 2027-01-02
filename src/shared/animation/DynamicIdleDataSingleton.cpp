@@ -1042,11 +1042,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1057,11 +1057,11 @@ bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(BSTScatterTableKernel*
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -1462,7 +1462,7 @@ void* BSStaticStringT_260_operator_add_assign_char(void* self)
 // @f4 0x1400395c0  bscore/bsstring.h:869
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign {
 extern "C" {
-bool __fastcall BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct BSStringT_char_260_FixedLengthMemoryManagementPol {

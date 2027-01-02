@@ -143,11 +143,11 @@ void NiStepPosKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
 
 class NiAnimationKey;
 
-void NiStepPosKey::DeleteArray(NiAnimationKey* apArg1)
+void NiStepPosKey::DeleteArray(NiAnimationKey* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

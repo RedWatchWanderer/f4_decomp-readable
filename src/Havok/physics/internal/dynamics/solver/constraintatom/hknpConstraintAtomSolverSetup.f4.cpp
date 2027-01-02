@@ -224,7 +224,6 @@ public:
     struct PropertyBuffer;
     struct ScheduledBodyChange;
     enum ScheduledBodyFlagsEnum {};   // enumerators are not in the PDB facts
-    struct PropertyBuffer;
     struct ScheduledBodyChange
     {
         hknpBodyId m_bodyId;
@@ -317,7 +316,6 @@ public:
 class hknpShapeManager
 {
 public:
-    struct MutableShapeInfo;
     struct MutableShapeInfo;
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
@@ -720,7 +718,6 @@ template<> class hknpGrid<hkBlockStreamBase::Range>
 public:
     hkArray<hkBlockStreamBase::Range,hkContainerHeapAllocator> m_entries;
 };
-class hknpCollisionCacheManager;
 namespace hkBlockStreamBase {
     struct Block;
 }
@@ -741,7 +738,6 @@ public:
     hknpMotionPropertiesId m_motionPropertiesId;
     hkHalf m_angularSpeedLimit;
 };
-class hknpDeactivationManager;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;
@@ -991,7 +987,6 @@ public:
     hknpSolverData* m_solverData;
     hknpSimulationThreadContext* m_simulationThreadContext;
 };
-class hknpPostCollideTask;
 // Havok/physics/physics/dynamics/world/hknpworld.cpp:189  (size 0x20)
 class hknpPostSolveTask : public hkTask
 {

@@ -166,11 +166,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -181,11 +181,11 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementMessage(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementMessage(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -225,127 +225,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Moveme
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision
-
-// @f4 0x140f3b480  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementMessageActorCollision {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class MovementMessageActorCollision;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > > : public BSTDerivedCreator<MovementMessageActorCollision, MovementMessage > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<MovementMessage>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementMessageActorCollision, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementMessageActorCollision, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageActorCollision
-
-// @f4 0x140f3b4d0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementMessageActorCollision {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
-class MovementMessageActorCollision;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageActorCollision
 
 // @f4 0x140f3b520  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageActorCollision {
@@ -690,28 +569,12 @@ MovementMessageActorCollision* BSTDerivedCreator_MovementMessageActorCollision_M
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Create
 
-// @f4 0x140f3b990  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Destroy {
-class MovementMessageActorCollision;
-
-
-
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>* creator, MovementMessage* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Destroy
-
 // @f4 0x140f3b9b0  bspathfinding/MovementMessage.h:53
 struct vc0 {
     virtual void s0();
     virtual void s1();
     virtual unsigned int GetType();
 };
-
 
 unsigned int MovementMessage_GetMessageType(__int64 self)
 {
@@ -841,21 +704,21 @@ extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_MovementMessage(B
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->pNext = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementMessage(table, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementMessage(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->pNext = phead->pNext;

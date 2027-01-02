@@ -255,7 +255,6 @@ public:
     BSTArrayBase base;
 };
 
-
 class BSNavmesh;
 
 class BSNavmeshTriangleHandle
@@ -314,8 +313,6 @@ public:
     static float CalculateReservationWidth(float afActorWidth) throw();
 };
 
-
-
 class CombatCoverEdgeSegment {
 public:
     int eCoverType;
@@ -326,7 +323,6 @@ public:
     float fMaxOffset;
     bool IsFlagSet(int iBit) const { return ((static_cast<unsigned int>(Flags) >> iBit) & 1) != 0; }
 };
-
 
 class CombatCoverSearch {
 public:
@@ -408,9 +404,6 @@ namespace ns_CombatCoverReservation_UnreserveCover {
 
 class CombatCoverLocation;
 
-
-
-
 struct CombatCoverSegment {
 	CombatCoverLocation* pCoverLocation;
 	float fStart;
@@ -485,7 +478,6 @@ struct SegArray {
 };
 
 struct CombatCoverLocation;
-
 
 struct CombatCoverEdge {
     uint8_t pad00[72];
@@ -625,7 +617,6 @@ public:
     static bool FixCoverEdge(CombatCoverEdge& arEdge);
 };
 
-
 template <class T>
 class SegmentArray {
 public:
@@ -709,17 +700,17 @@ struct RangeSet
     uint64_t unk60;
     uint32_t SegmentArray_iSize;
 
-    bool CombatCoverReservation_CheckOffset(float center, float width);
+    bool CombatCoverReservation_CheckOffset(float afOffset, float afWidth);
 };
 
 // Returns true when the span around center fits inside one unowned entry; an empty set accepts anything.
-bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
+bool RangeSet::CombatCoverReservation_CheckOffset(float afOffset, float afWidth)
 {
     uint32_t count = this->SegmentArray_iSize;
     bool bresult = (count == 0);
     for (uint32_t i = 0; i < count; ++i) {
         RangeEntry& entry = SegmentArray_pBuffer[i];
-        if (entry.owner == 0 && entry.Fits(center, width))
+        if (entry.owner == 0 && entry.Fits(afOffset, afWidth))
             return true;
     }
     return bresult;
@@ -974,7 +965,7 @@ void* CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cde
 }   // namespace ns_CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64
 
 // @f4 0x141005b60  game/ai/combat/CombatCoverMap.cpp:758
-void* CombatCoverMap_lambda_96b28801_ctor(void** self, void* value) { *self = value; return self; }
+void* CombatCoverMap_lambda_96b28801_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x141005b70  game/ai/combat/CombatCoverMap.cpp:758
 namespace ns_CombatCoverMap_lambda_96b28801_operator_call {
@@ -1062,9 +1053,9 @@ bool CombatCoverMap_lambda_537e6419_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatCoverMap_lambda_56edf268_operator_call(void*, void** handle)
+bool CombatCoverMap_lambda_56edf268_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1541,75 +1532,11 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 }
 }   // namespace ns_CombatCoverReservation_scalar_deleting_dtor
 
-// @f4 0x141006e80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<128> allocator;  // 00
-    BSTArrayBase base;                        // 18
-
-    uint32_t BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uint32_t& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<128> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (iindex != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add
-
 // @f4 0x141006f00  bscore/BSTArray.inl:584
 template unsigned int BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>::Add(CombatCoverReservation* const&);
 
 // @f4 0x141006f60  bscore/BSTArray.inl:602
 template unsigned int BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Add(CombatCoverSegment&&);
-
-// @f4 0x141006fc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x80>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x80> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 4);
-}
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized
 
 // @f4 0x141007000  bscore/BSTArray.inl:731
 template unsigned int BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>::AddUninitialized();
@@ -1619,31 +1546,6 @@ template unsigned int BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::AddUn
 
 // @f4 0x141007080  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<unsigned int, CombatCoverReservation*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatCoverReservation*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
-
-// @f4 0x141007150  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear {
-struct BSTArray_float_BSTSmallArrayHeapAllocator_128 {
-    uint32_t capacity;    // 0x00: high bit = inline storage
-    uint32_t pad04;
-    void* heap;           // 0x08
-    char pad10[0x88 - 0x10];
-    uint32_t iSize;        // 0x88
-
-    void* GetData() { return (capacity & 0x80000000) ? (void*)&heap : heap; }
-    void BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear(bool clear);
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_float_BSTSmallArrayHeapAllocator_128* self, bool clear);
-
-void BSTArray_float_BSTSmallArrayHeapAllocator_128::BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear(bool abFreeMemory)
-{
-    if (GetData()) {
-        if (abFreeMemory)
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this, abFreeMemory);
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear
 
 // @f4 0x141007190  bscore/BSTArray.inl:1188
 template void BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>::Clear(bool);
@@ -1903,13 +1805,13 @@ bool CombatCoverSegment::QFree()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatCoverMap {
 extern char BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CombatCoverMap() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatCoverMap() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CombatCoverMap() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 }

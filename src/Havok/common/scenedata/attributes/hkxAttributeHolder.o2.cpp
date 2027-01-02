@@ -126,7 +126,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -134,7 +134,7 @@ LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, Loca
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x18);
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), capacity, 0x18);
     }
     else
     {
@@ -146,15 +146,15 @@ LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, Loca
 // @f4 0x141a87ea0  Havok/common/base/container/array/hkarray.inl:99
 void hkxAttributeGroup_operator_assign(unsigned __int64, unsigned __int64);
 
-void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)
+void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 dst, unsigned __int64 src, int n)
 {
-    if (apArg3 > 0)
+    if (n > 0)
     {
-        unsigned __int64 cur = apArg1;
-        unsigned __int64 cur2 = (unsigned int)apArg3;
+        unsigned __int64 cur = dst;
+        unsigned __int64 cur2 = (unsigned int)n;
         do
         {
-            hkxAttributeGroup_operator_assign(cur, (apArg2 - apArg1) + cur);
+            hkxAttributeGroup_operator_assign(cur, (src - dst) + cur);
             cur += 0x18;
             --cur2;
         } while ((cur2) != 0);

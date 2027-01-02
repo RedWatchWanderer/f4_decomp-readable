@@ -47,9 +47,9 @@ public:
     // src: graph selection prefixes and console messages
     enum LERP_GRAPH
     {
-        ThirdPersonMovement,
-        FirstPersonMovement,
-        Looking
+        LG_MOVEMENT_THIRD,
+        LG_MOVEMENT_FIRST,
+        LG_LOOKING
     };
 
     // src: PC_PDB_2019 0x140f42bc0
@@ -76,12 +76,12 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
 {
     char pcgraphPointsA[512];
     float finputVal;
-    int egraphID = PlayerControls::ThirdPersonMovement;
+    int egraphID = PlayerControls::LG_MOVEMENT_THIRD;
     const char commandPrefix = apScript->m_text[0];
     if (commandPrefix != '3')
     {
         // Q14: The first-person and looking graph indices are consecutive.
-        egraphID = PlayerControls::FirstPersonMovement + (commandPrefix != '1');
+        egraphID = PlayerControls::LG_MOVEMENT_FIRST + (commandPrefix != '1');
     }
 
     bool bsuccess = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject,
@@ -145,15 +145,15 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
     if (bsuccess)
     {
         const char* message;
-        if (egraphID == PlayerControls::ThirdPersonMovement)
+        if (egraphID == PlayerControls::LG_MOVEMENT_THIRD)
         {
             message = "3rd person Left Stick movement graph updated.";
         }
-        else if (egraphID == PlayerControls::FirstPersonMovement)
+        else if (egraphID == PlayerControls::LG_MOVEMENT_FIRST)
         {
             message = "1st person Left Stick movement graph updated.";
         }
-        else if (egraphID == PlayerControls::Looking)
+        else if (egraphID == PlayerControls::LG_LOOKING)
         {
             message = "Right Stick looking graph updated.";
         }

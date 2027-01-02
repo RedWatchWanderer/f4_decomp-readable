@@ -12,6 +12,7 @@ class TESObjectREFR;
 class CombatAimController : public CombatAimControllerBase
 {
 public:
+    CombatAimController();
     // src: PC_PDB_2019
     enum PRIORITY
     {

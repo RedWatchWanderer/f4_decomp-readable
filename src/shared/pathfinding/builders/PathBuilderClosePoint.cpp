@@ -273,11 +273,11 @@ struct ClosePointPathBuilderFactory
 };
 
 // src: reasoned name; owner RTTI AutoRegisterPathBuilderFactory<PathingRequestClosePoint, PathBuilderClosePointPath>, slot 1
-bool ClosePointPathBuilderFactory::BuildPath(const BSTSmartPointer_BSPathingRequest& request, BSTSmartPointer_BSPathingSolution aspRetSolution) throw()
+bool ClosePointPathBuilderFactory::BuildPath(const BSTSmartPointer_BSPathingRequest& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution) throw()
 {
     bool bret;
-    if (request.pPtr && request.pPtr->GetType() == PathingRequestClosePoint_GetClassType())
-        bret = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(request.pPtr)), aspRetSolution);
+    if (aspRequest.pPtr && aspRequest.pPtr->GetType() == PathingRequestClosePoint_GetClassType())
+        bret = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(aspRequest.pPtr)), aspRetSolution);
     else
         bret = false;
     return bret;

@@ -407,12 +407,12 @@ struct Object {
     uint32_t unk2C;  // 2C
     uint32_t ArrayOfForms_iSize;  // 30
 
-    void* BGSListForm_GetItemAtFormListIndex(uint32_t a_index);
+    void* BGSListForm_GetItemAtFormListIndex(uint32_t auiIndex);
 };
 
-void* Object::BGSListForm_GetItemAtFormListIndex(uint32_t a_index)
+void* Object::BGSListForm_GetItemAtFormListIndex(uint32_t auiIndex)
 {
-    return a_index < ArrayOfForms_iSize ? data[a_index] : 0;
+    return auiIndex < ArrayOfForms_iSize ? data[auiIndex] : 0;
 }
 
 // @f4 0x1404b0960  shared/tesforms/gameplay/BGSListForm.cpp:244
@@ -962,10 +962,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_uint(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_uint(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

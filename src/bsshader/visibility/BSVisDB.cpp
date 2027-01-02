@@ -621,8 +621,8 @@ namespace BSResource
     public:
         enum RequestAction
         {
-            kActionNone = 0,
-            kActionLoad = 1
+            RA_NONE = 0,
+            RA_LOAD = 1
         };
 
         ErrorCode RequestEntryAction(EntryBase* apEntry, RequestAction& arResult, unsigned int aPriority) const;
@@ -646,10 +646,10 @@ namespace BSResource
                                HandleType& arResult,
                                unsigned int aPriority)
         {
-            RequestAction eAction = kActionNone;
+            RequestAction eAction = RA_NONE;
             ErrorCode eError = RequestEntryAction(apEntry, eAction, aPriority);
             arResult = apEntry;
-            if (eAction == kActionLoad)
+            if (eAction == RA_LOAD)
                 eError = QueueToStreamer(apNameText, apEntry, aPriority, arArgs);
             return eError;
         }
@@ -750,6 +750,11 @@ void BSPrecomputedVisibility_BSVisDB_Request_char(unsigned __int64 apNameText, u
 
 // @f4 0x1427b6a30  bsshader/visibility/BSVisDB.cpp:122
 namespace ns_BSPrecomputedVisibility_BSVisDB_Demand_ID {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+void* DAP_Allocate(unsigned int);
+void DAP_Deallocate(void*);
+extern unsigned char BSResource_REntryCache_deadbeef_BSPrecomputedVisibility[];   // the mark of a removed entry
+
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSResource
@@ -791,13 +796,40 @@ struct EntryDBTraits
     struct CArgs;
 };
 
+void EntryBase_ctor(void* apEntry, const ID& arID) throw();   // EntryBase::EntryBase: the ID, the count and the stream
+
 template <typename Data, typename Args>
 class Entry
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    void* pStream;
+    explicit Entry(const ID& arID) throw() : NameID(arID), pNext(0), pData(0), UserFlags(0) { EntryBase_ctor(this, arID); }
+
+    ID NameID;                                   // 0x00
+    BSTAtomicValue<volatile unsigned int> Ctrl;  // 0x0c
+    void* pStream;                               // 0x10
+    Entry* pNext;                                // 0x18
+    void* pData;                                 // 0x20, a Data
+    unsigned int UserFlags;                      // 0x28
+};
+
+// Gives the processor away between two tries; after 10,000 tries it sleeps for a millisecond.
+struct BSSafeSleep
+{
+    BSSafeSleep() : uiAttempts(0) {}
+    void Wait()
+    {
+        if (uiAttempts < 10000)
+        {
+            ++uiAttempts;
+            Sleep(0);
+        }
+        else
+        {
+            Sleep(1);
+        }
+    }
+
+    unsigned int uiAttempts;
 };
 
 template <typename EntryType, typename DBType>
@@ -906,57 +938,124 @@ public:
 
     EntryType* AcquireIfExist(const ID& arID) throw();
     EntryType* Create(const ID& arID) throw();
+    void RemoveTombstones() throw();
 
-    // Q14: header template definition visible in the TU (as in REntryCache.h) so interprocedural alias analysis
-    // proves arFunctor does not escape and coalesces the closure with ArgsType in the rcx home slot.
+    // The entry with the ID, counted once more; if there is none it is made (the table grows first when it is full) and given
+    // to the functor.
+    // src: PC_PDB_2019 0x1427b6f50, defined in the header in front of its caller, as in the original
     template <typename Functor>
     EntryType* Acquire(const ID& arID, const Functor& arFunctor) throw()
     {
-        while ((Ctrl & 0x80000000u) != 0)
-        {
-            EntryType** ppEarly = Search(arID, 0);
-            if (ppEarly && *ppEarly)
-            {
-                return *ppEarly;
+        EntryType* result = 0;
+        BSSafeSleep spins;
+        do {
+            AcquireReadCtrl(spins);
+            EntryType** slot = Search(arID, reinterpret_cast<EntryType*>(BSResource_REntryCache_deadbeef_BSPrecomputedVisibility));
+            EntryType* old = 0;
+            unsigned reused = 0;
+            if (slot) {
+                old = *slot;
+                reused = old == reinterpret_cast<EntryType*>(BSResource_REntryCache_deadbeef_BSPrecomputedVisibility);
             }
-        }
-        EntryType** ppSlot = Search(arID, 0);
-        if (ppSlot && *ppSlot)
-        {
-            return *ppSlot;
-        }
-        if (Active + 1 >= MaxActive)
-        {
-            EntryType* pFallback = Create(arID);
-            if (pFallback)
-            {
-                arFunctor(*pFallback);
-                return pFallback;
+            if (!reused && old) {
+                old->Ctrl.increment();
+                result = old;
+                _mm_mfence();
+                Ctrl.decrement();
+            } else if (slot && Active + 1 < MaxActive) {
+                if (!TryAcquireWriteOrResetCtrl(spins)) {
+                    continue;
+                }
+                result = Create(arID);
+                arFunctor(*result);
+                if (TableSize > 32 && TombstoneCount > TableSize / 2) {
+                    RemoveTombstones();
+                    insert(ppTable, TableSize, result);
+                } else {
+                    *slot = result;
+                    TombstoneCount -= reused;
+                }
+                ++Active;
+                ++Misses;
+                Ctrl.releaseWriter(0);
+            } else {
+                if (!TryAcquireWriteOrResetCtrl(spins)) {
+                    continue;
+                }
+                const unsigned oldSize = TableSize;
+                const unsigned count = oldSize << 1;
+                EntryType** slots = static_cast<EntryType**>(DAP_Allocate(count * unsigned(sizeof(EntryType*))));
+                memset(slots, 0, size_t(count) * sizeof(*slots));
+                for (unsigned ui = 0; ui < TableSize; ++ui) {
+                    EntryType* const& old = ppTable[ui];
+                    if (old && old != reinterpret_cast<EntryType*>(BSResource_REntryCache_deadbeef_BSPrecomputedVisibility))
+                        insert(slots, count, old);
+                }
+                result = new EntryType(arID);
+                arFunctor(*result);
+                insert(slots, count, result);
+                DAP_Deallocate(ppTable);
+                TableSize = count;
+                ppTable = slots;
+                TombstoneCount = 0;
+                unsigned limit = count * 2 / 3;
+                MaxActive = limit < 16 ? 16 : limit;
+                ++Active;
+                ++Misses;
+                Ctrl.releaseWriter(0);
             }
-        }
-        EntryType* pEntry = Create(arID);
-        if (pEntry)
-        {
-            arFunctor(*pEntry);
-            return pEntry;
-        }
-        ppSlot = Search(arID, 0);
-        if (ppSlot && *ppSlot)
-        {
-            arFunctor(**ppSlot);
-            return *ppSlot;
-        }
-        return 0;
+        } while (!result);
+        return result;
     }
 
-    uint32_t Ctrl;
-    uint32_t unk04;
-    uint64_t ppTable;
-    uint64_t unk10;
-    uint32_t Active;
-    uint32_t MaxActive;
+    BSTAtomicValue<volatile unsigned int> Ctrl;
+    EntryType** ppTable;
+    unsigned int TableSize;
+    unsigned int TombstoneCount;
+    unsigned int Active;
+    unsigned int MaxActive;
+    unsigned int Misses;
 
 private:
+    void AcquireReadCtrl(BSSafeSleep& arSleeper) {
+        unsigned prior = Ctrl.value;
+        for (;;) {
+            prior &= 0x7fffffffu;
+            const unsigned expected = prior;
+            const unsigned desired = prior + 1;
+            const unsigned observed = Ctrl.compareExchange(expected, desired);
+            if (observed == expected)
+                break;
+            if (observed & 0x80000000u) {
+                arSleeper.Wait();
+                prior = Ctrl.value;
+                continue;
+            }
+            prior = observed;
+        }
+    }
+    bool TryAcquireWriteOrResetCtrl(BSSafeSleep& arSleeper) {
+        bool acquired = Ctrl.compareExchange(1, 0x80000000u) == 1;
+        if (!acquired) {
+            Ctrl.decrement();
+            arSleeper.Wait();
+        } else
+            _mm_mfence();
+        return acquired;
+    }
+    static void insert(EntryType** slots, unsigned count, EntryType* entry) {
+        unsigned mask = count - 1;
+        unsigned index = mask & entry->NameID.uiFile;
+        unsigned left = mask;
+        do {
+            if (!slots[index]) {
+                slots[index] = entry;
+                left = 1;
+            } else
+                index = (index * 5 + 1) & mask;
+        } while (--left);
+    }
+
     EntryType** Search(const ID& arID, const EntryType* const apSentinel) const throw();
 };
 
@@ -1536,27 +1635,27 @@ ResourceEntry *Cache::Acquire<lambda_fdd9da55a7f0aab0873dd2156f6b52fd>(
 
 // @f4 0x1427b7310  bscore/bstintrusiverbtree.h:45
 // src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* node) {
+const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* apNode) {
     const uintptr_t* result = nullptr;
-    if (node) {
-        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
+    if (apNode) {
+        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(apNode[3]);
         if (branch) {
             const uintptr_t* child = reinterpret_cast<const uintptr_t*>(branch[2]);
             if (child) {
                 do {
-                    node = child;
+                    apNode = child;
                     child = reinterpret_cast<const uintptr_t*>(child[2]);
                 } while (child);
-                return node;
+                return apNode;
             }
             return branch;
         }
-        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(node[5] & ~uintptr_t(1));
+        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(apNode[5] & ~uintptr_t(1));
         while (parent && !result) {
-            if (parent[2] == reinterpret_cast<uintptr_t>(node)) {
+            if (parent[2] == reinterpret_cast<uintptr_t>(apNode)) {
                 result = parent;
             } else {
-                node = parent;
+                apNode = parent;
                 parent = reinterpret_cast<const uintptr_t*>(parent[5] & ~uintptr_t(1));
             }
         }
@@ -1657,34 +1756,34 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* ptemp = (*parent)->right;
+    TreeNode* ptemp = (*arpParent)->right;
     if (ptemp->IsRed()) {
         ptemp->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        ptemp = (*parent)->right;
+        (*arpParent)->SetRed();
+        RotateLeft(arpTreeRoot, *arpParent);
+        ptemp = (*arpParent)->right;
     }
     TreeNode* outer = ptemp->right;
     TreeNode* ptempChild0 = ptemp->left;
     if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
         ptemp->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             ptempChild0->SetBlack();
             ptemp->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(root, ptemp);
-            ptemp = (*parent)->right;
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->right;
         }
-        ptemp->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        ptemp->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (ptemp->right)
             ptemp->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
@@ -1714,56 +1813,56 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* ptemp = (*parent)->left;
+    TreeNode* ptemp = (*arpParent)->left;
     if (ptemp->IsRed()) {
         ptemp->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        ptemp = (*parent)->left;
+        (*arpParent)->SetRed();
+        RotateRight(arpTreeRoot, *arpParent);
+        ptemp = (*arpParent)->left;
     }
     TreeNode* outer = ptemp->left;
     TreeNode* ptempChild0 = ptemp->right;
     if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
         ptemp->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             ptempChild0->SetBlack();
             ptemp->SetRed();
-            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(root, ptemp);
-            ptemp = (*parent)->left;
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        ptemp->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        ptemp->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (ptemp->left)
             ptemp->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
 }
 
 // @f4 0x1427b76f0  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_right;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_right;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_right) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_right) {
         RbNode* y = n->m_right;
         RbNode* middle = y->m_left;
         unsigned __int64 parent = n->m_parentColor;
@@ -1777,38 +1876,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_left == n)
             ((RbNode*)parent)->m_left = y;
         else
             ((RbNode*)parent)->m_right = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_left;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_left;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_right;
-    l->m_right = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_right = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_left = lr;
+    apGrandparent->m_left = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_right == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_right == apGrandparent)
         ((RbNode*)parent2)->m_right = l;
     else
         ((RbNode*)parent2)->m_left = l;
@@ -1818,22 +1917,22 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1427b7840  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_left;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_left;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_left) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_left) {
         RbNode* y = n->m_left;
         RbNode* middle = y->m_right;
         unsigned __int64 parent = n->m_parentColor;
@@ -1847,38 +1946,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_right == n)
             ((RbNode*)parent)->m_right = y;
         else
             ((RbNode*)parent)->m_left = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_right;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_right;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_left;
-    l->m_left = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_left = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_right = lr;
+    apGrandparent->m_right = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_left == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_left == apGrandparent)
         ((RbNode*)parent2)->m_left = l;
     else
         ((RbNode*)parent2)->m_right = l;
@@ -1898,25 +1997,25 @@ struct TaggedTreeNo {
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNo*& root, TaggedTreeNo* node)
+void RotateTaggedTreeLeft(TaggedTreeNo*& arpTreeRoot, TaggedTreeNo* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNo* pnewRotationRoot = node->pRight;
-    TaggedTreeNo* parent = reinterpret_cast<TaggedTreeNo*>(node->ParentAndBlack & ~colorMask);
+    TaggedTreeNo* pnewRotationRoot = apNode->pRight;
+    TaggedTreeNo* parent = reinterpret_cast<TaggedTreeNo*>(apNode->ParentAndBlack & ~colorMask);
     TaggedTreeNo* middle = pnewRotationRoot->pLeft;
 
-    pnewRotationRoot->pLeft = node;
-    node->ParentAndBlack &= colorMask;
-    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
-    node->pRight = middle;
+    pnewRotationRoot->pLeft = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    apNode->pRight = middle;
     if (middle) {
         middle->ParentAndBlack &= colorMask;
-        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(node);
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        root = pnewRotationRoot;
-    } else if (parent->pLeft == node) {
+        arpTreeRoot = pnewRotationRoot;
+    } else if (parent->pLeft == apNode) {
         parent->pLeft = pnewRotationRoot;
     } else {
         parent->pRight = pnewRotationRoot;
@@ -1938,23 +2037,23 @@ struct StreamRequest   // the members used here
 };
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
-    StreamRequest* pnewRotationRoot = node->pLeft;
-    const uintptr_t oldParentAndColor = node->ParentAndBlack;
+void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, StreamRequest* apNode) {
+    StreamRequest* pnewRotationRoot = apNode->pLeft;
+    const uintptr_t oldParentAndColor = apNode->ParentAndBlack;
     StreamRequest* moved = pnewRotationRoot->pRight;
-    pnewRotationRoot->pRight = node;
-    node->ParentAndBlack = (node->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->pRight = apNode;
+    apNode->ParentAndBlack = (apNode->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->pLeft = moved;
+    apNode->pLeft = moved;
     if (moved) {
         StreamRequest* child = moved;
-        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     StreamRequest* replacement = pnewRotationRoot;
-    StreamRequest* original = node;
+    StreamRequest* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
         parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -1990,8 +2089,8 @@ void* BSResource_Entry::BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibi
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility
 
 // @f4 0x1427b7a90  VC/type_traits:1790
-void* std_move_BSTSmartPointer(void* self) {
-    return self;
+void* std_move_BSTSmartPointer(void* _Arg) {
+    return _Arg;
 }
 
 // @f4 0x1427b7aa0  bscore/BSTObjectArena.h:145
@@ -3544,7 +3643,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_fdd9da55(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -3561,7 +3660,7 @@ bool BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility(Owner* owner, void*
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility
@@ -4629,12 +4728,12 @@ void BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(void* other,
 int BSResource_EntryDBBase_QueueToStreamer_BSPrecomputedVisibility(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
-int BSResource_EntryDBBase_RequestEntry_BSPrecomputedVisibility(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
+int BSResource_EntryDBBase_RequestEntry_BSPrecomputedVisibility(void* object, void* apNameText, uint64_t apEntry, void* arResult, int aPriority, void* arUserArgs) {
     int status = 0;
-    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(other, key);
+    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, apEntry, &status, aPriority);
+    BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(arResult, apEntry);
     if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_BSPrecomputedVisibility(object, first, key, value, extra);
+        return BSResource_EntryDBBase_QueueToStreamer_BSPrecomputedVisibility(object, apNameText, apEntry, aPriority, arUserArgs);
     }
     return result;
 }

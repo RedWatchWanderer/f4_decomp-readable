@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include "BSFixedString.h"
+#include "enums/FutErrorCodeE.h"
 
 namespace BSResource {
 class Stream {
@@ -49,9 +50,6 @@ public:
     unsigned __int64 unk28;
 };
 
-enum FutErrorCodeE {
-    FUT_ERR_NONE = 0
-};
 
 void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);
 

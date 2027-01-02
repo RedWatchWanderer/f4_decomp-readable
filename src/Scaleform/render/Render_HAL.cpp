@@ -1115,15 +1115,15 @@ void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -2054,10 +2054,10 @@ void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Rend
 
 // @f4 0x142331bb0  Scaleform/kernel/sf_allocator.h:326
 // Reasoned: constructs a pointer in place (the storage may be NULL).
-void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2(void** storage, void* const* value)
+void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2(void** storage, void* const* source)
 {
     if (storage)
-        *storage = *value;
+        *storage = *source;
 }
 
 // @f4 0x142331bc0  Scaleform/kernel/sf_allocator.h:321
@@ -2193,9 +2193,9 @@ struct Matrix34
 	float m[3][4];  // 00
 };
 
-void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_ConstructArray(Matrix34* a_matrices, size_t a_count)
+void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_ConstructArray(Matrix34* a_matrices, size_t count)
 {
-	for (; a_count; --a_count, ++a_matrices) {
+	for (; count; --count, ++a_matrices) {
 		if (a_matrices) {
 			memset(a_matrices, 0, sizeof(Matrix34));
 			a_matrices->m[0][0] = 1.0f;
@@ -3431,14 +3431,14 @@ struct Scaleform_Render_HAL_GetStats_Struct {
     uint32_t unk5c;
 };
 
-extern "C" void Scaleform_Render_HAL_GetStats(Scaleform_Render_HAL_GetStats_Struct* self, uint32_t* out, uint8_t clear)
+extern "C" void Scaleform_Render_HAL_GetStats(Scaleform_Render_HAL_GetStats_Struct* self, uint32_t* pstats, uint8_t clear)
 {
-    out[0] = self->Profiler_HighlightBatch;
-    out[1] = self->Profiler_CurrentDrawMode;
-    out[2] = self->unk50;
-    out[3] = self->unk54;
-    out[4] = self->Profiler_PMOverdraw_FillFlags;
-    out[5] = self->unk5c;
+    pstats[0] = self->Profiler_HighlightBatch;
+    pstats[1] = self->Profiler_CurrentDrawMode;
+    pstats[2] = self->unk50;
+    pstats[3] = self->unk54;
+    pstats[4] = self->Profiler_PMOverdraw_FillFlags;
+    pstats[5] = self->unk5c;
     if (clear != 0) {
         *reinterpret_cast<uint64_t*>(&self->Profiler_PMOverdraw_FillFlags) = 0;
         *reinterpret_cast<uint64_t*>(&self->unk50) = 0;
@@ -4455,7 +4455,7 @@ struct HAL
     PtrBuffer items;  // 0x2d8
 };
 
-void Scaleform_Render_HAL_PushUserData(HAL* self, void* value)
+void Scaleform_Render_HAL_PushUserData(HAL* self, void* data)
 {
     PtrBuffer* buffer = &self->items;
     uint64_t newSize = buffer->size + 1;
@@ -4463,7 +4463,7 @@ void Scaleform_Render_HAL_PushUserData(HAL* self, void* value)
     buffer->size = newSize;
     void** slot = buffer->data + (newSize - 1);
     if (slot)
-        *slot = value;
+        *slot = data;
 }
 }   // namespace ns_Scaleform_Render_HAL_PushUserData
 
@@ -5809,15 +5809,15 @@ struct ResizableBuffer {
     size_t Policy;
 
     void Scaleform_ArrayDataBase_Reserve_Matrix4x4(BufferAllocator* allocator, size_t newCapacity);
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* allocator, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* pheapAddr, size_t newSize);
 };
 
-void ResizableBuffer::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* allocator, size_t newSize) {
+void ResizableBuffer::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize < Policy / 2)
-            Scaleform_ArrayDataBase_Reserve_Matrix4x4(allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_Matrix4x4(pheapAddr, newSize);
     } else if (newSize > Policy) {
-        Scaleform_ArrayDataBase_Reserve_Matrix4x4(allocator, newSize + newSize / 4);
+        Scaleform_ArrayDataBase_Reserve_Matrix4x4(pheapAddr, newSize + newSize / 4);
     }
     size = newSize;
 }
@@ -6909,14 +6909,14 @@ struct Scaleform_Render_HAL_applyBlendModeEnable_Struct {
     uint8_t QueueProcessor_PrepareItemBufferBytes_62;
 };
 
-extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t value)
+extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t enabled)
 {
-    if (self->QueueProcessor_PrepareItemBufferBytes_62 != value) {
+    if (self->QueueProcessor_PrepareItemBufferBytes_62 != enabled) {
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*VFunc)(Scaleform_Render_HAL_applyBlendModeEnable_Struct*);
         VFunc func = reinterpret_cast<VFunc>(vtable[0x158 / 8]);
         func(self);
-        self->QueueProcessor_PrepareItemBufferBytes_62 = value;
+        self->QueueProcessor_PrepareItemBufferBytes_62 = enabled;
     }
 }
 
@@ -6927,14 +6927,14 @@ struct Scaleform_Render_HAL_applyRasterMode_Struct {
     uint32_t unk23c;
 };
 
-extern "C" void Scaleform_Render_HAL_applyRasterMode(Scaleform_Render_HAL_applyRasterMode_Struct* self, uint32_t value)
+extern "C" void Scaleform_Render_HAL_applyRasterMode(Scaleform_Render_HAL_applyRasterMode_Struct* self, uint32_t mode)
 {
-    if (value != self->unk23c) {
+    if (mode != self->unk23c) {
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*VFunc)(Scaleform_Render_HAL_applyRasterMode_Struct*, uint32_t);
         VFunc func = reinterpret_cast<VFunc>(vtable[0x2a0 / 8]);
-        func(self, value);
-        self->unk23c = value;
+        func(self, mode);
+        self->unk23c = mode;
     }
 }
 

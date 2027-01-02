@@ -409,7 +409,7 @@ struct Functor {
     void* m_o8;
 };
 
-void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
+void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* apEmitterObj) {
     LocalBSTArray* pArray = (LocalBSTArray*)&((BSMasterParticleSystem*)pThis)->lEmitterObjList;
     uint32_t foundIdx = 0xFFFFFFFF;
     uint32_t size = pArray->m_o10;
@@ -417,7 +417,7 @@ void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
         if (foundIdx != 0xFFFFFFFF) {
             return;
         }
-        if (pArray->m_o0[i] == pObj) {
+        if (pArray->m_o0[i] == apEmitterObj) {
             foundIdx = i;
         }
     }
@@ -433,9 +433,9 @@ void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
     if (idx != 0xFFFFFFFF) {
         RefObj** pSlot = &pArray->m_o0[idx];
         if (pSlot) {
-            *pSlot = pObj;
-            if (pObj) {
-                _InterlockedIncrement(&pObj->m_uiRefCount);
+            *pSlot = apEmitterObj;
+            if (apEmitterObj) {
+                _InterlockedIncrement(&apEmitterObj->m_uiRefCount);
             }
         }
     }
@@ -1584,12 +1584,12 @@ struct ReferenceArray
         return static_cast<uint32_t>(position.entry - pBuffer);
     }
 
-    EntryIterator BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& position);
+    EntryIterator BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& aWhere);
 };
 
-EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& position)
+EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& aWhere)
 {
-    uint32_t index = IndexOf(position);
+    uint32_t index = IndexOf(aWhere);
     uint32_t following = iSize - index - 1;
     uint32_t replacementCount = following < 1 ? following : 1;
     pBuffer[index].Release();

@@ -2616,9 +2616,9 @@ void LoadProcess::AddImportData(ImportData* pnode)
 // @f4 0x1422024b0  Scaleform/gfx/GFx_ResourceHandle.h:380
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 
-void Scaleform_GFx_ResourceData_DataInterface_AddRef(void* apArg1, void* apArg2)
+void Scaleform_GFx_ResourceData_DataInterface_AddRef(void* apArg1, void* hdata)
 {
-    Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
+    Scaleform_RefCountImpl_AddRef(hdata, hdata);
 }
 
 // @f4 0x1422024c0  Scaleform/gfx/GFx_LoadProcess.cpp:295
@@ -2727,13 +2727,13 @@ struct Holder {
 
 void Scaleform_GFx_URLBuilder_DefaultBuildURL(void* a, void* b);
 
-void Scaleform_GFx_LoadStates_BuildURL(Holder* holder, void* a, void* b)
+void Scaleform_GFx_LoadStates_BuildURL(Holder* holder, void* pdest, void* loc)
 {
     Inner* inner = holder->pBindStates->inner;
     if (inner == 0) {
-        Scaleform_GFx_URLBuilder_DefaultBuildURL(a, b);
+        Scaleform_GFx_URLBuilder_DefaultBuildURL(pdest, loc);
     } else {
-        inner->BuildURL(a, b);
+        inner->BuildURL(pdest, loc);
     }
 }
 
@@ -3493,14 +3493,14 @@ struct WrapperImageSource
 
 ChildObject* Scaleform_Render_ImageSource_CreateCompatibleImage(Scaleform::Render::WrapperImageSource* object, void* arg);
 
-ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(Scaleform::Render::WrapperImageSource* object, void* arg)
+ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(Scaleform::Render::WrapperImageSource* object, void* args)
 {
     if (object->IsDecodeOnlyImageCompatible())
     {
         object->pDelegate->AddRef();
         return object->pDelegate;
     }
-    return Scaleform_Render_ImageSource_CreateCompatibleImage(object, arg);
+    return Scaleform_Render_ImageSource_CreateCompatibleImage(object, args);
 }
 
 // @f4 0x142202ce0  Scaleform/gfx/GFx_LoadProcess.cpp:489
@@ -4247,9 +4247,9 @@ void LoadProcess::ReadRgbaTag(Render::Color* pc, TagType tagType)
 // @f4 0x142203b30  Scaleform/gfx/GFx_ResourceHandle.h:382
 void Scaleform_RefCountImpl_Release(void*, void*);
 
-void Scaleform_GFx_ResourceData_DataInterface_Release(void* apArg1, void* apArg2)
+void Scaleform_GFx_ResourceData_DataInterface_Release(void* apArg1, void* hdata)
 {
-    Scaleform_RefCountImpl_Release(apArg2, apArg2);
+    Scaleform_RefCountImpl_Release(hdata, hdata);
 }
 
 // @f4 0x142203b40  Scaleform/kernel/sf_array.h:234

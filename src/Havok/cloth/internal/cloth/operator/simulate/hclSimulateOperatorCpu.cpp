@@ -237,7 +237,7 @@ class hclSimClothData  // src: RTTI
 {
 public:
 	uint8_t                       unk00[0xB8];
-	hkArray<hclConstraintSet*> m_operators;  // B8
+	hkArray<hclConstraintSet*> m_staticConstraintSets;  // B8
 };
 
 class hclClothData  // src: RTTI
@@ -272,11 +272,11 @@ void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTrack
 		for (int32_t i = 0; i < m_constraintExecution.m_size; ++i) {
 			int32_t index = m_constraintExecution.m_data[i];
 			if (index >= 0)
-				simCloth->m_operators.m_data[index]->getBufferUsage(tracker);
+				simCloth->m_staticConstraintSets.m_data[index]->getBufferUsage(tracker);
 		}
 	} else {
-		for (int32_t i = 0; i < simCloth->m_operators.m_size; ++i)
-			simCloth->m_operators.m_data[i]->getBufferUsage(tracker);
+		for (int32_t i = 0; i < simCloth->m_staticConstraintSets.m_size; ++i)
+			simCloth->m_staticConstraintSets.m_data[i]->getBufferUsage(tracker);
 	}
 }
 }   // namespace ns_hclSimulateOperator_getBufferUsage
@@ -1153,10 +1153,10 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thre
 void* hkMemoryRouter_easyAlloc(void* allocator, int size);
 
 // Allocates `count` 0x90-byte blocks from the current thread's allocator (hkMemoryRouter_easyAlloc).
-void* hkAllocate_hclCollidable(int count)
+void* hkAllocate_hclCollidable(int numberOfObjects)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), count * 0x90);
+    return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), numberOfObjects * 0x90);
 }
 
 // @f4 0x141ec0030  Havok/common/base/memory/router/hkMemoryRouter.h:370

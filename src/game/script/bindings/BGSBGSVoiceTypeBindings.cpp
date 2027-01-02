@@ -11,9 +11,9 @@
 // @f4 0x1413b8f40  game/script/bindings/BGSBGSVoiceTypeBindings.cpp:18
 // src: STRING "VoiceType" (the script object type name it passes); reasoned name. It forwards the type id 0x65 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSVoiceTypeTypeToScript(void** owner)
+void GameScript_BindBGSVoiceTypeTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x65, "VoiceType");
 }
 

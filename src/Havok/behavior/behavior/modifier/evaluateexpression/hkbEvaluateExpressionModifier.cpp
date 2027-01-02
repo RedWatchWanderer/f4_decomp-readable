@@ -739,9 +739,9 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x28];
-  uint64_t m_flags; // 0x30
+  uint64_t m_userData; // 0x30
   char pad1[0xb];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -766,8 +766,8 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjec
   m_internalExpressionsData_m_data = 0;
   m_internalExpressionsData_m_size = 0;
   m_internalExpressionsData_m_capacityAndFlags = 0x80000000;
-  if (f.m_finishing) m_flagByte = 0x49;
-  m_flags |= 2;
+  if (f.m_finishing) m_type = 0x49;
+  m_userData |= 2;
 }
 
 // @f4 0x141ed1ea0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:468
@@ -825,7 +825,7 @@ struct Object2;
 
 struct hkbExpressionData
 {
-    uint8_t pad0[0x8];
+    uint8_t m_expression[0x8];
     int m_assignmentVariableIndex; // +0x8
     int m_assignmentEventIndex; // +0xc
     unsigned char m_eventMode_m_storage; // +0x10
@@ -988,14 +988,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbEvaluateExpressionModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbEvaluateExpressionModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ed2530
@@ -1015,7 +1015,7 @@ struct Object
 
 struct hkbExpressionData
 {
-    uint8_t pad0[0x8];
+    uint8_t m_expression[0x8];
     int m_assignmentVariableIndex; // +0x8
     int m_assignmentEventIndex; // +0xc
     unsigned char m_eventMode; // +0x10

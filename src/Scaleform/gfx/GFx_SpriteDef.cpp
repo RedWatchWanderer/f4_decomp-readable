@@ -15,12 +15,12 @@
 // @f4 0x142314030  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -152,13 +152,13 @@ struct Result
 };
 
 // src: reasoned name — copies the found value into the optional out parameter.
-bool Scaleform_StringHashLH_GetAlt_uint(void* self, void* key, uint32_t* out)
+bool Scaleform_StringHashLH_GetAlt_uint(void* self, void* key, uint32_t* pvalue)
 {
     Result* result = (Result*)Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint(self, key);
     if (result)
     {
-        if (out)
-            *out = result->m_uField8;
+        if (pvalue)
+            *pvalue = result->m_uField8;
         return true;
     }
 
@@ -3859,15 +3859,15 @@ void Scaleform_GFx_Stream_SetPosition(Scaleform::GFx::Stream* reader, uint32_t o
 
 // Reads one byte and returns its top bit
 // src: reasoned name
-uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(Scaleform::GFx::Stream* reader)
+uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(Scaleform::GFx::Stream* pin)
 {
-    reader->UnusedBits = false;
-    if (static_cast<int>(reader->DataSize - reader->Pos) < 1) {
-        Scaleform_GFx_Stream_PopulateBuffer1(reader);
+    pin->UnusedBits = false;
+    if (static_cast<int>(pin->DataSize - pin->Pos) < 1) {
+        Scaleform_GFx_Stream_PopulateBuffer1(pin);
     }
-    uint8_t value = reader->pBuffer[reader->Pos];
-    reader->Pos++;
-    Scaleform_GFx_Stream_SetPosition(reader, reader->Pos + (reader->FilePos - reader->DataSize - 1));
+    uint8_t value = pin->pBuffer[pin->Pos];
+    pin->Pos++;
+    Scaleform_GFx_Stream_SetPosition(pin, pin->Pos + (pin->FilePos - pin->DataSize - 1));
     return value >> 7;
 }
 
@@ -4646,9 +4646,9 @@ void Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t pdata)
 // @f4 0x142317510  Scaleform/kernel/sf_stringhash.h:207
 void Scaleform_HashSetBase_Set_uint(uint64_t* object, uint64_t* other, uint64_t* values);
 
-void Scaleform_StringHashLH_Set_uint(uint64_t* object, uint64_t first, uint64_t second)
+void Scaleform_StringHashLH_Set_uint(uint64_t* object, uint64_t key, uint64_t value)
 {
-    uint64_t values[2] = { first, second };
+    uint64_t values[2] = { key, value };
     Scaleform_HashSetBase_Set_uint(object, object, values);
 }
 

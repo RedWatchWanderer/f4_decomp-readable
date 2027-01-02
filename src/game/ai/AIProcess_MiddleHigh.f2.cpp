@@ -588,17 +588,17 @@ struct AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct {
     uint8_t* pMiddleHigh;
 };
 
-extern "C" void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct* self, float a, float b)
+extern "C" void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct* self, float afLeftFootAnimTime, float afRightFootTime)
 {
     uint8_t* p = self->pMiddleHigh;
-    if (b < a) {
+    if (afRightFootTime < afLeftFootAnimTime) {
         p[0x4B6] = 0;
         p = self->pMiddleHigh;
-        *reinterpret_cast<float*>(p + 0x41C) = b;
+        *reinterpret_cast<float*>(p + 0x41C) = afRightFootTime;
     } else {
         p[0x4B6] = 1;
         p = self->pMiddleHigh;
-        *reinterpret_cast<float*>(p + 0x41C) = a;
+        *reinterpret_cast<float*>(p + 0x41C) = afLeftFootAnimTime;
     }
 }
 
@@ -746,7 +746,7 @@ static bool HasMoved(float now, float start)
     return fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
 }
 
-void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
+void AIProcess_ProcessMovementBlocked(Node* node, void* apActor)
 {
     bool bexecute = true;
     if (Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) > 0.0f)
@@ -765,7 +765,7 @@ void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
     }
     if (bexecute)
     {
-        AIProcess_AddToProcedureIndexRunning(node, arg, 1);
+        AIProcess_AddToProcedureIndexRunning(node, apActor, 1);
         if (node->timing.pPackage)
             TESPackage_SetIsCreated((Child*)node->timing.pPackage, true);
     }

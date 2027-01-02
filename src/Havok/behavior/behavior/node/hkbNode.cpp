@@ -203,14 +203,14 @@ struct BehaviorNode
     virtual void getActiveVariablesSpecial(void *target);
 };
 
-void hkbNode_getActiveVariables(BehaviorNode *node, void *target)
+void hkbNode_getActiveVariables(BehaviorNode *node, void *activeVariables)
 {
     CollectorContext context;
     context.vtable = &hkbNode_BoundVariablesCollector_vftable;
-    context.target = target;
+    context.target = activeVariables;
 
     node->collectBindables(&context);
-    node->getActiveVariablesSpecial(target);
+    node->getActiveVariablesSpecial(activeVariables);
 }
 
 // @f4 0x1418bb810  Havok/behavior/behavior/node/hkbNode.cpp:161

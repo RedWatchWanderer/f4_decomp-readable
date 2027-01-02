@@ -271,7 +271,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -279,7 +279,7 @@ HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void*
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 8);
     }
     else
     {

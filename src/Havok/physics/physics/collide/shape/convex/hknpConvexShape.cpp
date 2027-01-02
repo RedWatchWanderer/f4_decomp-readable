@@ -288,18 +288,18 @@ __forceinline __m128 Transform(const __m128& v, const __m128& a0, const __m128& 
 }
 
 // out = rows of b transformed by the 3x3 part of a.
-void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexShape(const Matrix4* a, const Matrix4* b, Matrix4* out) {
-    __m128 a0 = a->m_vec[0];
-    __m128 a1 = a->m_vec[1];
-    __m128 a2 = a->m_vec[2];
-    __m128 b0 = b->m_vec[0];
-    __m128 b1 = b->m_vec[1];
-    __m128 b2 = b->m_vec[2];
-    __m128 b3 = b->m_vec[3];
-    out->m_vec[0] = Transform(b0, a0, a1, a2);
-    out->m_vec[1] = Transform(b1, a0, a1, a2);
-    out->m_vec[2] = Transform(b2, a0, a1, a2);
-    out->m_vec[3] = Transform(b3, a0, a1, a2);
+void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexShape(const Matrix4* mat, const Matrix4* vIn, Matrix4* vOut) {
+    __m128 a0 = mat->m_vec[0];
+    __m128 a1 = mat->m_vec[1];
+    __m128 a2 = mat->m_vec[2];
+    __m128 b0 = vIn->m_vec[0];
+    __m128 b1 = vIn->m_vec[1];
+    __m128 b2 = vIn->m_vec[2];
+    __m128 b3 = vIn->m_vec[3];
+    vOut->m_vec[0] = Transform(b0, a0, a1, a2);
+    vOut->m_vec[1] = Transform(b1, a0, a1, a2);
+    vOut->m_vec[2] = Transform(b2, a0, a1, a2);
+    vOut->m_vec[3] = Transform(b3, a0, a1, a2);
 }
 
 // @f4 0x14164d0f0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:49

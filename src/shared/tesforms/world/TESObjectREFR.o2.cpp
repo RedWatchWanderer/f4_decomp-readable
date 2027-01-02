@@ -169,7 +169,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -181,7 +180,6 @@ public:
     __forceinline hknpBodyId getId() const { return m_id; }
     hkUint8 m_pad64[0x2c];                    // 0x64
 };
-
 
 struct hkRelArrayHeader {
     hkUint16 m_size;
@@ -315,7 +313,6 @@ namespace hkcdGsk {
         Cache* __restrict cache,
         GetClosestPointOutput& output);
 }
-
 
 extern "C" {
     extern const __m128 hkMath_hkSse_floatThree;
@@ -866,7 +863,6 @@ public:
     long refCount;  // 08
 };
 
-
 // Shared header of the scene graph objects.
 class NiObjectNET : public NiRefObject
 {
@@ -1285,7 +1281,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-
 void SequenceSaveGame(const NiControllerSequence& arSequence, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 
 // `anonymous namespace'::SequenceSaveGame (src: PDB 1.10.155), a function of TESObjectREFR.cpp's anonymous namespace:
@@ -1528,16 +1523,16 @@ struct ChainNode
 };
 
 // The same walk for the parent's type; the linker folded its identical code into this function's.
-bool CheckTimeControllers(ChainParent* a_node, bool a_walk);
+bool CheckTimeControllers(ChainParent* apCont, bool abExcludeManagerControlled);
 
-bool CheckTimeControllers(ChainNode* a_node, bool a_walk)
+bool CheckTimeControllers(ChainNode* apCont, bool abExcludeManagerControlled)
 {
-	if (a_node)
+	if (apCont)
 	{
-		if (a_walk)
+		if (abExcludeManagerControlled)
 		{
-			if (a_node->PassesThrough() || a_node->IsNiControllerManager())
-				return CheckTimeControllers(a_node->m_parent, a_walk);
+			if (apCont->PassesThrough() || apCont->IsNiControllerManager())
+				return CheckTimeControllers(apCont->m_parent, abExcludeManagerControlled);
 		}
 		return true;
 	}
@@ -1636,20 +1631,20 @@ uint64_t TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR*, uint64_t, uint64_t);
 
 uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(lambda_e4ebf25c* self, BGSInventoryItem* arItem)
 {
-    TESBoundObject* value1 = arItem->pObject;
-    if (value1->cFormType != 0x2b) {
+    TESBoundObject* object = arItem->pObject;
+    if (object->cFormType != 0x2b) {
         return BSContainer::Continue;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(object) + 0x2a8);
     if ((static_cast<uint8_t>((value3 >> 0x13)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value1) + 0x2e0);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(object) + 0x2e0);
     if (value4 == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self->apRef3D);
-    TESObjectREFR_AttachEmbeddedWeapon(self->__this, reinterpret_cast<uint64_t>(value1), value7);
+    TESObjectREFR_AttachEmbeddedWeapon(self->__this, reinterpret_cast<uint64_t>(object), value7);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_e4ebf25c_operator_call
@@ -2016,7 +2011,6 @@ extern char BSValueNode_ms_RTTI;
 extern void* BSShaderManager_St;
 
 void ShadowSceneNode_RemoveLight_NiLight(void* owner, void* value);
-
 
 // Interface whose third virtual slot yields the list head and whose twenty-first
 // virtual slot yields the value handed to the notification routine.
@@ -2649,7 +2643,6 @@ struct Object3
     void* m0; // +0x0
 };
 
-
 unsigned int TESObjectREFR_lambda_d05fcb48_operator_call(Object2* apArg1, NiObject* apObj)
 {
     void* value2;
@@ -2936,6 +2929,15 @@ class ActorValueInfo;
 class TESObjectCELL;
 class BGSInventoryList;
 
+// Only the TESForm base is used here.
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
+{
+};
+
 // src: PC_PDB_2019 (NiPoint3A: a 16-byte aligned NiPoint3)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -2943,6 +2945,14 @@ public:
     NiPoint3A& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
 
     float w;
+};
+
+// src: PC_PDB_2019 (OBJ_REFR)
+struct __declspec(align(16)) OBJ_REFR
+{
+    NiPoint3A Angle;                     // 0x00
+    NiPoint3A Location;                  // 0x10
+    TESBoundObject* pObjectReference;    // 0x20
 };
 
 class BSSoundHandle
@@ -3444,9 +3454,9 @@ uint64_t BGSInventoryItem_GetInventoryValue(uint64_t, uint8_t);
 
 uint32_t TESObjectREFR_lambda_c68653e8_operator_call(lambda_c68653e8* self, uint64_t arItem)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->ivalue);
+    const uint64_t inventoryValue = reinterpret_cast<uint64_t>(self->ivalue);
     const uint64_t callResult1 = BGSInventoryItem_GetInventoryValue(arItem, 1);
-    *reinterpret_cast<uint32_t*>(value1) = (*reinterpret_cast<const uint32_t*>(value1) + static_cast<uint32_t>(callResult1));
+    *reinterpret_cast<uint32_t*>(inventoryValue) = (*reinterpret_cast<const uint32_t*>(inventoryValue) + static_cast<uint32_t>(callResult1));
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_c68653e8_operator_call
@@ -4958,7 +4968,6 @@ namespace ns_GetActorValueStorage {
 // src: PC_PDB_2019 0x1404180e0
 // `anonymous namespace'::GetActorValueStorage
 
-
 class BSExtraData {
 public:
     void* vtable;
@@ -4966,7 +4975,6 @@ public:
     void* field10;
     ActorValueStorage storage;
 };
-
 
 struct LockRef {
     BSReadWriteLock* pLock;
@@ -5024,7 +5032,6 @@ struct BSAutoReadLock
     }
 };
 
-
 struct LinkedRefEntry
 {
     BGSKeyword* pKeyword;
@@ -5060,13 +5067,11 @@ struct BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16
     }
 };
 
-
 class ExtraLinkedRef : public BSExtraData
 {
 public:
     BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16 kLinkedRefs;
 };
-
 
 class ExtraDataList
 {
@@ -5360,7 +5365,6 @@ struct Object2
     const char* pData;
 };
 
-
 int BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_256* buffer, const char* format, ...);
 Object2* BSFixedString_operator_shl(Object2* str, const char* text);
 
@@ -5405,10 +5409,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_lambda_c964a0fa_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_lambda_c964a0fa_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -5586,9 +5590,9 @@ bool TESObjectREFR_lambda_705518d7_helper_func_cdecl(ManagedObject* const& aHand
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectREFR_lambda_93352f54_operator_call(void*, void** handle)
+bool TESObjectREFR_lambda_93352f54_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -7089,8 +7093,6 @@ int Array::AddUnique_BipedAnim(void** item)
 // @f4 0x14041a300  bscore/bstarrayalg.h:364
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32 {
 
-
-
 extern "C" uint32_t Find_NiAVObject_BSTObjectArenaScrapAlloc(void* self, const NiPointer<NiAVObject>* item, uint32_t* out);
 
 template <class T, class Alloc, uint32_t N>
@@ -7132,12 +7134,12 @@ struct LocalDebugNameFunctor {
 };
 void BSInputEnableManager_AllocateNewLayerImpl(void* a, void* b, LocalDebugNameFunctor* functor);
 
-void BSInputEnableManager_AllocateNewLayer_lambda_9011be17(void* a, void* b, void* capture)
+void BSInputEnableManager_AllocateNewLayer_lambda_9011be17(void* a, void* arpNewLayer, void* arFunctor)
 {
     LocalDebugNameFunctor functor;
     functor.vftable = BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable;
-    functor.capture = capture;
-    BSInputEnableManager_AllocateNewLayerImpl(a, b, &functor);
+    functor.capture = arFunctor;
+    BSInputEnableManager_AllocateNewLayerImpl(a, arpNewLayer, &functor);
 }
 
 // @f4 0x14041a3a0  bscore/BSCRC32.h:107
@@ -7203,15 +7205,15 @@ struct HandleMap
 void BSTScatterTableKernel_DestructEntry_TESObjectREFR(HandleMapEntry* entry);
 
 // description (ours): (removes the entry with the given key from a chained hash map)
-bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(HandleMap* map, HandleMapEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        HandleMapEntry* pentry = &entries[hash & (map->capacity - 1)];
+    if (apTable) {
+        HandleMapEntry* pentry = &apTable[auiHashValue & (map->capacity - 1)];
         if (pentry->pNext) {
             HandleMapEntry* previous = 0;
             do {
-                if (pentry->Key == *key) {
+                if (pentry->Key == *arKey) {
                     removed = true;
                     HandleMapEntry* pfree = pentry->pNext;
                     if (pfree == map->sentinel) {
@@ -7458,55 +7460,6 @@ uint32_t Find_BSTEventSink_Activation_Event(BSTEventSinkActivation_EventPtrArray
 }
 }   // namespace ns_Find_BSTEventSink_Activation_Event
 
-// @f4 0x14041af00  bscore/bstarrayalg.h:197
-uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start,
-    const ArrayEqualFunctor<TBO_InstanceData*,TBO_InstanceData*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 520);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-// @f4 0x14041af60  bscore/bstarrayalg.h:220
-namespace ns_Find_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_TBO_InstanceData {
-typedef uint64_t Elem;
-struct BSTArray_TBO_InstanceData_ptr_BSTSmallArrayHeapAllocator_512 {
-    uint32_t capFlags;
-    uint32_t pad04;
-    union {
-        Elem inlineBuf[1];
-        Elem* heapPtr;
-    };
-    uint8_t pad10[0x1f8];
-    uint32_t iSize;
-
-    int32_t Find(const uint64_t* key) {
-        int32_t idx = -1;
-        for (uint32_t i = 0; i < iSize && idx == -1; ++i) {
-            Elem* data = (capFlags & 0x80000000) ? inlineBuf : heapPtr;
-            if (data[i] == *key) {
-                idx = i;
-            }
-        }
-        return idx;
-    }
-};
-
-// Scans inline-or-heap array storage linearly for *key and returns its index or -1.
-// src: reasoned name
-int32_t FindKey(BSTArray_TBO_InstanceData_ptr_BSTSmallArrayHeapAllocator_512* arArray, const uint64_t* arValue) {
-    return arArray->Find(arValue);
-}
-}   // namespace ns_Find_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_TBO_InstanceData
-
 // @f4 0x14041afc0  bscore/bstarrayalg.h:220
 namespace ns_Find_TESForm_BSScrapArrayAllocator_TESForm {
 struct BSTArray_TESForm_ptr_BSScrapArrayAllocator {
@@ -7591,15 +7544,15 @@ int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR(BSTArray
 }   // namespace ns_Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR
 
 // @f4 0x14041b0b0  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -7891,7 +7844,6 @@ struct ComponentCountVisit
         return BSContainer::Continue;
     }
 };
-
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: begin, end and the member template ForEach)
 template <class T, class TAllocator>
@@ -8575,18 +8527,11 @@ public:
     T* pObject;
 };
 
-
-
-
-
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
 };
-
-
-
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -8911,7 +8856,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-
 template <class T>
 class BSTSmartPointer {
 public:
@@ -8931,7 +8875,6 @@ public:
     };
     const Stack* GetStackAt(uint32_t auiIndex) const;
 };
-
 
 class BSScrapArrayAllocator {
 public:
@@ -9018,7 +8961,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
-
 
 // The lambda in TESObjectREFR.cpp that adds up the value of the inventory.
 class lambda_c68653e89c518e8054d2831584be46f5
@@ -9215,7 +9157,6 @@ struct BGSInventoryList
     ReadWriteLock RWLock;
     void ForEach(Visitor* visitor);
 };
-
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);
@@ -9419,10 +9360,10 @@ struct ElemArray {  // src: reasoned
     uint32_t unk14;
     uint32_t iSize;
 
-    int32_t BSTArray_ForEach_CALCED_OBJECT(void* visitor) const;  // src: reasoned
+    int32_t BSTArray_ForEach_CALCED_OBJECT(void* functor) const;  // src: reasoned
 };
 
-int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* visitor) const {
+int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* functor) const {
     const Elem88* last = nullptr;
     const Elem88* it = nullptr;
     if (iSize != 0) {
@@ -9431,7 +9372,7 @@ int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* visitor) const {
     }
     int32_t res = 1;
     for (; it != last; ++it) {
-        res = AddCalcedObjectToInventoryFunctor_operator_call(visitor, it);
+        res = AddCalcedObjectToInventoryFunctor_operator_call(functor, it);
         if (res != 1) {
             break;
         }
@@ -9628,7 +9569,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
-
 
 // src: PC_PDB_2019 (TESForm: form type at 0x1a)
 class TESFormLayout
@@ -9871,7 +9811,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -9908,7 +9847,6 @@ public:
     TESBoundObject* pObject;
     Stack* spStackData;
 };
-
 
 class TESObjectREFR {
 public:
@@ -10083,7 +10021,6 @@ struct FindOutfitFunctor {
     bool bFound;       // src: reasoned (+0x10)
 };
 
-
 // Calls the functor on each item until it says to stop.
 template <>
 template <>
@@ -10165,7 +10102,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
 };
-
 
 // A reference.  src: RTTI
 class TESObjectREFR {
@@ -10306,7 +10242,6 @@ struct FindTextDataFunctor {
     BSContainer::ForEachResult eResult;  // src: reasoned (+0x10)
 };
 
-
 // Calls the functor on each item until it says to stop.
 template <>
 template <>
@@ -10341,7 +10276,6 @@ struct InventoryEventSource
     HeapArray pendingRemovals;
     uint8_t notifying;
 };
-
 
 struct BGSInventoryList
 {
@@ -10590,7 +10524,6 @@ public:
 };
 
 struct TESBoundObject;  // src: PDB 1.10.155
-
 
 class GetBestLightFunctor;
 
@@ -11014,7 +10947,6 @@ public:
     }
 };
 
-
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -11435,6 +11367,13 @@ private:
     TObject* m_pObject;
 };
 
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString m_kName;
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraDataContainer* pExtra;
+};
 
 class NiNode;
 
@@ -11454,7 +11393,7 @@ class NiNode : public NiAVObject
 
 class WeaponAnimationGraphManagerHolder;
 class TESObjectARMA;
-
+class BGSTextureSet;
 
 namespace BSModelDB
 {
@@ -11668,7 +11607,6 @@ public:
     char m_padding[0x300];
     AIProcess* pCurrentProcess;
 };
-
 
 void TaskQueueInterface_QueueNodeDetach(TaskQueueInterface* queue, NiAVObject* node);
 BGSBodyPartData* Actor_GetBodyPartData(Actor* actor);
@@ -12014,7 +11952,6 @@ struct StepArguments
     Context* arFunctor;
 };
 
-
 class TESContainer
 {
 public:
@@ -12161,7 +12098,6 @@ struct BGSInventoryItem
 
 	BSContainer::ForEachResult ForEachStack(CountInventoryFunctor& functor);
 };
-
 
 struct ContainerObject
 {
@@ -12816,7 +12752,6 @@ public:
         return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
-
 
 class ContainerObject {
 public:
@@ -13585,7 +13520,6 @@ namespace BGSTypedFormValuePair
     };
 }
 
-
 // src: PDB 1.10.155 (struct)
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -13877,8 +13811,6 @@ namespace BSContainer
     };
 }
 
-
-
 struct Stack
 {
     uint64_t vtable;
@@ -13982,6 +13914,9 @@ namespace BSContainer
     };
 }
 
+class TESBoundObject : public TESForm
+{
+};
 
 // src: PC_PDB_2019 (ContainerObject)
 struct ContainerObject
@@ -14424,8 +14359,6 @@ namespace BSContainer
     };
 }
 
-
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -14603,11 +14536,8 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);
 }
 
-
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
-
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits {
@@ -14892,7 +14822,6 @@ public:
 
 extern "C" BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-
 template <class T, class M>
 class BSPointerHandleManagerInterface
 {
@@ -15041,8 +14970,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-
-
 // src: f4decomp_symbols.json (GetOutfitItemExtraData)
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList* apList);
 
@@ -15181,6 +15108,8 @@ enum ENUM_FORM_ID
     kCMPO = 8,
 };
 
+class BGSComponent;
+class TESBoundObject;
 
 template <class T>
 class BSScrapArray;
@@ -15208,6 +15137,11 @@ public:
 
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
 
+class BGSInventoryList
+{
+public:
+    unsigned int GetCount(const TESBoundObject* apObject) const;
+};
 
 class TESObjectREFR
 {
@@ -17067,14 +17001,12 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A form.  src: RTTI
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -17153,7 +17085,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 // A form.  src: RTTI
 
@@ -17274,14 +17205,12 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A form.  src: RTTI
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -18149,14 +18078,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* value);
+    bool BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* aValue);
 };
 
 // src: PC_PDB_2019 0x140422bd0
-bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -18173,11 +18102,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntr
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrAudioUtils(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrAudioUtils(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -18552,16 +18481,16 @@ struct TraversalVisitor;
 int TESObjectREFR_lambda_6436565b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = TESObjectREFR_lambda_6436565b_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = TESObjectREFR_lambda_6436565b_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -18652,7 +18581,6 @@ class NiAVObject : public NiObjectNET
 public:
     char pad28[0x120 - 0x28];
 };
-
 
 template <class T>
 class NiTObjectArray
@@ -19759,7 +19687,6 @@ public:
     NiTObjectArray m_kChildren;
 };
 
-
 uint32_t TESObjectREFR_lambda_6afb665b_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_6afb665b(NiAVObject* ap3D, Visitor* visitor)
@@ -19948,7 +19875,6 @@ struct Stack
 
     BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(usFlags & 7); }
 };
-
 
 struct BGSInventoryItem
 {
@@ -20544,88 +20470,6 @@ BSTArray_NiAVObject_ptr_BSScrapArrayAllocator* BSTArray_NiAVObject_ptr_BSScrapAr
 }
 }   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_ctor_TESObjectREFR
 
-// @f4 0x140424bc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    uint32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t unk_field_24;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t unk_field_29;
-    uint64_t unk_field_30;
-    uint64_t unk_field_31;
-    uint64_t unk_field_32;
-    uint64_t unk_field_33;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t unk_field_36;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42;
-    uint64_t unk_field_43;
-    uint64_t unk_field_44;
-    uint64_t unk_field_45;
-    uint64_t unk_field_46;
-    uint64_t unk_field_47;
-    uint64_t unk_field_48;
-    uint64_t unk_field_49;
-    uint64_t unk_field_50;
-    uint64_t unk_field_51;
-    uint64_t unk_field_52;
-    uint64_t unk_field_53;
-    uint64_t unk_field_54;
-    uint64_t unk_field_55;
-    uint64_t unk_field_56;
-    uint64_t unk_field_57;
-    uint64_t unk_field_58;
-    uint64_t unk_field_59;
-    uint64_t unk_field_60;
-    uint64_t unk_field_61;
-    uint64_t unk_field_62;
-    uint64_t unk_field_63;
-    uint64_t unk_field_64;
-    uint32_t unk_field_65;
-};
-
-TargetObject* BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_ctor(TargetObject* self) {
-    self->unk_field_0 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x208);
-    return self;
-}
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_ctor
-
 // @f4 0x140424bf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_TESObjectREFR {
 // Stand-in (Q5 flagged until include/ has the class).
@@ -21117,7 +20961,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSDecalGroup::BGSDecalGroup(bool permanent, bool skinned) : bPermanentGroup(permanent), bManualSaveLoad(skinned)
+BGSDecalGroup::BGSDecalGroup(bool abPermanent, bool abManualSaveLoad) : bPermanentGroup(abPermanent), bManualSaveLoad(abManualSaveLoad)
 {
 }
 }   // namespace ns_BGSDecalGroup_ctor
@@ -21308,7 +21152,6 @@ namespace ns_GetBestArmorFunctor_ctor {
 // src: PC_PDB_2019 0x140425b40 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-
 class BGSObjectInstance
 {
 public:
@@ -21384,8 +21227,6 @@ extern const unsigned char GetBestWeaponFunctor_vftable[];
 extern const int weaponToBipedObject[];
 
 extern "C" void BGSObjectInstance_ctor_TESForm(void* pInstance, void* pArg2, void* pArg3);
-
-
 
 // GetBestWeaponFunctor  // src: PDB 1.10.155
 struct GetBestWeaponFunctor {
@@ -21524,7 +21365,6 @@ public:
     uint8_t cEtype;
 };
 
-
 struct CasterState {
     CasterState() : value(0) {}
 
@@ -21547,13 +21387,11 @@ NonActorMagicCaster::NonActorMagicCaster(TESObjectREFR* ref) : pCasterObject(ref
 
 // @f4 0x140425ef0  game/magic/ReferenceEffectControllers.h:199
 
-
 class TESEffectShader;
 class BGSArtObject;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, TESObjectREFR* ref) throw();
-
 
 class OwnedController : public ReferenceEffectController
 {
@@ -21654,7 +21492,6 @@ inline void hkcdRay::setOriginDirection(const hkVector4f& origin, const hkVector
 // Material handle type and tag are named in the PC PDB.
 struct hknpMaterialIdBaseDiscriminant;
 
-
 // src: PC_PDB_2019 0x140828ed0
 struct hknpQueryFilterData
 {
@@ -21709,7 +21546,6 @@ struct hknpCollisionQueryType
 };
 
 // src: PC_PDB_2019 0x14062f7a0
-
 
 // src: PC_PDB_2019 0x1402515c0 (result fields)
 struct hknpCollisionResult

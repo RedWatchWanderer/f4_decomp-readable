@@ -1174,7 +1174,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BGSSaveLoadGameUtil::BuildStatsFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BuildStatsFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BuildStatsFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1194,7 +1194,7 @@ struct BuildStatsFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BuildStatsFunctor<BGSSaveLoadGameUtil::BuildStatsFunctor>(BGSSaveLoadGameUtil::BuildStatsFunctor& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BuildStatsFunctor<BGSSaveLoadGameUtil::BuildStatsFunctor>(BGSSaveLoadGameUtil::BuildStatsFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1213,7 +1213,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BuildStatsFunctor<BGSS
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -1257,7 +1257,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1277,7 +1277,7 @@ struct GatherUnloadedFormsFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor<BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor>(BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor<BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor>(BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1296,7 +1296,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFun
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2412,15 +2412,15 @@ static inline void HeapFree(void* ptr) {
     operator delete(ptr);
 }
 
-void BSSimpleList_MiscSaveStat_RemoveAll(BSSimpleList_MiscSaveStat_ptr* self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_MiscSaveStat_RemoveAll(BSSimpleList_MiscSaveStat_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
             BSSimpleList_MiscSaveStat_ptr* node = self->m_pkNext;
             pkSave = node->m_pkNext;
             node->m_pkNext = nullptr;
-            if (fn != nullptr) {
-                fn(self->m_pkNext, ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
                 void* p = self->m_pkNext;
                 if (p != nullptr) {

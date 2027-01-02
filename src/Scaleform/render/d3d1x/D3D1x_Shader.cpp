@@ -152,7 +152,7 @@ struct Scaleform_HashSetBase {
 
 void Scaleform_HashSetBase_CheckExpand_SourceFormatHash(Scaleform_HashSetBase* table);
 
-void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(Scaleform_HashSetBase* table, void* pmemAddr, const HashValue* value, uint64_t hashValue)
+void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(Scaleform_HashSetBase* table, void* pmemAddr, const HashValue* key, uint64_t hashValue)
 {
     Scaleform_HashSetBase_CheckExpand_SourceFormatHash(table);
     hashValue &= table->pTable->mask;
@@ -162,7 +162,7 @@ void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(Sca
     HashEntry* entry = &storage->entries[hashValue];
     if (next == -2) {
         entry->next = -1;
-        entry->value = *value;
+        entry->value = *key;
         entry->key = hashValue;
     } else {
         uint64_t mask = storage->mask;
@@ -173,7 +173,7 @@ void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(Sca
         HashEntry* freeEntry = &storage->entries[freeIndex];
         if (entry->key == hashValue) {
             new (freeEntry) HashEntry(next, *entry);
-            entry->value = *value;
+            entry->value = *key;
             entry->next = freeIndex;
             entry->key = hashValue;
         } else {
@@ -183,7 +183,7 @@ void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(Sca
             }
             new (freeEntry) HashEntry(next, *entry);
             previous->next = freeIndex;
-            entry->value = *value;
+            entry->value = *key;
             entry->next = -1;
             entry->key = hashValue;
         }
@@ -504,16 +504,16 @@ struct Block40_Scaleform_HashNode_ctor_D3D1x_Shader
 {
     uint64_t a, First_SourceFormat, Second_single, Second_batch, Second_instanced;
 
-    Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Scaleform_HashNode_ctor_D3D1x_Shader(const Block40_Scaleform_HashNode_ctor_D3D1x_Shader* o);
+    Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Scaleform_HashNode_ctor_D3D1x_Shader(const Block40_Scaleform_HashNode_ctor_D3D1x_Shader* src);
 };
 
-Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3D1x_Shader::Scaleform_HashNode_ctor_D3D1x_Shader(const Block40_Scaleform_HashNode_ctor_D3D1x_Shader* o)
+Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3D1x_Shader::Scaleform_HashNode_ctor_D3D1x_Shader(const Block40_Scaleform_HashNode_ctor_D3D1x_Shader* src)
 {
-    a = o->a;
-    First_SourceFormat = o->First_SourceFormat;
-    Second_single = o->Second_single;
-    Second_batch = o->Second_batch;
-    Second_instanced = o->Second_instanced;
+    a = src->a;
+    First_SourceFormat = src->First_SourceFormat;
+    Second_single = src->Second_single;
+    Second_batch = src->Second_batch;
+    Second_instanced = src->Second_instanced;
     return this;
 }
 
@@ -603,13 +603,13 @@ struct Arg {
     Inner* pSecond;
 };
 
-extern "C" Src* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_NodeRef(Src* self, Arg* arg, uint64_t value)
+extern "C" Src* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_NodeRef(Src* self, Arg* keyRef, uint64_t next)
 {
-    self->NextInChain = value;
-    Inner* first = arg->pFirst;
+    self->NextInChain = next;
+    Inner* first = keyRef->pFirst;
     self->unk10 = first->unk00;
     self->Value_First_SourceFormat = first->unk08;
-    Inner* second = arg->pSecond;
+    Inner* second = keyRef->pSecond;
     self->Value_Second_single = second->unk00;
     self->Value_Second_batch = second->unk08;
     self->Value_Second_instanced = second->unk10;
@@ -2710,7 +2710,7 @@ struct MappedResource {
 };
 
 struct DynamicBuffer {
-    void Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t offset, int32_t count, int32_t firstSource);
+    void Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t offset, int32_t size, int32_t shadowLocation);
 
     uint32_t* UniformData;
     MappedResource MappedBuffer;
@@ -2719,7 +2719,7 @@ struct DynamicBuffer {
 };
 
 // Copies source values into the mapped buffer, mapping it on first use.
-void DynamicBuffer::Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t offset, int32_t count, int32_t firstSource) {
+void DynamicBuffer::Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t offset, int32_t size, int32_t shadowLocation) {
     if (offset < 0) {
         return;
     }
@@ -2727,7 +2727,7 @@ void DynamicBuffer::Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t of
         pConstantBuffer = Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(pHal);
         pHal->pDeviceContext->Map(pConstantBuffer, 0, 4, 0, &MappedBuffer);
     }
-    memcpy(static_cast<uint32_t*>(MappedBuffer.pData) + static_cast<size_t>(offset) / 4, UniformData + firstSource, count * sizeof(uint32_t));
+    memcpy(static_cast<uint32_t*>(MappedBuffer.pData) + static_cast<size_t>(offset) / 4, UniformData + shadowLocation, size * sizeof(uint32_t));
 }
 
 // @f4 0x14233c940  Scaleform/render/render_containers.h:607

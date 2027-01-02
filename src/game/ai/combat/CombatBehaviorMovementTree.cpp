@@ -59,10 +59,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorMovementTree_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorMovementTree_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -76,25 +76,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorMovementTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorMovementTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorMovementTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorMovementTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x141184570  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorMovementTree_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorMovementTree_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1186,7 +1186,7 @@ bool OpOr_Apply_CombatState(const FirstPredicate& arValue1, const SecondPredicat
 
 // @f4 0x141186dc0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget {
-// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>.
+// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>, float>.
 extern char CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorTrackTarget;
 
 // A behaviour-tree node: its vtable and the value copied from the caller.
@@ -1618,19 +1618,19 @@ uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget(uint64_t self)
 
 // @f4 0x1411872f0  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorTrackTarget {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>, float>
 struct CombatBehaviorTreeNodeObject1 {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>, float> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorTrackTarget[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>, float> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float(CombatBehaviorTreeNodeObject1* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
@@ -2386,13 +2386,13 @@ void CombatBehaviorStack_CheckBuffer(ValueArray* array, uint32_t needed);
 void CombatBehaviorIdle_ctor(void* slot, float value);
 }
 
-void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_Enter(CombatBehaviorTreeNodeObject1* self, ValueArray* array)
+void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_Enter(CombatBehaviorTreeNodeObject1* self, ValueArray* apThread)
 {
-    uint32_t newSize = array->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(array, newSize);
-    uint32_t index = array->Stack_uiSize;
-    array->Stack_uiSize = newSize;
-    void* slot = (char*)array->Stack_pBuffer + index;
+    uint32_t newSize = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t index = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newSize;
+    void* slot = (char*)apThread->Stack_pBuffer + index;
     if (slot) {
         float value = self->Data1_Value_Function(self->Data1_Value_Data1);
         CombatBehaviorIdle_ctor(slot, value);
@@ -3020,15 +3020,15 @@ void CombatBehaviorComposite_Update_CombatBehaviorTrackTarget(void)
 
 // @f4 0x141188310  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorTrackTarget {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget>) in the given frame.
 void CombatBehaviorIdle_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget>>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorTrackTarget(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget>>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorTrackTarget(BehaviorThread* apThread)
 {
@@ -3038,15 +3038,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorTra
 
 // @f4 0x141188320  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorWaitForCondition) in the given frame.
 void CombatBehaviorWaitForCondition_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_Update(BehaviorThread* apThread)
 {

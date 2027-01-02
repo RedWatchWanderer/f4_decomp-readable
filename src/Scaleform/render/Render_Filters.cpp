@@ -1215,11 +1215,11 @@ struct ChildList14232 {
 };
 
 // src: reasoned name (asks every child in turn, stopping at the first that refuses)
-bool Scaleform_Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bool a, bool b, bool c)
+bool Scaleform_Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bool deltaTrans, bool deltaRot, bool deltaScale)
 {
     for (uint32_t i = 0; i < list->Filters_Data_Size; ++i) {
         ChildVisitor14232* child = list->Filters_Data_Data[i];
-        if (child && !child->CanCacheAcrossTransform(a, b, c))
+        if (child && !child->CanCacheAcrossTransform(deltaTrans, deltaRot, deltaScale))
             return false;
     }
     return true;
@@ -1416,16 +1416,16 @@ namespace Scaleform
 // @f4 0x142328a10  Scaleform/kernel/sf_allocator.h:326
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 
-extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct(void** self, layout::Ptr_Filter* src)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct(void** p, layout::Ptr_Filter* source)
 {
-    if (self == nullptr) {
+    if (p == nullptr) {
         return;
     }
-    void* ptr = src->pObject;
+    void* ptr = source->pObject;
     if (ptr != nullptr) {
         Scaleform_RefCountImpl_AddRef(ptr);
     }
-    *self = src->pObject;
+    *p = source->pObject;
 }
 
 // @f4 0x142328aa0  Scaleform/kernel/sf_allocator.h:365
@@ -2141,17 +2141,17 @@ void FilterSet::SetCacheAsBitmap(bool enable) {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 
-extern "C" void Scaleform_Render_FilterSet_SetFilter(void* self, uint64_t index, void* value)
+extern "C" void Scaleform_Render_FilterSet_SetFilter(void* self, uint64_t index, void* filter)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void** table = *reinterpret_cast<void***>(p + 0x10);
     void** slot = &table[index];
-    if (value != nullptr) {
-        Scaleform_RefCountImpl_AddRef(value);
+    if (filter != nullptr) {
+        Scaleform_RefCountImpl_AddRef(filter);
     }
     void* old = *slot;
     if (old != nullptr) {
         Scaleform_RefCountImpl_Release(old);
     }
-    *slot = value;
+    *slot = filter;
 }

@@ -307,7 +307,7 @@ struct Elem {
     void* unk08;
 };
 
-extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback)(void*, void*), uint8_t flag)
+extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
 {
     void* pentry = self->pTable;
     if (pentry != nullptr) {
@@ -317,7 +317,7 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
             do {
                 --uisize;
                 if (rbx->unk08 != nullptr) {
-                    callback(pentry, rbx);
+                    aFunctor(pentry, rbx);
                     rbx->unk08 = nullptr;
                     BSFixedString_dtor(rbx);
                 }
@@ -325,7 +325,7 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
                 rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
             } while (uisize != 0);
         }
-        if (flag != 0) {
+        if (abFreeMemory != 0) {
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -369,14 +369,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_char_BSFixedString* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entries, uint32_t hash, const uint8_t* key, const FixedStr* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue);
 };
 
 // src: PC_PDB_2019 0x14253a630
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entries, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_unsigned_char_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -392,11 +392,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entri
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_char_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
+                BSTScatterTableEntry_unsigned_char_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_6(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &entry->Key, 1, 0);
-                    BSTScatterTableEntry_unsigned_char_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_char_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uchar_6(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -669,13 +669,13 @@ void BSTScatterTableKernel_NoOpFunctor_uchar_6()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uchar {
 extern char BSTScatterTableKernel_deadbeef_uchar_6;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_uchar() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uchar() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_uchar() const
 {
     return &BSTScatterTableKernel_deadbeef_uchar_6;
 }

@@ -1,8 +1,22 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchLOS in the original source (src: PDB 1.10.155).
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSFASTNAVMESH_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIREFOBJECTCTOR_SPECIAL_MEMBERS
+#define NISQRT_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,13 +24,13 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <cstdint>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
 #include "types/BSNavmesh.h"
 #include "types/PathingRequestLOS.h"
 #include "BSTArray.inl"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "AStarSearch.inl"
 #include "MemoryManager.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
@@ -378,91 +392,7 @@ void EntryArray::Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator()
 }   // namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
 // @f4 0x14078bad0  bspathfinding/astarsearch.h:404
-namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation {
-bool BSPathManagerUtils_QIsTaskletThread();
-int64_t BSPrecisionTimer_GetTimer();
-
-struct AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t NodeHeap_Arena_pHead;
-    uint64_t NodeHeap_Arena_ppTail;
-    uint64_t NodeHeap_Arena_pCurr;
-    uint64_t NodeHeap_Arena_pAvail;
-    uint64_t NodeHeap_Arena_pCurrAddPos;
-    uint64_t NodeHeap_Arena_pCurrHeadPos;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t AStarNodeMap_pRoot;
-    uint64_t AStarNodeMap_pAvailNodes;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    void* pBestNodeSoFar;
-    int64_t pLastSearchedNode;
-    int64_t pStartAStarNode;
-    int64_t SearchTimer_iStartTime;
-    int64_t SearchTimer_iTargetTime;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    bool bIsRunningInTasklet;
-};
-
-void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self);
-bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self);
-void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self, void* item, void* arg1, void* arg2);
-
-bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
-{
-    self->bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();
-    AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
-    bool bretValue;
-    void* item;
-    do {
-        if (!self->pLastSearchedNode || (self->SearchTimer_iTargetTime && BSPrecisionTimer_GetTimer() - self->SearchTimer_iStartTime > self->SearchTimer_iTargetTime))
-            goto timeout;
-    } while (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(self));
-    item = self->pBestNodeSoFar;
-    if (item) {
-        bretValue = true;
-        goto process;
-    }
-timeout:
-    if (abReturnBestPathIfFailed) {
-        item = self->pBestNodeSoFar;
-        bretValue = false;
-    } else {
-        return false;
-    }
-process:
-    if (item && !self->pLastSearchedNode)
-        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(self, item, aReturnArray, aReturnLinkArray);
-    return bretValue;
-}
-}   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation
+template bool AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::Search<BSTArrayHeapAllocator>(BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>&, BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>&, bool);
 
 // @f4 0x14078bbc0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -590,7 +520,7 @@ struct Elem2_0
 	char pad14[0x4];
 };
 
-unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* aValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -600,9 +530,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (ploc)
 	{
-	ploc->u0 = apArg1->pNavMesh;
-	ploc->u8 = apArg1->usTriangle;
-	ploc->u10 = apArg1->iEdgeIndex;
+	ploc->u0 = aValue->pNavMesh;
+	ploc->u8 = aValue->usTriangle;
+	ploc->u10 = aValue->iEdgeIndex;
 	}
 	}
 	return iindex;
@@ -626,6 +556,14 @@ template void BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
 // @f4 0x14078bf30  bspathfinding/BSPathingLOSMap.h:165
 namespace ns_BSPathingLOSMap_GetAt {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x14078bf30
 // Shared/Pathfinding/Searches/NavMeshSearchLOS.cpp
 namespace BSCRC32

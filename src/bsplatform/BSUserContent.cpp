@@ -751,15 +751,15 @@ struct BSUserContent
 {
     uint8_t m_auGap00[0x110];
     NameTable m_kTable;  // 0x110
-    void AddRequiredMod(const char* name);
+    void AddRequiredMod(const char* apRequiredMod);
 };
 
 extern "C" void BSTArray_Add_BSUserContent(NameTable* table, const char* name);
 
 // src: PDB 1.10.155 (name) — registers a name unless the table already holds it.
-void BSUserContent::AddRequiredMod(const char* name)
+void BSUserContent::AddRequiredMod(const char* apRequiredMod)
 {
-    if (!name || !*name)
+    if (!apRequiredMod || !*apRequiredMod)
         return;
 
     NameTable* table = &m_kTable;
@@ -772,13 +772,13 @@ void BSUserContent::AddRequiredMod(const char* name)
     while (it.m_pEntry != stop->m_pEntry)
     {
         const char* key = it.m_pEntry->m_pName;
-        if (_stricmp(key ? key : "", name) == 0)
+        if (_stricmp(key ? key : "", apRequiredMod) == 0)
             return;
         ++it;
         stop = table->BSTArray_end_MainMenu_ModManager(&end);
     }
 
-    BSTArray_Add_BSUserContent(table, name);
+    BSTArray_Add_BSUserContent(table, apRequiredMod);
 }
 }   // namespace ns_BSPlatform_BSUserContent_AddRequiredMod
 
@@ -800,16 +800,16 @@ struct NameList {
 struct BSUserContent {
     uint8_t pad[0x110];
     NameList names;         // +0x110
-    void RemoveRequiredMod(const char* name);
+    void RemoveRequiredMod(const char* apRequiredMod);
 };
 
 void BSTArray_begin_MainMenu_ModManager(NameList* list, NameIter* out);
 NameIter* BSTArray_end_MainMenu_ModManager(NameList* list, NameIter* out);
 void BSTArray_RemoveAt_BSStringT(NameList* list, NameIter* out, NameIter* position);
 
-void BSUserContent::RemoveRequiredMod(const char* name)
+void BSUserContent::RemoveRequiredMod(const char* apRequiredMod)
 {
-    if (!name || !*name)
+    if (!apRequiredMod || !*apRequiredMod)
         return;
     NameList* list = &names;
     NameIter pos;
@@ -823,7 +823,7 @@ void BSUserContent::RemoveRequiredMod(const char* name)
         const char* text = cur->name;
         if (!text)
             text = "";
-        if (_stricmp(text, name) == 0) {
+        if (_stricmp(text, apRequiredMod) == 0) {
             pos.entry = cur;
             BSTArray_RemoveAt_BSStringT(list, &endTemp, &pos);
             return;
@@ -1131,7 +1131,7 @@ struct NamedEntry {
 
 struct NamedTable {
 
-    const char* BSPlatform_BSUserContent_GetReleaseNoteDescription(uint32_t index) const;
+    const char* BSPlatform_BSUserContent_GetReleaseNoteDescription(uint32_t auiReleaseNote) const;
 
     void* unk000;
     void* unk008;
@@ -1179,11 +1179,11 @@ struct NamedTable {
 };
 
 // Returns the name of the entry at the index, or an empty string.
-const char* NamedTable::BSPlatform_BSUserContent_GetReleaseNoteDescription(uint32_t index) const
+const char* NamedTable::BSPlatform_BSUserContent_GetReleaseNoteDescription(uint32_t auiReleaseNote) const
 {
     const char* result = "";
-    if (index < count) {
-        const NamedEntry& entry = entries[index];
+    if (auiReleaseNote < count) {
+        const NamedEntry& entry = entries[auiReleaseNote];
         if (entry.name)
             result = entry.name;
     }
@@ -1681,7 +1681,7 @@ struct BSCreation {
     uint64_t unk70;
     uint64_t unk78;
     CategoriesArray categories;
-    void RemoveCategory(const char* category);
+    void RemoveCategory(const char* apCategory);
 };
 
 void BSTArray_begin_MainMenu_ModManager(CategoriesArray* array, CategoryString** beginOut);
@@ -1689,9 +1689,9 @@ CategoryString** BSTArray_end_MainMenu_ModManager(CategoriesArray* array, Catego
 void BSTArray_RemoveAt_BSStringT(CategoriesArray* array, CategoryString** end, CategoryString** iter);
 
 // src: PC_PDB_2019 0x14256ed00
-void BSCreation::RemoveCategory(const char* category)
+void BSCreation::RemoveCategory(const char* apCategory)
 {
-    if (!category || !*category)
+    if (!apCategory || !*apCategory)
         return;
 
     CategoriesArray* categories = &this->categories;
@@ -1703,7 +1703,7 @@ void BSCreation::RemoveCategory(const char* category)
     CategoryString* current = iterator;
     while (current != *endPtr) {
         char* text = current->text;
-        if (_stricmp(text ? text : "", category) == 0) {
+        if (_stricmp(text ? text : "", apCategory) == 0) {
             iterator = current;
             BSTArray_RemoveAt_BSStringT(categories, &end, &iterator);
             return;
@@ -4322,7 +4322,7 @@ void BSTArray_Remove_BSStringT(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
 }   // namespace ns_BSTArray_Remove_BSStringT
 
 // @f4 0x142571210  bscore/BSTArray.inl:1040
-void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4330,18 +4330,18 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 4);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 4);
+        array->elements.size -= aiHowMany;
     }
 }
 
 // @f4 0x142571270  bscore/BSTArray.inl:1040
-void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4349,13 +4349,13 @@ void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* st
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 4);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 4);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -5196,26 +5196,26 @@ int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 // @f4 0x142571cc0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (myfirst != mylast) {
-        return ((value1 * 0x4f0) + myfirst);
+        return ((size * 0x4f0) + myfirst);
     }
-    return (((value1 * 0x4f0) + 0x20) + self);
+    return (((size * 0x4f0) + 0x20) + self);
 }
 
 // @f4 0x142571ce0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
 uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (myfirst != mylast) {
-        return ((value1 * 0x330) + myfirst);
+        return ((size * 0x330) + myfirst);
     }
-    return (((value1 * 0x330) + 0x20) + self);
+    return (((size * 0x330) + 0x20) + self);
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote
 

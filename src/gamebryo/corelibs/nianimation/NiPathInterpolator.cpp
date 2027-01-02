@@ -1641,9 +1641,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPathInterpolator_BankDir(NiStream* apThis, void* value)
+void NiStreamLoadEnum_NiPathInterpolator_BankDir(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
 	pStream->iPos += pStream->DoRead(value, 4);
 }
 

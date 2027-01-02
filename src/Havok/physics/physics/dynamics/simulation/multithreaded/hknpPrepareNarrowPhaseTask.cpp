@@ -24,21 +24,21 @@ struct Object
 
 extern unsigned char hknpPrepareNarrowPhaseTask_vftable[];
 
-Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apArg3)
+Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* simulationContext, void* simulation)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_simulationContext = apArg2;
+    apArg1->m_simulationContext = simulationContext;
     apArg1->m0 = hknpPrepareNarrowPhaseTask_vftable;
-    apArg1->m_simulation = apArg3;
+    apArg1->m_simulation = simulation;
     return apArg1;
 }
 
 // @f4 0x1418f9a60  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepareNarrowPhaseTask.cpp:26
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
+void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Prepare Narrow Phase 1");
+    hkStringBuf_operator_assign_char(nameOut, "Prepare Narrow Phase 1");
 }
 
 // @f4 0x1418f9a70  Havok/physics/physics/dynamics/simulation/multithreaded/hknpsimulationtaskcontext.h:26
@@ -102,14 +102,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpPrepareNarrowPhaseTask_operator_delete(GameObject* object, uint64_t index)
+void hknpPrepareNarrowPhaseTask_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418f9c10

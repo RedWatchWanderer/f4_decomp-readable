@@ -6777,7 +6777,7 @@ void* hkcdDynamicAabbTree_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 
 // @f4 0x141f3b1f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DefaultTree48Storage {
-// addr: 0x141505ed0
+// addr: 0x141f3b1f0
 // src: reasoned name
 
 class hkMemoryAllocator {

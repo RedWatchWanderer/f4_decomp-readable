@@ -55,10 +55,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* PackageDataCustom_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* PackageDataCustom_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -72,25 +72,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PackageDataCustom_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool PackageDataCustom_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::PackageDataCustom_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::PackageDataCustom_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14071fe80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* PackageDataCustom_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* PackageDataCustom_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -343,7 +343,6 @@ class TESFile;
 class TESCustomPackageData;
 class IProcedureTreeVisitor;
 
-
 // src: PC_PDB_2019
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -362,7 +361,6 @@ public:
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
-
 
 // src: PC_PDB_2019
 class TESPackage : public TESForm {
@@ -432,7 +430,6 @@ public:
 
     T* pPtr;
 };
-
 
 // src: PC_PDB_2019
 class TESCustomPackageData : public TESPackageData {
@@ -641,7 +638,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -693,7 +689,6 @@ public:
     Entry m_storage[N];         // 20
     Entry* m_entries;           // 20 + N * 0x18
 };
-
 
 class TESFile;
 
@@ -847,7 +842,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -899,7 +893,6 @@ public:
     Entry m_storage[N];         // 20
     Entry* m_entries;           // 20 + N * 0x18
 };
-
 
 class TESFile;
 
@@ -1136,7 +1129,6 @@ template <class T> struct IBSTCreator
     virtual T* Create() const = 0;
 };
 
-
 // Fixed-capacity hash map of creators keyed by type name.
 template <class K, class V, unsigned int N>
 class BSTStaticHashMapBase
@@ -1273,7 +1265,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -1325,7 +1316,6 @@ public:
     Entry m_storage[N];         // 20
     Entry* m_entries;           // 20 + N * 0x18
 };
-
 
 class TESFile;
 
@@ -1532,7 +1522,6 @@ public:
     uint8_t pad00[0x20];
 };
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 256, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -1582,7 +1571,6 @@ public:
     Entry* m_entries;           // 1820
 };
 
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory;
 
 // src: reasoned name (creates a package data object of a registered type)
@@ -1599,7 +1587,6 @@ inline IPackageData* CreatePackageData(const BSFixedString& arTypeName)
 extern const BSFixedString kPackageDataFloatTypeName;
 extern const BSFixedString kPackageDataBoolTypeName;
 extern const BSFixedString kPackageDataLocationTypeName;
-
 
 // src: PC_PDB_2019 (TESCustomPackageData)
 class TESCustomPackageData : public TESPackageData
@@ -1653,7 +1640,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1714,7 +1700,6 @@ class BSTSingletonImplicit
 public:
     static T& QInstance();
 };
-
 
 // stand-in: a package data holding a float at +0x10 (the radii)
 class PackageDataFloat : public IPackageData
@@ -2245,7 +2230,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
 
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 // GetHandle fills the caller's handle and returns its address for SetTargReference.
@@ -2737,13 +2721,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager::Instance().Deallocate(ptr, false);
 }
 
-void** BSTSmartPointer_operator_assign_PackageDataCustom_2(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_PackageDataCustom_2(void** self, long* apRhs) {
     long* old = static_cast<long*>(*self);
-    if (rhs != old) {
-        if (rhs != nullptr) {
-            _InterlockedIncrement(rhs);
+    if (apRhs != old) {
+        if (apRhs != nullptr) {
+            _InterlockedIncrement(apRhs);
         }
-        *self = rhs;
+        *self = apRhs;
         if (old != nullptr && _InterlockedDecrement(old) == 0) {
             BGSPackageDataNameMap_dtor(old);
             HeapFree(old);
@@ -2834,19 +2818,6 @@ void* TESCustomPackageData::QData() {
     return Data;
 }
 }   // namespace ns_TESCustomPackageData_QData
-
-// @f4 0x140722680  shared/ai/BGSProcedure.h:289
-namespace ns_BGSProcedureBase_QParameters {
-struct BGSProcedureBase {
-    uint64_t unk00;
-    uint8_t unk08;
-    void* QParameters();
-};
-
-void* BGSProcedureBase::QParameters() {
-    return &unk08;
-}
-}   // namespace ns_BGSProcedureBase_QParameters
 
 // @f4 0x140722690  shared/ai/PackageDataCustom.cpp:326
 namespace ns_CustomUtils_HasForceGreetVisitor_QResult {
@@ -3047,52 +3018,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataCustom()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataCustom);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataCustom
-
-// @f4 0x142a62de0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom
-
-// @f4 0x142a62e00  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom
-
-// @f4 0x142a62e20  shared/ai/BGSProcedure.h:361
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom);
-}
 
 // @f4 0x142a62e40  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom {
@@ -3388,12 +3313,12 @@ void init_bhkConvert_vHk2BSScaleSC_PackageDataCustom()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PackageDataCustom
 
 // @f4 0x142bbcb30
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3456,36 +3381,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataCustom()
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataCustom
-
-// @f4 0x142bbcbf0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_PackageDataCustom
-
-// @f4 0x142bbcc00
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom
-
-// @f4 0x142bbcc10
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowToParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom
 
 // @f4 0x142bbcc20
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'

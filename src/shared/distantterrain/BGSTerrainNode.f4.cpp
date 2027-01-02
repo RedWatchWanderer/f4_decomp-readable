@@ -228,10 +228,10 @@ public:
 
     void Update(const NiPoint3& aViewPos, TESObjectCELL* apCurrentCell, unsigned int aeUpdateWhat);
     void CheckIntersectsLoadedRange();
-    bool UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVisibleLoose, bool abNodeVisibleStrict);
+    bool UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVisibleStrict, bool abNodeVisibleLoose);
     bool UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisibleStrict, bool abNodeVisibleLoose,
                       bool abUpdateObjects, bool abUpdateVisibility);
-    bool UpdateTrees(const NiPoint3& aViewPosition, bool abNodeVisibleLoose, bool abNodeVisibleStrict);
+    bool UpdateTrees(const NiPoint3& aViewPosition, bool abNodeVisibleStrict, bool abNodeVisibleLoose);
     void StartFadeRecurse(NodeState aeState);
     void UpdateBlockVisibility();
     void UnloadData(CONTENT_TYPE aeType);

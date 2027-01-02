@@ -135,7 +135,7 @@ public:
     bool bPrevInIronSights;            // 0x0f4
 };
 
-AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : rAimModel(owner)
+AimModelPlayerComponent::AimModelPlayerComponent(void* arAimModel) : rAimModel(arAimModel)
 {
     AimModelPlayerComponent_ActorTargetCollector_ctor(&aimModel);
     spSnapTarget = 0;
@@ -456,7 +456,6 @@ struct FormTypeRef {
     unsigned char cFormType; // 0x00
 };
 
-
 // Equipped weapon handed to the filter.  // src: PDB 1.10.155
 struct EquippedWeapon {
     TESForm* pObject;        // 0x00
@@ -660,16 +659,16 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
-    void ForHighProcessArray(void* destination);
+    void ForHighProcessArray(void* aVisitor);
 };
 
 bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists::ForHighProcessArray(void* destination)
+void ProcessLists::ForHighProcessArray(void* aVisitor)
 {
     bool keepGoing = true;
     for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
-        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
+        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(aVisitor, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
 }
 
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336
@@ -946,9 +945,12 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* AimModel_Component_dtor(void*);
 void* BSTArray_dtor_AimModelPlayerComponent(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apArg1, int apArg2)
 {
@@ -965,32 +967,15 @@ void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apAr
     AimModel_Component_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
 }   // namespace ns_AimModelPlayerComponent_scalar_deleting_dtor
-
-// @f4 0x140845aa0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 96); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate
-
-// @f4 0x140845ab0  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_96_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_96_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x60);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_96_Allocate
 
 // @f4 0x140845ac0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AimModelPlayerComponent {
@@ -1044,35 +1029,6 @@ extern "C" void BSTArray_Clear_AimModelPlayerComponent(BSTArray* self, uint8_t a
     self->iSize = 0;
 }
 }   // namespace ns_BSTArray_Clear_AimModelPlayerComponent
-
-// @f4 0x140845b60  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate {
-class ForwardTarget;
-
-void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
-
-// src: reasoned name. An owner holding the target pointer at +0x8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
-    char unk00[0x8];
-    ForwardTarget* pAllocator;  // 8
-};
-
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* owner)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate
-
-// @f4 0x140845b70  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_96_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate
 
 // @f4 0x140845b80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AimModelPlayerComponent {
@@ -1249,42 +1205,6 @@ void BSTArray_InsertUninitialized_AimModelPlayerComponent(SmallArray60* array, u
     BSTArrayBase_InsertUninitialized(array, allocator, data, capacity, aiIndex, 0x18);
 }
 }   // namespace ns_BSTArray_InsertUninitialized_AimModelPlayerComponent
-
-// @f4 0x140845e00  bscore/BSTArray.h:844
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name. An owner holding the block store at +8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
-    void* unk00;        // 00
-    BlockStore* pAllocator;  // 08
-};
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x60-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x60);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate
-
-// @f4 0x140845e30  bscore/BSTSmallArray.inl:50
-namespace ns_BSTSmallArrayHeapAllocator_96_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x60-byte elements.
-void BSTSmallArrayHeapAllocator_96_Reallocate(BlockStore* store, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x60);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_96_Reallocate
 
 // @f4 0x140845e60  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_RemoveLast_AimModelPlayerComponent {
@@ -1536,12 +1456,10 @@ void init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent
 
 // @f4 0x142bc4b10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

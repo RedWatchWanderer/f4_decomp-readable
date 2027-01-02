@@ -358,7 +358,7 @@ public:
     unsigned long long unk00;   // 0x00
     unsigned int uiSize;        // 0x08
     unsigned int uiUnk0C;       // 0x0c
-    unsigned char* pCursor;     // 0x10
+    unsigned char* pLoc;     // 0x10
     unsigned short usVersion;   // 0x18
     unsigned short usUnk1A;     // 0x1a
     unsigned int uiUnk1C;       // 0x1c
@@ -368,7 +368,7 @@ public:
     {
         unsigned char* pValue = reinterpret_cast<unsigned char*>(&arValue);
         for (unsigned int i = 0; i < sizeof(T); ++i)
-            *pValue++ = *pCursor++;
+            *pValue++ = *pLoc++;
         return *this;
     }
 };
@@ -769,10 +769,10 @@ struct Arr {
     uint32_t iSize;
 };
 
-int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray(const Arr* self, const uint64_t* key) {
+int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray(const Arr* arArray, const uint64_t* arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < self->iSize && index == -1; ++i)
-        if (((const uint64_t*)self->pBuffer)[i] == *key) index = i;
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i)
+        if (((const uint64_t*)arArray->pBuffer)[i] == *arValue) index = i;
     return index;
 }
 
@@ -1200,11 +1200,11 @@ void TESForm_AddCompileIndex(uint32_t* formId, void* mapping);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 uint16_t BGSKeyword_GetIndexForTypedKeyword(const BGSKeyword* keyword, int32_t category);
 
-void BGSTypedKeywordValue_2_Load_uint(BGSTypedKeywordValue* keywordIndex, uint32_t formId, SaveReader* apOwner)
+void BGSTypedKeywordValue_2_Load_uint(BGSTypedKeywordValue* keywordIndex, uint32_t auiID, SaveReader* apOwner)
 {
-    BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(formId));
+    BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(auiID));
     uint32_t adjustedFormId = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pkeyword));
-    if (formId && apOwner)
+    if (auiID && apOwner)
     {
         TESForm_AddCompileIndex(&adjustedFormId, TESForm_GetFile(apOwner, -1));
         pkeyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(adjustedFormId));

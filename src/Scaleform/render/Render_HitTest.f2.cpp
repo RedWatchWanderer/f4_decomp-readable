@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x142397920  Scaleform/render/render_math2d.h:145
-extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float a1, float a2, float a3, float a4, float a5, float a6);
+extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x1, float y1, float x2, float y2, float x, float y);
 
 // src: reasoned name — forwards the six values and returns the magnitude.
 float Scaleform_Render_Math2D_LinePointDistanceAbs(float x1, float y1, float x2, float y2, float x, float y)

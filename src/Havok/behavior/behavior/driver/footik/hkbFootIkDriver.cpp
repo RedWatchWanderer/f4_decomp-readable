@@ -954,14 +954,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbFootIkDriver_operator_delete(GameObject* object, uint64_t index)
+void hkbFootIkDriver_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141729890
@@ -1423,16 +1423,16 @@ void hkArrayUtil_reserve(bool* succeeded, AllocatorFunctor* functor, ResizeTarge
 
 // Resizes the array, growing its storage geometrically when the requested
 // element count exceeds the current capacity.
-void hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize(ResizeTarget* self, int newSize)
+void hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize(ResizeTarget* self, int size)
 {
     int capacity = self->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize) {
+    if (capacity < size) {
         int grown = capacity + capacity;
-        int newCapacity = newSize < grown ? grown : newSize;
+        int newCapacity = size < grown ? grown : size;
         bool succeeded;
         hkArrayUtil_reserve(&succeeded, &hkContainerHeapAllocator_s_alloc, self, newCapacity, 16);
-        self->m_size = newSize;
+        self->m_size = size;
     } else {
-        self->m_size = newSize;
+        self->m_size = size;
     }
 }

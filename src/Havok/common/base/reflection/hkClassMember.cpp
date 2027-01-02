@@ -210,9 +210,9 @@ struct FlagPair
 
 void hkVariantDataUtil_getInt(uint8_t first, uint8_t second, void* arg);
 
-void hkClassMember_getEnumValue(FlagPair* self, void* arg)
+void hkClassMember_getEnumValue(FlagPair* self, void* memberAddress)
 {
-    hkVariantDataUtil_getInt(self->m_type, self->m_subtype, arg);
+    hkVariantDataUtil_getInt(self->m_type, self->m_subtype, memberAddress);
 }
 
 // @f4 0x1417c4d20  Havok/common/base/reflection/hkClassMember.cpp:412
@@ -298,16 +298,16 @@ extern void* ClassMemberProperties;
 void hkStringBuf_operator_assign_char(void* buffer, void* name);
 void hkStringBuf_printf(void* buffer, const char* format, void* name, int index);
 
-void getSimpleTypeName(int index, int kind, void* buffer)
+void getSimpleTypeName(int type, int nelem, void* ret)
 {
-    if (kind == 0)
+    if (nelem == 0)
     {
-        void* name = (&ClassMemberProperties)[index * 3 + 1];
-        return hkStringBuf_operator_assign_char(buffer, name);
+        void* name = (&ClassMemberProperties)[type * 3 + 1];
+        return hkStringBuf_operator_assign_char(ret, name);
     }
 
-    void* name = (&ClassMemberProperties)[index * 3 + 1];
-    return hkStringBuf_printf(buffer, "%s[%i]", name, kind);
+    void* name = (&ClassMemberProperties)[type * 3 + 1];
+    return hkStringBuf_printf(ret, "%s[%i]", name, nelem);
 }
 
 // @f4 0x1417c5220  Havok/common/base/types/hkBaseTypes.h:753
@@ -347,9 +347,9 @@ bool hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet(const Flags* obje
 
 // @f4 0x1417c5240  Havok/common/base/types/hkBaseTypes.h:806
 // Tests a 16-bit flag word against a mask: returns the bits of aMask that are set.
-uint32_t hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet(const uint16_t* apFlags, uint16_t aMask)
+uint32_t hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet(const uint16_t* apFlags, uint16_t mask)
 {
-    return *apFlags & aMask;
+    return *apFlags & mask;
 }
 
 // @f4 0x1417c5250  Havok/common/base/reflection/hkClassMember.inl:45

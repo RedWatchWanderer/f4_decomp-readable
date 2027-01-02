@@ -1,4 +1,13 @@
 // Functions of shared/facegen/BSFaceGenMorphData in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -22,6 +31,8 @@
 #include "types/BSFaceGenBaseMorphExtraData.h"
 #include "types/WrinkleWeightData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 namespace CompactingStore { class Accessor; }
 
@@ -903,16 +914,7 @@ int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(NiAVObject* a
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor
 
 // @f4 0x1406847e0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_ctor
+template BSTArray<unsigned char, BSTSmallArrayHeapAllocator<4>>::BSTArray();
 
 // @f4 0x140684810  bscore/BSTSmallArray.inl:129
 void BSTArrayBase_ctor(void*);
@@ -1136,88 +1138,13 @@ WrinkleWeightData* WrinkleWeightData_scalar_deleting_dtor(WrinkleWeightData* obj
 }   // namespace ns_WrinkleWeightData_scalar_deleting_dtor
 
 // @f4 0x140684e50  bscore/BSTArray.inl:602
-namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Add {
-// src: PDB 1.10.155
-
-template <uint32_t SIZE>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unk04;
-    union {
-        void* heap;
-        uint8_t local[SIZE];
-    } storage;
-
-    __forceinline uint32_t GetCapacity() const { return capacity & 0x7fffffffu; }
-    __forceinline void* GetData() {
-        return (capacity & 0x80000000u) ? storage.local : storage.heap;
-    }
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(T&& item);
-};
-
-template <>
-uint32_t BSTArray<uint8_t, BSTSmallArrayHeapAllocator<4>>::Add(uint8_t&& amValue) {
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>> func(this);
-    uint32_t iindex = AddUninitialized(func, GetCapacity(), sizeof(uint8_t));
-    ::new (static_cast<uint8_t*>(GetData()) + iindex) uint8_t(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Add
+template unsigned int BSTArray<unsigned char, BSTSmallArrayHeapAllocator<4>>::Add(unsigned char&&);
 
 // @f4 0x140684ec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_AddUninitialized {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize1(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x1);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_AddUninitialized
+template unsigned int BSTArray<unsigned char, BSTSmallArrayHeapAllocator<4>>::AddUninitialized();
 
 // @f4 0x140684f00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear {
-// BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-};
-
-struct BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4 {
-    void BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 10
-};
-
-void BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4::BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear
+template void BSTArray<unsigned char, BSTSmallArrayHeapAllocator<4>>::Clear(bool);
 
 // @f4 0x140684f50  shared/facegen/BSFaceGenMorphData.h:182
 namespace ns_BSFaceGenBaseMorphExtraData_GetRTTI {

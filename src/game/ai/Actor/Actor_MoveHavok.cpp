@@ -89,9 +89,9 @@ public:
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_IS_SITTING = 3,
+    SIT_SLEEP_IS_SLEEPING = 7
 };
 
 enum ACTOR_LIFE_STATE
@@ -1008,9 +1008,9 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC = 1,
-        KEYFRAMED = 2
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC = 1,
+        PRESET_KEYFRAMED = 2
     };
 };
 
@@ -1342,8 +1342,8 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
+        Continue = 0,
+        Stop = 1
     };
 }
 
@@ -1456,7 +1456,7 @@ void Actor::MoveHavok(bool abForceRec)
         return;
 
     const bool bragdoll = ShouldBeRagdolled();
-    const bool bsitSleepNormal = GetSitSleepState() == SIT_SLEEP_STATE_NORMAL;
+    const bool bsitSleepNormal = GetSitSleepState() == SIT_SLEEP_NORMAL;
     TESObjectCELL* pcell = pParentCell;
     bhkWorld* pworld = pcell ? pcell->GetHavokWorld() : 0;
     const bool bchangingWorlds = pworld != pcon->GetWorldImpl();
@@ -1474,12 +1474,12 @@ void Actor::MoveHavok(bool abForceRec)
                 BSClothExtraData* pclothData = static_cast<BSClothExtraData*>(p3d->GetExtraData(BSClothExtraData_ExtraDataStr));
                 if (pclothData)
                     pclothData->SetWorld(visitor.pnewClothWorld);
-                BSVisit::BSVisitControl econtrol = BSVisit::BSVISIT_CONTINUE;
+                BSVisit::BSVisitControl econtrol = BSVisit::Continue;
                 NiNode* pnode = p3d->IsNode();
                 if (pnode)
                 {
                     const unsigned int uicount = pnode->GetArrayCount();
-                    for (unsigned int i = 0; i < uicount && econtrol != BSVisit::BSVISIT_STOP; ++i)
+                    for (unsigned int i = 0; i < uicount && econtrol != BSVisit::Stop; ++i)
                         econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_ff58aef5(pnode->GetAt(i), visitor);
                 }
             }
@@ -1549,7 +1549,7 @@ void Actor::MoveHavok(bool abForceRec)
             if (filter.GetLayer() == L_CHARCONTROLLER)
                 filter.SetNoCollideWithCharController();
             pcon->SetCollisionFilterInfo(filter);
-            bhkWorld::SetMotion(pav, hknpMotionPropertiesId::KEYFRAMED, true, true, true);
+            bhkWorld::SetMotion(pav, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, true, true);
             pCurrentProcess->GetPoseBound()->CreateInstance(pworld);
             KeyframedVisitor keyframedVisitor = { pworld };
             BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(pav, keyframedVisitor);

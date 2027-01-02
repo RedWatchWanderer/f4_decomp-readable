@@ -238,14 +238,14 @@ class hkaSkeleton;
 class hkaAnimation : public hkReferencedObject
 {
 public:
-    char m_pad[0x4];
+    char m_type[0x4];
     float m_duration;
 };
 
 class hkaAnimationBinding : public hkReferencedObject
 {
 public:
-    char m_pad0[0x8];
+    char m_originalSkeletonName[0x8];
     hkaAnimation* m_animation;
     hkArray<hkInt16> m_transformTrackToBoneIndices;
     hkArray<hkInt16> m_floatTrackToFloatSlotIndices;
@@ -1185,7 +1185,6 @@ public:
     hkBool m_hasOutputBinding;   // 0x24
     hkBool m_initializedOffsets;   // 0x25
 };
-struct hkbNodeInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -1229,7 +1228,6 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-class hkbGeneratorSyncInfo;
 class hkbClipTriggerArray : public hkReferencedObject
 {
 public:
@@ -1249,7 +1247,6 @@ public:
     hkBool m_acyclic;   // 0x19
     hkBool m_isAnnotation;   // 0x1a
 };
-class hkSemaphore;
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
@@ -1310,8 +1307,6 @@ public:
     hkArray<short,hkContainerHeapAllocator> m_partitionIndices;   // 0x40
     hkEnum<hkaAnimationBinding::BlendHint,signed char> m_blendHint;   // 0x50
 };
-class hkaAnimationControlListener;
-class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData : public hkReferencedObject
 {
 public:
@@ -3353,14 +3348,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
+void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418af640  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
@@ -3368,14 +3363,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbClipGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418af690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
@@ -3399,14 +3394,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
+void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418af930  Havok/common/base/types/hkrefptr.inl:109
@@ -3846,11 +3841,11 @@ struct PooledPairArray {
 };
 
 // src: reasoned name (empties the array and returns its block to the heap it came from)
-void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array, PooledBlockHeap* heap)
+void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array, PooledBlockHeap* alloc)
 {
     array->m_size = 0;
     if (array->m_capacityAndFlags >= 0) {
-        heap->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
+        alloc->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
     }
     array->m_data = nullptr;
     array->m_capacityAndFlags = 0x80000000;

@@ -56,7 +56,7 @@ namespace BGSMod
         enum OP
         {
             OP_SET = 0,
-            OP_MUL_ADD = 1,
+            OP_MUL = 1,
             OP_ADD = 2
         };
 
@@ -91,7 +91,7 @@ namespace BGSMod
             case OP_SET:
                 aiValue = GetSteppedInt(acRank);
                 break;
-            case OP_MUL_ADD:
+            case OP_MUL:
                 aiValue += (int)(GetSteppedFloat(acRank) * aiBaseValue);
                 break;
             case OP_ADD:
@@ -314,7 +314,7 @@ struct SavedState {
     int16_t sStep;
 };
 
-void BGSMod_Property_Mod_Load(SavedState* state, BSStreamer::ScrapStreamer* buffer)
+void BGSMod_Property_Mod_Load(SavedState* state, BSStreamer::ScrapStreamer* arStream)
 {
     float fraction = 0.0f;
     uint32_t etype;
@@ -322,13 +322,13 @@ void BGSMod_Property_Mod_Load(SavedState* state, BSStreamer::ScrapStreamer* buff
     uint32_t uitarget;
     uint32_t first;
     uint32_t second;
-    buffer->Read(etype);
-    buffer->Read(eop);
-    buffer->Read(uitarget);
-    buffer->Read(first);
-    buffer->Read(second);
-    if (buffer->usVersion >= 0x58)
-        buffer->Read(fraction);
+    arStream->Read(etype);
+    arStream->Read(eop);
+    arStream->Read(uitarget);
+    arStream->Read(first);
+    arStream->Read(second);
+    if (arStream->usVersion >= 0x58)
+        arStream->Read(fraction);
     state->low = uitarget;
     state->middle = eop;
     state->high = etype;

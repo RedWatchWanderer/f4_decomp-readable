@@ -17,11 +17,11 @@ namespace BSGraphics
 {
 namespace Utility
 {
-BSTriShape* CreateTriShape(unsigned int auiTriangles, unsigned short* apIndices, unsigned int auiVertices,
-                           NiPoint3* apPositions, NiPoint2* apUVs, NiColorA* apColors, NiPoint3* apNormals,
-                           NiPoint3* apTangents, NiPoint3* apBitangents, NiColorA* apExtraColorA,
-                           NiColorA* apExtraColorB, unsigned char* apSkinData, NiColorA* apExtraColorC,
-                           NiColorA* apExtraColorD, float* apExtraFloats, bool abDynamic);
+BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndices, unsigned int auiNumVertices,
+                           NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals,
+                           NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors,
+                           NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices, NiColorA* apLandscapeData1,
+                           NiColorA* apLandscapeData2, float* apEyeData, bool aGeneratePositionData);
 }
 }
 

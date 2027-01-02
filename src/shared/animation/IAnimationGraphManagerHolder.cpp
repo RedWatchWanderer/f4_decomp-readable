@@ -419,20 +419,20 @@ void BSAnimationGraphManager_Load(BSAnimationGraphManager* target, IAnimationStr
 void BSAnimationGraphManager_ctor(BSAnimationGraphManager* target);
 void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 
-bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& object, BSTSmartPointer_BSAnimationGraphManager* aspGraphManagerToLoad)
+bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& arReadFrom, BSTSmartPointer_BSAnimationGraphManager* aspGraphManagerToLoad)
 {
     bool battemptGraphManagerRead = true;
-    object.ReadImpl(&battemptGraphManagerRead);
+    arReadFrom.ReadImpl(&battemptGraphManagerRead);
     if (battemptGraphManagerRead)
     {
         BSAnimationGraphManager* target = aspGraphManagerToLoad->pPtr;
         if (target)
-            BSAnimationGraphManager_Load(target, &object);
+            BSAnimationGraphManager_Load(target, &arReadFrom);
         else
         {
             BSAnimationGraphManager tempAnimManager;
             BSAnimationGraphManager_ctor(&tempAnimManager);
-            BSAnimationGraphManager_Load(&tempAnimManager, &object);
+            BSAnimationGraphManager_Load(&tempAnimManager, &arReadFrom);
             BSAnimationGraphManager_dtor(&tempAnimManager);
         }
     }
@@ -1806,7 +1806,7 @@ void IAnimationGraphManagerLoadingTask_ReportTaskFinished()
 }
 
 // @f4 0x14081eb20  shared/animation/IAnimationGraphManagerHolder.cpp:382
-void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* value) { *self = value; return self; }
+void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x14081eb30  shared/animation/IAnimationGraphManagerHolder.cpp:379
 namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call {
@@ -2192,8 +2192,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2229,7 +2229,7 @@ struct ResetVariableFunctor
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph>& arspGraph)
     {
         bSuccessful = rHolder.InitializeAnimationGraphVariables(arspGraph) && bSuccessful;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const IAnimationGraphManagerHolder& rHolder;   // 00
@@ -2269,8 +2269,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(ResetVariableFunctor& arFunc
 {
     MemoryContextScope context(0x73);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::kContinue; ++uigraph)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::Continue; ++uigraph)
     {
         BSTSmartPointer<BShkbAnimationGraph>* graphs = (spGraphCapacity & 0x80000000)
             ? reinterpret_cast<BSTSmartPointer<BShkbAnimationGraph>*>(&spGraphData) : spGraphData;
@@ -2631,7 +2631,7 @@ bool IAnimationGraphManagerHolder_GetGraphVariableHelper_bool(IAnimationGraphMan
 
 // @f4 0x14081f720  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_f09aa8c3 {
-// addr: 0x141c9e280
+// addr: 0x14081f720
 // src: reasoned name
 
 extern "C" {
@@ -3365,7 +3365,7 @@ bool BShkbAnimationGraph_SetVariableImpl_int(Source* source, Check* check, uint3
 
 struct Check
 {
-    uint32_t AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* source);
+    uint32_t AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* aspGraph);
 
     uint64_t VariableName;
     uint32_t Variable;  // 0x08
@@ -3373,11 +3373,11 @@ struct Check
 };
 
 // Records whether any source passed so far; always returns 1.
-uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* source)
+uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* aspGraph)
 {
-    if (*source)
+    if (*aspGraph)
     {
-        passed = BShkbAnimationGraph_SetVariableImpl_int(*source, this, Variable) || passed;
+        passed = BShkbAnimationGraph_SetVariableImpl_int(*aspGraph, this, Variable) || passed;
     }
     return BSContainer::Continue;
 }

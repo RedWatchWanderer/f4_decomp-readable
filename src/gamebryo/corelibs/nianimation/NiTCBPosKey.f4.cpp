@@ -115,7 +115,7 @@ struct Elem {
 };
 
 // Allocates an array of 76-byte elements initialized to -1.0f using MemoryManager.
-Elem* NiTCBPosKey_CreateArray(uint32_t count)
+Elem* NiTCBPosKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Elem[count];
+    return new Elem[uiNumKeys];
 }

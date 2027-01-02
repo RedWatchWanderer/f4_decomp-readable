@@ -1,4 +1,10 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -49,6 +55,7 @@
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 class TESQuest;
 class QuestTargetArray;
@@ -190,31 +197,8 @@ class BSTransformDeltaEvent;
 template unsigned int BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140ee0b30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x20>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_AddUninitialized
+class MagicItem;
+template unsigned int BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();
 
 // @f4 0x140ee0b70  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -500,41 +484,7 @@ class ImageSpaceModifierInstanceForm;
 template void BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ee1a80  bscore/BSTArray.inl:1188
-// BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-};
-
-struct SmallArray {
-    void BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 28
-};
-
-void SmallArray::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (a_freeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
+template void BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::Clear(bool);
 
 // @f4 0x140ee1ac0  bscore/BSTArray.inl:1188
 class TESImageSpaceModifier;
@@ -579,11 +529,11 @@ struct ScrapArr {
     uint32_t size;
 
     void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool freeMem);
+    void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem16* p = pBuffer;
     if (p) {
         if (size) {
@@ -596,7 +546,7 @@ void ScrapArr::BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Cl
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -657,7 +607,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_Clear(RefCountedArray* array, bool freeMemory)
+void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
 {
     RefCountedObject** item = static_cast<RefCountedObject**>(array->allocator.data);
     if (item) {
@@ -670,7 +620,7 @@ void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_Clear(RefCo
             *item = 0;
             ++item;
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -1260,10 +1210,7 @@ class ImageSpaceModifierInstanceForm;
 template void BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140ee26b0  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_DestructItems()
-{
-}
+template void BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140ee26c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1391,12 +1338,12 @@ struct Record {
 #pragma pack(pop)
 
 // Visitor: copy the record's id and value out when there is a record.
-void BSTHashMapBase_GetAt_SayOnceTimeStampStruct(void* context, Record* const* record, uint32_t* id, uint64_t* value)
+void BSTHashMapBase_GetAt_SayOnceTimeStampStruct(void* context, Record* const* aWhere, uint32_t* aKey, uint64_t* aValue)
 {
-    if (*record != NULL)
+    if (*aWhere != NULL)
     {
-        *id = (*record)->Key;
-        *value = (*record)->Value;
+        *aKey = (*aWhere)->Key;
+        *aValue = (*aWhere)->Value;
     }
 }
 
@@ -2153,12 +2100,7 @@ namespace WeaponAttack { struct Event; }
 template void BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140ee4570  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
-void BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
-}
+template void BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140ee45b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESObjectREFR_float {
@@ -3154,13 +3096,13 @@ float ProcessLists::QPlayerActionsCommentTimer()
 namespace ns_FixedStrings_QPlayerResponse {
 extern char FixedStrings_strPlayerResponse;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QPlayerResponse() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QPlayerResponse() const
+const void* FixedStrings::FixedStrings_QPlayerResponse() const
 {
     return &FixedStrings_strPlayerResponse;
 }
@@ -3281,13 +3223,13 @@ unsigned char ThirdPersonState_QSkipDialogueCamera(void* self) {
 namespace ns_FixedStrings_QSnapToDirectAtTarget {
 extern char FixedStrings_strSnapToDirectAtTarget;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSnapToDirectAtTarget() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSnapToDirectAtTarget() const
+const void* FixedStrings::FixedStrings_QSnapToDirectAtTarget() const
 {
     return &FixedStrings_strSnapToDirectAtTarget;
 }

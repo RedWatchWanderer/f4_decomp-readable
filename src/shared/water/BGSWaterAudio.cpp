@@ -1,4 +1,13 @@
 // Functions of shared/water/BGSWaterAudio in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYMEMBERS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -37,6 +46,7 @@
 #include "BSTArray_inst.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTSmallArrayHeapAllocator.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 
@@ -310,14 +320,14 @@ struct SampleStats {
     }
 };
 
-void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats& visitor, bool unordered) {
+void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats& aFunctor, bool abRemoveFast) {
     VisitAction action = Continue;
     SampleIterator it(points, false);
     while (it != SampleIterator(points, true) && action == Continue) {
         bool remove;
-        action = visitor(*it.pCurrent, remove);
+        action = aFunctor(*it.pCurrent, remove);
         if (remove) {
-            if (unordered) {
+            if (abRemoveFast) {
                 it = points.BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast(it);
             } else {
                 unsigned index = static_cast<unsigned>(it.pCurrent - (points.local ? points.stored : points.heap));
@@ -384,8 +394,9 @@ namespace BSContainer
     };
 }
 
-
-struct SoundIDReleaseFunc;
+struct SoundIDReleaseFunc
+{
+};
 
 extern "C" void BSSoundHandle_Stop(BSSoundHandle* handle);
 
@@ -417,7 +428,6 @@ namespace ns_TESDataHandler_ForEachFormOfType_UnderwaterCategoryManipulator {
 
 class TESFile;
 
-
 class TESForm : public BaseFormComponent
 {
 public:
@@ -443,7 +453,6 @@ public:
     uint64_t uiUnknown58;  // meaning unknown
     uint8_t ucCategoryFlags;
 };
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -606,32 +615,6 @@ void* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_ctor_uint(void* apArg1, int a
     return apArg1;
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_ctor_uint
-
-// @f4 0x1407d4f90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param1);
-}
-
-struct TargetObject {
-    int32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint32_t unk_field_9;
-};
-
-TargetObject* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_ctor(TargetObject* self) {
-    self->unk_field_0 = static_cast<int32_t>(0x80000000);
-    BSTArrayBase_ctor((uint8_t*)self + 0x78);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_ctor
 
 // @f4 0x1407d5170  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_NiPoint3_9_ctor {
@@ -904,16 +887,16 @@ void BSSoundCategoryHandle_ctor(void*, void*);
 void BSSoundCategoryHandle_Mute(void*, unsigned char, unsigned int);
 void BSSoundCategoryHandle_Unmute(void*, unsigned char, unsigned int);
 
-unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* apForm)
 {
 	Local10 kLocal10;
-	if (apArg1)
+	if (apForm)
 	{
-	if (!((unsigned char)(apArg1->iFormFlags >> 5) & 1))
+	if (!((unsigned char)(apForm->iFormFlags >> 5) & 1))
 	{
-	if (apArg1->u60 & 1)
+	if (apForm->u60 & 1)
 	{
-	BSSoundCategoryHandle_ctor(&kLocal10, &apArg1->k30);
+	BSSoundCategoryHandle_ctor(&kLocal10, &apForm->k30);
 	if (apThis->bMute)
 	{
 	BSSoundCategoryHandle_Mute(&kLocal10, 1, 0x64);
@@ -994,148 +977,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle(OwnedObject
 // @f4 0x1407d5730  bscore/BSTArray.inl:584
 template unsigned int BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::Add(const BSSoundHandle&);
 
-// @f4 0x1407d5790  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Add {
-// src: reasoned name (BSTSmallArray<NiPoint3, 108-byte inline buffer>::push_back): appends a copy of the point and
-// returns its index, or -1 if the block could not grow.
-
-// The heap-or-inline block of a BSTSmallArray: the top bit of the capacity word marks the inline buffer.
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<108> > vtable)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacity;
-    union
-    {
-        void* heap;
-        char local[N];
-    };
-};
-
-// src: Gamebryo (NiPoint3)
-struct LocalNiPoint3
-{
-    float x, y, z;
-};
-
-class PointSmallArray : public BSTSmallArrayHeapAllocator<108>, public BSTArrayBase
-{
-public:
-    uint32_t PushBack(const LocalNiPoint3& item);
-};
-
-uint32_t PointSmallArray::PushBack(const LocalNiPoint3& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<108> > functor(this);
-    uint32_t iindex = AddUninitialized(functor, capacity & 0x7FFFFFFF, sizeof(LocalNiPoint3));
-    if (iindex != 0xFFFFFFFF) {
-        LocalNiPoint3* items = (capacity & 0x80000000) ? (LocalNiPoint3*)local : (LocalNiPoint3*)heap;
-        new (&items[iindex]) LocalNiPoint3(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Add
-
 // @f4 0x1407d5820  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x1407d5860  bscore/BSTArray.inl:731
-// src: PDB 1.10.155 name BSTArray::AddUninitialized.
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x78)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0xc);
-}
-
-// @f4 0x1407d58a0  bscore/BSTArray.h:838
-struct Obj {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 108); }
 
 // @f4 0x1407d58b0  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407d5910  bscore/BSTArray.inl:1188
 template void BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::Clear(bool);
-
-// @f4 0x1407d5940  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear {
-// BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-};
-
-struct BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108 {
-    void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 78
-};
-
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear
-
-// @f4 0x1407d59d0  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate
 
 // @f4 0x1407d59e0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
@@ -1144,12 +993,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>*) const;
-
-// @f4 0x1407d5a50  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_DestructItems {
-// Empty stub: performs no work and returns to the caller.
-void __stdcall BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_DestructItems() {}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_DestructItems
 
 // @f4 0x1407d5a60  bscore/bsthashmap.h:211
 template bool BSTHashMap<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::MapBase::GetAt(NiNode* const&, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*&) const;
@@ -1204,50 +1047,8 @@ bool BSTArray<T, Allocator>::InitialSetup(unsigned int aiReserveSize, unsigned i
 template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialSetup
 
-// @f4 0x1407d5d50  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x78)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0xc);
-}
-
 // @f4 0x1407d5d90  bscore/BSTScatterTable.h:148
 template void BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableKernel::NoOpFunctor(NiNode* const&, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>* const&);
-
-// @f4 0x1407d5da0  bscore/BSTSmallArray.inl:28
-// Stand-in for the object whose word at 0 has its sign bit cleared.
-struct WordHolder
-{
-    uint32_t unk00;                 // 0x00
-};
-
-// Returns the stored word with the top bit cleared.
-uint32_t BSTSmallArrayHeapAllocator_108_QAllocSize(const WordHolder* self)
-{
-    return self->unk00 & 0x7FFFFFFFu;
-}
-
-// @f4 0x1407d5db0  bscore/BSTSmallArray.inl:68
-namespace ns_BSTSmallArrayHeapAllocator_108_QBuffer {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_108_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_108_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_108_QBuffer
 
 // @f4 0x1407d5dd0  bscore/bstsingleton.h:81
 // src: reasoned name
@@ -1300,53 +1101,6 @@ BGSSoundDescriptorForm* TESWaterForm::QWaterSound() { return pWaterSound; }
 // @f4 0x1407d5eb0  bscore/BSTScatterTable.h:916
 template void BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableBase::Rehash();
 
-// @f4 0x1407d5fc0  bscore/BSTArray.inl:1040
-struct SmallArray12 {
-    uint32_t flags;
-    uint32_t pad04;
-    union {
-        void* ptr;
-        uint64_t inline08;
-    };
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    BSTArrayBase base;
-
-    void* GetBuffer() {
-        if ((flags & 0x80000000u) != 0) {
-            return &inline08;
-        }
-        return ptr;
-    }
-
-    void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Remove(uint32_t a_index, uint32_t a_count);
-};
-
-void SmallArray12::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Remove(uint32_t a_index, uint32_t a_count) {
-    uint32_t count = base.size;
-    if (a_count == count) {
-        if (GetBuffer() != nullptr) {
-            base.size = 0;
-        }
-    } else {
-        uint32_t moveCount = count - a_index - a_count;
-        void* buf = GetBuffer();
-        base.MoveItems(buf, a_index, a_index + a_count, moveCount, 12);
-        base.size -= a_count;
-    }
-}
-
 // @f4 0x1407d6040  bscore/bsthashmap.h:238
 template bool BSTHashMap<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::MapBase::Remove(NiNode* const&);
 
@@ -1357,59 +1111,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(ScatterTable
 template bool BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableKernel::Remove(BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, NiNode* const&);
 
 // @f4 0x1407d60b0  bscore/BSTArray.inl:1076
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveAt {
-
-// The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    union {
-        void* heapData;
-        char localData[N];
-    };
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : pCurrent(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
-    ~BSTArrayIterator() {}
-
-    T* pCurrent;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019
-    void Remove(uint32_t index, uint32_t count);
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->GetData())); }
-
-    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x1407d60b0
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
-{
-    uint32_t index = IndexOf(aWhere);
-    Remove(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->GetData()) + index);
-}
-
-template BSTArrayIterator<NiPoint3> BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<108 > >::RemoveAt(BSTArrayIterator<NiPoint3>);
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveAt
+template BSTArrayIterator<NiPoint3> BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<108>>::RemoveAt(BSTArrayIterator<NiPoint3>);
 
 // @f4 0x1407d6150  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast_BSTArrayIterator {
@@ -1462,55 +1164,8 @@ PointIterator PointArray::RemoveFast(PointIterator aWhere)
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast_BSTArrayIterator
 
-// @f4 0x1407d6230  bscore/BSTArray.inl:1146
-// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x78);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0xc);
-    entries->size -= count;
-}
-
 // @f4 0x1407d6290  bscore/BSTScatterTable.h:1159
 template bool BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableBase::RemoveImpl(NiNode* const&);
-
-// @f4 0x1407d62e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_SetAllocSize {
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<108>>
-struct NiPoint3ArraySmall108 : BSTSmallArrayHeapAllocator<108>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void NiPoint3ArraySmall108::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<108>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 12  /* sizeof(NiPoint3) */);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_SetAllocSize
 
 // @f4 0x1407d6330  bscore/BSTScatterTable.h:370
 template bool BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableKernel::SetAt(BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, BSTDefaultScatterTable<NiNode*, BSTArray<BSSoundHandle, BSTArrayHeapAllocator>*>::TableEntry*);
@@ -1671,7 +1326,6 @@ void InitINISetting_fWaterAudioFadeInSeconds_Audio()
 // @f4 0x142a680b0  shared/water/BGSWaterAudio.cpp:49
 namespace ns_init_uiWaterAudioAmbientAttenuation {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting uiWaterAudioAmbientAttenuation;   // INISetting "uWaterAudioAmbientAttenuation:Audio"
@@ -1694,7 +1348,6 @@ void InitINISetting_uWaterAudioAmbientAttenuation_Audio()
 
 // @f4 0x142a68110  shared/water/BGSWaterAudio.cpp:46
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting uiWaterAudioAxisSamplePoints;   // INISetting "uWaterAudioAxisSamplePoints:Audio"
@@ -1716,7 +1369,6 @@ void InitINISetting_uWaterAudioAxisSamplePoints_Audio()
 
 // @f4 0x142a68170  shared/water/BGSWaterAudio.cpp:45
 namespace ns_init_uiWaterAudioSamplePointsToUse {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

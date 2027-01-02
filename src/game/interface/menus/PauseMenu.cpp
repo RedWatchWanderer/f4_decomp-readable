@@ -47,10 +47,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* PauseMenu_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* PauseMenu_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -64,25 +64,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PauseMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool PauseMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::PauseMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::PauseMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140b7e620  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* PauseMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* PauseMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -826,8 +826,8 @@ namespace ns_PauseMenu_PopulateHelpTopics {
 
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -894,7 +894,7 @@ void PauseMenu::PopulateHelpTopics(Value* arHelpList) {
         TESForm** it = list->forms.begin();
         TESForm** end = list->forms.end();
         for (; it != end; ++it) {
-            if (func(*it) == BSContainer::kAbort) {
+            if (func(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -2124,9 +2124,9 @@ int BSUIMessageData_SendUIStringMessage(void*, int, void*);
 void* atexit_atonexit(void (*)());
 void atexit_QQuitToDesktop_QuitToDesktopStr();
 
-void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned char apArg2)
+void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned char acButtonPressed)
 {
-    if (apArg2 == 0)
+    if (acButtonPressed == 0)
     {
         bQuitConfirmed = 1;
         if ((QQuitToDesktop_local_static_guard & 1) == 0)
@@ -2138,7 +2138,7 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
         void* pauseMenuName = InterfaceStrings_QPauseMenu();
         BSUIMessageData_SendUIStringMessage(pauseMenuName, UIMT_USER_EVENT, QQuitToDesktop_QuitToDesktopStr); return;
     }
-    bQuitConfirmed = (apArg2 == 1 ? 0 : bQuitConfirmed);
+    bQuitConfirmed = (acButtonPressed == 1 ? 0 : bQuitConfirmed);
 }
 
 // @f4 0x140b81630  game/interface/menus/PauseMenu.cpp:93

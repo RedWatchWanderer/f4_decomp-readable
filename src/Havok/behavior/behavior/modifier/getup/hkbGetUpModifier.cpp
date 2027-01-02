@@ -14,12 +14,12 @@
 namespace ns_hkbGetUpModifier_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkbBindable:public hkReferencedObject {public:hkRefPtr<class hkbVariableBindingSet> m_variableBindingSet;hkArray<hkbBindable*> m_cachedBindables;hkBool m_areBindablesCached,m_hasEnableChanged;};
-enum hkbNodeType {GET_UP=95};
+enum hkbNodeType {HKB_NODE_TYPE_GET_UP_MODIFIER=95};
 class hkbNode:public hkbBindable {public:hkUint64 m_userData;hkStringPtr m_name;hkUint16 m_id;hkInt8 m_cloneState;hkUint8 m_type;class hkbNodeInfo* m_nodeInfo;hkbNode(hkbNodeType);virtual ~hkbNode();};
 class hkbModifier:public hkbNode {public:hkBool m_enable;hkbModifier(hkbNodeType type):hkbNode(type),m_enable(true){}};
 class hkbGetUpModifier:public hkbModifier {public:hkVector4f m_groundNormal;float m_duration,m_alignWithGroundDuration;short m_rootBoneIndex,m_otherBoneIndex,m_anotherBoneIndex;float m_timeSinceBegin,m_timeStep;hkBool m_initNextModify;hkbGetUpModifier();virtual ~hkbGetUpModifier();};
 // src: PC_PDB_2019 0x141ede200
-hkbGetUpModifier::hkbGetUpModifier():hkbModifier(GET_UP),m_groundNormal(0,0,0,0),m_duration(1),m_alignWithGroundDuration(0),m_rootBoneIndex(-1),m_otherBoneIndex(-1),m_anotherBoneIndex(-1),m_timeSinceBegin(0),m_timeStep(0),m_initNextModify(false){}
+hkbGetUpModifier::hkbGetUpModifier():hkbModifier(HKB_NODE_TYPE_GET_UP_MODIFIER),m_groundNormal(0,0,0,0),m_duration(1),m_alignWithGroundDuration(0),m_rootBoneIndex(-1),m_otherBoneIndex(-1),m_anotherBoneIndex(-1),m_timeSinceBegin(0),m_timeStep(0),m_initNextModify(false){}
 }   // namespace ns_hkbGetUpModifier_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
@@ -104,17 +104,17 @@ void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& conte
 class hkbGetUpModifier
 {
 public:
-    virtual void update(const hkbContext& context, float deltaTime);
+    virtual void update(const hkbContext& context, float timestep);
 
     unsigned char m_reserved00[0x78];
     float         m_timeSinceBegin;     // +0x80
     float         m_timeStep;   // +0x84
 };
 
-void hkbGetUpModifier::update(const hkbContext& context, float deltaTime)
+void hkbGetUpModifier::update(const hkbContext& context, float timestep)
 {
-    m_timeSinceBegin += deltaTime;
-    m_timeStep += deltaTime;
+    m_timeSinceBegin += timestep;
+    m_timeStep += timestep;
 }
 
 // @f4 0x141ede4e0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:267
@@ -153,7 +153,7 @@ public:
 
 protected:
     char m_reserved[0x3B];
-    unsigned char m_nodeType;   // +0x43
+    unsigned char m_type;   // +0x43
 };
 
 class hkbGetUpModifier : public hkbNode
@@ -170,7 +170,7 @@ hkbGetUpModifier::hkbGetUpModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag
 {
     if (flag.m_finishing)
     {
-        m_nodeType = 0x5f;
+        m_type = 0x5f;
     }
 }
 }   // namespace ns_hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag
@@ -203,14 +203,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbGetUpModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbGetUpModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141edee10

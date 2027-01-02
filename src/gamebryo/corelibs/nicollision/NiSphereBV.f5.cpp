@@ -51,7 +51,7 @@ public:
   virtual void Test(const NiPoint3 &, const NiPoint3 &);
   virtual void Find(const NiPoint3 &, const NiPoint3 &);
   float GetContactTime() const;
-  enum IntersectionType { Contact = 2, Overlap = 3 };
+  enum IntersectionType { IT_CONTACT = 2, IT_OVERLAP = 3 };
   IntersectionType GetIntersectionType() const;
   const NiPoint3 &GetContactPoint() const;
   const NiPoint3 &GetContactNormal() const;
@@ -138,8 +138,8 @@ bool NiSphereBV::SphereTriFindIntersect(float fTime, const NiBoundingVolume &kAB
   kIntersector.Find(kV0, kV1);
   fIntrTime = kIntersector.GetContactTime();
   bool bResult;
-  if (kIntersector.GetIntersectionType() == NiIntersector::Overlap ||
-      kIntersector.GetIntersectionType() == NiIntersector::Contact) {
+  if (kIntersector.GetIntersectionType() == NiIntersector::IT_OVERLAP ||
+      kIntersector.GetIntersectionType() == NiIntersector::IT_CONTACT) {
     kIntrPt = kIntersector.GetContactPoint();
     if (bCalcNormals) {
       kNormal0 = kIntersector.GetContactNormal();

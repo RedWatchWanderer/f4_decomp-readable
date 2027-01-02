@@ -5,10 +5,10 @@
 #include "types/TESFaction.h"
 #include "types/BGSLocation.h"
 #include "types/BGSStoryEventManager.h"
+#include "enums/INTERACTION_EXIT.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-enum INTERACTION_EXIT { INTERACTION_EXIT_2 = 2 };
 extern void Actor_SetCommandState(Actor *, bool abFlag, bool abWorkShopCommandMode);
 extern void AIProcess_SetArrested(AIProcess *, bool);
 extern bool Actor_IsOnMount(const Actor *);
@@ -180,7 +180,7 @@ void PlayerCharacter::GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool
     (void)pCurrentPrisonFaction;
     bEscaping = false;
     if (Actor_IsOnMount(this))
-        Actor_Dismount(this, INTERACTION_EXIT_2);
+        Actor_Dismount(this, INTERACTION_EXIT_INSTANT);
     Actor_StopInteractingQuick(this, true, true, true);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(pPlayer, false);
 

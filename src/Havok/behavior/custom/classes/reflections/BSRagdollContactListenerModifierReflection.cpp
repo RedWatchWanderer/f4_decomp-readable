@@ -7,10 +7,10 @@
 
 void BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSRagdollContactListenerModifier(void* apThis)
+void finishLoadedObjectBSRagdollContactListenerModifier(void* p)
 {
-	if (apThis)
-		BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1fc0  Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection.cpp:102

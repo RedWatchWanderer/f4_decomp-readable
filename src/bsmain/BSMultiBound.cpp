@@ -94,10 +94,10 @@ reinterpret_cast<BSMultiBound*>(pDest)->spShape = callResult391;
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
-void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
+void BSMultiBound_LoadBinary(void* apArg1, void* arStream)
 {
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
+    NiObject_LoadBinary(apArg1, arStream);
+    NiStream_ReadLinkID(arStream);
 }
 
 // @f4 0x141caa6a0  bsmain/BSMultiBound.cpp:97
@@ -108,7 +108,7 @@ void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
 class BSMultiBound : public NiRefObject
 {
 public:
-    void LinkObject(NiStream& stream);
+    void LinkObject(NiStream& arStream);
 
     uint32_t                     uiBoundFrameCount;
     NiPointer<BSMultiBoundShape> spShape; // 0x18
@@ -120,10 +120,10 @@ BSMultiBoundShape* NiStream_GetObjectFromLinkID(NiStream& stream);              
 
 // Resolves the shape reference after loading.
 // src: RTTI (BSMultiBound, virtual slot 28) + modding community (slot 28 of NiObject is LinkObject)
-void BSMultiBound::LinkObject(NiStream& stream)
+void BSMultiBound::LinkObject(NiStream& arStream)
 {
-    NiObject_LinkObject(this, stream);
-    spShape = NiStream_GetObjectFromLinkID(stream);
+    NiObject_LinkObject(this, arStream);
+    spShape = NiStream_GetObjectFromLinkID(arStream);
 }
 
 // @f4 0x141caa700  bsmain/BSMultiBound.cpp:111

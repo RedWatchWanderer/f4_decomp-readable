@@ -790,15 +790,15 @@ extern void NiTimeController_StopAnimations_notify130(SubObject_141ba6c40* objec
 extern void NiTimeController_StopAnimations_notify138(SubObject_141ba6c40* object);
 extern void NiTimeController_StopAnimations_notifyChild(void* object);
 
-void NiTimeController_StopAnimations(Self_141ba6c40* self)
+void NiTimeController_StopAnimations(Self_141ba6c40* pkObj)
 {
-    Node_141ba6c40* pkControl = self->m_spControllers;
+    Node_141ba6c40* pkControl = pkObj->m_spControllers;
     while (pkControl != 0) {
         pkControl->unk148();
         pkControl = pkControl->m_spNext;
     }
 
-    Result_141ba6c40* pgeom = self->IsGeometry();
+    Result_141ba6c40* pgeom = pkObj->IsGeometry();
     if (pgeom != 0) {
         SubObject_141ba6c40* pshadeprop = pgeom->sub138;
         if (pshadeprop != 0 && pshadeprop->unk18 != 0)
@@ -808,9 +808,9 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
             NiTimeController_StopAnimations_notify130(palphaprop);
     }
 
-    if (self->IsNode() != 0) {
-        for (uint32_t i = 0; i < self->childCount; ++i) {
-            void* pkChild = self->children[i];
+    if (pkObj->IsNode() != 0) {
+        for (uint32_t i = 0; i < pkObj->childCount; ++i) {
+            void* pkChild = pkObj->children[i];
             if (pkChild != 0)
                 NiTimeController_StopAnimations_notifyChild(pkChild);
         }

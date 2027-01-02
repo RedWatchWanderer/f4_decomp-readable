@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <math.h>
+#include "enums/LeveledListAllBelowForce.h"
 
 // @f4 0x14015c590  shared/formcomponents/TESLeveledList.cpp:1008
 // src: PC_PDB_2019 0x14015c590
@@ -9,10 +10,6 @@
 // force from the ref's extra list (unless legendary), calc level, floor product,
 // clamp to at least 1, then CalculateCurrentFormList with count 1.
 
-enum LeveledListAllBelowForce
-{
-	kLeveledListAllBelowForce_None = 0
-};
 
 struct CALCED_OBJECT;
 struct INSTANCE_FILTER;
@@ -74,7 +71,7 @@ void TESLeveledList::CalculateCurrentFormListForRef(
 		return;
 
 	float flevmult = 1.0f;
-	LeveledListAllBelowForce eallbelowforce = kLeveledListAllBelowForce_None;
+	LeveledListAllBelowForce eallbelowforce = DEFAULT;
 	if (!abLegendary)
 		apRef->spExtraList->GetLevCreaMultiplier(flevmult, eallbelowforce);
 

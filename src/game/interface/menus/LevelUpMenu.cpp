@@ -498,9 +498,9 @@ extern char* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 {
-    char* value1 = *reinterpret_cast<char**>(arEvt);
-    if (value1 != 0) {
-        if (value1 == TESObjectREFR_pPlayerRefr) {
+    char* adder = *reinterpret_cast<char**>(arEvt);
+    if (adder != 0) {
+        if (adder == TESObjectREFR_pPlayerRefr) {
             uint32_t value3 = *reinterpret_cast<uint32_t*>((self - 0xB8));
             char* value4 = *reinterpret_cast<char**>((self - 0xB0));
             char* value5 = *reinterpret_cast<char**>((self - 0xC0));
@@ -686,7 +686,7 @@ uint32_t SortedFind(const BSTArray<T, Alloc>& arr, const T& val);
 
 class PipboyPerksData {
 public:
-    static void GetPerkRankInfo(const BGSPerk* perk, const BGSPerk*& outPerk, uint32_t& curRank, uint32_t& maxRank);
+    static void GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arLowestPerkInChain, uint32_t& aruiHighestEquippedRank, uint32_t& aruiRankCount);
 };
 
 class PerkAccumulatorFunc {
@@ -1527,9 +1527,9 @@ bool LevelUpMenu_lambda_70654efe_helper_func_cdecl(EventSink* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool LevelUpMenu_lambda_318ec58a_operator_call(void*, void** handle)
+bool LevelUpMenu_lambda_318ec58a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 
@@ -1577,21 +1577,21 @@ struct ArrayQuickSortFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BGSPerk*, ArrayQuickSortFunctor<BGSPerk*>, BSTArrayHeapAllocator, BGSPerk*>(BSTArray<BGSPerk*, BSTArrayHeapAllocator>& array, BGSPerk*& key, ArrayQuickSortFunctor<BGSPerk*>& compare)
+uint32_t FindFirstGreaterEqualSorted<BGSPerk*, ArrayQuickSortFunctor<BGSPerk*>, BSTArrayHeapAllocator, BGSPerk*>(BSTArray<BGSPerk*, BSTArrayHeapAllocator>& arArray, BGSPerk*& arValue, ArrayQuickSortFunctor<BGSPerk*>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BGSPerk*& item = static_cast<BGSPerk**>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BGSPerk*& item = static_cast<BGSPerk**>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {

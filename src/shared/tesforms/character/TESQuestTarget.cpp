@@ -959,15 +959,15 @@ struct RecordArray {
 
 void BSTArray_ForEach_TESQuestTarget_REF_DATA(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator(RecordArray* array, bool freeMemory)
+void ClearArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator(RecordArray* arArray, bool abFreeMemory)
 {
     DestroyFunctor functor;
-    BSTArray_ForEach_TESQuestTarget_REF_DATA(array, &functor);
-    if (array->heap.data) {
-        if (freeMemory) {
-            array->heap.Deallocate();
+    BSTArray_ForEach_TESQuestTarget_REF_DATA(arArray, &functor);
+    if (arArray->heap.data) {
+        if (abFreeMemory) {
+            arArray->heap.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 
@@ -1154,18 +1154,18 @@ public:
     }
 
     template <class Functor>
-    BSContainer::ForEachResult ForEach(const Functor& arFunctor);
+    BSContainer::ForEachResult ForEach(const Functor& functor);
 };
 
 // src: PC_PDB_2019 0x1405fc680
 template <>
 template <>
-BSContainer::ForEachResult BSTArray<TESQuestTarget::REF_DATA*, BSTArrayHeapAllocator>::ForEach<UpdateTargetRefFunctor>(const UpdateTargetRefFunctor& arFunctor)
+BSContainer::ForEachResult BSTArray<TESQuestTarget::REF_DATA*, BSTArrayHeapAllocator>::ForEach<UpdateTargetRefFunctor>(const UpdateTargetRefFunctor& functor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (TESQuestTarget::REF_DATA** pIt = begin(), **pEnd = end(); pIt != pEnd; ++pIt)
     {
-        eResult = arFunctor(*pIt);
+        eResult = functor(*pIt);
         if (eResult == BSContainer::Stop)
             break;
     }
@@ -1186,14 +1186,14 @@ struct Owner
     Element* hAliasedHandlesA_pBuffer;    // 0xb8
 
     uint32_t TESQuest_GetAliasIndex_uint(uint32_t key);
-    void TESQuest_ForEachRefInAlias_lambda_23e71211(void* arg, uint32_t key);
+    void TESQuest_ForEachRefInAlias_lambda_23e71211(void* arFunc, uint32_t auiAliasID);
 };
 
-void Owner::TESQuest_ForEachRefInAlias_lambda_23e71211(void* arg, uint32_t key)
+void Owner::TESQuest_ForEachRefInAlias_lambda_23e71211(void* arFunc, uint32_t auiAliasID)
 {
-    uint32_t index = TESQuest_GetAliasIndex_uint(key);
+    uint32_t index = TESQuest_GetAliasIndex_uint(auiAliasID);
     if (index != 0xffffffff)
-        hAliasedHandlesA_pBuffer[index].BSTArray_ForEach_lambda_23e71211(arg);
+        hAliasedHandlesA_pBuffer[index].BSTArray_ForEach_lambda_23e71211(arFunc);
 }
 
 // @f4 0x1405fc740  shared/fileio/TESFile.h:638
@@ -1414,7 +1414,7 @@ namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems { 
 template void BSTArray<ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems::REF_DATA*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405fcd10  bscore/BSTArray.inl:1040
-void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1422,13 +1422,13 @@ void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Remove(void* storage
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -1517,18 +1517,18 @@ BSTArrayIterator_TESQuestTarget_REF_DATA_ptr PointerArray::BSTArray_TESQuestTarg
 }   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1405fcea0  bscore/BSTArray.inl:1146
-void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x1405fcf00  bspathfinding/BSPathingRequest.h:134
@@ -1778,12 +1778,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESQuestTarget()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESQuestTarget
 
 // @f4 0x142b6f370
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

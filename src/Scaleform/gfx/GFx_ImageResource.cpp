@@ -253,9 +253,9 @@ ImageFileKeyInterface *Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor(
 // @f4 0x1423a1d20  Scaleform/gfx/GFx_ImageResource.cpp:96
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
-void Scaleform_GFx_ImageFileKeyInterface_AddRef(void*, void* value)
+void Scaleform_GFx_ImageFileKeyInterface_AddRef(void*, void* hdata)
 {
-    Scaleform_RefCountImpl_AddRef(value);
+    Scaleform_RefCountImpl_AddRef(hdata);
 }
 
 // @f4 0x1423a1d30  Scaleform/gfx/GFx_ImageResource.cpp:158
@@ -515,9 +515,9 @@ bool ImageFileKeyInterface::KeyEquals(void* hdata, const ResourceKey& other) {
 // @f4 0x1423a1f30  Scaleform/gfx/GFx_ImageResource.cpp:103
 extern void Scaleform_RefCountImpl_Release(void* value);
 
-void Scaleform_GFx_ImageFileKeyInterface_Release(void*, void* value)
+void Scaleform_GFx_ImageFileKeyInterface_Release(void*, void* hdata)
 {
-    Scaleform_RefCountImpl_Release(value);
+    Scaleform_RefCountImpl_Release(hdata);
 }
 
 // @f4 0x142b31ac0  Scaleform/gfx/GFx_ImageResource.cpp:91

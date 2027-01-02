@@ -135,7 +135,7 @@ unsigned int hclBonePlanesConstraintSet_spuElfsSupported(const hclBonePlanesCons
 struct hclTransformSetUsage {
     enum Component {
         COMPONENT_TRANSLATION = 0,
-        COMPONENT_ROTATION = 1,
+        COMPONENT_INVTRANSPOSE = 1,
     };
 };
 
@@ -158,7 +158,7 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
     const int n = m_bonePlanes.getSize();
     const Entry32_f7e9f0* entry = m_bonePlanes.begin();
     for (int i = 0; i < n; ++i, ++entry) {
-        tracker->flagTransformRead(m_transformSetIndex, entry->m_idx, hclTransformSetUsage::COMPONENT_ROTATION);
+        tracker->flagTransformRead(m_transformSetIndex, entry->m_idx, hclTransformSetUsage::COMPONENT_INVTRANSPOSE);
     }
 }
 
@@ -168,13 +168,13 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
 void hclBonePlanesConstraintSet_applyBonePlanes(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount);
 void hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount);
 
-void hclBonePlanesConstraintSet_apply(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount, bool a_alternate)
+void hclBonePlanesConstraintSet_apply(void* a_arg1, void* simClothInstance, void* clothInstance, void* index, float constraintStiffness, bool preserveVelocity)
 {
-	if (a_amount > 0.0f) {
-		if (a_alternate)
-			hclBonePlanesConstraintSet_applyBonePlanes(a_arg1, a_arg2, a_arg3, a_arg4, a_amount);
+	if (constraintStiffness > 0.0f) {
+		if (preserveVelocity)
+			hclBonePlanesConstraintSet_applyBonePlanes(a_arg1, simClothInstance, clothInstance, index, constraintStiffness);
 		else
-			hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(a_arg1, a_arg2, a_arg3, a_arg4, a_amount);
+			hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(a_arg1, simClothInstance, clothInstance, index, constraintStiffness);
 	}
 }
 

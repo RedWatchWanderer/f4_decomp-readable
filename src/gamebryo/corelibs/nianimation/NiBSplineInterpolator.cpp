@@ -330,13 +330,13 @@ void NiInterpolator_SaveBinary(NiBSplineInterpolatorStreamView* interpolator, Sp
 
 // src: RTTI (slot 30 of NiBSplineInterpolator's vtable) and Gamebryo (NiBSplineInterpolator::SaveBinary): the base
 // interpolator, the start and end times, then the links to the spline data and the basis data.
-void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& stream)
+void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& kStream)
 {
-    NiInterpolator_SaveBinary(interpolator, stream);
-    SplineSaveBinary(stream, interpolator->m_fStartTime);
-    SplineSaveBinary(stream, interpolator->m_fEndTime);
-    stream.SaveLinkID(interpolator->m_spData);
-    stream.SaveLinkID(interpolator->m_spBasisData);
+    NiInterpolator_SaveBinary(interpolator, kStream);
+    SplineSaveBinary(kStream, interpolator->m_fStartTime);
+    SplineSaveBinary(kStream, interpolator->m_fEndTime);
+    kStream.SaveLinkID(interpolator->m_spData);
+    kStream.SaveLinkID(interpolator->m_spBasisData);
 }
 
 // @f4 0x141c55c40  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:30

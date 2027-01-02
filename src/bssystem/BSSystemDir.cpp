@@ -46,8 +46,8 @@ void BSSystemDir_dtor(void)
 class BSSystemFile {
 public:
     enum ErrorCode {
-        kError_None = 0,
-        kError_AlreadyExists = 3,
+        EC_NONE = 0,
+        EC_ALREADY_EXISTS = 3,
     };
 };
 
@@ -78,7 +78,7 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
 
     char* pcurWritePos = buffer + aStartLoc;
     apPath += aStartLoc;
-    BSSystemFile::ErrorCode errorCode = BSSystemFile::kError_None;
+    BSSystemFile::ErrorCode errorCode = BSSystemFile::EC_NONE;
 
     while (success) {
         char curChar = *apPath++;
@@ -90,7 +90,7 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
             if (!BSstrempty(buffer) && pcurWritePos[-1] != ':') {
                 errorCode = MakeDir(buffer);
             }
-            if (errorCode == BSSystemFile::kError_None || errorCode == BSSystemFile::kError_AlreadyExists) {
+            if (errorCode == BSSystemFile::EC_NONE || errorCode == BSSystemFile::EC_ALREADY_EXISTS) {
                 success = true;
             } else {
                 success = false;

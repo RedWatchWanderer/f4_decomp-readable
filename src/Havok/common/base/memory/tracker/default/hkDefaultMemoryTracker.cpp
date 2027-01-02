@@ -95,9 +95,9 @@ void hkDefaultMemoryTracker_onDeleteReferencedObject(void)
 // @f4 0x141ac36f0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:250
 void* hkDefaultMemoryTracker_addClassAlloc(void* pThis, const char* name, unsigned __int64 size, void* ptr, int flag);
 
-void hkDefaultMemoryTracker_onNewObject(void* pThis, const char* name, unsigned __int64 size, void* ptr)
+void hkDefaultMemoryTracker_onNewObject(void* pThis, const char* typeName, unsigned __int64 size, void* ptr)
 {
-    hkDefaultMemoryTracker_addClassAlloc(pThis, name, size, ptr, 0);
+    hkDefaultMemoryTracker_addClassAlloc(pThis, typeName, size, ptr, 0);
 }
 
 // @f4 0x141ac3710  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:255

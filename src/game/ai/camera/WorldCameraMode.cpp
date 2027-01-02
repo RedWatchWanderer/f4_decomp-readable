@@ -768,7 +768,7 @@ class PlayerCharacter
 {
 public:
     char cData00[0x8b0];
-    TESWorldSpace* pMapWorldOverride;   // 0x8b0
+    TESWorldSpace* pCachedWorldspace;   // 0x8b0
 };
 
 extern PlayerCharacter* pPlayer;   // the player
@@ -789,7 +789,7 @@ public:
 // src: PC_PDB_2019 0x140841230
 TESWorldSpace* WorldCameraMode::DetermineMapWorld()
 {
-    TESWorldSpace* pworld = pPlayer->pMapWorldOverride;
+    TESWorldSpace* pworld = pPlayer->pCachedWorldspace;
     if (!pworld)
         pworld = tes->GetWorldSpace();
     while (pworld && pworld->GetParentWorldSimple())
@@ -890,7 +890,7 @@ class PlayerCharacter
 {
 public:
     uint8_t unk000[0x8b0];
-    TESWorldSpace* pWorldSpace;
+    TESWorldSpace* pCachedWorldspace;
 };
 
 struct tagRECT
@@ -954,7 +954,7 @@ inline void CullCellNodes(TESObjectCELL* apCell)
 void WorldCameraMode::SwitchWorldToLOD()
 {
     TESWorldSpace* pworld = DetermineMapWorld();
-    for (TESWorldSpace* pnonMapworld = pPlayer->pWorldSpace;
+    for (TESWorldSpace* pnonMapworld = pPlayer->pCachedWorldspace;
          pnonMapworld && pnonMapworld != pworld && pnonMapworld->GetTerrainManager(false);
          pnonMapworld = pnonMapworld->GetParentWorldSimple())
     {
@@ -1331,7 +1331,7 @@ uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* gr
 
 // @f4 0x140841bd0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_CullCellNodeFunctor {
-// addr: 0x140cf5760
+// addr: 0x140841bd0
 
 namespace BSContainer
 {
@@ -1941,12 +1941,12 @@ void init_bhkConvert_vHk2BSScaleSC_WorldCameraMode()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_WorldCameraMode
 
 // @f4 0x142bc42b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1406e2450  shared/ai/BGSProcedureGuard.cpp:483
 class Actor;
@@ -75,7 +76,6 @@ private:
     Handle handle;
 };
 
-
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface
 {
@@ -107,7 +107,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetContainerReferenceHandle() const;
     void AddGuard(Actor* guard, uint64_t guardTime, bool hostile);
 };
-
 
 // src: PC_PDB_2019 0x140481000. The extra data location follows from its use.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -163,10 +162,6 @@ enum PACK_TARG_TYPE
     PTT_LINKEDREF = 3
 };
 
-enum PACKAGE_OBJECT_TYPE
-{
-    kObjectTypeNone
-};
 
 class PackageTarget
 {
@@ -317,7 +312,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
         const PACK_TARG_TYPE etype = pmodifiedSuspicion->GetTargType();
         if (etype == PTT_NONE ||
             (etype == PTT_OBJECT && !PackageTarget_GetTargObject(pSuspiciousOf)) ||
-            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
+            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == POTYPE_NONE) ||
             (etype == PTT_LINKEDREF && !HasLinkedTarget(&arContext.rParams.rActor, pSuspiciousOf))) {
             pmodifiedSuspicion = nullptr;
         }
@@ -352,103 +347,3 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
             pmodifiedSuspicion, pWarnFromLoc, pWarnOnlyArea, pAttackImmediatelyArea);
     }
 }
-
-// @f4 0x1406e3aa0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureGuard : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureGuard();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create()
-{
-    return new BGSProcedureGuard();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create
-
-// @f4 0x1406e3b40  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureGuardArea : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureGuardArea();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Create()
-{
-    return new BGSProcedureGuardArea();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Create

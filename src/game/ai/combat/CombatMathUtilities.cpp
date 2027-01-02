@@ -1642,10 +1642,10 @@ void CombatMathUtilities_Shutdown()
 
 // @f4 0x1408cb7a0  game/ai/combat/CombatMathUtilities.cpp:1499
 // src: PDB 1.10.155 name CombatMathUtilities::CalculateSupport; description (ours): copies the observed fields in order.
-uint32_t* CombatMathUtilities_CalculateSupport(uint32_t* dest, const uint32_t* src, const NiPoint3& arDirection) {
-    dest[0] = src[1];
-    dest[1] = src[2];
-    dest[2] = src[3];
+uint32_t* CombatMathUtilities_CalculateSupport(uint32_t* dest, const uint32_t* arPoint, const NiPoint3& arDirection) {
+    dest[0] = arPoint[1];
+    dest[1] = arPoint[2];
+    dest[2] = arPoint[3];
     return dest;
 }
 

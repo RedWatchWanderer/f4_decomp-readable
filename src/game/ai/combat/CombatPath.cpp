@@ -102,10 +102,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatPath_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatPath_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -119,19 +119,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool CombatPath_lambda_3763db3e_operator_call(void*** self, void** other)
+bool CombatPath_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1411d8da0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatPath_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatPath_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -703,7 +703,6 @@ struct CombatPathStateChangeEvent
     int uiOldState;
     int uiNewState;
 };
-
 
 void CombatPath::Stop()
 {
@@ -1393,7 +1392,6 @@ class MovementControllerNPC;
 template <class T>
 struct CombatFlagsT;
 
-
 // src: PDB 1.10.155
 template <class T>
 class NiPointer
@@ -1413,7 +1411,6 @@ class BSTSmartPointer
 public:
     T* pPtr;   // 0x0
 };
-
 
 // src: PDB 1.10.155
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -1492,7 +1489,7 @@ public:
         BUILDING = 1,    // src: PDB 1.10.155
         FOLLOWING = 2,
         QUEUED = 7,
-        DONE = 8,        // src: reasoned (the finished state's enumerator is unnamed in the PDB facts)
+        BUILT = 8,        // src: reasoned (the finished state's enumerator is unnamed in the PDB facts)
         REQUEUING = 9
     };
 
@@ -1559,7 +1556,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;   // CombatPathManager::pinstanceS  // src: PDB 1.10.155
 extern BSFixedString IMovementQueryPathingState_TypeString;        // IMovementQueryPathingState::TypeString  // src: PDB 1.10.155
-
 
 // src: PC_PDB_2019 0x140023740
 template <class T, class Manager>
@@ -1707,12 +1703,10 @@ KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t auiType)
 // @f4 0x1411da5e0  game/ai/combat/CombatPath.cpp:929
 namespace ns_CombatPath_AddPathController {
 
-
 class CombatObject : public NiRefObject {
 };
 
 class CombatPath;
-
 
 class CombatPathController : public CombatObject {
 public:
@@ -1844,7 +1838,6 @@ class BSUntypedPointerHandle
 {
     uint32_t value;
 };
-
 
 template <class T>
 class CombatFlagsT
@@ -2082,7 +2075,7 @@ struct TESObjectREFR {
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, TESObjectREFR** result);
-float IMovementState_NormalizeSpeed(void* animation, float time);
+float IMovementState_NormalizeSpeed(void* animation, float afSpeed);
 extern const float fCombatPathingSpeedValueFastRun_uValue_str;
 
 struct CombatPath {
@@ -2151,7 +2144,6 @@ void CombatPath::ResetSpeed()
 // @f4 0x1411dac00  game/ai/combat/CombatPath.cpp:431
 namespace ns_CombatPath_CalculateSpeed_Actor {
 // Target name from PDB 1.10.155: CombatPath::CalculateSpeed.
-
 
 struct CombatPath
 {
@@ -2354,7 +2346,7 @@ struct CombatPath
 {
     const CombatControllerOperations* operations;
 
-    void CombatPath_SetSearchDistance(float responseTime);
+    void CombatPath_SetSearchDistance(float afDistance);
 };
 
 void CombatPath::CombatPath_SetSearchDistance(float afDistance)
@@ -2702,8 +2694,6 @@ struct CombatPathController : CombatObject
 	virtual void Fail(CombatPath*);
 	virtual void Shutdown(CombatPath*);
 };
-
-class CombatEventSource;
 
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CombatPath::Handle*, NiPointer<Actor>*);
 extern "C" bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(CombatEventSource*, const CombatPathStateChangeEvent&);
@@ -3159,7 +3149,6 @@ public:
 private:
     T* pPtr;
 };
-
 
 class CombatPathingLocationWeightedGoal {
     BSPathingLocation location;
@@ -3772,13 +3761,11 @@ void CombatPathRequestHover::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 namespace ns_CombatPathRequestHover_LoadGame {
 // CombatPathRequestHover::LoadGame  // src: PDB 1.10.155
 
-
 // Pathing stream reader over a load-game buffer  // src: PDB 1.10.155
 struct PathingStreamLoadGame {
     void* _vftable;
     BGSLoadGameBuffer* apLoadGameBuffer;
 };
-
 
 // The dynamic array of goals  // src: PDB 1.10.155
 struct DestinationArray_t : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3894,17 +3881,17 @@ struct ActionHandler
     ActionOwner* owner;
     uint32_t hTarget;
 
-    void CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& event);
+    void CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& apPath);
 };
 
-void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& event)
+void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& apPath)
 {
     ActionState* state = owner->GetState();
     if (state)
     {
         _InterlockedIncrement(&state->references);
     }
-    state->SetEventValue(event.value);
+    state->SetEventValue(apPath.value);
     state->SetEventTag(hTarget);
     if (_InterlockedDecrement(&state->references) == 0)
     {
@@ -4267,7 +4254,6 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
 // @f4 0x1411dd7a0  game/ai/combat/CombatPath.cpp:1434
 namespace ns_CombatPathDestinationLocations_LoadGame {
 
-
 struct BSTTupleBGSWorldLocationFloatArray {
     struct Element {
         BGSWorldLocation First;
@@ -4364,7 +4350,6 @@ class BGSSaveGameBuffer;
 class TESObjectREFR;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
@@ -4414,16 +4399,14 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESObjectREFR* form, uint32_t flags);
 void AITimer_SaveGame(const AITimer* timer, BGSSaveGameBuffer* buffer);
 
-
 inline void GetRef(uint32_t handle, TESObjectREFR*& outRef) {
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &outRef);
 }
 
-
 class CombatPathDestinationRef {
 public:
     virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
-    BGSWorldLocation location;
+    BGSWorldLocation Destination;
     float fRadius;
     uint32_t pad24;
     uint32_t hRef;
@@ -4435,7 +4418,7 @@ public:
 // src: PC_PDB_2019 0x1411ddaf0
 void CombatPathDestinationRef::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
 
-    BGSWorldLocation_SaveGame(&location, apSaveGameBuffer);
+    BGSWorldLocation_SaveGame(&Destination, apSaveGameBuffer);
     apSaveGameBuffer->SaveFloat(fRadius);
     {
         __declspec(align(16)) TESObjectREFR* refPtr = 0;
@@ -4465,7 +4448,6 @@ public:
 };
 
 struct CombatPathDestinationLocation : BGSWorldLocation {};
-
 
 struct BSPointerHandleST {
     uint32_t iBits;             // +0x00
@@ -4515,7 +4497,6 @@ extern "C" void CombatPathDestinationRef_CalculateRefLocation(void* a, float b, 
 
 // @f4 0x1411dddd0  game/ai/combat/CombatPath.cpp:1568
 namespace ns_CombatPathDestinationRefs_SetupRequest {
-
 
 // src: modding community
 template <class T>
@@ -4602,7 +4583,6 @@ public:
     uint32_t Add(A1 first, A2 second, A3 third) throw();
 };
 
-
 // src: PC_PDB_2019 0x142488da0
 class BSPathingLocation
 {
@@ -4629,7 +4609,6 @@ public:
     float angleToFace;
     BSPathingLocation location;
 };
-
 
 // src: PC_PDB_2019 0x1411ed6e0
 class CombatPathingRequest
@@ -4754,7 +4733,6 @@ class BSUntypedPointerHandle {
 public:
     uint32_t iHandle;
 };
-
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
@@ -4887,10 +4865,10 @@ extern "C" CombatPathDestinationActor* CombatPathDestinationActor_ctor(CombatPat
 // @f4 0x1411de2f0  game/ai/combat/CombatPath.cpp:1653
 extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 
-extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
+extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* apPath)
 {
     CombatPathDestinationRef_SetupRequest(self);
-    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
+    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(apPath)->GetRequest();
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 
@@ -5025,15 +5003,15 @@ Object3* Actor_GetActorHandle(TESObjectREFR*, void*, TESObjectREFR*);
 unsigned char CombatGroup_GetTargetLastKnownLocation(void*, TESObjectREFR*, void*, float);
 void CombatPathDestinationActor_CalculateActorLocation(void*, TESObjectREFR*, void*);
 
-void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& arActor, TESObjectREFR& apArg3, void* arRefWorldLoc)
+void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& arActor, TESObjectREFR& arRef, void* arRefWorldLoc)
 {
     __int64 tmp;
-    TESObjectREFR* value3 = apArg3.cFormType == ACHR_ID ? &apArg3 : 0;
-    if ((apArg3.cFormType == ACHR_ID ? &apArg3 : 0) != 0)
+    TESObjectREFR* value3 = arRef.cFormType == ACHR_ID ? &arRef : 0;
+    if ((arRef.cFormType == ACHR_ID ? &arRef : 0) != 0)
     {
-        TESObjectREFR* value = apArg3.cFormType == ACHR_ID ? &apArg3 : 0;
+        TESObjectREFR* value = arRef.cFormType == ACHR_ID ? &arRef : 0;
         int currentCombatTargetHandle = arActor.hCurrentCombatTarget;
-        if (((Actor_GetActorHandle((apArg3.cFormType == ACHR_ID ? &apArg3 : 0), &tmp, &apArg3))->m0) == currentCombatTargetHandle && arActor.pCombatController->pCombatState->bTargetKnown == 0)
+        if (((Actor_GetActorHandle((arRef.cFormType == ACHR_ID ? &arRef : 0), &tmp, &arRef))->m0) == currentCombatTargetHandle && arActor.pCombatController->pCombatState->bTargetKnown == 0)
         {
             if ((CombatGroup_GetTargetLastKnownLocation(arActor.pCombatController->pCombatGroup, value, arRefWorldLoc, 3.402823466e+38f)) != 0)
             {
@@ -5058,7 +5036,6 @@ public:
     uint32_t uiHandle;   // name is a guess
 };
 
-
 class BGSWorldLocation
 {
 public:
@@ -5075,7 +5052,6 @@ public:
 extern SettingT<GameSettingCollection> fCombatAnticipateTime;
 extern SettingT<GameSettingCollection> fCombatPathingFloatHeightOffset;
 extern const NiPoint3 NiPoint3_ZERO;   // a zero NiPoint3 (likely NiPoint3::ZERO)
-
 
 class CombatPathDestinationActor : public CombatPathDestinationRef
 {
@@ -5265,7 +5241,6 @@ void CombatPathController_SaveGame(void* self, void* apSaveGameBuffer) {
 
 // @f4 0x1411de820  game/ai/combat/CombatPath.cpp:1787
 namespace ns_CombatPathController_LoadGame {
-
 
 struct BGSLoadGameBuffer;
 
@@ -5476,7 +5451,6 @@ struct BSTSmartPointer_BSPathingRequest
     BSPathingRequest* pPtr;
 };
 
-
 struct BSPathingSolution
 {
     int uiRefCount;
@@ -5625,7 +5599,6 @@ struct BSTSmartPointer_BSPathingRequest
     BSPathingRequest* pPtr; // +0x0
 };
 
-
 struct BSTSmartPointer_BSPathingSolution
 {
     BSPathingSolution* pPtr; // +0x0
@@ -5659,9 +5632,12 @@ struct CombatPathManager_QueuedPathData
     Object5* spPath; // +0x10
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
 void* CombatPathManager_SetPathData(void*, void*, void*, BSTSmartPointer_BSPathingSolution*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(void*);
 
 struct CombatPathManager
@@ -5694,7 +5670,11 @@ bool CombatPathManager::SetPath(void* apPath, BSTSmartPointer_BSPathingRequest* 
         if (_InterlockedDecrement((long*)&pathData.spPath->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(pathData.spPath);
-            MemoryManager::Instance().Deallocate(pathData.spPath, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pathData.spPath, 0);
         }
     }
     if (pathData.spRequest != 0)
@@ -5781,7 +5761,6 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 public:
     ~BSPathingSolution();
 };
-
 
 // src: PC_PDB_2019 0x1424a4760
 class BSActorPathingMessage;
@@ -6024,7 +6003,6 @@ private:
 
     PathTable PathMap;
     BSReadWriteLock Lock;
-
 
 };
 
@@ -7320,14 +7298,14 @@ struct BSTScatterTableKernel {
     BSTScatterTableEntry* pTerminator;
 
     // src: PC_PDB_2019 0x1411e0670
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const ScatterKey& key, const QueuedPathData& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const QueuedPathData& aValue, void* arPreviousValueHandler);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const QueuedPathData& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const QueuedPathData& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         ScatterKey k = aKey;
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(k, aValue, pTerminator);
@@ -7347,11 +7325,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             if (found) {
                 inserted = true;
             } else {
-                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatPath(this, entries);
+                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatPath(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_uint64(&homeHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         BSTScatterTableKernel_ConstructEntry_CombatPath(spare, phead->pNext, aKey, aValue);
                         phead->pNext = spare;
@@ -7450,127 +7428,6 @@ Registrant* AutoRegisterCombatObject_CombatAnimatedPath_ctor(Registrant* object)
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatAnimatedPath_ctor
-
-// @f4 0x1411e09b0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatAnimatedPath {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatAnimatedPath;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatAnimatedPath, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatAnimatedPath, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatAnimatedPath, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatAnimatedPath, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatAnimatedPath, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatAnimatedPath, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAnimatedPath
-
-// @f4 0x1411e0a00  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatAnimatedPath {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatAnimatedPath;
-class CombatObjectBase;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatAnimatedPath, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAnimatedPath
 
 // @f4 0x1411e0d80  game/ai/combat/CombatPathingRequest.h:218
 namespace ns_CombatPathingLocationGoal_ctor_BSPathingLocation {
@@ -7748,15 +7605,15 @@ struct Shared : public BSIntrusiveRefCounted
 // A counted pointer whose target keeps its count at offset 0.
 struct SharedPtr
 {
-    SharedPtr& BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& other);
+    SharedPtr& BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& aRhs);
 
     Shared* object; // 0x00
 };
 
 // Assignment.
-SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& other)
+SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& aRhs)
 {
-    Shared* incoming = other.object;
+    Shared* incoming = aRhs.object;
     Shared* ptmp = object;
     if (incoming != ptmp)
     {
@@ -7834,6 +7691,12 @@ extern "C" CombatPathManager_QueuedPathData* CombatPathManager_QueuedPathData_op
 
 // @f4 0x1411e1410
 namespace ns_AutoRegisterCombatObject_CombatAnimatedPath_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -7849,7 +7712,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatAnimatedPath
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -7881,6 +7746,12 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatAnimatedPath_ScalarDele
 
 // @f4 0x1411e14b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAnimatedPath {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -7896,7 +7767,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -8236,7 +8109,6 @@ public:
     virtual ~CombatAnimatedPath();
 };
 
-
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -8270,20 +8142,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatPath(void*, void* apBlock)
     ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPath
-
-// @f4 0x1411e1940  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1411e1960  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_CombatPath {
@@ -8574,18 +8432,6 @@ int CombatAnimatedPath_GetPathingRequest(const CombatAnimatedPath*)
 }
 }   // namespace ns_CombatAnimatedPath_GetPathingRequest
 
-// @f4 0x1411e1c20  game/ai/combat/CombatPath.h:293
-__int64 CombatPathRequest_CombatPathingRequestAdapter_GetRequest(const __int64* value)
-{
-    return *value;
-}
-
-// @f4 0x1411e1c30  game/ai/combat/CombatPath.h:293
-__int64 CombatPathRequest_CombatPathingRequestMultiGoal_GetRequest(const __int64* value)
-{
-    return *value;
-}
-
 // @f4 0x1411e1c40  game/ai/combat/CombatPath.h:728
 namespace ns_CombatAnimatedPath_GetRequest {
 class CombatAnimatedPath;
@@ -8768,13 +8614,13 @@ bool CombatPath::QStarted()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatPath {
 extern char BSTScatterTableKernel_deadbeef_CombatPath;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_CombatPath() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatPath() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_CombatPath() const
 {
     return &BSTScatterTableKernel_deadbeef_CombatPath;
 }
@@ -8968,115 +8814,6 @@ bool BSTScatterTableBase_RemoveImpl_CombatPath(HashMap* a_map, void** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatPath
 
-// @f4 0x1411e2110  game/ai/combat/CombatPath.inl:175
-namespace ns_CombatPathRequest_CombatPathingRequestAdapter_SaveGame {
-struct BGSSaveGameBuffer;
-struct PathingStream;
-struct CombatPathingRequest;
-struct PathRootRef;
-
-struct PathRootDispatch
-{
-    void (*destroy)(CombatPathingRequest* root, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const PathRootDispatch* dispatchTable;
-    volatile long references;
-};
-
-struct PathRootRef
-{
-    CombatPathingRequest* root;
-
-    void Attach(const PathRootRef& source)
-    {
-        root = source.root;
-        if (root)
-            _InterlockedIncrement(&root->references);
-    }
-
-    void Release()
-    {
-        CombatPathingRequest* value = root;
-        if (value && !_InterlockedDecrement(&value->references))
-            value->dispatchTable->destroy(value, 1);
-    }
-};
-
-struct PathingStreamDispatch
-{
-    void* priorSlots[12];
-    void (*DoWritePathingRequest)(PathingStream* stream, PathRootRef* root);
-};
-
-struct PathingStream
-{
-    const PathingStreamDispatch* dispatchTable;
-    BGSSaveGameBuffer* apSaveGameBuffer;
-};
-
-
-PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, BGSSaveGameBuffer* buffer);
-void PathingStreamSaveGame_dtor(PathingStream* stream);
-
-void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(const PathRootRef& source, BGSSaveGameBuffer* apSaveGameBuffer)
-{
-    PathingStream stream;
-    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
-    PathRootRef root;
-    root.Attach(source);
-    stream.dispatchTable->DoWritePathingRequest(&stream, &root);
-    root.Release();
-    PathingStreamSaveGame_dtor(&stream);
-}
-}   // namespace ns_CombatPathRequest_CombatPathingRequestAdapter_SaveGame
-
-// @f4 0x1411e2170  game/ai/combat/CombatPath.inl:175
-namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame {
-struct CombatPathingRequest {
-    virtual ~CombatPathingRequest();
-    long uiRefCount;
-};
-
-struct Handler;
-
-struct HandlerVtable {
-    void* slots[12];
-    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
-};
-
-struct Handler {
-    const HandlerVtable* vtable;
-    uint8_t pad[8];
-};
-
-struct Holder {
-    CombatPathingRequest* reference;
-};
-
-void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
-void PathingStreamSaveGame_dtor(Handler* handler);
-
-// Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
-{
-    Handler stream;
-    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
-    CombatPathingRequest* reference = holder->reference;
-    if (reference)
-        _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->DoWritePathingRequest(&stream, &reference);
-    CombatPathingRequest* object = reference;
-    if (object) {
-        if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            delete object;
-    }
-    PathingStreamSaveGame_dtor(&stream);
-}
-}   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame
-
 // @f4 0x1411e21f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_BSTScatterTableHeapAllocator {
 struct BSTScatterTableEntry
@@ -9101,20 +8838,20 @@ extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatPath(BSTSca
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts an entry into a chained scatter table, moving the resident entry when it is not in its home bucket.
-bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->pNext = table->pTerminator;
             --table->uiFree;
         } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatPath(table, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatPath(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->pNext = phead->pNext;
@@ -9167,7 +8904,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 
     // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
+    bool __fastcall SetSize(uint32_t a_newSize);
 };
 
 extern "C" {
@@ -9185,7 +8922,7 @@ static __forceinline void ConstructRange(Elem* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t aiNewSize) {
+bool __fastcall Array::SetSize(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         clear();
@@ -9326,7 +9063,6 @@ struct IMovementState
     virtual void DoUpdatePathingRequest();  // original: bool DoUpdatePathingRequest(const BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> &) const
     void UpdatePathingRequest();
 };
-
 
 void IMovementState::UpdatePathingRequest()
 {
@@ -9657,12 +9393,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPath()
 
 // @f4 0x142bed790
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

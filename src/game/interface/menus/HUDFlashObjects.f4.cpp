@@ -936,7 +936,7 @@ public:
     // Makes a child display object from the init data and adds it to the array; returns the child.
     // src: PC_PDB_2019 (bound name)
     template <class Array, class Init>
-    typename Array::value_type::element_type& AddChild(Array& children, const Init& init);
+    typename Array::value_type::element_type& AddChild(Array& arArray, const Init& arInit);
     // BSGFxDisplayObject::SetText  src: PC_PDB_2019 (bound name)
     bool SetText(const char* text);
     uint8_t pad40[0x10];
@@ -1047,10 +1047,10 @@ public:
 // src: PC_PDB_2019 0x140b35e50
 template <>
 FlashDirectionalHitIndicators::SingleDirectionalHitIndicator& BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator> >, BSGFxDisplayObject::DisplayObjectInit>(
-    BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator> >& children, const BSGFxDisplayObject::DisplayObjectInit& init)
+    BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator> >& arArray, const BSGFxDisplayObject::DisplayObjectInit& arInit)
 {
-    children.Add(new FlashDirectionalHitIndicators::SingleDirectionalHitIndicator(*this, init));
-    return *children[children.size - 1];
+    arArray.Add(new FlashDirectionalHitIndicators::SingleDirectionalHitIndicator(*this, arInit));
+    return *arArray[arArray.size - 1];
 }
 }   // namespace ns_BSGFxDisplayObject_AddChild_FlashDirectionalHitIndicators
 

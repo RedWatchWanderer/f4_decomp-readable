@@ -281,15 +281,15 @@ void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, BSPointerHan
 // @f4 0x140f8ca60  game/ai/animation/AnimationObjects.cpp:123
 // src: PC_PDB_2019 0x140f8ca60 (declaration types; members are read and written at byte offsets)
 
-uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
+uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* arRhs)
 {
     uint64_t v0;
     uint64_t v1;
     int32_t interlockedDecrement2;
-    *(uint32_t*)(self + 0x1c) = *(uint32_t*)(a1 + 0x1c);
-    *(uint64_t*)(self + 0x20) = *(uint64_t*)(a1 + 0x20);
+    *(uint32_t*)(self + 0x1c) = *(uint32_t*)(arRhs + 0x1c);
+    *(uint64_t*)(self + 0x20) = *(uint64_t*)(arRhs + 0x20);
     uint64_t t0 = *(uint64_t*)(self + 0x28);
-    uint64_t t1 = *(uint64_t*)(a1 + 0x28);
+    uint64_t t1 = *(uint64_t*)(arRhs + 0x28);
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
@@ -303,7 +303,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
         }
     }
     uint64_t t3 = *(uint64_t*)(self + 0x30);
-    uint64_t t4 = *(uint64_t*)(a1 + 0x30);
+    uint64_t t4 = *(uint64_t*)(arRhs + 0x30);
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t4 + 0x30));
@@ -319,7 +319,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
             }
         }
     }
-    *(self + 0x40) = *(a1 + 0x40);
+    *(self + 0x40) = *(arRhs + 0x40);
     return self;
 }
 
@@ -1580,16 +1580,16 @@ struct TraversalVisitor;
 int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = AnimationObjects_lambda_29f7c148_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1946,10 +1946,10 @@ struct RefArray
     RefCountedObject** pBuffer;
 };
 
-void BSTArray_DestructItems_AnimationObject(RefArray* array, uint32_t startIndex, uint32_t count)
+void BSTArray_DestructItems_AnimationObject(RefArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefCountedObject** slot = &array->pBuffer[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
+    RefCountedObject** slot = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCountedObject* object = *slot;
         if (object != 0 && _InterlockedDecrement(&object->uiRefCount) == 0)
@@ -2002,26 +2002,26 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t aiIndex, uint32_t aiHowMany);
 };
 
-void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
-    uint32_t tail = size - idx - count;
-    uint32_t moveCnt = count;
-    if (tail < count) {
+void __fastcall Arr::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany) {
+    uint32_t tail = size - aiIndex - aiHowMany;
+    uint32_t moveCnt = aiHowMany;
+    if (tail < aiHowMany) {
         moveCnt = tail;
     }
-    Ptr* p = &data[idx];
-    if (count) {
-        uint64_t i = count;
+    Ptr* p = &data[aiIndex];
+    if (aiHowMany) {
+        uint64_t i = aiHowMany;
         do {
             p->~Ptr();
             ++p;
             --i;
         } while (i);
     }
-    ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
-    size -= count;
+    ((BSTArrayBase*)&size)->MoveItems(data, aiIndex, size - moveCnt, moveCnt, 8);
+    size -= aiHowMany;
 }
 
 // @f4 0x142ab3750  bsmain/bspointerhandlemanager.h:615

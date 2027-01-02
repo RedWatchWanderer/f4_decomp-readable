@@ -465,16 +465,16 @@ extern uint32_t StoredTabs_3;
 class PipboyMenu {
 public:
     // PipboyMenu::SetMapTab  // src: modding community (Buffout 4 PDB)
-    void SetMapTab(bool isMap);
+    void SetMapTab(bool aWorldMap);
 
     uint8_t pad000[0xf0];  // src: reasoned (the map object starts at +0xf0)
     Scaleform::GFx::Value DataObj;
 };
 
 // Picks the map tab and tells the map movie.  src: modding community (Buffout 4 PDB)
-void PipboyMenu::SetMapTab(bool isMap)
+void PipboyMenu::SetMapTab(bool aWorldMap)
 {
-    StoredTabs_3 = !isMap;
+    StoredTabs_3 = !aWorldMap;
     DataObj.SetMember("CurrentTab", Scaleform::GFx::Value(StoredTabs_3));
 }
 

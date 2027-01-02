@@ -1228,11 +1228,11 @@ extern "C" bool hkCompareInfosBySize(const hkMonitorStreamAnalyzerPrintByTypeInf
 extern "C" void hkBuildSizePerName(const hkMonitorNode* root, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>* map);
 extern "C" void printSingleNodeValues(hkOstream* os, float totalTime, const hkMonitorNode* node);
 
-void printStatisticsByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
+void printStatisticsByType(hkOstream* outstream, const hkMonitorNode* rootNode, float maxImportance) {
     hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo*, hkContainerTempAllocator> arr;
     {
         hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> map;
-        hkBuildSizePerName(root, &map);
+        hkBuildSizePerName(rootNode, &map);
         arr.reserve(map.getSize());
         for (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::Iterator it = map.getIterator(); ; it = map.getNext(it)) {
             hkBool valid = map.isValid(it);
@@ -1245,24 +1245,24 @@ void printStatisticsByType(hkOstream* os, const hkMonitorNode* root, float minPe
     }
 
     float totalTime = arr[arr.getSize() - 1]->m_totalTime;
-    os->printf("\n\n");
-    os->printf("************************************\n");
-    os->printf("********** Per Type Times    *******\n");
-    os->printf("************************************\n");
+    outstream->printf("\n\n");
+    outstream->printf("************************************\n");
+    outstream->printf("********** Per Type Times    *******\n");
+    outstream->printf("************************************\n");
 
     for (int i = arr.getSize() - 1; i >= 0; --i) {
         hkMonitorStreamAnalyzerPrintByTypeInfo* info = arr[i];
-        if (info->m_totalTime > totalTime * minPercent) {
-            os->printf("\n");
-            os->printf("************************************\n\n");
+        if (info->m_totalTime > totalTime * maxImportance) {
+            outstream->printf("\n");
+            outstream->printf("************************************\n\n");
             for (int j = 0; j < info->m_parents.getSize(); ++j) {
-                os->printf("\t\t");
-                printSingleNodeValues(os, 0.0f, &info->m_parents[j]);
+                outstream->printf("\t\t");
+                printSingleNodeValues(outstream, 0.0f, &info->m_parents[j]);
             }
-            printSingleNodeValues(os, totalTime, info);
+            printSingleNodeValues(outstream, totalTime, info);
             for (int j = 0; j < info->m_children.getSize(); ++j) {
-                os->printf("\t\t");
-                printSingleNodeValues(os, 0.0f, &info->m_children[j]);
+                outstream->printf("\t\t");
+                printSingleNodeValues(outstream, 0.0f, &info->m_children[j]);
             }
         }
         delete info;

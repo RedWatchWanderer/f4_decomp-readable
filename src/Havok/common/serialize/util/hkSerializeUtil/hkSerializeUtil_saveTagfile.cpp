@@ -275,7 +275,7 @@ public:
     hkDataWorldNative(hkBool accessSerializeIgnored);   // callee 0x1417d8860
     void setContents(void * object, hkClass const & klass);   // callee 0x1417d9070
     virtual hkDataObject getContents() const;   // callee, virtual [?getContents@hkDataWorldNative@@UEBA?AVhkDataObject@@XZ]
-    // callee, virtual, slot order unknown: virtual ~hkDataWorldNative()   [??1hkDataWorldNative@@UEAA@XZ]
+    virtual ~hkDataWorldNative();   // 0x1417d8a60, deletes the class wrappers in m_classes
     hkRefPtr<hkClassNameRegistry const > m_reg;   // 0x10
     hkRefPtr<hkVtableClassRegistry const > m_vtable;   // 0x18
     hkRefPtr<hkTypeInfoRegistry const > m_infoReg;   // 0x20

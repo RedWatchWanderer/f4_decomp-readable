@@ -612,11 +612,11 @@ bool CanPipboyDetect(float afFreq)
 extern float real_3f800000;
 extern float fRadioMinSignalLevel_uValue_str;
 
-float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
+float CalcSignalLevel(float aDist, float aInnerRad, float aOuterRad)
 {
     float result;
     float f2;
-    float f = (x - aOuterRad) / (aInnerRad - aOuterRad);
+    float f = (aDist - aOuterRad) / (aInnerRad - aOuterRad);
     if (!(f <= (float)0)) {
         result = 1.0f;
         if (f < result) goto done;
@@ -626,7 +626,7 @@ float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
     done:
     result = f;
     done2:
-    if (!(x > aOuterRad)) {
+    if (!(aDist > aOuterRad)) {
         f2 = fRadioMinSignalLevel_uValue_str;
         if (!(result >= f2)) {
             result = f2;
@@ -1412,14 +1412,14 @@ struct BSTScatterTableKernel {
     uint32_t uiLastFree;
     BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pTerminator;
 
-    bool SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries, uint32_t hash, const float* key, const float* unusedVal);
+    bool SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* apTable, uint32_t auiHashValue, const float* aKey, const float* aValue);
 };
 
 // src: PC_PDB_2019 0x140ccc440
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries, uint32_t auiHashValue, const float* aKey, const float* aValue) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* apTable, uint32_t auiHashValue, const float* aKey, const float* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* phead = &entries[auiHashValue & (uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* phead = &apTable[auiHashValue & (uiSize - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
             --uiFree;
@@ -1434,11 +1434,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValu
                 cur = cur->pNext;
             } while (cur != pTerminator);
             if (!result) {
-                BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->keyBits, 0);
-                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pcoll = &entries[existingHash & (uiSize - 1)];
+                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pcoll = &apTable[existingHash & (uiSize - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, phead->pNext);
                         phead->pNext = freeEntry;

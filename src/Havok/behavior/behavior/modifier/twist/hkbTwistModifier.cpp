@@ -347,14 +347,14 @@ struct hkbTwistModifier
     uint16_t m_endBoneIndex;
 };
 
-void hkbTwistModifier_getBonesForChain(hkbTwistModifier* source, uint16_t* outLow, uint16_t* outHigh)
+void hkbTwistModifier_getBonesForChain(hkbTwistModifier* source, uint16_t* rootwardBoneIdx, uint16_t* leafwardBoneIdx)
 {
-    *outLow = source->m_startBoneIndex;
-    *outHigh = source->m_endBoneIndex;
-    if ((int16_t)*outLow > (int16_t)*outHigh)
+    *rootwardBoneIdx = source->m_startBoneIndex;
+    *leafwardBoneIdx = source->m_endBoneIndex;
+    if ((int16_t)*rootwardBoneIdx > (int16_t)*leafwardBoneIdx)
     {
-        *outLow = source->m_endBoneIndex;
-        *outHigh = source->m_startBoneIndex;
+        *rootwardBoneIdx = source->m_endBoneIndex;
+        *leafwardBoneIdx = source->m_startBoneIndex;
     }
 }
 
@@ -368,9 +368,9 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_30[0x30 - 0x08];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_userData;
     unsigned char m_padding38_43[0x43 - 0x38];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -419,8 +419,8 @@ hkbTwistModifier::hkbTwistModifier(hkFinishLoadedObjectFlag flag)
     , m_parentBoneIndices(flag)
 {
     if (flag.m_finishing)
-        m_flagsByte = 0x5b;
-    m_flags |= 1;
+        m_type = 0x5b;
+    m_userData |= 1;
 }
 }   // namespace ns_hkbTwistModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -505,14 +505,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbTwistModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbTwistModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef6d20

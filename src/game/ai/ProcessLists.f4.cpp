@@ -6566,7 +6566,7 @@ public:
 };
 
 namespace PackageNS {
-enum CRIME_TYPE : int { kLastCrimeType = 7, kCrimeTypeCount };
+enum CRIME_TYPE : int { CRIME_TYPE_COUNT = 7, kCrimeTypeCount };
 }
 
 class ProcessLists {
@@ -6580,7 +6580,7 @@ private:
 
 // src: PC_PDB_2019 0x140f0b0d0
 Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* apCriminal, TESObjectREFR* apVictim, PackageNS::CRIME_TYPE type) {
-    if (static_cast<unsigned>(type) <= PackageNS::kLastCrimeType) {
+    if (static_cast<unsigned>(type) <= PackageNS::CRIME_TYPE_COUNT) {
         Crime* preturncrime = nullptr;
         BSSimpleList<Crime*>* node = crimes[type];
         while (node && node->m_item && !preturncrime) {
@@ -12925,8 +12925,8 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
 
 // @f4 0x140f14380  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ProcessLists_lambda_f4f4805a_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140f14380
+// src: reasoned; PC_PDB_2019 0x140f14380 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();
@@ -12974,8 +12974,8 @@ int ProcessLists_lambda_f4f4805a_operator_call(Closure* apThis, int, const uint3
 
 // @f4 0x140f14410  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ProcessLists_lambda_d8eb4181_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140f14410
+// src: reasoned; PC_PDB_2019 0x140f14410 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();

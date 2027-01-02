@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "ENUM_FORM_ID.h"
 
 bool operator==(const BSFixedString& akLeft, const char* apRight);
 
@@ -89,9 +90,6 @@ public:
     }
 };
 
-enum ENUM_FORM_ID {
-    kFormIDCount = 0x9F
-};
 
 // Finds the image space modifier with a given editor name; returns false to stop the search.
 struct ImageSpaceModifierFinder {
@@ -126,7 +124,7 @@ public:
     }
 
     char unk00[0x68];
-    BSTArray<TESForm*> pFormArrayA[kFormIDCount];
+    BSTArray<TESForm*> pFormArrayA[FORM_ID_COUNT];
 };
 
 template void TESDataHandler::ForEachFormOfType<ImageSpaceModifierFinder>(ENUM_FORM_ID, ImageSpaceModifierFinder&);

@@ -206,7 +206,6 @@ public:
     uint8_t unk08[8];
 };
 
-
 class bhkCharacterProxy : public NiObject {
 public:
     bhkCharacterProxy()
@@ -370,7 +369,6 @@ struct bhkCharProxyController {
     uint8_t base[0x470];
     bhkCharProxyController_SetCollisionFilterInfo_Proxy* proxy;
 };
-
 
 void bhkNPCollisionObject_SetCollisionFilterInfo(bhkCharProxyController* controller, CFilter value);
 
@@ -654,7 +652,7 @@ public:
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController
 {
 public:
-    virtual void contactAddedCallback(const hknpCharacterProxy* proxy, const hknpCharacterProxy::Contact& contact);
+    virtual void contactAddedCallback(const hknpCharacterProxy* proxy, const hknpCharacterProxy::Contact& arPoint);
 
     uint8_t pad010[0x444 - 0x18];
     int iNumCollisions;          // 444
@@ -664,9 +662,9 @@ public:
 };
 
 void bhkCharProxyController::contactAddedCallback(const hknpCharacterProxy* proxy,
-                                                  const hknpCharacterProxy::Contact& contact)
+                                                  const hknpCharacterProxy::Contact& arPoint)
 {
-    const hknpCharacterProxy::Contact::FilterInfo filterInfo = contact.m_collisionFilterInfoB;
+    const hknpCharacterProxy::Contact::FilterInfo filterInfo = arPoint.m_collisionFilterInfoB;
     if (filterInfo.m_layer == 30) {
         if (uiStickyCollisionGroup == 0 || filterInfo.m_group == uiStickyCollisionGroup) {
             ++iNumCollisions;
@@ -890,7 +888,6 @@ class hknpEvent;
 
 struct hknpBodyIdBaseDiscriminant;
 
-
 hknpWorld* bhkNPCollisionObject_AccessWorld(void* collisionObject);                                         // bhkNPCollisionObject::AccessWorld
 void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck* check);                                        // hknpThreadSafetyCheck::acquireReadAccess
 void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck* check);                                        // hknpThreadSafetyCheck::releaseReadAccess
@@ -906,9 +903,7 @@ public:
     hknpBodyId m_bodyId;   // 0x30
 };
 
-
 typedef hkFlags<unsigned char, unsigned char> hknpBodyFlags;
-
 
 class hknpBodyManager
 {
@@ -1103,7 +1098,6 @@ struct bhkCharRigidBodyController;
 struct hknpCharacterProxy;
 struct hknpObjectInteraction;
 struct hknpWorld;
-
 
 struct hkContactPoint
 {
@@ -1475,7 +1469,6 @@ public:
   };
 };
 
-
 class bhkWorld;
 class hknpBSWorld;
 class hknpCharacterProxy { public:
@@ -1597,7 +1590,6 @@ class hknpBSWorld;
 
 struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
-
 
 class hknpBSCharacterProxy
 {
@@ -1886,7 +1878,6 @@ float bhkCharProxyController_GetKeepDistanceImpl(const bhkCharProxyController* s
 namespace ns_bhkCharProxyController_SetPositionImpl {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
 
 class hkVector4f
 {
@@ -2607,7 +2598,6 @@ struct hkContactPoint {
     hkVector4f m_separatingNormal;
 };
 
-
 class bhkCharRigidBodyController;
 
 struct hknpCharacterRigidBody {
@@ -2699,11 +2689,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<bhkNonSupportContactEvent>*,BSTEventSink<bhkNonSupportContactEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2731,37 +2721,6 @@ uint32_t Find(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventSi
     return index;
 }
 }   // namespace ns_Find_BSTEventSink_bhkNonSupportContactEvent
-
-// @f4 0x141dc67c0  bscore/bstarrayalg.h:197
-struct SearchArray
-{
-    uint32_t unknown000;
-    uint8_t unknown004[4];
-    void* data;
-    uint8_t unknown010[0x98];
-    uint32_t count;
-};
-
-int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, uint32_t startIndex,
-    const ArrayEqualFunctor<bhkCharProxyController*,bhkCharProxyController*>& arFunctor)
-{
-    uint32_t isize = object->count;
-    int result = -1;
-    for (; startIndex < isize; ++startIndex)
-    {
-        uint64_t index = startIndex;
-        if (result != -1)
-            break;
-        void** entries;
-        if (object->unknown000 & 0x80000000)
-            entries = &object->data;
-        else
-            entries = (void**)object->data;
-        if (entries[index] == target->value)
-            result = startIndex;
-    }
-    return result;
-}
 
 // @f4 0x141dc6820  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_bhkNonSupportContactEvent_ArrayEqualFunctor {
@@ -2857,24 +2816,6 @@ bool RemoveFirstEqualFast_bhkCharProxyController(PointerArray* arArray, void** a
     return index != ~0u;
 }
 }   // namespace ns_RemoveFirstEqualFast_bhkCharProxyController
-
-// @f4 0x141dc69c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    uint32_t unk_field_0;
-    uint64_t unk_field_1[21];
-};
-
-TargetObject* BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_ctor(TargetObject* self) {
-    self->unk_field_0 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0xA8);
-    return self;
-}
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_ctor
 
 // @f4 0x141dc6aa0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_bhkCharProxyController_20_ctor {
@@ -3126,13 +3067,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hknpCharacterProxyListener_operator_delete(void* p, hk_size_t nbytes)
@@ -3256,10 +3191,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
 
-
-
-
-
 class hknpCharacterProxyListener : public hkReferencedObject
 {
 public:
@@ -3280,48 +3211,6 @@ void* hknpCharacterProxyListener::hknpCharacterProxyListener_scalar_deleting_dto
 // @f4 0x141dc73e0  bscore/BSTArray.inl:584
 template<class T0> class BSTEventSink;
 template unsigned int BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<bhkNonSupportContactEvent>* const&);
-
-// @f4 0x141dc7440  bscore/BSTArray.inl:584
-namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<160> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to twenty pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0xa8
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add
 
 // @f4 0x141dc74c0  bscore/BSTArray.inl:602
 template unsigned int BSTArray<hknpBody const*, BSScrapArrayAllocator>::Add(const hknpBody*&&);
@@ -3518,38 +3407,6 @@ template uint32_t BSTArray<bhkCharProxyManager::TriggerVolumeEventCmd, BSTAligne
 template<class T0> class BSTEventSink;
 template unsigned int BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
-// @f4 0x141dc7770  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_bhkCharProxyController {
-struct BhkCharProxyController;  // bhkCharProxyController
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<bhkCharProxyController*, BSTSmallArrayHeapAllocator<160>>
-struct BhkCharProxyControllerPtrArraySmall160 : BSTSmallArrayHeapAllocator<160>, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BhkCharProxyControllerPtrArraySmall160::AddUninitialized()
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BhkCharProxyController*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_bhkCharProxyController
-
 // @f4 0x141dc77b0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<hknpBody const*, BSScrapArrayAllocator>::AddUninitialized();
 
@@ -3649,27 +3506,6 @@ uint32_t BSTArray_AddUninitialized_TriggerVolumeEventCmd(AlignedArray* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_TriggerVolumeEventCmd
 
-// @f4 0x141dc78f0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 160); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate
-
-// @f4 0x141dc7900  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_160_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_160_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0xa0);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_160_Allocate
-
 // @f4 0x141dc7910  bshavok/bhkCharacterProxy.h:272
 namespace ns_bhkCharacterProxy_CheckSupport {
 class hkVector4f;
@@ -3726,100 +3562,6 @@ LABEL:
     }
 }
 }   // namespace ns_bhkCharacterProxy_CheckSupport
-
-// @f4 0x141dc7a30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear {
-// BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-};
-
-struct BSTArray {
-    void BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // A8
-};
-
-void BSTArray::BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear
-
-// @f4 0x141dc7ab0  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Deallocate
-
-// @f4 0x141dc7ac0  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_160_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_160_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_160_Deallocate
-
-// @f4 0x141dc7ad0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_bhkCharProxyController_160 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_bhkCharProxyController()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_bhkCharProxyController_160
 
 // @f4 0x141dc7ae0  bshavok/bhkCharacterProxy.h:201
 namespace ns_bhkCharacterProxy_GetRTTI {
@@ -3957,38 +3699,6 @@ hkVector4f* bhkCharacterProxy::GethkPosition()
 // @f4 0x141dc7d00  bscore/BSTArray.inl:1478
 template<class T0> class BSTEventSink;
 template void BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-
-// @f4 0x141dc7d30  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_MoveItems {
-struct BhkCharProxyController;  // bhkCharProxyController
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<bhkCharProxyController*, BSTSmallArrayHeapAllocator<160>>
-struct BhkCharProxyControllerPtrArraySmall160 : BSTSmallArrayHeapAllocator<160>, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BhkCharProxyControllerPtrArraySmall160::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(GetData(), aiDestIndex, aiSrcIndex, aiCount, sizeof(BhkCharProxyController*));
-}
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_MoveItems
 
 // @f4 0x141dc7d70  bscore/bstevent.h:207
 namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_Notify {
@@ -4281,35 +3991,6 @@ template void BSTEventSource<bhkNonSupportContactEvent>::RegisterSink(BSTEventSi
 template<class T0> class BSTEventSink;
 template void BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
-// @f4 0x141dc86a0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_bhkCharProxyController {
-class SmallArray
-{
-public:
-    void BSTArray_RemoveFast_bhkCharProxyController(uint32_t index, uint32_t removeCount);
-
-    uint32_t flags;             // 0x00
-    uint32_t pad04;
-    union
-    {
-        void* heapData;         // 0x08
-        char inlineData[0xa0];
-    };
-    BSTArrayBase base;          // 0xa8
-};
-
-void SmallArray::BSTArray_RemoveFast_bhkCharProxyController(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t count = aiHowMany;
-    uint32_t tail = base.size - aiIndex - aiHowMany;
-    if (tail < count) count = tail;
-    uint32_t newEnd = base.size - count;
-    void* data = (flags & 0x80000000) ? inlineData : heapData;
-    base.MoveItems(data, aiIndex, newEnd, count, 8);
-    base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_bhkCharProxyController
-
 // @f4 0x141dc8710  bscore/BSTArray.inl:451
 template bool BSTArray<hknpBody const*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
@@ -4370,8 +4051,6 @@ namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Set
 // src: PC_PDB_2019 0x141dc8860 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-
-
 // src: PDB 1.10.155 (the first base's size, 0x10; its members are not used here)
 class hknpCharacterProxyListener
 {
@@ -4390,7 +4069,6 @@ class bhkCharacterController : public NiRefObject
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController
 {
 };
-
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: SetSize, Clear, ConstructDefaultItems,
 // DestructItems and their parameters); Clear and ConstructDefaultItems with their bodies as the template defines them
@@ -4496,7 +4174,6 @@ struct hknpBSCharacterProxy
     void clearManifold();
 };
 
-
 void hknpBSCharacterProxy::clearManifold()
 {
     m_manifold_m_size = 0;
@@ -4565,8 +4242,6 @@ public:
 
 // src: Havok (hkContainerHeapAllocator::s_alloc)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
 
 // src: Havok (hkLocalArray<T>)
 template <class T>
@@ -4730,17 +4405,17 @@ struct hkContactPoint
     __m128 m_separatingNormal;
 };
 
-void hkContactPoint_setFlipped(hkContactPoint* out, const hkContactPoint* in)
+void hkContactPoint_setFlipped(hkContactPoint* out, const hkContactPoint* point)
 {
-    __m128 w = in->m_separatingNormal;
+    __m128 w = point->m_separatingNormal;
     __m128 ww = _mm_shuffle_ps(w, w, 0xff);
     ww = _mm_mul_ps(ww, w);
     __m128i sign = _mm_setzero_si128();
     sign = _mm_insert_epi16(sign, 0x8000, 1);
-    __m128 xyz = _mm_add_ps(ww, in->m_position);
+    __m128 xyz = _mm_add_ps(ww, point->m_position);
     out->m_position = xyz;
     sign = _mm_shuffle_epi32(sign, 0x40);
-    out->m_separatingNormal = _mm_xor_ps(_mm_castsi128_ps(sign), in->m_separatingNormal);
+    out->m_separatingNormal = _mm_xor_ps(_mm_castsi128_ps(sign), point->m_separatingNormal);
 }
 
 // @f4 0x141dc90a0  bshavok/bhkCharacterProxy.h:130
@@ -4832,8 +4507,6 @@ void hknpBSCharacterProxy::setMaxCastIterations(int aiMaxCastIterations)
 
 // @f4 0x141dc90b0  bshavok/bhkCharacterProxy.h:101
 namespace ns_hknpBSCharacterProxy_setTransform {
-
-
 
 class hknpCharacterProxyInternals
 {
@@ -4958,11 +4631,6 @@ public:
 
     int m_value;
 };
-
-
-
-
-
 
 // Holds the read access of a thread safety check for a scope.
 class hknpReadLock

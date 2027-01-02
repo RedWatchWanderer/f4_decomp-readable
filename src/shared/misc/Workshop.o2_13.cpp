@@ -14,7 +14,7 @@ public:
   char values[0x340];
   ActorValueInfo *powerGenerated;
   char otherValues[0x408 - 0x348];
-  ActorValueInfo *inputCount;
+  ActorValueInfo *pLOGIC_OPERATION;
 };
 class ActorValueReader {
 public:
@@ -85,7 +85,7 @@ inline float GeneratedPower(TESObjectREFR &ref) {
   return values.GetBaseActorValue(*info);
 }
 inline float RequiredInputs(TESObjectREFR &ref) {
-  ActorValueInfo *info = BSTSingletonImplicit_ActorValue_QInstance().inputCount;
+  ActorValueInfo *info = BSTSingletonImplicit_ActorValue_QInstance().pLOGIC_OPERATION;
   return ref.GetActorValue(*info);
 }
 

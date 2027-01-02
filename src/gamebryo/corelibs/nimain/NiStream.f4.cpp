@@ -330,11 +330,11 @@ struct Provider {
     virtual bool Save(Query* query);
 };
 
-bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
+bool NiStream_Save_uint64(Provider* provider, void** apcBuffer, uint64_t* auiBufferSize) {
     Guard g;
     bool bResult = provider->Save(&g.q);
-    *value = g.q.m_uiEnd;
-    *result = NiMemStream_Str(&g.q);
+    *auiBufferSize = g.q.m_uiEnd;
+    *apcBuffer = NiMemStream_Str(&g.q);
     return bResult;
 }
 

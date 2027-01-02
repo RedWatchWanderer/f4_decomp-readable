@@ -2745,8 +2745,8 @@ CombatBehaviorFindObject::SearchData::SearchData(
 
 // @f4 0x1410d28f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_CombatBehaviorAcquire_lambda_e7075648_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x1410d28f0
+// src: reasoned; PC_PDB_2019 0x1410d28f0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();
@@ -3962,7 +3962,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; CombatBehaviorAcquire_lambda_0a74d5cb_operator_call is its operator().
@@ -3977,7 +3977,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -4045,8 +4045,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 };
@@ -4601,7 +4601,7 @@ public:
 // src: PC_PDB_2019 0x1410d8860
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -4610,7 +4610,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextAcquireObject();
-    reinterpret_cast<CombatBehaviorContextAcquireObject*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextAcquireObject*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

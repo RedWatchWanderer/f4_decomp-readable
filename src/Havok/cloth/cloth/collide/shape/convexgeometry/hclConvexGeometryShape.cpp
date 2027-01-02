@@ -24,11 +24,11 @@ extern "C" void hkgpConvexHull_ctor(void* self);
 extern "C" void createConvexGeometry(void* self, void* a, void* b, uint8_t c);
 extern "C" void hkgpConvexHull_dtor(void* self);
 
-extern "C" void hclConvexGeometryShape_createConvexGeometry(void* a, void* b, uint8_t c)
+extern "C" void hclConvexGeometryShape_createConvexGeometry(void* stridedVertsIn, void* convexGeometryOut, uint8_t offlineProcess)
 {
     uint8_t buf[0x30];
     hkgpConvexHull_ctor(buf);
-    createConvexGeometry(buf, a, b, c);
+    createConvexGeometry(buf, stridedVertsIn, convexGeometryOut, offlineProcess);
     hkgpConvexHull_dtor(buf);
 }
 
@@ -128,7 +128,7 @@ struct hclConvexGeometryShape {
     uint64_t unk100;
     uint64_t unk108;
     uint16_t m_gridRes;
-    void getClosestPoint(const float* origin, const float* extent, int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out);
+    void getClosestPoint(const float* worldPos, const float* particleRadius, int32_t particleIndex, int64_t pointOnSurface, int64_t normal, float* signedDistance);
 };
 
 void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(hclConvexGeometryShape* volume, const float* origin, const float* extent,
@@ -138,12 +138,12 @@ void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(hclConvexGeometryS
 
 // Clips the ray against the volume, choosing the grid walk for volumes wider
 // than one cell and the flat cell list otherwise.
-void hclConvexGeometryShape::getClosestPoint(const float* origin, const float* extent,
-                   int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out) {
+void hclConvexGeometryShape::getClosestPoint(const float* worldPos, const float* particleRadius,
+                   int32_t particleIndex, int64_t pointOnSurface, int64_t normal, float* signedDistance) {
     if (m_gridRes > 1) {
-        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(this, origin, extent, unkR9, unkStack1, unkStack2, out);
+        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(this, worldPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
     } else {
-        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(this, origin, extent, unkR9, unkStack1, unkStack2, out);
+        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(this, worldPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
     }
 }
 
@@ -165,18 +165,18 @@ inline bool IsTransformedNonPositive(const __m128* point, const __m128* matrix)
 
 // True when the point passes the triangle test against any face of the tetrahedron abcd, or, failing that, when the
 // point transformed by the matrix has no positive component.
-bool overlapBoxTetrahdron(const __m128* point, const __m128* a, const __m128* b, const __m128* c, const __m128* d,
-                   const __m128* matrix)
+bool overlapBoxTetrahdron(const __m128* box, const __m128* v0, const __m128* v1, const __m128* v2, const __m128* v3,
+                   const __m128* planeEquations)
 {
-    if (hkcdIntersectAabbTriangle(point, a, b, c))
+    if (hkcdIntersectAabbTriangle(box, v0, v1, v2))
         return true;
-    if (hkcdIntersectAabbTriangle(point, b, c, d))
+    if (hkcdIntersectAabbTriangle(box, v1, v2, v3))
         return true;
-    if (hkcdIntersectAabbTriangle(point, c, d, a))
+    if (hkcdIntersectAabbTriangle(box, v2, v3, v0))
         return true;
-    if (hkcdIntersectAabbTriangle(point, a, b, d))
+    if (hkcdIntersectAabbTriangle(box, v0, v1, v3))
         return true;
-    return IsTransformedNonPositive(point, matrix);
+    return IsTransformedNonPositive(box, planeEquations);
 }
 
 // @f4 0x141f82f60  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:198

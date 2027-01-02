@@ -373,7 +373,7 @@ void* hkIstream_operator_shr_char(hkIstream* apArg1, void* c)
 // @f4 0x1417c98a0  Havok/common/base/system/io/istream/hkIstream.cpp:281
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
-layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,short *argument2)
+layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,short *s)
 {
   char buffer8 [8];
 
@@ -381,14 +381,14 @@ layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,sho
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
-  *argument2 = value1;
+  *s = value1;
   return argument1;
 }
 
 // @f4 0x1417c98e0  Havok/common/base/system/io/istream/hkIstream.cpp:287
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
-layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,short *argument2)
+layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,short *s)
 {
   char buffer8 [8];
 
@@ -396,7 +396,7 @@ layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,sh
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
-  *argument2 = value1;
+  *s = value1;
   return argument1;
 }
 
@@ -516,7 +516,7 @@ hkIstream* hkIstream_operator_shr_int64(hkIstream* source, int64_t* i)
 // @f4 0x1417c9a60  Havok/common/base/system/io/istream/hkIstream.cpp:326
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
-layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,int64_t *argument2)
+layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,int64_t *i)
 {
   char buffer8 [8];
 
@@ -524,7 +524,7 @@ layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,in
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
-  *argument2 = value1;
+  *i = value1;
   return argument1;
 }
 
@@ -535,7 +535,7 @@ void eatWhiteSpace(hkStreamReader& reader);
 class hkIstream : public hkReferencedObject
 {
 public:
-    int getline(char* str, int maxsize, char delim = '\n');
+    int getline(char* str, int maxlen, char delim = '\n');
 
 protected:
     hkRefPtr<hkStreamReader> m_streamReader;
@@ -543,10 +543,10 @@ protected:
 
 // Reads up to the delimiter; returns chars read, or -1 if maxsize was reached first.
 // src: PC_PDB_2019 0x1417c9ca0
-int hkIstream::getline(char* str, int maxsize, char delim)
+int hkIstream::getline(char* str, int maxlen, char delim)
 {
     eatWhiteSpace(*m_streamReader);
-    int nbytes = m_streamReader->peek(str, maxsize);
+    int nbytes = m_streamReader->peek(str, maxlen);
     for (int i = 0; i < nbytes; ++i)
     {
         if (str[i] == delim)
@@ -556,19 +556,19 @@ int hkIstream::getline(char* str, int maxsize, char delim)
             return i;
         }
     }
-    if (nbytes > 0 && nbytes < maxsize)
+    if (nbytes > 0 && nbytes < maxlen)
     {
         // end of file before the delimiter
         m_streamReader->skip(nbytes);
         str[nbytes] = 0;
         return nbytes;
     }
-    if (nbytes == 0 && maxsize > 0)
+    if (nbytes == 0 && maxlen > 0)
     {
         m_streamReader->skip(1);
     }
     m_streamReader->skip(nbytes);
-    if (maxsize)
+    if (maxlen)
     {
         str[0] = 0;
     }
@@ -793,51 +793,51 @@ float readFloat(hkStreamReader& reader)
 // @f4 0x1417ca160  Havok/common/base/system/io/istream/hkIstream.cpp:270
 uint16_t readInteger64_hkIStream(uint64_t address, bool* negative);
 
-void readInteger_short(uint64_t address, uint16_t* out)
+void readInteger_short(uint64_t reader, uint16_t* tOut)
 {
     bool negative;
-    uint16_t value = readInteger64_hkIStream(address, &negative);
+    uint16_t value = readInteger64_hkIStream(reader, &negative);
     if (negative)
         value = -value;
-    *out = value;
+    *tOut = value;
 }
 
 // @f4 0x1417ca190  Havok/common/base/system/io/istream/hkIstream.cpp:270
 uint16_t readInteger64_hkIStream(uint64_t address, bool* negative);
 
-void readInteger_unsigned_short(uint64_t address, uint16_t* out)
+void readInteger_unsigned_short(uint64_t reader, uint16_t* tOut)
 {
     bool negative;
-    uint16_t value = readInteger64_hkIStream(address, &negative);
+    uint16_t value = readInteger64_hkIStream(reader, &negative);
     if (negative)
         value = -value;
-    *out = value;
+    *tOut = value;
 }
 
 // @f4 0x1417ca1c0  Havok/common/base/system/io/istream/hkIstream.cpp:270
 struct ResultSlot;
 int readInteger64_hkIStream(void*,ResultSlot*);
 
-void readInteger_int(void* self, int* result)
+void readInteger_int(void* reader, int* tOut)
 {
     uint8_t flag;
-    int value = readInteger64_hkIStream(self, (ResultSlot*)&flag);
+    int value = readInteger64_hkIStream(reader, (ResultSlot*)&flag);
     if (flag != 0)
         value = -value;
-    *result = value;
+    *tOut = value;
 }
 
 // @f4 0x1417ca1f0  Havok/common/base/system/io/istream/hkIstream.cpp:270
 struct ResultSlot;
 int readInteger64_hkIStream(void*,ResultSlot*);
 
-void readInteger_unsigned_int(void* self, int* result)
+void readInteger_unsigned_int(void* reader, int* tOut)
 {
     uint8_t flag;
-    int value = readInteger64_hkIStream(self, (ResultSlot*)&flag);
+    int value = readInteger64_hkIStream(reader, (ResultSlot*)&flag);
     if (flag != 0)
         value = -value;
-    *result = value;
+    *tOut = value;
 }
 
 // @f4 0x1417ca220  Havok/common/base/system/io/istream/hkIstream.cpp:270
@@ -845,13 +845,13 @@ struct Object;
 
 int64_t readInteger64_hkIStream(Object* object, bool* flag);
 
-void readInteger_int64(Object* object, int64_t* result)
+void readInteger_int64(Object* reader, int64_t* tOut)
 {
     bool flag;
-    int64_t value = readInteger64_hkIStream(object, &flag);
+    int64_t value = readInteger64_hkIStream(reader, &flag);
     if (flag)
         value = -value;
-    *result = value;
+    *tOut = value;
 }
 
 // @f4 0x1417ca250  Havok/common/base/system/io/istream/hkIstream.cpp:270
@@ -859,13 +859,13 @@ struct Object;
 
 int64_t readInteger64_hkIStream(Object* object, bool* flag);
 
-void readInteger_unsigned_int64(Object* object, int64_t* result)
+void readInteger_unsigned_int64(Object* reader, int64_t* tOut)
 {
     bool flag;
-    int64_t value = readInteger64_hkIStream(object, &flag);
+    int64_t value = readInteger64_hkIStream(reader, &flag);
     if (flag)
         value = -value;
-    *result = value;
+    *tOut = value;
 }
 
 // @f4 0x1417ca2e0  Havok/common/base/types/hkrefptr.inl:61
@@ -944,14 +944,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkIstream_operator_delete(GameObject* object, uint64_t index)
+void hkIstream_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417ca3f0  Havok/common/base/types/hkrefptr.inl:109

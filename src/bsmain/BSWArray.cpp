@@ -303,13 +303,13 @@ const NiRTTI* BSWArray_GetRTTI(const BSWArray*)
 namespace ns_BSWArray_Tag {
 extern char BSWArray_TagS;
 
-class BGSProcedureRangeExecState
+class BSWArray
 {
 public:
     const void* BSWArray_Tag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSWArray_Tag() const
+const void* BSWArray::BSWArray_Tag() const
 {
     return &BSWArray_TagS;
 }

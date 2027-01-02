@@ -103,12 +103,12 @@ void SaveGameDataToFileFunction(BGSSaveLoadFile* file, const void* value, uint32
 uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* file);
 void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* file, uint32_t offset);
 
-uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t first, uint32_t last)
+uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t auiStart, uint32_t auiEnd)
 {
     uint32_t uicount = 0;
     SaveBuffer saveGameBuffer;
     BGSSaveGameBuffer_ctor(&saveGameBuffer);
-    for (uint32_t i = first; i < last; ++i) {
+    for (uint32_t i = auiStart; i < auiEnd; ++i) {
         if (BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer(i, &saveGameBuffer)) {
             SaveGameDataToFileFunction(apFile, &i, 4);
             BGSSaveGameBuffer_Save(&saveGameBuffer, apFile);
@@ -400,9 +400,9 @@ static inline void LoadSizedData(uint32_t type, BGSSaveLoadFile* file)
     BSStorage_dtor(&stream);
 }
 
-void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(BGSSaveLoadFile* apFile, uint32_t count)
+void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(BGSSaveLoadFile* apFile, uint32_t auiCount)
 {
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < auiCount; ++i) {
         BGSLoadGameBuffer loadGameBuffer;
         BGSLoadGameBuffer_ctor(&loadGameBuffer);
         uint32_t uiindex = 0;
@@ -1459,7 +1459,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-
 // src: PC_PDB_2019 (BGSConstructFormsInAllFilesMap::AddForm)
 class BGSConstructFormsInAllFilesMap
 {
@@ -1507,7 +1506,6 @@ void BGSSaveLoadGlobalData::RevertGlobals()
         }
     }
 }
-
 
 // @f4 0x140ce68d0  game/savegame/BGSSaveLoadGlobalData.cpp:928
 namespace ns_BGSSaveLoadGlobalData_SaveEffects {
@@ -1936,8 +1934,8 @@ namespace ns_TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1946,7 +1944,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1965,8 +1963,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-
-
 // The forms built in every file.  src: modding community (Buffout 4 PDB, name)
 class BGSConstructFormsInAllFilesMap {
 public:
@@ -1981,7 +1977,7 @@ struct RevertGlobalsFunctor {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
         map->BGSConstructFormsInAllFilesMap_AddForm(form, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSConstructFormsInAllFilesMap* map;
@@ -2004,7 +2000,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor<RevertGlobalsFunctor>(ENUM_FORM_ID type, RevertGlobalsFunctor& functor)
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (form && functor(form) == BSContainer::kStop) {
+        if (form && functor(form) == BSContainer::Stop) {
             break;
         }
     }
@@ -2014,7 +2010,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor<Rever
 // @f4 0x140ce7370  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor {
 class TESFile;
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2029,7 +2024,6 @@ public:
 };
 
 struct BGSHotloadCompletedEvent;
-
 
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 class TESObjectList;
@@ -2247,16 +2241,16 @@ extern bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAlloc
 extern void BSTScatterTableBase_Rehash_TESGlobal_bool(PointerTable* table);
 
 // src: reasoned name; inserts a non-null pointer, growing the table as needed.
-uint32_t AddToGlobalsMapFunctor_operator_call(PointerTableHandle* handle, void* value)
+uint32_t AddToGlobalsMapFunctor_operator_call(PointerTableHandle* handle, void* apForm)
 {
     PointerTableEntry pglobal;
-    pglobal.value = value;
-    if (value) {
+    pglobal.value = apForm;
+    if (apForm) {
         PointerTable* table = &handle->rGlobalsMap->table;
         bool insert = true;
         uint32_t hashValue;
         bool position;
-        BSCRC32_GenerateCRC_uint64(&hashValue, value, 0);
+        BSCRC32_GenerateCRC_uint64(&hashValue, apForm, 0);
         uint32_t hash = hashValue;
         while (!BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->pTable, hash, &pglobal, &insert, &position)) {
             BSTScatterTableBase_Rehash_TESGlobal_bool(table);
@@ -2572,34 +2566,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalData(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalData
-
-// @f4 0x142a9c5f0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData
-
-// @f4 0x142a9c610  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData
 
 // @f4 0x142a9c630  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSSaveLoadGlobalData {
@@ -2999,26 +2965,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalDat
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalData
-
-// @f4 0x142bd8090
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData
-
-// @f4 0x142bd80a0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData
 
 // @f4 0x142bd80b0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSSaveLoadGlobalData {

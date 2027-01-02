@@ -89,7 +89,7 @@ public:
   size_t m_uiAbsoluteCurrentPos;
   size_t m_uiBufferAllocSize, m_uiBufferReadSize, m_uiPos, m_uiCurrentFilePos;
   char *m_pBuffer;
-  BSSystemFile m_kFile;
+  BSSystemFile m_kSystemFile;
   OpenMode m_eMode;
   bool m_bGood;
 protected:
@@ -103,7 +103,7 @@ struct PageCachePointer {
 class BSFile : public NiFile {
 public:
   bool Exists() const {
-    unsigned kind = m_kFile.uiFlags & 0x3fffffff;
+    unsigned kind = m_kSystemFile.uiFlags & 0x3fffffff;
     if (kind == 0 || kind == 3) return true;
     return _access(pFileName, 0) != -1;
   }
@@ -130,7 +130,7 @@ BSFile::BSFile(const char *apName, OpenMode aeMode, size_t auiBufferSize, bool a
   m_uiBufferReadSize = 0;
   m_uiPos = 0;
   m_pBuffer = 0;
-  { BSSystemFile oldFile(static_cast<BSSystemFile &&>(m_kFile)); }
+  { BSSystemFile oldFile(static_cast<BSSystemFile &&>(m_kSystemFile)); }
   uiTrueFilePos = 0;
   uiIOSize = 0;
   uiResult = 0;

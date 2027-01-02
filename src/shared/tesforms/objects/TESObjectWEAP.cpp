@@ -132,16 +132,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObjectWEAP_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESObjectWEAP_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESObjectWEAP_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESObjectWEAP_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -233,25 +233,25 @@ struct VersionedRecord {
   unsigned char flags;
 };
 
-void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, BSStreamer::ScrapStreamer &reader) {
+void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, BSStreamer::ScrapStreamer &arStreamer) {
   unsigned uiid = 0;
-  reader.read(record.values[0]);
-  reader.read(record.values[1]);
-  reader.read(record.values[2]);
-  reader.read(record.values[3]);
-  reader.read(record.values[4]);
-  if (reader.usVersion >= 85)
-    reader.read(record.values[5]);
-  if (reader.usVersion >= 102)
-    reader.read(record.values[6]);
-  reader.read(record.flags);
-  if (reader.usVersion >= 80)
-    reader.read(uiid);
+  arStreamer.read(record.values[0]);
+  arStreamer.read(record.values[1]);
+  arStreamer.read(record.values[2]);
+  arStreamer.read(record.values[3]);
+  arStreamer.read(record.values[4]);
+  if (arStreamer.usVersion >= 85)
+    arStreamer.read(record.values[5]);
+  if (arStreamer.usVersion >= 102)
+    arStreamer.read(record.values[6]);
+  arStreamer.read(record.flags);
+  if (arStreamer.usVersion >= 80)
+    arStreamer.read(uiid);
   record.reference = uiid;
-  if (reader.usVersion >= 126)
-    reader.read(record.values[8]);
-  if (reader.usVersion >= 126)
-    reader.read(record.values[7]);
+  if (arStreamer.usVersion >= 126)
+    arStreamer.read(record.values[8]);
+  if (arStreamer.usVersion >= 126)
+    arStreamer.read(record.values[7]);
 }
 
 // @f4 0x1403483f0  shared/tesforms/objects/TESObjectWEAP.cpp:766
@@ -1441,21 +1441,21 @@ inline void ReadValue(RecordCursor& cursor, T& value)
     }
 }
 
-void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
+void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* apFile)
 {
     RecordCursor cursor;
     cursor.position = cursor.data;
     cursor.unk140 = 0;
-    TESFile_GetChunkData_uint(file, cursor.data, 0x138);
+    TESFile_GetChunkData_uint(apFile, cursor.data, 0x138);
 
-    bool boldFlags = file->m_currentform_sFormVersion < 0x2E;
+    bool boldFlags = apFile->m_currentform_sFormVersion < 0x2E;
 
     unsigned int uiid;
     ReadValue(cursor, uiid);
     unsigned int linkIDA = 0;
     unsigned int uiresistance = 0;
     ReadValue(cursor, settings->fSpeed);
-    if (file->m_currentform_sFormVersion >= 0x3D)
+    if (apFile->m_currentform_sFormVersion >= 0x3D)
     {
         ReadValue(cursor, settings->fReloadSpeed);
     }
@@ -1464,7 +1464,7 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
     ReadValue(cursor, settings->fMaxRange);
     ReadValue(cursor, settings->fAttackDelaySec);
     ReadValue(cursor, settings->fDamageToWeaponMult);
-    if (file->m_currentform_sFormVersion < 0x57)
+    if (apFile->m_currentform_sFormVersion < 0x57)
     {
         cursor.position += 4;
     }
@@ -1472,7 +1472,7 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
     ReadValue(cursor, settings->eHitBehavior);
     ReadValue(cursor, linkIDA);
     ReadValue(cursor, uiresistance);
-    if (file->m_currentform_sFormVersion < 0x4E)
+    if (apFile->m_currentform_sFormVersion < 0x4E)
     {
         LinkedForm* formA = ActorValue_RemapActorValueIndex(linkIDA);
         settings->pSkill = formA ? (unsigned __int64)formA->iFormID : 0;
@@ -1484,7 +1484,7 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
         settings->pSkill = linkIDA;
         settings->pResistance = uiresistance;
     }
-    if (file->m_currentform_sFormVersion < 0x48)
+    if (apFile->m_currentform_sFormVersion < 0x48)
     {
         settings->fAttackDelaySec = 0;
     }
@@ -1501,12 +1501,12 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
         ReadValue(cursor, settings->uiFlags);
     }
     ReadValue(cursor, settings->usAmmoCapacity);
-    if (file->m_currentform_sFormVersion < 0x43)
+    if (apFile->m_currentform_sFormVersion < 0x43)
     {
         ReadValue(cursor, settings->cAccuracyBonus);
         cursor.position += 1;
     }
-    if (file->m_currentform_sFormVersion < 0x4C)
+    if (apFile->m_currentform_sFormVersion < 0x4C)
     {
         cursor.position += 1;
     }
@@ -1517,18 +1517,18 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
         ReadValue(cursor, extraFlags);
         settings->uiFlags |= (extraFlags & 0xBB) << 14;
     }
-    if (file->m_currentform_sFormVersion < 0x4D)
+    if (apFile->m_currentform_sFormVersion < 0x4D)
     {
         cursor.position += 1;
     }
     ReadValue(cursor, settings->fSecondaryDamage);
-    if (file->m_currentform_sFormVersion >= 0x36)
+    if (apFile->m_currentform_sFormVersion >= 0x36)
     {
         ReadValue(cursor, settings->fWeight);
         ReadValue(cursor, settings->uiValue);
         ReadValue(cursor, settings->usAttackDamage);
     }
-    if (file->m_currentform_sFormVersion >= 0x37)
+    if (apFile->m_currentform_sFormVersion >= 0x37)
     {
         ReadValue(cursor, settings->eSoundLevel);
         ReadValue(cursor, uiid);
@@ -1545,13 +1545,13 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
         settings->pEquipSound = uiid;
         ReadValue(cursor, uiid);
         settings->pUnEquipSound = uiid;
-        if (file->m_currentform_sFormVersion >= 0x7B)
+        if (apFile->m_currentform_sFormVersion >= 0x7B)
         {
             ReadValue(cursor, uiid);
             settings->pFastEquipSound = uiid;
         }
     }
-    unsigned short version = file->m_currentform_sFormVersion;
+    unsigned short version = apFile->m_currentform_sFormVersion;
     if (version >= 0x43)
     {
         if (version < 0x6C)
@@ -1565,27 +1565,27 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
             ReadValue(cursor, settings->cAccuracyBonus);
         }
     }
-    if (file->m_currentform_sFormVersion >= 0x4A)
+    if (apFile->m_currentform_sFormVersion >= 0x4A)
     {
         ReadValue(cursor, settings->fAttackSeconds);
     }
-    if (file->m_currentform_sFormVersion >= 0x4B)
+    if (apFile->m_currentform_sFormVersion >= 0x4B)
     {
         ReadValue(cursor, settings->usRank);
     }
-    if (file->m_currentform_sFormVersion >= 0x4D)
+    if (apFile->m_currentform_sFormVersion >= 0x4D)
     {
         ReadValue(cursor, settings->fAttackActionPointCost);
     }
-    if (file->m_currentform_sFormVersion >= 0x67)
+    if (apFile->m_currentform_sFormVersion >= 0x67)
     {
         ReadValue(cursor, settings->fFullPowerSeconds);
     }
-    if (file->m_currentform_sFormVersion >= 0x69)
+    if (apFile->m_currentform_sFormVersion >= 0x69)
     {
         ReadValue(cursor, settings->fMinPowerPerShot);
     }
-    if (file->m_currentform_sFormVersion >= 0x57)
+    if (apFile->m_currentform_sFormVersion >= 0x57)
     {
         ReadValue(cursor, settings->eStaggerValue);
     }
@@ -2910,10 +2910,10 @@ struct FoundPointerArgument {
 extern void *BGSKeywordForm_GetInstanceKeywordData(void *collection, const void *key);
 extern void BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(void *object, const FoundPointerArgument *argument);
 // src: reasoned — finds a collection entry and forwards a captured pointer.
-void TESObjectWEAP_CollectSoundKeywords(void *owner, void *value, const void *key) {
-  void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
+void TESObjectWEAP_CollectSoundKeywords(void *owner, void *arOutArray, const void *apData) {
+  void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, apData);
   if (pkeyworddata) {
-    FoundPointerArgument argument = {value};
+    FoundPointerArgument argument = {arOutArray};
     BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(pkeyworddata, &argument);
   }
 }
@@ -3126,9 +3126,9 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
-int TESObjectWEAP_GetSoundLevelValue(const void *owner, const void *instance) {
-  if (instance) {
-    const uint8_t *data = static_cast<const uint8_t *>(instance);
+int TESObjectWEAP_GetSoundLevelValue(const void *owner, const void *apData) {
+  if (apData) {
+    const uint8_t *data = static_cast<const uint8_t *>(apData);
     return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x114),
                          *reinterpret_cast<const float *>(data + 0xF0));
   }
@@ -3421,7 +3421,7 @@ extern "C" char WEAPON_PROJECTILE_NODE_BACKUP[];
 struct TESObjectWEAP {
     uint8_t m_pad000[0x2cf];  // +0x000
     uint8_t WeaponData_eType;          // +0x2cf
-    NiAVObject* GetFireNode(NiAVObject* pObject, NiAVObject* pNode, bool bFlag);
+    NiAVObject* GetFireNode(NiAVObject* apObject, NiAVObject* apWeaponBone, bool abActorShooter);
 };
 
 
@@ -3450,9 +3450,9 @@ extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* p
 
 // Returns the projectile node for the object.
 // src: PDB 1.10.155 (name)
-NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeaponBone, bool abActorShooter)
+NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* apObject, NiAVObject* apWeaponBone, bool abActorShooter)
 {
-    NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : pObject;
+    NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : apObject;
     if ((WeaponData_eType == WEAPON_GRENADE || WeaponData_eType == WEAPON_MINE) && abActorShooter)
         return pChosen;
 
@@ -3460,9 +3460,9 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
     NiAVObject* pFound = BSUtilities_GetObjectByName(pChosen, WEAPON_PROJECTILE_NODE, bCreate, bCreate);
     if (pFound == NULL)
     {
-        if (pObject != pChosen)
+        if (apObject != pChosen)
         {
-            NiAVObject* pParent = BSFlattenedBoneTree_Find_2(pObject, 1);
+            NiAVObject* pParent = BSFlattenedBoneTree_Find_2(apObject, 1);
             if (pParent != NULL)
             {
                 int32_t ifireNodeRootIndex = BSFlattenedBoneTree_GetBoneIndex(pParent, &pChosen->m_kName);
@@ -15611,17 +15611,17 @@ class TESDataHandler {public:
 };
 // src: PC_PDB_2019 0x1403558a0
 // lambda_8c043d9193f81a921979c7ae59cfeb7c capture equivalent WeaponOwnerMatch.
-template<>void TESDataHandler::ForEachFormOfType<WeaponOwnerMatch>(ENUM_FORM_ID type,const WeaponOwnerMatch&functor){
- auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
+template<>void TESDataHandler::ForEachFormOfType<WeaponOwnerMatch>(ENUM_FORM_ID aeType,const WeaponOwnerMatch&arFunc){
+ auto callback=[&arFunc](TESForm*form)->BSContainer::ForEachResult {
   TESNPC*npc=static_cast<TESNPC*>(form);
   BSContainer::ForEachResult result=BSContainer::Continue;
   if(npc){
-   functor.pnpc=WeaponUtils::HasObject(*npc,functor.apWeaponForm->FormID())?npc:0;
-   result=static_cast<BSContainer::ForEachResult>(functor.pnpc==0);
+   arFunc.pnpc=WeaponUtils::HasObject(*npc,arFunc.apWeaponForm->FormID())?npc:0;
+   result=static_cast<BSContainer::ForEachResult>(arFunc.pnpc==0);
   }
   return result;
  };
- const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
+ const BSTArray<TESForm*>& forms=Forms(aeType);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
  for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_8c043d91
@@ -17171,9 +17171,9 @@ struct TargetObject {
     void* m_pObject;
 };
 
-TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self, void* unk_arg1) {
+TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self, void* ahHandle) {
     self->m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(unk_arg1, self);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(ahHandle, self);
     return self;
 }
 

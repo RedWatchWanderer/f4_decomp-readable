@@ -234,13 +234,13 @@ struct ObjectList {
 };
 
 // description (ours): (writes the base data, the object count, then each object)
-void ObjectList::SaveBinary(SaveContext* context)
+void ObjectList::SaveBinary(SaveContext* kStream)
 {
-    NiExtraData_SaveBinary(this, context);
-    SaveStream* stream = context->m_pkOstr;
+    NiExtraData_SaveBinary(this, kStream);
+    SaveStream* stream = kStream->m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&count, 4);
     for (uint32_t i = 0; i < count; ++i)
-        NiStream_SaveCString(context, objects[i]);
+        NiStream_SaveCString(kStream, objects[i]);
 }
 
 // @f4 0x141bd4e60  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:200

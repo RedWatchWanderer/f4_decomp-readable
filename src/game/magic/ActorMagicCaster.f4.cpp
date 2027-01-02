@@ -40,7 +40,7 @@ public:
         EffectItem* effect;
         const ActorValueInfo* skill;
         float magnitude;
-        bool customSkillUse;
+        bool bCustom;
     };
 
     MagicSystem::CastingType GetCastingType() const { return vtable->GetCastingType(this); }
@@ -278,7 +278,7 @@ void ActorMagicCaster::Update(float afDelta) {
                 }
             } else {
                 MagicItem::SkillUsageData data = { 0, 0, 0.0f, false };
-                if (pcurrentSpell->GetSkillUsageData(data) && !data.customSkillUse) {
+                if (pcurrentSpell->GetSkillUsageData(data) && !data.bCustom) {
                     data.magnitude *= afDelta;
                     pCasterActor->UseSkill(data.skill, data.magnitude, 0);
                 }
@@ -536,8 +536,8 @@ struct LockScope {
     }
 };
 
-void ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisitor(char* self, void* arg)
+void ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisitor(char* self, void* aVisitor)
 {
     LockScope guard((BSSpinLock*)(self + 0x130));
-    BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(self + 0x118, arg);
+    BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(self + 0x118, aVisitor);
 }

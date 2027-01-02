@@ -1023,7 +1023,7 @@ struct bhkCharacterStateChangeEvent;
 class hknpCharacterStateManager;
 class hknpCharacterState {
 public:
-  enum hknpCharacterStateType { kStateOnGround };
+  enum hknpCharacterStateType { HK_CHARACTER_ON_GROUND };
 };
 class hknpCharacterContext {
 public:
@@ -2593,7 +2593,7 @@ struct MoveData {
 enum MOVE_RESULTS { MOVE_OK };
 class hknpCharacterState {
 public:
-    enum hknpCharacterStateType { InAir = 2 };
+    enum hknpCharacterStateType { HK_CHARACTER_IN_AIR = 2 };
 };
 class hknpCharacterContext {
 public:
@@ -2688,7 +2688,7 @@ public:
 MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllowFalling)
 {
     MOVE_RESULTS result = MOVE_OK;
-    if (abAllowFalling && Context.getState() == hknpCharacterState::InAir) {
+    if (abAllowFalling && Context.getState() == hknpCharacterState::HK_CHARACTER_IN_AIR) {
         arData.Displacement.x = NiPoint3_ZERO;
         arData.Displacement.y = NiPoint3_ZERO_y;
         arData.Displacement.z = NiPoint3_ZERO_z;
@@ -4434,12 +4434,12 @@ void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQ
 void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x141d9ee30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
@@ -5449,8 +5449,8 @@ template void** hknpBodyManager::getProperty<void*>(hknpBodyId, unsigned short) 
 
 // @f4 0x141da0ff0  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_void {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x141da0ff0
+// src: public symbol names, PC_PDB_2019 0x141da0ff0
 
 struct hknpBodyId {
     unsigned int m_value;
@@ -8042,9 +8042,9 @@ class hknpCharacterState
 public:
     enum hknpCharacterStateType
     {
-        STATE_DEFAULT = 0,
-        STATE_QUERY = 4,
-        STATE_LAST = 6
+        HK_CHARACTER_ON_GROUND = 0,
+        HK_CHARACTER_FLYING = 4,
+        HK_CHARACTER_USER_STATE_1 = 6
     };
 };
 
@@ -8067,7 +8067,7 @@ private:
 bool bhkCharacterController::QUseZ() const
 {
     const hknpCharacterState::hknpCharacterStateType estate = Context.getState();
-    return estate >= hknpCharacterState::STATE_QUERY && estate <= hknpCharacterState::STATE_LAST;
+    return estate >= hknpCharacterState::HK_CHARACTER_FLYING && estate <= hknpCharacterState::HK_CHARACTER_USER_STATE_1;
 }
 }   // namespace ns_bhkCharacterController_QUseZ
 
@@ -8451,23 +8451,23 @@ struct hkArray_hknpShapeInstance {
     int m_size;              // 08
     int m_capacityAndFlags;  // 0C
 
-    void hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int count);
+    void hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int size);
 };
 
 // Resizes the array to count items: releases the shapes of the items past the new end and default-constructs the
 // new items.
-void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int count)
+void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int size)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < count) {
+    if (capacity < size) {
         int doubled = 2 * capacity;
         ArrayResult result;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, count < doubled ? doubled : count, sizeof(hknpShapeInstance));
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, size < doubled ? doubled : size, sizeof(hknpShapeInstance));
     }
 
     // Items past the new end drop their reference to the shape.
-    hknpShapeInstance* removed = m_data + count;
-    for (int i = m_size - count - 1; i >= 0; --i) {
+    hknpShapeInstance* removed = m_data + size;
+    for (int i = m_size - size - 1; i >= 0; --i) {
         hknpShape* shape = removed[i].m_shape;
         if (shape && shape->refCount.countHalves[1] != 0) {
             // Atomically decrements the low 16 bits only; the last reference deletes the shape.
@@ -8485,7 +8485,7 @@ void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocat
     }
 
     // New items start with an identity transform, unit scale, no shape, invalid tags and the default flags.
-    int addCount = count - m_size;
+    int addCount = size - m_size;
     hknpShapeInstance* added = m_data + m_size;
     for (int i = 0; i < addCount; ++i) {
         hknpShapeInstance* instance = added + i;
@@ -8508,7 +8508,7 @@ void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocat
             hkString_memSet(instance->padding, 0, sizeof(instance->padding));
         }
     }
-    m_size = count;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize
 

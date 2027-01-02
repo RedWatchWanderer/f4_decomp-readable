@@ -493,11 +493,11 @@ public:
 
 namespace UIUtils {
 // src: PC_PDB_2019 0x1412c1230
-void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apDestVal, const char* text)
+void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apDestVal, const char* apInputString)
 {
-    const size_t uilen = std::strlen(text);
+    const size_t uilen = std::strlen(apInputString);
     bool valid = true;
-    const char* pUTFTest = text;
+    const char* pUTFTest = apInputString;
     int iUTFSize = 0;
     if (pUTFTest) {
         int uinextChar;
@@ -513,17 +513,17 @@ void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* 
         }
     }
     if (valid) {
-        arMovie.CreateString(apDestVal, text);
+        arMovie.CreateString(apDestVal, apInputString);
         return;
     }
 transcode: {
         for (unsigned int uiletter = 0; uiletter < uilen; ++uiletter) {
-            iUTFSize += Scaleform_UTF8Util_GetEncodeCharSize(text[uiletter] & 0xff);
+            iUTFSize += Scaleform_UTF8Util_GetEncodeCharSize(apInputString[uiletter] & 0xff);
         }
         MemoryManager::AutoScrapBuffer UTFString(iUTFSize + 1, 8);
         __int64 ioffset = 0;
         for (unsigned int uiletter = 0; uiletter < uilen; ++uiletter)
-            Scaleform::UTF8Util::EncodeChar(UTFString.GetBuffer(), &ioffset, text[uiletter] & 0xff);
+            Scaleform::UTF8Util::EncodeChar(UTFString.GetBuffer(), &ioffset, apInputString[uiletter] & 0xff);
         UTFString.GetBuffer()[iUTFSize] = '\0';
         arMovie.CreateString(apDestVal, UTFString.GetBuffer());
     }

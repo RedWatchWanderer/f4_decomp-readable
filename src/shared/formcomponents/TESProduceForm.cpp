@@ -603,14 +603,14 @@ public:
 };
 
 // Resets the reference when it has the reset data; returns whether it did.
-bool TESProduceForm::SetHarvested(TESObjectREFR* ref, bool flag) {
-    if (ref && TESForm_GetFormComponent_2(ref->extraList, 0x44525043)) {
-        ref->AddChange(0x200000);
-        TESForm_SetEmpty(ref, flag);
-        if (ref->Get3D()) {
-            TESProduceForm_UpdateProduce3D(ref, ref->Get3D(), true);
+bool TESProduceForm::SetHarvested(TESObjectREFR* apReference, bool abHarvested) {
+    if (apReference && TESForm_GetFormComponent_2(apReference->extraList, 0x44525043)) {
+        apReference->AddChange(0x200000);
+        TESForm_SetEmpty(apReference, abHarvested);
+        if (apReference->Get3D()) {
+            TESProduceForm_UpdateProduce3D(apReference, apReference->Get3D(), true);
         }
-        ResetEvent event(TESObjectREFR_GetOriginalObjectReference(ref), ref);
+        ResetEvent event(TESObjectREFR_GetOriginalObjectReference(apReference), apReference);
         BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(TESHarvestEvent_QEventSource(), event);
         return true;
     }
@@ -893,11 +893,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<TESHarvestEvent::ItemHarvested>*,BSTEventSink<TESHarvestEvent::ItemHarvested>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

@@ -23,7 +23,7 @@ struct hkQTransformf{__m128 value;};
 struct hkArray_short{short* m_data;int m_size,m_capacityAndFlags;void Init(){m_data=0;m_size=0;m_capacityAndFlags=0x80000000;}void hkArrayBase_short_append(void*,const short*,int);};struct hkArray_hkVector4f{hkQTransformf* m_data;int m_size,m_capacityAndFlags;void Init(){m_data=0;m_size=0;m_capacityAndFlags=0x80000000;}};struct Name{const char* m_stringAndFlag;void hkStringPtr_ctor_char(const char*);};void hkArrayUtil_reserve(int*,void*,void*,int,int);
 struct hkSkinnedRefMeshShape{void** vtable;unsigned m_memSizeAndRefCount,unk0c;hkSkinnedMeshShape* m_skinnedMeshShape;hkArray_short m_bones;hkArray_hkVector4f m_localFromRootTransforms;Name m_name;hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape*,const short*,const hkQTransformf*,int);};
 // src: PC_PDB_2019 0x141f63330
-hkSkinnedRefMeshShape* hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape* fullSkin,const short* boneIds,const hkQTransformf* localFromRootTransforms,int numBones){m_memSizeAndRefCount=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(fullSkin)fullSkin->Add();m_skinnedMeshShape=fullSkin;m_bones.Init();m_localFromRootTransforms.Init();m_name.hkStringPtr_ctor_char(0);m_bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,boneIds,numBones);int added=numBones*2;int old=m_localFromRootTransforms.m_size;int next=old+added;int cap=m_localFromRootTransforms.m_capacityAndFlags&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&m_localFromRootTransforms,requested,16);}m_localFromRootTransforms.m_size+=added;hkQTransformf* dst=m_localFromRootTransforms.m_data+old;if(added>0){size_t remaining=(unsigned)added;do{hkQTransformf* item=dst++;item->value=localFromRootTransforms++->value;}while(--remaining);}return this;}
+hkSkinnedRefMeshShape* hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape* fullSkin,const short* bones,const hkQTransformf* localFromRootTransforms,int numBones){m_memSizeAndRefCount=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(fullSkin)fullSkin->Add();m_skinnedMeshShape=fullSkin;m_bones.Init();m_localFromRootTransforms.Init();m_name.hkStringPtr_ctor_char(0);m_bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,bones,numBones);int added=numBones*2;int old=m_localFromRootTransforms.m_size;int next=old+added;int cap=m_localFromRootTransforms.m_capacityAndFlags&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&m_localFromRootTransforms,requested,16);}m_localFromRootTransforms.m_size+=added;hkQTransformf* dst=m_localFromRootTransforms.m_data+old;if(added>0){size_t remaining=(unsigned)added;do{hkQTransformf* item=dst++;item->value=localFromRootTransforms++->value;}while(--remaining);}return this;}
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_short
 
 // @f4 0x141f63480  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:38
@@ -34,7 +34,7 @@ struct hkSkinnedRefMeshShape;
 struct hkSkinnedRefMeshShape
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_skinnedMeshShape; // +0x10
     void* m_bones_m_data; // +0x18
@@ -66,7 +66,7 @@ static inline void HkAddReference(void* p)
 
 void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg1, void* fullSkin, Tag)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkSkinnedRefMeshShape_vftable;
     if (fullSkin != 0)
     {
@@ -95,7 +95,7 @@ struct hkSkinnedRefMeshShape
 {
 	void** pVtable;
 	char pad08[0x30];
-	hkStringPtr k38;
+	hkStringPtr m_name;
 };
 extern void* hkSkinnedRefMeshShape_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -103,13 +103,13 @@ void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(hkSkinnedRefMeshShape* apThis)
 {
 	apThis->pVtable = hkSkinnedRefMeshShape_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k38);
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
 	return apThis;
 }
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f638e0  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:121
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hkSkinnedRefMeshShape_getNumSections();
@@ -297,14 +297,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkSkinnedRefMeshShape_operator_delete(GameObject* object, uint64_t index)
+void hkSkinnedRefMeshShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f63a80  Havok/common/base/types/hkrefptr.inl:109

@@ -650,7 +650,7 @@ struct IndexedEntryArray {
 
 class IndexedEntryOwner {
 public:
-    bool GetContainsDialogueOfSubtype(uint32_t index);
+    bool GetContainsDialogueOfSubtype(uint32_t aeSubtype);
 
     uint8_t unk00[0x28];
     void* pQuest; // 28
@@ -659,7 +659,7 @@ public:
 IndexedEntryArray* TESQuest_GetTopicArray(void* source, void* filter, IndexedEntryOwner* owner);
 
 // description (ours): (searches the owner's entry list for an entry with the given index)
-bool IndexedEntryOwner::GetContainsDialogueOfSubtype(uint32_t index)
+bool IndexedEntryOwner::GetContainsDialogueOfSubtype(uint32_t aeSubtype)
 {
     bool found = false;
     IndexedEntryArray* entries = TESQuest_GetTopicArray(pQuest, 0, this);
@@ -667,7 +667,7 @@ bool IndexedEntryOwner::GetContainsDialogueOfSubtype(uint32_t index)
         for (uint32_t i = 0; !found; ++i) {
             if (i >= entries->base.size)
                 break;
-            if (static_cast<IndexedEntry**>(entries->allocator.data)[i]->index == index)
+            if (static_cast<IndexedEntry**>(entries->allocator.data)[i]->index == aeSubtype)
                 found = true;
         }
     }
@@ -716,8 +716,8 @@ void BGSDialogueBranch::SetQuest(unsigned __int64 apQuest)
 
 // @f4 0x140560870  shared/tesforms/character/BGSDialogueBranch.cpp:168
 
-void BGSDialogueBranch::SetStartingTopic(TESTopic* value) {
-    pStartingTopic = value;
+void BGSDialogueBranch::SetStartingTopic(TESTopic* apStartingTopic) {
+    pStartingTopic = apStartingTopic;
 }
 
 // @f4 0x140560880  shared/tesforms/character/BGSBaseAlias.h:166

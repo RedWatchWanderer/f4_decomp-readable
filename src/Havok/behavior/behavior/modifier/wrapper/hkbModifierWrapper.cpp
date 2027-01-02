@@ -156,7 +156,7 @@ uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t erro
 }
 
 // @f4 0x141ef10f0  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:42
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hkbModifierWrapper_cloneNode();

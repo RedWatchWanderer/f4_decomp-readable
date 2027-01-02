@@ -85,7 +85,7 @@ namespace BSScript
 	public:
 		enum RawType
 		{
-			kBool = 5
+			BOOL = 5
 		};
 
 		TypeInfo() : uiData(0) {}
@@ -132,7 +132,7 @@ namespace BSScript
 			: NativeFunctionBase(apName, apClassName, false, 0)
 		{
 			TypeInfo kType;
-			kType.SetRawType(TypeInfo::kBool);
+			kType.SetRawType(TypeInfo::BOOL);
 			pCallback = apCallback;
 			MemoryContextRestore restore;
 			ReturnType = kType;

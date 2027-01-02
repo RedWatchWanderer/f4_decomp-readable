@@ -10,10 +10,10 @@
 
 void hknpMotionPropertiesLibrary_ctor(void* apThis);
 
-void finishLoadedObjecthknpMotionPropertiesLibrary(void* apThis)
+void finishLoadedObjecthknpMotionPropertiesLibrary(void* p)
 {
-	if (apThis)
-		hknpMotionPropertiesLibrary_ctor(apThis);
+	if (p)
+		hknpMotionPropertiesLibrary_ctor(p);
 }
 
 // @f4 0x141e06d70  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:83
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthknpMotionPropertiesLibrary(hknpMotionPropertiesLibrary*
 
 // @f4 0x141e06d80  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:87
 namespace ns_getVtablehknpMotionPropertiesLibrary {
-// addr: 0x141de9030
+// addr: 0x141e06d80
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
 
 

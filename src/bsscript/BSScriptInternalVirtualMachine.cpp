@@ -339,7 +339,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-ScriptNode::ScriptNode(BSFixedString& name) : state(0), name(name)
+ScriptNode::ScriptNode(BSFixedString& asName) : state(0), name(asName)
 {
 }
 }
@@ -3360,20 +3360,20 @@ struct Callable
 
 struct Function
 {
-    void std_Func_class_operator_call_BSContainer_ForEachResult(void* argument);
+    void std_Func_class_operator_call_BSContainer_ForEachResult(void* _Vx0);
 
     uint8_t             unk00[0x18];
     Callable* _Impl; // 0x18
 };
 
 // std::function call operator: throws bad_function_call when empty.
-void Function::std_Func_class_operator_call_BSContainer_ForEachResult(void* argument)
+void Function::std_Func_class_operator_call_BSContainer_ForEachResult(void* _Vx0)
 {
     if (!_Impl)
     {
         std::_Xbad_function_call();
     }
-    _Impl->_Do_call(argument);
+    _Impl->_Do_call(_Vx0);
 }
 
 // @f4 0x14275dea0  VC/functional:515
@@ -3468,8 +3468,8 @@ uint32_t BSScript_Internal_CollectObjectTypesFunctor_operator_call(uint64_t arg1
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    BSFixedString_operator_assign(value3 + (static_cast<uint64_t>(value2) * 8), asTypeName, value3, value2);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    BSFixedString_operator_assign(buffer + (static_cast<uint64_t>(value2) * 8), asTypeName, buffer, value2);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 1);
     return BSContainer::Continue;
 }
@@ -3630,19 +3630,19 @@ struct AssetVisitor
     AssetIdTable* rkStacksAlreadyDumped;
     AssetContext* rkErrorLogger;
 
-    int BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_FunctionMessage(const BSScript_Internal_FunctionMessage& event);
+    int BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_FunctionMessage(const BSScript_Internal_FunctionMessage& akMessage);
 };
 
 void BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(AssetIdTable* table, const uint32_t& key, const uint32_t& value);
 void BSScript_Stack_DumpDebugInfo_BSTSmartPointer(LoadedAsset* asset, SourceStream* const& stream, AssetContext* context);
 
-int AssetVisitor::BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_FunctionMessage(const BSScript_Internal_FunctionMessage& event)
+int AssetVisitor::BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_FunctionMessage(const BSScript_Internal_FunctionMessage& akMessage)
 {
-    if (event.eType == 1 && event.pStack->State() == 0)
+    if (akMessage.eType == 1 && akMessage.pStack->State() == 0)
     {
-        const uint32_t id = event.pStack->Id();
+        const uint32_t id = akMessage.pStack->Id();
         BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(rkStacksAlreadyDumped, id, id);
-        BSScript_Stack_DumpDebugInfo_BSTSmartPointer(event.pStack, event.pFuncQuery, rkErrorLogger);
+        BSScript_Stack_DumpDebugInfo_BSTSmartPointer(akMessage.pStack, akMessage.pFuncQuery, rkErrorLogger);
     }
     return BSContainer::Continue;
 }
@@ -3673,9 +3673,9 @@ struct SuspendedStack
 uint64_t BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Stack_DumpDebugInfo_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
 
-uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack(uint64_t arg1, uint64_t arg2)
+uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack(uint64_t arg1, uint64_t akSuspendedStack)
 {
-    const uint64_t value1 = reinterpret_cast<BSScript::Internal::SuspendedStack*>(arg2)->pStack;
+    const uint64_t value1 = reinterpret_cast<BSScript::Internal::SuspendedStack*>(akSuspendedStack)->pStack;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x58);
     if (value2 != 0) {
         return BSContainer::Continue;
@@ -3683,8 +3683,8 @@ uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedS
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
     uint32_t outputValue1 = reinterpret_cast<BSScript::Stack*>(value1)->uiStackID;
     BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(value4, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, *reinterpret_cast<const uint64_t*>(arg1 + 0x8));
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(akSuspendedStack);
+    BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, akSuspendedStack + 0x8, *reinterpret_cast<const uint64_t*>(arg1 + 0x8));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack
@@ -3823,11 +3823,11 @@ uint64_t BSScript_Internal_IFuncCallQuery_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage(uint64_t arg1, uint64_t aMsg)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aMsg + 0x10);
-    if (value1 == 0) {
+    const uint64_t funcQuery = *reinterpret_cast<const uint64_t*>(aMsg + 0x10);
+    if (funcQuery == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Internal_IFuncCallQuery_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Internal_IFuncCallQuery_PreSave(funcQuery, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage
@@ -3857,11 +3857,11 @@ uint64_t BSScript_Array_PreSave(uint64_t, uint64_t);
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uint64_t apArray)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) + 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apArray);
-    if (value2 == 0) {
+    const uint64_t scriptArray = *reinterpret_cast<const uint64_t*>(apArray);
+    if (scriptArray == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Array_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Array_PreSave(scriptArray, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -3888,11 +3888,11 @@ uint64_t BSScript_Struct_PreSave(uint64_t, uint64_t);
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, uint64_t apStruct)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x14) + 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apStruct);
-    if (value2 == 0) {
+    const uint64_t scriptStruct = *reinterpret_cast<const uint64_t*>(apStruct);
+    if (scriptStruct == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Struct_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Struct_PreSave(scriptStruct, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -4024,11 +4024,11 @@ uint64_t BSScript_Internal_EventRelay_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, uint64_t arg2, uint64_t aRelay)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aRelay);
-    if (value1 == 0) {
+    const uint64_t eventRelay = *reinterpret_cast<const uint64_t*>(aRelay);
+    if (eventRelay == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Internal_EventRelay_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Internal_EventRelay_PreSave(eventRelay, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -5182,7 +5182,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_ScriptNode(Object* object, uint32_t
 
 // @f4 0x14275ffa0
 namespace ns_BSTStaticFreeList_scalar_deleting_dtor_BSScript {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTFreeList_BSScript_Internal_FunctionMessage_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -5192,7 +5192,7 @@ struct EventSink {
     EventSink* BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t flags)
 {
     vftable = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
@@ -7167,7 +7167,7 @@ struct ConcurrentRing
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t milliseconds);
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(ConcurrentRing* queue, QueueItem* item)
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(ConcurrentRing* queue, QueueItem* apElement)
 {
     unsigned int i = queue->reserved.index;
     for (;;)
@@ -7185,7 +7185,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(ConcurrentRing* queue, Queue
     }
 
     i &= 0xff;
-    queue->QueueA[i] = item;
+    queue->QueueA[i] = apElement;
     long published = queue->published.index;
     uint32_t slot = published & 0xff;
     while (queue->QueueA[slot] && queue->published.index != queue->reserved.index &&
@@ -8685,10 +8685,10 @@ struct RefObjectPtrArray
     NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_ObjectTypeInfo(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_ObjectTypeInfo(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->pBuffer + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();

@@ -334,7 +334,7 @@ struct EFFECT_ITEM_PRE_22
 
 struct EffectItem
 {
-    EffectItemData parameters;
+    EffectItemData data;
     EffectSetting* pEffectSetting;
     float fRawCost;
     Condition* Conditions;
@@ -354,20 +354,20 @@ bool EffectItem::Load(TESFile* apFile)
     {
     case 0x54494645: // EFIT
     {
-        parameters.fMagnitude = 0.0f;
-        parameters.iArea = 0;
-        parameters.iDuration = 0;
+        data.fMagnitude = 0.0f;
+        data.iArea = 0;
+        data.iDuration = 0;
         if (apFile->FormatVersion() < 22)
         {
             EFFECT_ITEM_PRE_22 odata = {};
             TESFile_GetChunkData_uint(apFile, &odata, sizeof(odata));
-            parameters.iArea = odata.iArea;
-            parameters.fMagnitude = static_cast<float>(odata.iMagnitude);
-            parameters.iDuration = odata.iDuration;
+            data.iArea = odata.iArea;
+            data.fMagnitude = static_cast<float>(odata.iMagnitude);
+            data.iDuration = odata.iDuration;
             EffectItem_RecalculateRawCost(this);
             return true;
         }
-        TESFile_GetChunkData_uint(apFile, &parameters, sizeof(parameters));
+        TESFile_GetChunkData_uint(apFile, &data, sizeof(data));
         EffectItem_RecalculateRawCost(this);
         return true;
     }
@@ -744,16 +744,16 @@ float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t ind
 }
 
 // description (ours): adjusts the amount for a type-2 source and clamps it to zero.
-float EffectItem_GetCost(const layout::EffectItem* context, void* target)
+float EffectItem_GetCost(const layout::EffectItem* context, void* apActor)
 {
     const layout::EffectItem* contextBytes = context;
     layout::EffectSetting* owner = contextBytes->pEffectSetting;
     layout::ActorValueInfo* pinfo = owner->data.pAssociatedSkill;
     float fcost = contextBytes->fRawCost;
 
-    if (target && pinfo && pinfo->eAVType == 2) {
-        const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(target) + 0x58, pinfo);
-        fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, fcost, static_cast<int32_t>(index));
+    if (apActor && pinfo && pinfo->eAVType == 2) {
+        const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(apActor) + 0x58, pinfo);
+        fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(apActor) + 0x58, fcost, static_cast<int32_t>(index));
     }
 
     return BSMAX(fcost, 0.0f);
@@ -948,10 +948,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectItem_lambda_916c2b9f_operator_call(const uint32_t& key, void* const& item)
+bool EffectItem_lambda_916c2b9f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1311,7 +1311,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
 
 // @f4 0x14006e150  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {

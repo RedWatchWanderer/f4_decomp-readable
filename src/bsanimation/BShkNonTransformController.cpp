@@ -75,16 +75,16 @@ void BShkNonTransformController::ConstructionInfo::ParseName()
 bool BSStringUtilities_FindStrippedEnds(const char* text, size_t* start, size_t* end);
 
 // Copies a string into a local buffer, trims it and copies the trimmed text out when it fits.
-bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const char* source, uint32_t sourceLength, uint32_t destSize)
+bool BShkNonTransformController_ConstructionInfo_SetString(char* apDest, const char* apSource, uint32_t auiCount, uint32_t auiSize)
 {
-    dest[0] = 0;
+    apDest[0] = 0;
 
-    bool bres = sourceLength < 0x7f;
+    bool bres = auiCount < 0x7f;
     if (bres)
     {
         char ctempA[0x80];
-        size_t copyLength = sourceLength;
-        strncpy_s(ctempA, copyLength + 1, source, copyLength);
+        size_t copyLength = auiCount;
+        strncpy_s(ctempA, copyLength + 1, apSource, copyLength);
         ctempA[copyLength] = 0;
 
         size_t uistart;
@@ -93,11 +93,11 @@ bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const cha
         if (bres)
         {
             size_t uisrcSize = uiend - uistart + 1;
-            bres = uisrcSize < destSize - 1;
+            bres = uisrcSize < auiSize - 1;
             if (bres)
             {
-                strncpy_s(dest, uisrcSize + 1, ctempA + uistart, uisrcSize);
-                dest[uisrcSize] = 0;
+                strncpy_s(apDest, uisrcSize + 1, ctempA + uistart, uisrcSize);
+                apDest[uisrcSize] = 0;
             }
         }
     }
@@ -136,10 +136,10 @@ Object* BSTFactoryManager_GetFactory_BShkNonTransformController(void*, void*) th
 void* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
 void BSFixedString_dtor(BSFixedString*) throw();
 
-BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, unsigned int auiSource, NiAVObject* apRoot)
+BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* arName, unsigned int auiSource, NiAVObject* apRoot)
 {
     ConstructionInfo cinfo;
-    cinfo.rName = apArg1;
+    cinfo.rName = arName;
     BShkNonTransformController_ConstructionInfo_ParseName(&cinfo);
     cinfo.uiSource = auiSource;
     cinfo.pRoot = apRoot;
@@ -197,10 +197,10 @@ void BSFixedString_dtor(LocalBSFixedString* string);
 void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 Resolver* BSTFactoryManager_GetFactory_BShkNonTransformController(void* manager, LocalBSFixedString* name);
 
-BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(ConstructionInfo* context)
+BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(ConstructionInfo* arInfo)
 {
     LocalBSFixedString name;
-    LocalBSFixedString* namePtr = BSFixedString_ctor_char(&name, context->name);
+    LocalBSFixedString* namePtr = BSFixedString_ctor_char(&name, arInfo->name);
     BShkNonTransformController* handler = 0;
     Resolver* resolver = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), namePtr);
     if (resolver != 0)
@@ -208,7 +208,7 @@ BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(C
     BSFixedString_dtor(&name);
     if (handler != 0)
     {
-        if (!handler->Init(context))
+        if (!handler->Init(arInfo))
         {
             void** vtable = *(void***)handler;
             ((void(*)(BShkNonTransformController*, int))vtable[0])(handler, 1);
@@ -282,21 +282,21 @@ struct ResourceTable
     uint32_t freeHint;
     const ResourceEntry* chainEnd;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController(ResourceEntry* entries, uint32_t hash, const ResourceKey* const& key, Resource*& result);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController(ResourceEntry* apTable, uint32_t auiHashValue, const ResourceKey* const& aKey, Resource*& aValue);
 };
 
-bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController(ResourceEntry* entries, uint32_t hash, const ResourceKey* const& key, Resource*& result)
+bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController(ResourceEntry* apTable, uint32_t auiHashValue, const ResourceKey* const& aKey, Resource*& aValue)
 {
     ResourceEntry* found = 0;
-    if (entries)
+    if (apTable)
     {
-        size_t bucket = size_t(capacity - 1) & size_t(hash);
-        ResourceEntry* entry = entries + bucket;
+        size_t bucket = size_t(capacity - 1) & size_t(auiHashValue);
+        ResourceEntry* entry = apTable + bucket;
         if (entry && entry->pNext)
         {
             do
             {
-                if (entry->Key == key)
+                if (entry->Key == aKey)
                 {
                     found = entry;
                     break;
@@ -308,7 +308,7 @@ bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStr
 
     bool present = found != 0;
     if (present)
-        result = found->Value;
+        aValue = found->Value;
     return present;
 }
 
@@ -320,10 +320,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 FactoryCreator* BSTFactoryManager_GetFactory_BShkNonTransformController(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -336,15 +336,15 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
+    if (apTable) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
         if (pentry && pentry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (pentry->key == k) {
                     presult = pentry;

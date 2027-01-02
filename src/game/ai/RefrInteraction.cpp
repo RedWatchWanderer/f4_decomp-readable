@@ -192,9 +192,9 @@ struct Object
     uint32_t unknown014;
 };
 
-bool RefrInteraction_operator_eq(Object* object, Object* const& source)
+bool RefrInteraction_operator_eq(Object* object, Object* const& arspInteraction)
 {
-    Object* other = source;
+    Object* other = arspInteraction;
     return object->unknown010_field == other->unknown010_field
         && object->unknown014 == other->unknown014
         && object->QInteractMethod() == other->QInteractMethod();
@@ -733,7 +733,7 @@ template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSma
   public:
     T *ptr;
 };
-enum SYNC_STATUS { SYNC_DONE, SYNC_WAITING, SYNC_FAILED };
+enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
 class RefrInteraction {
   public:
     virtual void InteractionSlot0();
@@ -798,14 +798,14 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
         TESActionData actionData(ActionInput::Normal, apActor, paction, sptarget.ptr, 0.0f);
         bool started;
         RefrInteraction *interaction;
-        SYNC_STATUS status = SYNC_FAILED;
+        SYNC_STATUS status = SYNC_FAIL;
         if (ready) {
             interaction = arspInteraction.ptr;
             status = interaction->BeginInteractionImpl(actionData, abInstant);
         }
-        if (status != SYNC_FAILED) {
+        if (status != SYNC_FAIL) {
             interaction->AssignHelper(true);
-            if (abInstant && status == SYNC_DONE)
+            if (abInstant && status == SYNC_OK)
                 interaction->BeginInteractionFinalizeImpl();
             started = true;
             TESActionData targetActionData(ActionInput::Normal, sptarget.ptr, paction, apActor, 0.0f);
@@ -1241,9 +1241,9 @@ struct ReferenceAttachment
 
 bool TESObjectREFR_GetInteraction(TESObjectREFR* reference, ReferenceAttachment** attachment);
 
-void RefrInteraction_Sync(TESObjectREFR* reference)
+void RefrInteraction_Sync(TESObjectREFR* arRef)
 {
-    ExtraDataList* extras = reference->spExtraList;
+    ExtraDataList* extras = arRef->spExtraList;
     ExtraDataReadScope scope;
     scope.Enter(extras->ExtraRWLock);
     const bool present = BaseExtraList_HasExtra(&extras->ExtraData, EXTRA_ACTOR_INTERACTION);
@@ -1252,7 +1252,7 @@ void RefrInteraction_Sync(TESObjectREFR* reference)
     if (present)
     {
         ReferenceAttachment* attachment = 0;
-        if (TESObjectREFR_GetInteraction(reference, &attachment))
+        if (TESObjectREFR_GetInteraction(arRef, &attachment))
             attachment->Update();
         if (attachment)
             attachment->Release();
@@ -1312,9 +1312,9 @@ extern "C" void* TESObjectREFR_GetInteractionExtra();
 extern "C" void BSSpinLock_Lock(BSSpinLock* manager, uint32_t flags);
 extern "C" void BSTArray_ForEach_lambda_e333792d(void* obj, void* arg);
 
-void RefrInteraction_ClearAllInteractions(void* arg)
+void RefrInteraction_ClearAllInteractions(void* arRef)
 {
-    void* saved = arg;
+    void* saved = arRef;
     void* obj = TESObjectREFR_GetInteractionExtra();
     if (obj != nullptr)
     {
@@ -1620,7 +1620,7 @@ public:
     // src: PC_PDB_2019
     enum INTERACT_METHOD
     {
-        INTERACT_METHOD_NONE = 0,
+        MOUNT = 0,
     };
 
     static void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
@@ -2692,12 +2692,12 @@ void init_bhkConvert_vHk2BSScaleSC_RefrInteraction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_RefrInteraction
 
 // @f4 0x142be4c10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

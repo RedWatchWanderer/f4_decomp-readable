@@ -49,7 +49,7 @@ hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag::hkaSkeletonMapperData_ctor_
 
 // @f4 0x141988c50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor {
-// addr: 0x1400603a0
+// addr: 0x141988c50
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -190,7 +190,7 @@ template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clea
 
 // @f4 0x141988e00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData {
-// addr: 0x141505ed0
+// addr: 0x141988e00
 // src: reasoned name
 
 class hkMemoryAllocator {

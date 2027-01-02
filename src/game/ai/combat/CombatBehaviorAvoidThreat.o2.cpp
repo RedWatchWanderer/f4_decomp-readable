@@ -22,96 +22,6 @@
 #include "types/CombatPath.h"
 #include "BSTArray.inl"
 
-// @f4 0x1410f1210  game/ai/combat/CombatPath.h:271
-namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
-// src: reasoned name
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
-
-void* CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(char* rcx)
-{
-    return CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(rcx + 208, rcx);
-}
-}   // namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
-
-// @f4 0x1410f1220  game/ai/combat/CombatPath.h:271
-// src: reasoned name
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
-
-void* CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(char* rcx)
-{
-    return CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(rcx + 152, rcx);
-}
-
-// @f4 0x1410f1230  game/ai/combat/CombatPath.h:271
-namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
-// src: reasoned name
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
-
-void* CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(char* rcx)
-{
-    return CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(rcx + 120, rcx);
-}
-}   // namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
-
-// @f4 0x1410f1240  game/ai/combat/CombatPath.h:271
-// src: reasoned name
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
-
-void* CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(char* rcx)
-{
-    return CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(rcx + 64, rcx);
-}
-
-// @f4 0x1410f1250  game/ai/combat/CombatPathBuilder.inl:361
-namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
-struct CombatPathingRequest {
-    virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
-    virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
-    virtual void U8();
-    virtual bool StartSearch(void* parent);
-};
-struct CombatNavmeshSearchT {
-    uint64_t pad0[0x118 / 8];
-    void* pLastSearchedNode;
-    uint64_t pad1[(0x170 - 0x120) / 8];
-    CombatPathingRequest* spRequest;
-};
-bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self) {
-    bool bresult = (self->pLastSearchedNode != 0);
-    if (!bresult && self->spRequest->StartSearch(self)) {
-        bresult = true;
-    }
-    return bresult;
-}
-}   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
-
-// @f4 0x1410f12a0  game/ai/combat/CombatPathBuilder.inl:361
-namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat {
-struct CombatPathingRequest {
-    virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
-    virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
-    virtual void U8();
-    virtual bool StartSearch(void* parent);
-};
-struct CombatNavmeshSearchT {
-    uint64_t pad0[0x118 / 8];
-    void* pLastSearchedNode;
-    uint64_t pad1[(0x170 - 0x120) / 8];
-    CombatPathingRequest* spRequest;
-};
-bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat(CombatNavmeshSearchT* self) {
-    bool bresult = (self->pLastSearchedNode != 0);
-    if (!bresult && self->spRequest->StartSearch(self)) {
-        bresult = true;
-    }
-    return bresult;
-}
-}   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat
-
 // @f4 0x1410f1300  game/ai/combat/CombatBehaviorFlowControl.inl:134
 namespace ns_CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update {
 // src: PC_PDB_2019 0x1410f1300 (declaration types; members are read and written at byte offsets)
@@ -232,15 +142,15 @@ void CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehav
 
 // @f4 0x1410f1420  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorImmediateFallbackSelector<NextChildSelector>) in the given frame.
 void CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector(BehaviorThread* apThread)
 {
@@ -256,19 +166,19 @@ struct Ptr {
 };
 
 extern "C" void CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(unsigned __int64, Ptr*);
-void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* p) { CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(p->uiStackPosition + p->Stack_pBuffer, p); }
+void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* apThread) { CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 
 // @f4 0x1410f1440  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorAvoidThreat) in the given frame.
 void CombatBehaviorAvoidThreat_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update(BehaviorThread* apThread)
 {
@@ -295,15 +205,15 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint
 
 // @f4 0x1410f14a0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorDodgeThreat) in the given frame.
 void CombatBehaviorDodgeThreat_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update(BehaviorThread* apThread)
 {
@@ -313,15 +223,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThrea
 
 // @f4 0x1410f14b0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorEvadeThreat) in the given frame.
 void CombatBehaviorEvadeThreat_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update(BehaviorThread* apThread)
 {
@@ -331,15 +241,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThrea
 
 // @f4 0x1410f14c0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorResetResource) in the given frame.
 void CombatBehaviorResetResource_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update(BehaviorThread* apThread)
 {
@@ -410,163 +320,15 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<CombatNe
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextAvoidThreat_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
-// @f4 0x1410f15b0  game/ai/combat/CombatPath.inl:21
-namespace ns_CombatPathT_UpdateDestination_CombatBehaviorAvoidThreat {
-struct CombatPathT {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t hActor;
-    uint32_t eState;
-    uint64_t unk18;
-    uint64_t RetryTimer;
-    uint64_t WaitTimer;
-    uint64_t spPathController;
-    uint8_t flags;
-};
-
-void CombatPath_Restart(CombatPathT* obj);
-void CombatPath_SetState(CombatPathT* obj, int arg);
-
-static int GetMode(CombatPathT* obj)
-{
-    if (obj->eState == 2 && (obj->flags & 1))
-        return 2;
-    return 0;
-}
-
-void CombatPathT_UpdateDestination_CombatBehaviorAvoidThreat(CombatPathT* obj)
-{
-    switch (GetMode(obj)) {
-    case 1:
-        CombatPath_SetState(obj, CombatPath::FAILED);
-        break;
-    case 2:
-        CombatPath_Restart(obj);
-        break;
-    }
-}
-}   // namespace ns_CombatPathT_UpdateDestination_CombatBehaviorAvoidThreat
-
-// @f4 0x1410f15e0  game/ai/combat/CombatPath.inl:21
-namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
-struct CombatPathT {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t hActor;
-    uint32_t eState;
-    uint64_t unk18;
-    uint64_t RetryTimer;
-    uint64_t WaitTimer;
-    uint64_t spPathController;
-    uint8_t flags;
-};
-
-void CombatPath_Restart(CombatPathT* obj);
-void CombatPath_SetState(CombatPathT* obj, int arg);
-
-static int GetMode(CombatPathT* obj)
-{
-    if (obj->eState == 2 && (obj->flags & 1))
-        return 2;
-    return 0;
-}
-
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(CombatPathT* obj)
-{
-    switch (GetMode(obj)) {
-    case 1:
-        CombatPath_SetState(obj, CombatPath::FAILED);
-        break;
-    case 2:
-        CombatPath_Restart(obj);
-        break;
-    }
-}
-}   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
-
-// @f4 0x1410f1610  game/ai/combat/CombatPath.inl:21
-namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
-struct CombatPathT {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t hActor;
-    uint32_t eState;
-    uint64_t unk18;
-    uint64_t RetryTimer;
-    uint64_t WaitTimer;
-    uint64_t spPathController;
-    uint8_t flags;
-};
-
-void CombatPath_Restart(CombatPathT* obj);
-void CombatPath_SetState(CombatPathT* obj, int arg);
-
-static int GetMode(CombatPathT* obj)
-{
-    if (obj->eState == 2 && (obj->flags & 1))
-        return 2;
-    return 0;
-}
-
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(CombatPathT* obj)
-{
-    switch (GetMode(obj)) {
-    case 1:
-        CombatPath_SetState(obj, CombatPath::FAILED);
-        break;
-    case 2:
-        CombatPath_Restart(obj);
-        break;
-    }
-}
-}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
-
-// @f4 0x1410f1640  game/ai/combat/CombatPath.inl:21
-namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
-struct CombatPathT {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t hActor;
-    uint32_t eState;
-    uint64_t unk18;
-    uint64_t RetryTimer;
-    uint64_t WaitTimer;
-    uint64_t spPathController;
-    uint8_t flags;
-};
-
-void CombatPath_Restart(CombatPathT* obj);
-void CombatPath_SetState(CombatPathT* obj, int arg);
-
-static int GetMode(CombatPathT* obj)
-{
-    if (obj->eState == 2 && (obj->flags & 1))
-        return 2;
-    return 0;
-}
-
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(CombatPathT* obj)
-{
-    switch (GetMode(obj)) {
-    case 1:
-        CombatPath_SetState(obj, CombatPath::FAILED);
-        break;
-    case 2:
-        CombatPath_Restart(obj);
-        break;
-    }
-}
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
-
 // @f4 0x1410f1670  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410f1680  game/ai/combat/CombatBehaviorTreeNode.inl:319
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410f1690  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector {
@@ -626,8 +388,6 @@ class CombatBehaviorAvoidThreatCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorTreeNode;
-
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreatCover>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
@@ -657,8 +417,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate(CombatB
 class CombatBehaviorEvadeThreat;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorTreeNode;
 
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
@@ -934,12 +692,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb00
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

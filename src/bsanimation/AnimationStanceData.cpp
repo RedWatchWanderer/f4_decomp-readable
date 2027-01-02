@@ -861,15 +861,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -880,11 +880,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -920,17 +920,17 @@ struct EntryOwner
     void* pTable;
 };
 
-unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IAnimationStanceData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IAnimationStanceData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
 
-    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
     unsigned int index = slot;
-    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IAnimationStanceData_4(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -2007,10 +2007,10 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
-    unsigned int v1004 = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
+    unsigned int gridX = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
     unsigned int gridExtentsY = (unsigned int)(*(signed char*)((char*)(self) + 13));
-    unsigned int v1007 = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
-    unsigned int uigridOffset = (gridExtentsY * v1004) + v1007;
+    unsigned int gridY = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
+    unsigned int uigridOffset = (gridExtentsY * gridX) + gridY;
     __int64 v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
     __int64 fireLocationGridArray = *(__int64*)((char*)(self) + 32);
     __int64 v1008 = (__int64)&lframe;
@@ -2772,12 +2772,12 @@ struct DestList {
 void BSTArray_SetSize_AnimationStanceNodeLocationData(DestList* dest, uint32_t count);
 void AnimationStanceNodeLocationData_NiPoint3_GenerateData(const Rest* source, void* context, Rest* dest);
 
-void AnimationStanceData_NiPoint3_GenerateNodeLocationDataArray(SourceList* source, void* context, DestList* dest)
+void AnimationStanceData_NiPoint3_GenerateNodeLocationDataArray(SourceList* source, void* apSkeleton, DestList* arNodeLocationArray)
 {
-    BSTArray_SetSize_AnimationStanceNodeLocationData(dest, source->NodeLocationDataArray_iSize);
+    BSTArray_SetSize_AnimationStanceNodeLocationData(arNodeLocationArray, source->NodeLocationDataArray_iSize);
     for (uint32_t i = 0; i < source->NodeLocationDataArray_iSize; ++i) {
-        dest->pBuffer[i].First = source->NodeLocationDataArray_pBuffer[i].First;
-        AnimationStanceNodeLocationData_NiPoint3_GenerateData(&source->NodeLocationDataArray_pBuffer[i].Second, context, &dest->pBuffer[i].Second);
+        arNodeLocationArray->pBuffer[i].First = source->NodeLocationDataArray_pBuffer[i].First;
+        AnimationStanceNodeLocationData_NiPoint3_GenerateData(&source->NodeLocationDataArray_pBuffer[i].Second, apSkeleton, &arNodeLocationArray->pBuffer[i].Second);
     }
 }
 
@@ -3406,21 +3406,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(BS
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

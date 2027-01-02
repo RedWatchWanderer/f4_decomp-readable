@@ -978,7 +978,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSPerk(BSTBTreePolicy* pool, void* arKey,
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSPerk
 
 // @f4 0x140c345d0  bscore/bstbtree.h:966
-// addr: 0x140063c60
+// addr: 0x140c345d0
 // src: reasoned from disassembly
 class TESObjectREFR;
 

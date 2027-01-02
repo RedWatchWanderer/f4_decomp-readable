@@ -588,9 +588,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -661,82 +661,6 @@ bool PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl(void* const& aHandle)
     return true;
 }
 }   // namespace ns_PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl
-
-// @f4 0x140791a00  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingRequestCover {
-extern const unsigned char AutoRegisterFactory_vftable_PathingRequestCover[]; // AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover,BSPathingRequest>,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterCreator_vftable_PathingRequestCover[]; // AutoRegisterCreator<PathingRequestCover,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
-
-void* BSTSingletonImplicit_QInstance_BSPathingRequest();                                  // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingRequest>,64,BSTSingletonImplicit> >::QInstance  // src: PDB 1.10.155
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* table, void* key, void** value); // BSTScatterTableBase<...>::SetAtImpl  // src: PDB 1.10.155
-
-// AutoRegisterCreator<PathingRequestCover,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::AutoRegisterCreator  // src: PDB 1.10.155
-void* AutoRegisterCreator_ctor_PathingRequestCover(void* thisPtr, unsigned int* arIdentifier)
-{
-    *reinterpret_cast<const void**>(thisPtr) = AutoRegisterFactory_vftable_PathingRequestCover;
-
-    void* self = thisPtr;
-    void* manager = BSTSingletonImplicit_QInstance_BSPathingRequest();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(reinterpret_cast<char*>(manager) + 8, arIdentifier, &self);
-
-    *reinterpret_cast<const void**>(thisPtr) = AutoRegisterCreator_vftable_PathingRequestCover;
-    return thisPtr;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingRequestCover
-
-// @f4 0x140791a50  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingRequestCover {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestCover;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingRequestCover
 
 // @f4 0x140791aa0  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover {
@@ -872,49 +796,6 @@ void* PathingRequestCover_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestCover_scalar_deleting_dtor
 
-// @f4 0x140791d60  bssystem/bstcreatefactory.h:110
-class PathingRequestCover;
-class BSPathingRequest;
-
-extern PathingRequestCover* PathingRequestCover_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<PathingRequestCover, BSPathingRequest> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual PathingRequestCover* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-PathingRequestCover* BSTDerivedCreator<PathingRequestCover, BSPathingRequest>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x180;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return PathingRequestCover_ctor(storage);
-    }
-    return nullptr;
-}
-
-// @f4 0x140791db0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
 // @f4 0x140791dd0  bspathfinding/bspathingstream.h:272
 namespace ns_BSPathingStream_Trait_unsigned_char_Read {
 struct BSPathingStreamRead {
@@ -929,7 +810,6 @@ struct BSPathingStreamRead {
     virtual void DoRead();
 };
 
-
 void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 {
     (*(__int64*)((char*)(arStream)));
@@ -938,7 +818,6 @@ void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
 
 // @f4 0x140791de0  bspathfinding/BSPathingActorAttributes.h:143
-
 
 void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 {
@@ -949,17 +828,17 @@ void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 }
 
 // @f4 0x140791e00  shared/pathfinding/searches/PathingRequestCover.h:45
-void PathingRequestCover_SetCrouchHeight(void* self, float value)
+void PathingRequestCover_SetCrouchHeight(void* self, float afCrouch)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x150) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x150) = afCrouch;
 }
 
 // @f4 0x140791e10  shared/pathfinding/searches/PathingRequestCover.h:71
 // src: PDB 1.10.155 name PathingRequestCover::SetDistanceProjectionVector; description (ours): copies the observed fields in order.
-void PathingRequestCover_SetDistanceProjectionVector(uint32_t* dest, const uint32_t* src) {
-    dest[89] = src[0];
-    dest[90] = src[1];
-    dest[91] = src[2];
+void PathingRequestCover_SetDistanceProjectionVector(uint32_t* dest, const uint32_t* arVector) {
+    dest[89] = arVector[0];
+    dest[90] = arVector[1];
+    dest[91] = arVector[2];
 }
 
 // @f4 0x140791e30  shared/pathfinding/searches/PathingRequestCover.h:67
@@ -996,15 +875,15 @@ void PathingRequestCover::SetHideCover(bool abValue) { bHideCover = abValue; }
 }   // namespace ns_PathingRequestCover_SetHideCover
 
 // @f4 0x140791e60  shared/pathfinding/searches/PathingRequestCover.h:47
-void PathingRequestCover_SetMaxCoverDistance(void* self, float value)
+void PathingRequestCover_SetMaxCoverDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = afDistance;
 }
 
 // @f4 0x140791e70  shared/pathfinding/searches/PathingRequestCover.h:48
-void PathingRequestCover_SetMaxHeightChange(void* self, float value)
+void PathingRequestCover_SetMaxHeightChange(void* self, float afHeightChange)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = afHeightChange;
 }
 
 // @f4 0x140791e80  shared/pathfinding/searches/PathingRequestCover.h:49
@@ -1042,10 +921,10 @@ void PathingRequestCover::SetSortFarthestFirst(bool abValue) { bSortFarthestFirs
 
 // @f4 0x140791eb0  shared/pathfinding/searches/PathingRequestCover.h:43
 // src: PDB 1.10.155 name PathingRequestCover::SetThreat; description (ours): copies the observed fields in order.
-void PathingRequestCover_SetThreat(uint32_t* dest, const uint32_t* src) {
-    dest[80] = src[0];
-    dest[81] = src[1];
-    dest[82] = src[2];
+void PathingRequestCover_SetThreat(uint32_t* dest, const uint32_t* aThreat) {
+    dest[80] = aThreat[0];
+    dest[81] = aThreat[1];
+    dest[82] = aThreat[2];
 }
 
 // @f4 0x140791ed0  bspathfinding/bspathingstream.h:271
@@ -1061,7 +940,6 @@ struct BSPathingStreamWrite {
     virtual void s7();
     virtual void DoWrite();
 };
-
 
 void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 {

@@ -1446,9 +1446,9 @@ struct Arr {
 
 extern void nsHUDTypes_NotificationInfo_dtor(Elem* elem);
 
-void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
-    if (count == size) {
+    if (aiHowMany == size) {
         Elem* p = arr->pBuffer;
         if (p) {
             if (size) {
@@ -1462,17 +1462,17 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(Arr* arr,
             arr->base.size = 0;
         }
     } else {
-        Elem* p = arr->pBuffer + index;
-        if (count) {
-            size_t i = count;
+        Elem* p = arr->pBuffer + aiIndex;
+        if (aiHowMany) {
+            size_t i = aiHowMany;
             do {
                 nsHUDTypes_NotificationInfo_dtor(p);
                 ++p;
                 --i;
             } while (i);
         }
-        arr->base.MoveItems(arr->pBuffer, index, index + count, arr->base.size - index - count, sizeof(Elem));
-        arr->base.size -= count;
+        arr->base.MoveItems(arr->pBuffer, aiIndex, aiIndex + aiHowMany, arr->base.size - aiIndex - aiHowMany, sizeof(Elem));
+        arr->base.size -= aiHowMany;
     }
 }
 
@@ -1489,7 +1489,7 @@ public:
 class Array
 {
 public:
-    void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);
+    void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany);
 
     Elem_BSFixedStringCS_dtor* pBuffer;   // 0x00
     uint32_t iAllocSize;          // 0x08
@@ -1497,10 +1497,10 @@ public:
     BSTArrayBase base;          // 0x10
 };
 
-void Array::BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count)
+void Array::BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t size = base.size;
-    if (count == size)
+    if (aiHowMany == size)
     {
         Elem_BSFixedStringCS_dtor* p = pBuffer;
         if (p)
@@ -1511,11 +1511,11 @@ void Array::BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(uint3
         }
         return;
     }
-    Elem_BSFixedStringCS_dtor* it = pBuffer + index;
-    for (uint32_t i = 0; i < count; ++i)
+    Elem_BSFixedStringCS_dtor* it = pBuffer + aiIndex;
+    for (uint32_t i = 0; i < aiHowMany; ++i)
         it[i].~Elem_BSFixedStringCS_dtor();
-    base.MoveItems(pBuffer, index, index + count, base.size - index - count, sizeof(Elem_BSFixedStringCS_dtor));
-    base.size -= count;
+    base.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(Elem_BSFixedStringCS_dtor));
+    base.size -= aiHowMany;
 }
 
 // @f4 0x140a747e0  bscore/BSTArray.inl:1146
@@ -1618,12 +1618,12 @@ void BSFixedString_ctor_3(OptionalAssignedF8* optional, const void* value);  // 
 
 // src: reasoned name (one instance of an optional assignment template). Assigns over the held value, or
 // constructs it and marks it held when the optional is empty.
-void BSTOptional_BSFixedString_SetValue_HUDNotificationsModel(OptionalAssignedF8* optional, const void* value)
+void BSTOptional_BSFixedString_SetValue_HUDNotificationsModel(OptionalAssignedF8* optional, const void* arValue)
 {
     if (optional->present) {
-        BSFixedString_operator_assign_2(optional, value);
+        BSFixedString_operator_assign_2(optional, arValue);
     } else {
-        BSFixedString_ctor_3(optional, value);
+        BSFixedString_ctor_3(optional, arValue);
         optional->present = true;
     }
 }
@@ -1915,12 +1915,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationsModel()
 }
 
 // @f4 0x142bca300
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

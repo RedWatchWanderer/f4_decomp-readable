@@ -25,10 +25,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3edd0  bsmain/BSModelDB.h:365
-TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -42,16 +42,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -134,7 +134,6 @@ struct NiAVObject
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern unsigned char ITweenerNodeFollowerSetup_vftable[];
 extern unsigned char MovementTweenerAgentNodeFollower_vftable_MovementAgent[];
@@ -451,127 +450,6 @@ bool MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl(ManagedO
     return true;
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl
-
-// @f4 0x140f3f5c0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentNodeFollower {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementTweenerAgentNodeFollower;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentNodeFollower
-
-// @f4 0x140f3f610  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentNodeFollower {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementTweenerAgentNodeFollower;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentNodeFollower
 
 // @f4 0x140f3f660  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementTweenerAgentNodeFollower_ctor {
@@ -941,21 +819,6 @@ MovementAgent* BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create
 
-// @f4 0x140f3fa00  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Destroy {
-class MovementTweenerAgentNodeFollower;
-
-
-
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>* creator, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Destroy
-
 // @f4 0x142aafdf0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -1141,7 +1004,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementTweenerAgentNodeFollower()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower {
 // Dynamic atexit destructor for singleton reference counting // src: PDB 1.10.155
 
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 struct SingletonEntry
 {
@@ -1152,7 +1015,7 @@ struct SingletonEntry
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower(void)
 {
 	int i = 0x1fffff;
-	uint64_t **pSingleton = (uint64_t **)&BSTSingletonSDMBase_pinstanceS_Pathing[-0x10];
+	uint64_t **pSingleton = (uint64_t **)&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[16 * ((1 << 21) - 1)];
 	pSingleton += 2;
 	do
 	{

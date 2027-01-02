@@ -124,15 +124,15 @@ struct CustomActorPackageData
     char PackageData[0x18];                         // 0x08
     IProcedureTreeExecState* pProcedureExecState;              // 0x20
 
-    void CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args);
+    void CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer);
 };
 
 // Loads the handler from the save: reads the owner id and the handler's type name, creates it through the registry
 // and lets it load; when the reference is an actor that no longer owns it, the handler is discarded.
-void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args)
+void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    TESPackage* ppack = args->pPackage;
-    BGSLoadFormBuffer* apLoadGameBuffer = args->pBuffer;
+    TESPackage* ppack = apCustomLoadGameBuffer->pPackage;
+    BGSLoadFormBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
     Actor* actor = 0;
     if (ppack)
         actor = TESPackage_GetCustomPackageData(ppack);

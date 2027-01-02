@@ -346,19 +346,19 @@ struct Owner {
 
 void ProcessForwardableRequest(void* target, void* request);
 
-void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* arg)
+void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* apObj)
 {
-    Refd* held = arg;
-    arg = 0;
+    Refd* held = apObj;
+    apObj = 0;
     Target* t = owner->spNode;
     if (t->m_kChildren_m_usESize > 2)
-        ((void (*)(Target*, int, Refd**))t->vtable[62])(t, 2, &arg);
+        ((void (*)(Target*, int, Refd**))t->vtable[62])(t, 2, &apObj);
     if (held)
         ((void (*)(Target*, Refd*, bool))owner->spNode->vtable[58])(owner->spNode, held, true);
     Request req;
     ProcessForwardableRequest(owner->spNode, &req);
-    if (arg) {
-        Refd* p = arg;
+    if (apObj) {
+        Refd* p = apObj;
         uint32_t n = _InterlockedDecrement((long*)&p->m_uiRefCount);
         if (n == 0)
             ((void (*)(Refd*))p->vtable[1])(p);

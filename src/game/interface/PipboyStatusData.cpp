@@ -513,7 +513,7 @@ public:
     uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint64_t unk438;
-    uint32_t flags440;           // +0x440
+    uint32_t uiMoreFlags;           // +0x440
 };
 
 
@@ -621,7 +621,7 @@ void PipboyStatusData::Populate(bool abNewGame)
     rStatusObject->members.Find(PipboyStatusData_IsDataUnavailableKeySC)->Set(false);
     PlayerCharacter* player = pPlayer;
     rStatusObject->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->IsDead(0));
-    bool flag = (pPlayer->flags440 >> 3) & 1;
+    bool flag = (pPlayer->uiMoreFlags >> 3) & 1;
     rStatusObject->members.Find(PipboyStatusData_IsPlayerInDialogueKeySC)->Set(flag);
     PipboyBoolValue* v = rStatusObject->members.Find(PipboyStatusData_IsInAnimationKeySC);
     v->Set(IsInAnimation());
@@ -3846,12 +3846,12 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyStatusData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyStatusData
 
 // @f4 0x142bd4390
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

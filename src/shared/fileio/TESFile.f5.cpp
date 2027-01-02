@@ -22,8 +22,8 @@ public:
 };
 class BSSystemFile {
 public:
-  enum AccessMode { Read };
-  enum OpenMode { OpenExisting };
+  enum AccessMode { AM_RDONLY };
+  enum OpenMode { OM_NONE };
   struct Info {
     unsigned __int64 AccessTime, ModifyTime, CreateTime, uiFileSize;
   };
@@ -149,8 +149,8 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
         return false;
       }
     } else {
-      BSSystemFile infofile(szFilename.c_str(), BSSystemFile::Read,
-                            BSSystemFile::OpenExisting, false, 0, false);
+      BSSystemFile infofile(szFilename.c_str(), BSSystemFile::AM_RDONLY,
+                            BSSystemFile::OM_NONE, false, 0, false);
       if ((infofile.uiFlags & 0x3fffffff) || !infofile.GetInfo(m_FileInfo)) {
         m_lastError = (infofile.uiFlags & 0x3fffffff) == 2 ? TES_ERROR_NO_FILE : TES_ERROR_INVALID_FILE;
         return false;

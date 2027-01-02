@@ -81,10 +81,10 @@ uint32_t hkString_strLen(void* arg);
 
 void hkParserBuffer_match_int(void* self, void* data, void* context, uint32_t value);
 
-void* hkParserBuffer_match(void* self, void* data, void* context)
+void* hkParserBuffer_match(void* self, void* data, void* text)
 {
-    uint32_t value = hkString_strLen(context);
-    hkParserBuffer_match_int(self, data, context, value);
+    uint32_t value = hkString_strLen(text);
+    hkParserBuffer_match_int(self, data, text, value);
     return data;
 }
 
@@ -258,7 +258,7 @@ int hkParserBuffer::read(int size)
 struct hkParserBuffer {
     uint8_t unk00[0x14];
     int32_t m_lexemeStart;
-    uint8_t* end;
+    uint8_t* m_pos;
     uint8_t* m_buffer_m_data;
     uint8_t unk28[0x10];
     uint32_t m_row;
@@ -267,7 +267,7 @@ struct hkParserBuffer {
 
 void hkParserBuffer_lexemeCommit(hkParserBuffer* state)
 {
-    uint8_t* end = state->end;
+    uint8_t* end = state->m_pos;
     for (uint8_t* current = state->m_buffer_m_data + state->m_lexemeStart; current < end; ++current)
     {
         uint8_t c = *current;
@@ -277,7 +277,7 @@ void hkParserBuffer_lexemeCommit(hkParserBuffer* state)
             state->m_col = 0;
         }
     }
-    state->m_lexemeStart = static_cast<int32_t>(state->end - state->m_buffer_m_data);
+    state->m_lexemeStart = static_cast<int32_t>(state->m_pos - state->m_buffer_m_data);
 }
 
 // @f4 0x141941d10  Havok/common/serialize/util/xml/hkParserBuffer.cpp:108
@@ -304,14 +304,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkParserBuffer_operator_delete(GameObject* object, uint64_t index)
+void hkParserBuffer_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141941dc0

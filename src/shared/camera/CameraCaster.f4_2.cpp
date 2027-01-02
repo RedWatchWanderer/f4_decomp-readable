@@ -61,7 +61,7 @@ struct hknpQueryFilterData
 class hknpCollisionFilter : public hkReferencedObject
 {
 public:
-    enum Type { TYPE_BS_CUSTOM = 4 };
+    enum Type { TYPE_USER = 4 };
     hkEnum<Type, unsigned char> m_type;
 };
 
@@ -115,7 +115,7 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter
 public:
     hknpBSCustomCollisionFilter()
     {
-        m_type = TYPE_BS_CUSTOM;
+        m_type = TYPE_USER;
         CollideAgainstLayers = 0;
         CustomFilter.uiFilter = 0;
         IgnoreNoCollisionFlag = false;

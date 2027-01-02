@@ -413,39 +413,39 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top);
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack);
 
 	template <>
 	void aabbOverlaps_Internal<CompactAndCount_SSE42, true, false, false, hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >>(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top)
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack)
 	{
-		size_t stackSize = (size_t)(top - stack);
+		size_t stackSize = (size_t)(stack - stackBase);
 		if (stackSize != 0)
 		{
 			do
 			{
 				if (stackSize >= 2)
 				{
-					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
-					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
-					top -= 2;
-					processA_leaves<CompactAndCount_SSE42>::process(aabb, nodes, node0, query, top);
-					processA_leaves<CompactAndCount_SSE42>::process(aabb, nodes, node1, query, top);
+					const hkcdSimdTree::Node* node0 = &nodes[stack[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[stack[-1]];
+					stack -= 2;
+					processA_leaves<CompactAndCount_SSE42>::process(aabbT, nodes, node0, query, stack);
+					processA_leaves<CompactAndCount_SSE42>::process(aabbT, nodes, node1, query, stack);
 				}
 				else
 				{
-					--top;
-					processA_leaves<CompactAndCount_SSE42>::process(aabb, nodes, &nodes[*top], query, top);
+					--stack;
+					processA_leaves<CompactAndCount_SSE42>::process(aabbT, nodes, &nodes[*stack], query, stack);
 				}
-				stackSize = (size_t)(top - stack);
+				stackSize = (size_t)(stack - stackBase);
 			}
 			while (stackSize != 0);
 		}

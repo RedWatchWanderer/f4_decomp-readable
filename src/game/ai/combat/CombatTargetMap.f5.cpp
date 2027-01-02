@@ -127,7 +127,7 @@ struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter 
     float fMaxDistBelow;
 };
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilterCheckDeltaZ {
-    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     bool Check();
     unsigned char ucTraversalFlags;
 };

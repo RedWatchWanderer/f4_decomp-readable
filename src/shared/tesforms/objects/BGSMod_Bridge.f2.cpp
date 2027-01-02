@@ -34,8 +34,8 @@ bool BGSMod_Property_CompareNE_float(Value* aValue, Value* apTest)
 // @f4 0x1402f0960  shared/tesforms/objects/BGSMod_Bridge.cpp:75
 // src: PDB 1.10.155 name BGSMod::Property::CompareWithin; description (ours): — tests the point's third coordinate against an inclusive
 // interval.
-bool BGSMod_Property_CompareWithin_float(const float *point, const void *bounds) {
-  const uint8_t *data = static_cast<const uint8_t *>(bounds);
-  return point[2] >= *reinterpret_cast<const float *>(data + 8) &&
-         point[2] <= *reinterpret_cast<const float *>(data + 0x28);
+bool BGSMod_Property_CompareWithin_float(const float *aValue, const void *apTest) {
+  const uint8_t *data = static_cast<const uint8_t *>(apTest);
+  return aValue[2] >= *reinterpret_cast<const float *>(data + 8) &&
+         aValue[2] <= *reinterpret_cast<const float *>(data + 0x28);
 }

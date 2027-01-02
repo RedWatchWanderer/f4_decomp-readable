@@ -773,10 +773,10 @@ class BGSSaveLoadGame
 {
 public:
     // src: reasoned name (flag bit 2 of the save/load manager)
-    bool GetSaveAnimationGraphs() const { return (m_flags >> 2) & 1; }
+    bool GetSaveAnimationGraphs() const { return (iGlobalFlags >> 2) & 1; }
 
     uint8_t pad000[0x360];
-    uint32_t m_flags;       // 360
+    uint32_t iGlobalFlags;       // 360
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
@@ -1548,11 +1548,11 @@ struct NiRefObject
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*);
 
-bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTSmartPointer_BShkbAnimationGraph* apArg2)
+bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTSmartPointer_BShkbAnimationGraph* arspAnimGraph)
 {
     Object4* sptarget;
     int tmp2;
-    if (apArg2->pPtr != 0)
+    if (arspAnimGraph->pPtr != 0)
     {
         void* value;
         if (((uint8_t*)apArg1 - 0x48) != 0)
@@ -1563,7 +1563,7 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTS
         {
             value = 0;
         }
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->pPtr->m68, value);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&arspAnimGraph->pPtr->m68, value);
         tmp2 = ((ModelReferenceEffect*)((uint8_t*)apArg1 - 0x10))->m0;
         sptarget = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &sptarget);
@@ -1571,7 +1571,7 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTS
         if (sptarget != 0)
         {
             Object5* value5 = (Object5*)sptarget;
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->pPtr->m68, &sptarget->m38);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&arspAnimGraph->pPtr->m68, &sptarget->m38);
             NiRefObject* sub = (NiRefObject*)&value5->m20;
             long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((oldRefCount - 1) & 0x3ff) == 0)
@@ -1780,9 +1780,9 @@ bool ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl(ManagedObject* const
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ModelReferenceEffect_lambda_ecf1c6c7_operator_call(void*, void** handle)
+bool ModelReferenceEffect_lambda_ecf1c6c7_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2092,13 +2092,13 @@ bool ModelReferenceEffect_IsFlagSet(const ModelReferenceEffect* fields, uint32_t
 namespace ns_FixedStrings_QEndAnim {
 extern char FixedStrings_strEndAnim;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QEndAnim() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QEndAnim() const
+const void* FixedStrings::FixedStrings_QEndAnim() const
 {
     return &FixedStrings_strEndAnim;
 }
@@ -2108,13 +2108,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QEndAnim() const
 namespace ns_FixedStrings_QStopEffect {
 extern char FixedStrings_strStopEffect;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QStopEffect() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QStopEffect() const
+const void* FixedStrings::FixedStrings_QStopEffect() const
 {
     return &FixedStrings_strStopEffect;
 }
@@ -2418,12 +2418,12 @@ void init_bhkConvert_vHk2BSScaleSC_ModelReferenceEffect()
 
 // @f4 0x142bd57c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESObjectREFR_Events_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESObjectREFR_Events_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -47,25 +47,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObjectREFR_Events_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESObjectREFR_Events_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESObjectREFR_Events_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESObjectREFR_Events_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140433ff0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESObjectREFR_Events_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObjectREFR_Events_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -75,10 +75,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_Events_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_Events_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -533,9 +533,9 @@ Owner* QSource_BGSEventProcessedEvent(Object* object);
 void BSTEventSource_BGSEventProcessedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForEventProcessed(Object* object)
+void TESObjectREFR_Events_RegisterForEventProcessed(Object* apSink)
 {
-    BSTEventSource_BGSEventProcessedEvent_RegisterSink(QSource_BGSEventProcessedEvent(object), object);
+    BSTEventSource_BGSEventProcessedEvent_RegisterSink(QSource_BGSEventProcessedEvent(apSink), apSink);
 }
 
 // @f4 0x1404347e0  shared/tesforms/world/TESObjectREFR_Events.cpp:180
@@ -578,9 +578,9 @@ Owner* QSource_TerminalMenuItemRunEvent(Object* object);
 void BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(Object* object)
+void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(Object* apSink)
 {
-    BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(QSource_TerminalMenuItemRunEvent(object), object);
+    BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(QSource_TerminalMenuItemRunEvent(apSink), apSink);
 }
 
 // @f4 0x140434870  shared/tesforms/world/TESObjectREFR_Events.cpp:202
@@ -645,9 +645,9 @@ Owner* QSource_TESActivateEvent(Object* object);
 void BSTEventSource_TESActivateEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForActivate(Object* object)
+void TESObjectREFR_Events_RegisterForActivate(Object* apSink)
 {
-    BSTEventSource_TESActivateEvent_RegisterSink(QSource_TESActivateEvent(object), object);
+    BSTEventSource_TESActivateEvent_RegisterSink(QSource_TESActivateEvent(apSink), apSink);
 }
 
 // @f4 0x140434930  shared/tesforms/world/TESObjectREFR_Events.cpp:227
@@ -758,9 +758,9 @@ Owner* QSource_TESExitFurnitureEvent(Object* object);
 void BSTEventSource_TESExitFurnitureEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForExitFurniture(Object* object)
+void TESObjectREFR_Events_RegisterForExitFurniture(Object* apSink)
 {
-    BSTEventSource_TESExitFurnitureEvent_RegisterSink(QSource_TESExitFurnitureEvent(object), object);
+    BSTEventSource_TESExitFurnitureEvent_RegisterSink(QSource_TESExitFurnitureEvent(apSink), apSink);
 }
 
 // @f4 0x140434a30  shared/tesforms/world/TESObjectREFR_Events.cpp:249
@@ -871,9 +871,9 @@ Owner* QSource_TESActiveEffectApplyRemoveEvent(Object* object);
 void BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForActiveEffectApplyRemoveEvent(Object* object)
+void TESObjectREFR_Events_RegisterForActiveEffectApplyRemoveEvent(Object* apSink)
 {
-    BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(QSource_TESActiveEffectApplyRemoveEvent(object), object);
+    BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(QSource_TESActiveEffectApplyRemoveEvent(apSink), apSink);
 }
 
 // @f4 0x140434b30  shared/tesforms/world/TESObjectREFR_Events.cpp:271
@@ -1009,9 +1009,9 @@ struct EntryRegistry;
 EntryRegistry* QSource_TESActorLocationChangeEvent();
 void BSTEventSource_TESActorLocationChangeEvent_RegisterSink(EntryRegistry* registry, Entry* entry);
 
-void TESObjectREFR_Events_RegisterForActorLocationChange(Entry* entry)
+void TESObjectREFR_Events_RegisterForActorLocationChange(Entry* apSink)
 {
-    BSTEventSource_TESActorLocationChangeEvent_RegisterSink(QSource_TESActorLocationChangeEvent(), entry);
+    BSTEventSource_TESActorLocationChangeEvent_RegisterSink(QSource_TESActorLocationChangeEvent(), apSink);
 }
 
 // @f4 0x140434c40  shared/tesforms/world/TESObjectREFR_Events.cpp:295
@@ -1095,9 +1095,9 @@ Owner* QSource_TESBookReadEvent(Object* object);
 void BSTEventSource_TESBookReadEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForBookRead(Object* object)
+void TESObjectREFR_Events_RegisterForBookRead(Object* apSink)
 {
-    BSTEventSource_TESBookReadEvent_RegisterSink(QSource_TESBookReadEvent(object), object);
+    BSTEventSource_TESBookReadEvent_RegisterSink(QSource_TESBookReadEvent(apSink), apSink);
 }
 
 // @f4 0x140434d10  shared/tesforms/world/TESObjectREFR_Events.cpp:318
@@ -1121,9 +1121,9 @@ Owner* QSource_TESCellAttachDetachEvent(Object* object);
 void BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCellAttachDetach(Object* object)
+void TESObjectREFR_Events_UnregisterForCellAttachDetach(Object* apSink)
 {
-    BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(QSource_TESCellAttachDetachEvent(object), object);
+    BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(QSource_TESCellAttachDetachEvent(apSink), apSink);
 }
 
 // @f4 0x140434e40  shared/tesforms/world/TESObjectREFR_Events.cpp:350
@@ -1201,9 +1201,9 @@ void TESObjectREFR_Events_UnregisterForCellFullyLoaded(Object* apSink)
 void* QSource_TESCellFullyLoadedEvent();
 void BSTEventSource_TESCellFullyLoadedEvent_Notify(void* apThis, void** apValue);
 
-void TESObjectREFR_Events_SendCellFullyLoaded(void* apValue)
+void TESObjectREFR_Events_SendCellFullyLoaded(void* apCell)
 {
-	void* pValue = apValue;
+	void* pValue = apCell;
 	BSTEventSource_TESCellFullyLoadedEvent_Notify(QSource_TESCellFullyLoadedEvent(), &pValue);
 }
 
@@ -1225,9 +1225,9 @@ void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(Object* apSink)
 void* QSource_TESCellReadyToApplyDecalsEvent();
 void BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(void* apThis, void** apValue);
 
-void TESObjectREFR_Events_SendCellReadyToApplyDecals(void* apValue)
+void TESObjectREFR_Events_SendCellReadyToApplyDecals(void* apCell)
 {
-	void* pValue = apValue;
+	void* pValue = apCell;
 	BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(QSource_TESCellReadyToApplyDecalsEvent(), &pValue);
 }
 
@@ -1252,9 +1252,9 @@ Owner* QSource_TESCombatEvent(Object* object);
 void BSTEventSource_TESCombatEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCombat(Object* object)
+void TESObjectREFR_Events_UnregisterForCombat(Object* apSink)
 {
-    BSTEventSource_TESCombatEvent_UnregisterSink(QSource_TESCombatEvent(object), object);
+    BSTEventSource_TESCombatEvent_UnregisterSink(QSource_TESCombatEvent(apSink), apSink);
 }
 
 // @f4 0x140435080  shared/tesforms/world/TESObjectREFR_Events.cpp:417
@@ -1344,9 +1344,9 @@ Owner* QSource_TESCommandModeCompleteCommandEvent(Object* object);
 void BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCommandModeCompleteCommand(Object* object)
+void TESObjectREFR_Events_UnregisterForCommandModeCompleteCommand(Object* apSink)
 {
-    BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(QSource_TESCommandModeCompleteCommandEvent(object), object);
+    BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(QSource_TESCommandModeCompleteCommandEvent(apSink), apSink);
 }
 
 // @f4 0x140435180  shared/tesforms/world/TESObjectREFR_Events.cpp:651
@@ -1436,9 +1436,9 @@ Owner* QSource_TESCommandModeEnterEvent(Object* object);
 void BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCommandModeEnter(Object* object)
+void TESObjectREFR_Events_UnregisterForCommandModeEnter(Object* apSink)
 {
-    BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(QSource_TESCommandModeEnterEvent(object), object);
+    BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(QSource_TESCommandModeEnterEvent(apSink), apSink);
 }
 
 // @f4 0x1404352e0  shared/tesforms/world/TESObjectREFR_Events.cpp:679
@@ -1462,9 +1462,9 @@ Owner* QSource_TESCommandModeExitEvent(Object* object);
 void BSTEventSource_TESCommandModeExitEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCommandModeExit(Object* object)
+void TESObjectREFR_Events_UnregisterForCommandModeExit(Object* apSink)
 {
-    BSTEventSource_TESCommandModeExitEvent_UnregisterSink(QSource_TESCommandModeExitEvent(object), object);
+    BSTEventSource_TESCommandModeExitEvent_UnregisterSink(QSource_TESCommandModeExitEvent(apSink), apSink);
 }
 
 // @f4 0x1404353a0  shared/tesforms/world/TESObjectREFR_Events.cpp:700
@@ -1488,9 +1488,9 @@ Owner* QSource_TESCommandModeGiveCommandEvent(Object* object);
 void BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForCommandModeGiveCommand(Object* object)
+void TESObjectREFR_Events_UnregisterForCommandModeGiveCommand(Object* apSink)
 {
-    BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(QSource_TESCommandModeGiveCommandEvent(object), object);
+    BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(QSource_TESCommandModeGiveCommandEvent(apSink), apSink);
 }
 
 // @f4 0x140435400  shared/tesforms/world/TESObjectREFR_Events.cpp:715
@@ -1580,9 +1580,9 @@ Owner* QSource_TESContainerChangedEvent(Object* object);
 void BSTEventSource_TESContainerChangedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForContainerChanged(Object* object)
+void TESObjectREFR_Events_UnregisterForContainerChanged(Object* apSink)
 {
-    BSTEventSource_TESContainerChangedEvent_UnregisterSink(QSource_TESContainerChangedEvent(object), object);
+    BSTEventSource_TESContainerChangedEvent_UnregisterSink(QSource_TESContainerChangedEvent(apSink), apSink);
 }
 
 // @f4 0x140435500  shared/tesforms/world/TESObjectREFR_Events.cpp:445
@@ -1618,9 +1618,9 @@ Owner* QSource_BGSLocationLoadedEvent(Object* object);
 void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForLocationLoaded(Object* object)
+void TESObjectREFR_Events_RegisterForLocationLoaded(Object* apSink)
 {
-    BSTEventSource_BGSLocationLoadedEvent_RegisterSink(QSource_BGSLocationLoadedEvent(object), object);
+    BSTEventSource_BGSLocationLoadedEvent_RegisterSink(QSource_BGSLocationLoadedEvent(apSink), apSink);
 }
 
 // @f4 0x140435580  shared/tesforms/world/TESObjectREFR_Events.cpp:460
@@ -1644,9 +1644,9 @@ Owner* QSource_BGSLocationLoadedEvent(Object* object);
 void BSTEventSource_BGSLocationLoadedEvent_Notify(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_SendLocationLoaded(Object* object)
+void TESObjectREFR_Events_SendLocationLoaded(Object* arEvent)
 {
-    BSTEventSource_BGSLocationLoadedEvent_Notify(QSource_BGSLocationLoadedEvent(object), object);
+    BSTEventSource_BGSLocationLoadedEvent_Notify(QSource_BGSLocationLoadedEvent(arEvent), arEvent);
 }
 
 // @f4 0x1404355e0  shared/tesforms/world/TESObjectREFR_Events.cpp:474
@@ -1670,9 +1670,9 @@ Owner* QSource_TESDeferredKillEvent(Object* object);
 void BSTEventSource_TESDeferredKillEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForDeferredKill(Object* object)
+void TESObjectREFR_Events_UnregisterForDeferredKill(Object* apSink)
 {
-    BSTEventSource_TESDeferredKillEvent_UnregisterSink(QSource_TESDeferredKillEvent(object), object);
+    BSTEventSource_TESDeferredKillEvent_UnregisterSink(QSource_TESDeferredKillEvent(apSink), apSink);
 }
 
 // @f4 0x140435640  shared/tesforms/world/TESObjectREFR_Events.cpp:489
@@ -1783,9 +1783,9 @@ Owner* QSource_TESDeathEvent(Object* object);
 void BSTEventSource_TESDeathEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForDeath(Object* object)
+void TESObjectREFR_Events_UnregisterForDeath(Object* apSink)
 {
-    BSTEventSource_TESDeathEvent_UnregisterSink(QSource_TESDeathEvent(object), object);
+    BSTEventSource_TESDeathEvent_UnregisterSink(QSource_TESDeathEvent(apSink), apSink);
 }
 
 // @f4 0x140435740  shared/tesforms/world/TESObjectREFR_Events.cpp:511
@@ -1929,9 +1929,9 @@ Owner* QSource_TESDestructionStageChangedEvent(Object* object);
 void BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForDestructionStageChanged(Object* object)
+void TESObjectREFR_Events_UnregisterForDestructionStageChanged(Object* apSink)
 {
-    BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(QSource_TESDestructionStageChangedEvent(object), object);
+    BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(QSource_TESDestructionStageChangedEvent(apSink), apSink);
 }
 
 // @f4 0x1404358e0  shared/tesforms/world/TESObjectREFR_Events.cpp:542
@@ -2018,9 +2018,9 @@ Owner* QSource_TESEnterBleedoutEvent(Object* object);
 void BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForEnterBleedout(Object* object)
+void TESObjectREFR_Events_UnregisterForEnterBleedout(Object* apSink)
 {
-    BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(QSource_TESEnterBleedoutEvent(object), object);
+    BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(QSource_TESEnterBleedoutEvent(apSink), apSink);
 }
 
 // @f4 0x140435a10  shared/tesforms/world/TESObjectREFR_Events.cpp:571
@@ -2044,9 +2044,9 @@ Owner* QSource_TESEnterSneakingEvent(Object* object);
 void BSTEventSource_TESEnterSneakingEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForEnterSneaking(Object* object)
+void TESObjectREFR_Events_UnregisterForEnterSneaking(Object* apSink)
 {
-    BSTEventSource_TESEnterSneakingEvent_UnregisterSink(QSource_TESEnterSneakingEvent(object), object);
+    BSTEventSource_TESEnterSneakingEvent_UnregisterSink(QSource_TESEnterSneakingEvent(apSink), apSink);
 }
 
 // @f4 0x140435ad0  shared/tesforms/world/TESObjectREFR_Events.cpp:593
@@ -2070,9 +2070,9 @@ Owner* QSource_TESEscortWaitStartEvent(Object* object);
 void BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForEscortWaitStart(Object* object)
+void TESObjectREFR_Events_UnregisterForEscortWaitStart(Object* apSink)
 {
-    BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(QSource_TESEscortWaitStartEvent(object), object);
+    BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(QSource_TESEscortWaitStartEvent(apSink), apSink);
 }
 
 // @f4 0x140435b90  shared/tesforms/world/TESObjectREFR_Events.cpp:614
@@ -2096,9 +2096,9 @@ Owner* QSource_TESEscortWaitStopEvent(Object* object);
 void BSTEventSource_TESEscortWaitStopEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForEscortWaitStop(Object* object)
+void TESObjectREFR_Events_UnregisterForEscortWaitStop(Object* apSink)
 {
-    BSTEventSource_TESEscortWaitStopEvent_UnregisterSink(QSource_TESEscortWaitStopEvent(object), object);
+    BSTEventSource_TESEscortWaitStopEvent_UnregisterSink(QSource_TESEscortWaitStopEvent(apSink), apSink);
 }
 
 // @f4 0x140435c50  shared/tesforms/world/TESObjectREFR_Events.cpp:723
@@ -2122,9 +2122,9 @@ Owner* QSource_TESEquipEvent(Object* object);
 void BSTEventSource_TESEquipEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForEquip(Object* object)
+void TESObjectREFR_Events_UnregisterForEquip(Object* apSink)
 {
-    BSTEventSource_TESEquipEvent_UnregisterSink(QSource_TESEquipEvent(object), object);
+    BSTEventSource_TESEquipEvent_UnregisterSink(QSource_TESEquipEvent(apSink), apSink);
 }
 
 // @f4 0x140435cb0  shared/tesforms/world/TESObjectREFR_Events.cpp:742
@@ -2202,9 +2202,9 @@ Owner* QSource_TESFormDeleteEvent(Object* object);
 void BSTEventSource_TESFormDeleteEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForFormDeleteEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForFormDeleteEvent(Object* apSink)
 {
-    BSTEventSource_TESFormDeleteEvent_UnregisterSink(QSource_TESFormDeleteEvent(object), object);
+    BSTEventSource_TESFormDeleteEvent_UnregisterSink(QSource_TESFormDeleteEvent(apSink), apSink);
 }
 
 // @f4 0x140435d90  shared/tesforms/world/TESObjectREFR_Events.cpp:770
@@ -2228,9 +2228,9 @@ Owner* QSource_TESFormIDRemapEvent(Object* object);
 void BSTEventSource_TESFormIDRemapEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForFormIDRemap(Object* object)
+void TESObjectREFR_Events_UnregisterForFormIDRemap(Object* apSink)
 {
-    BSTEventSource_TESFormIDRemapEvent_UnregisterSink(QSource_TESFormIDRemapEvent(object), object);
+    BSTEventSource_TESFormIDRemapEvent_UnregisterSink(QSource_TESFormIDRemapEvent(apSink), apSink);
 }
 
 // @f4 0x140435df0  shared/tesforms/world/TESObjectREFR_Events.cpp:785
@@ -2257,9 +2257,9 @@ namespace ns_TESObjectREFR_Events_SendFormDeleteEvent {
 void* QSource_TESFormDeleteEvent();
 void BSTEventSource_TESFormDeleteEvent_Notify(void* apThis, int* apValue);
 
-void TESObjectREFR_Events_SendFormDeleteEvent(unsigned int aiValue)
+void TESObjectREFR_Events_SendFormDeleteEvent(unsigned int auiFormID)
 {
-	int iValue = aiValue;
+	int iValue = auiFormID;
 	BSTEventSource_TESFormDeleteEvent_Notify(QSource_TESFormDeleteEvent(), &iValue);
 }
 }   // namespace ns_TESObjectREFR_Events_SendFormDeleteEvent
@@ -2271,9 +2271,9 @@ Owner* QSource_TESFurnitureEvent(Object* object);
 void BSTEventSource_TESFurnitureEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForFurniture(Object* object)
+void TESObjectREFR_Events_RegisterForFurniture(Object* apSink)
 {
-    BSTEventSource_TESFurnitureEvent_RegisterSink(QSource_TESFurnitureEvent(object), object);
+    BSTEventSource_TESFurnitureEvent_RegisterSink(QSource_TESFurnitureEvent(apSink), apSink);
 }
 
 // @f4 0x140435e80  shared/tesforms/world/TESObjectREFR_Events.cpp:799
@@ -2374,9 +2374,9 @@ Owner* QSource_TESGrabReleaseEvent(Object* object);
 void BSTEventSource_TESGrabReleaseEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForGrabReleaseEvent(Object* object)
+void TESObjectREFR_Events_RegisterForGrabReleaseEvent(Object* apSink)
 {
-    BSTEventSource_TESGrabReleaseEvent_RegisterSink(QSource_TESGrabReleaseEvent(object), object);
+    BSTEventSource_TESGrabReleaseEvent_RegisterSink(QSource_TESGrabReleaseEvent(apSink), apSink);
 }
 
 // @f4 0x140435f80  shared/tesforms/world/TESObjectREFR_Events.cpp:820
@@ -2472,9 +2472,9 @@ Owner* QSource_TESHitEvent(Object* object);
 void BSTEventSource_TESHitEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForHit(Object* object)
+void TESObjectREFR_Events_RegisterForHit(Object* apSink)
 {
-    BSTEventSource_TESHitEvent_RegisterSink(QSource_TESHitEvent(object), object);
+    BSTEventSource_TESHitEvent_RegisterSink(QSource_TESHitEvent(apSink), apSink);
 }
 
 // @f4 0x140436040  shared/tesforms/world/TESObjectREFR_Events.cpp:842
@@ -2588,9 +2588,9 @@ Owner* QSource_HolotapeChatterEvent(Object* object);
 void BSTEventSource_HolotapeChatterEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForHolotapeChatter(Object* object)
+void TESObjectREFR_Events_RegisterForHolotapeChatter(Object* apSink)
 {
-    BSTEventSource_HolotapeChatterEvent_RegisterSink(QSource_HolotapeChatterEvent(object), object);
+    BSTEventSource_HolotapeChatterEvent_RegisterSink(QSource_HolotapeChatterEvent(apSink), apSink);
 }
 
 // @f4 0x1404362a0  shared/tesforms/world/TESObjectREFR_Events.cpp:877
@@ -2681,9 +2681,9 @@ Owner* QSource_HolotapePlayEvent(Object* object);
 void BSTEventSource_HolotapePlayEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForHolotapePlay(Object* object)
+void TESObjectREFR_Events_RegisterForHolotapePlay(Object* apSink)
 {
-    BSTEventSource_HolotapePlayEvent_RegisterSink(QSource_HolotapePlayEvent(object), object);
+    BSTEventSource_HolotapePlayEvent_RegisterSink(QSource_HolotapePlayEvent(apSink), apSink);
 }
 
 // @f4 0x1404363f0  shared/tesforms/world/TESObjectREFR_Events.cpp:903
@@ -2784,9 +2784,9 @@ Owner* QSource_WorkshopNPCTransferEvent(Object* object);
 void BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForWNPCTransfer(Object* object)
+void TESObjectREFR_Events_RegisterForWNPCTransfer(Object* apSink)
 {
-    BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(QSource_WorkshopNPCTransferEvent(object), object);
+    BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(QSource_WorkshopNPCTransferEvent(apSink), apSink);
 }
 
 // @f4 0x1404364f0  shared/tesforms/world/TESObjectREFR_Events.cpp:927
@@ -2869,9 +2869,9 @@ Owner* QSource_TESInitScriptEvent(Object* object);
 void BSTEventSource_TESInitScriptEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForInitScript(Object* object)
+void TESObjectREFR_Events_RegisterForInitScript(Object* apSink)
 {
-    BSTEventSource_TESInitScriptEvent_RegisterSink(QSource_TESInitScriptEvent(object), object);
+    BSTEventSource_TESInitScriptEvent_RegisterSink(QSource_TESInitScriptEvent(apSink), apSink);
 }
 
 // @f4 0x1404365c0  shared/tesforms/world/TESObjectREFR_Events.cpp:950
@@ -2895,9 +2895,9 @@ Owner* QSource_TESLocationClearedEvent(Object* object);
 void BSTEventSource_TESLocationClearedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForLocationCleared(Object* object)
+void TESObjectREFR_Events_RegisterForLocationCleared(Object* apSink)
 {
-    BSTEventSource_TESLocationClearedEvent_RegisterSink(QSource_TESLocationClearedEvent(object), object);
+    BSTEventSource_TESLocationClearedEvent_RegisterSink(QSource_TESLocationClearedEvent(apSink), apSink);
 }
 
 // @f4 0x140436680  shared/tesforms/world/TESObjectREFR_Events.cpp:971
@@ -2918,9 +2918,9 @@ void TESObjectREFR_Events_UnregisterForLocationCleared(Object* apSink)
 void* QSource_TESLocationClearedEvent();
 void BSTEventSource_TESLocationClearedEvent_Notify(void* apThis, void** apValue);
 
-void TESObjectREFR_Events_SendLocationClearedChange(void* apValue)
+void TESObjectREFR_Events_SendLocationClearedChange(void* apLocation)
 {
-	void* pValue = apValue;
+	void* pValue = apLocation;
 	BSTEventSource_TESLocationClearedEvent_Notify(QSource_TESLocationClearedEvent(), &pValue);
 }
 
@@ -2945,9 +2945,9 @@ Owner* QSource_TESLockChangedEvent(Object* object);
 void BSTEventSource_TESLockChangedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForLockChanged(Object* object)
+void TESObjectREFR_Events_UnregisterForLockChanged(Object* apSink)
 {
-    BSTEventSource_TESLockChangedEvent_UnregisterSink(QSource_TESLockChangedEvent(object), object);
+    BSTEventSource_TESLockChangedEvent_UnregisterSink(QSource_TESLockChangedEvent(apSink), apSink);
 }
 
 // @f4 0x140436740  shared/tesforms/world/TESObjectREFR_Events.cpp:999
@@ -3017,9 +3017,9 @@ struct RefEventSource;
 RefEventSource* QSource_TESLockChangedEvent() throw();
 void BSTEventSource_TESLockChangedEvent_Notify(RefEventSource* a_source, TESLockChangedEvent* a_event) throw();
 
-void TESObjectREFR_Events_SendLockChanged(const EventRefPtr& a_ref)
+void TESObjectREFR_Events_SendLockChanged(const EventRefPtr& ahLockedObject)
 {
-    TESLockChangedEvent event(a_ref);
+    TESLockChangedEvent event(ahLockedObject);
     BSTEventSource_TESLockChangedEvent_Notify(QSource_TESLockChangedEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendLockChanged
@@ -3045,9 +3045,9 @@ Owner* QSource_TESLoadGameEvent(Object* object);
 void BSTEventSource_TESLoadGameEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForLoadGame(Object* object)
+void TESObjectREFR_Events_UnregisterForLoadGame(Object* apSink)
 {
-    BSTEventSource_TESLoadGameEvent_UnregisterSink(QSource_TESLoadGameEvent(object), object);
+    BSTEventSource_TESLoadGameEvent_UnregisterSink(QSource_TESLoadGameEvent(apSink), apSink);
 }
 
 // @f4 0x140436800  shared/tesforms/world/TESObjectREFR_Events.cpp:1019
@@ -3072,9 +3072,9 @@ Owner* QSource_TESMagicEffectApplyEvent(Object* object);
 void BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForMagicEffectApply(Object* object)
+void TESObjectREFR_Events_RegisterForMagicEffectApply(Object* apSink)
 {
-    BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(QSource_TESMagicEffectApplyEvent(object), object);
+    BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(QSource_TESMagicEffectApplyEvent(apSink), apSink);
 }
 
 // @f4 0x140436860  shared/tesforms/world/TESObjectREFR_Events.cpp:1033
@@ -3164,9 +3164,9 @@ Owner* QSource_TESMagicWardHitEvent(Object* object);
 void BSTEventSource_TESMagicWardHitEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForMagicWardHit(Object* object)
+void TESObjectREFR_Events_RegisterForMagicWardHit(Object* apSink)
 {
-    BSTEventSource_TESMagicWardHitEvent_RegisterSink(QSource_TESMagicWardHitEvent(object), object);
+    BSTEventSource_TESMagicWardHitEvent_RegisterSink(QSource_TESMagicWardHitEvent(apSink), apSink);
 }
 
 // @f4 0x140436960  shared/tesforms/world/TESObjectREFR_Events.cpp:1056
@@ -3253,9 +3253,9 @@ Owner* QSource_TESObjectLoadedEvent(Object* object);
 void BSTEventSource_TESObjectLoadedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForObjectLoaded(Object* object)
+void TESObjectREFR_Events_RegisterForObjectLoaded(Object* apSink)
 {
-    BSTEventSource_TESObjectLoadedEvent_RegisterSink(QSource_TESObjectLoadedEvent(object), object);
+    BSTEventSource_TESObjectLoadedEvent_RegisterSink(QSource_TESObjectLoadedEvent(apSink), apSink);
 }
 
 // @f4 0x140436a70  shared/tesforms/world/TESObjectREFR_Events.cpp:1079
@@ -3298,9 +3298,9 @@ Owner* QSource_TESOpenCloseEvent(Object* object);
 void BSTEventSource_TESOpenCloseEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOpenCloseEvent(Object* object)
+void TESObjectREFR_Events_RegisterForOpenCloseEvent(Object* apSink)
 {
-    BSTEventSource_TESOpenCloseEvent_RegisterSink(QSource_TESOpenCloseEvent(object), object);
+    BSTEventSource_TESOpenCloseEvent_RegisterSink(QSource_TESOpenCloseEvent(apSink), apSink);
 }
 
 // @f4 0x140436b00  shared/tesforms/world/TESObjectREFR_Events.cpp:1101
@@ -3383,9 +3383,9 @@ Owner* QSource_TESPackageEvent(Object* object);
 void BSTEventSource_TESPackageEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForPackage(Object* object)
+void TESObjectREFR_Events_RegisterForPackage(Object* apSink)
 {
-    BSTEventSource_TESPackageEvent_RegisterSink(QSource_TESPackageEvent(object), object);
+    BSTEventSource_TESPackageEvent_RegisterSink(QSource_TESPackageEvent(apSink), apSink);
 }
 
 // @f4 0x140436c00  shared/tesforms/world/TESObjectREFR_Events.cpp:1124
@@ -3472,9 +3472,9 @@ Owner* QSource_TESPerkEntryRunEvent(Object* object);
 void BSTEventSource_TESPerkEntryRunEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForPerkEntryRun(Object* object)
+void TESObjectREFR_Events_RegisterForPerkEntryRun(Object* apSink)
 {
-    BSTEventSource_TESPerkEntryRunEvent_RegisterSink(QSource_TESPerkEntryRunEvent(object), object);
+    BSTEventSource_TESPerkEntryRunEvent_RegisterSink(QSource_TESPerkEntryRunEvent(apSink), apSink);
 }
 
 // @f4 0x140436cd0  shared/tesforms/world/TESObjectREFR_Events.cpp:1147
@@ -3560,9 +3560,9 @@ Owner* QSource_TESPickpocketFailedEvent(Object* object);
 void BSTEventSource_TESPickpocketFailedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForPickpocketFailed(Object* object)
+void TESObjectREFR_Events_RegisterForPickpocketFailed(Object* apSink)
 {
-    BSTEventSource_TESPickpocketFailedEvent_RegisterSink(QSource_TESPickpocketFailedEvent(object), object);
+    BSTEventSource_TESPickpocketFailedEvent_RegisterSink(QSource_TESPickpocketFailedEvent(apSink), apSink);
 }
 
 // @f4 0x140436de0  shared/tesforms/world/TESObjectREFR_Events.cpp:1170
@@ -3586,9 +3586,9 @@ Owner* QSource_TESQuestInitEvent(Object* object);
 void BSTEventSource_TESQuestInitEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForQuestInit(Object* object)
+void TESObjectREFR_Events_RegisterForQuestInit(Object* apSink)
 {
-    BSTEventSource_TESQuestInitEvent_RegisterSink(QSource_TESQuestInitEvent(object), object);
+    BSTEventSource_TESQuestInitEvent_RegisterSink(QSource_TESQuestInitEvent(apSink), apSink);
 }
 
 // @f4 0x140436ea0  shared/tesforms/world/TESObjectREFR_Events.cpp:1191
@@ -3609,9 +3609,9 @@ void TESObjectREFR_Events_UnregisterForQuestInit(Object* apSink)
 void* QSource_TESQuestInitEvent();
 void BSTEventSource_TESQuestInitEvent_Notify(void* apThis, int* apValue);
 
-void TESObjectREFR_Events_SendQuestInit(int aiValue)
+void TESObjectREFR_Events_SendQuestInit(int auiQuestFormID)
 {
-	int iValue = aiValue;
+	int iValue = auiQuestFormID;
 	BSTEventSource_TESQuestInitEvent_Notify(QSource_TESQuestInitEvent(), &iValue);
 }
 
@@ -3636,9 +3636,9 @@ Owner* QSource_TESQuestStageEvent(Object* object);
 void BSTEventSource_TESQuestStageEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForQuestStage(Object* object)
+void TESObjectREFR_Events_UnregisterForQuestStage(Object* apSink)
 {
-    BSTEventSource_TESQuestStageEvent_UnregisterSink(QSource_TESQuestStageEvent(object), object);
+    BSTEventSource_TESQuestStageEvent_UnregisterSink(QSource_TESQuestStageEvent(apSink), apSink);
 }
 
 // @f4 0x140436f60  shared/tesforms/world/TESObjectREFR_Events.cpp:1223
@@ -3710,9 +3710,9 @@ Owner* QSource_TESQuestStageItemDoneEvent(Object* object);
 void BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForQuestStageItemDone(Object* object)
+void TESObjectREFR_Events_UnregisterForQuestStageItemDone(Object* apSink)
 {
-    BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(QSource_TESQuestStageItemDoneEvent(object), object);
+    BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(QSource_TESQuestStageItemDoneEvent(apSink), apSink);
 }
 
 // @f4 0x140437020  shared/tesforms/world/TESObjectREFR_Events.cpp:1246
@@ -3762,9 +3762,9 @@ Owner* QSource_TESQuestStartStopEvent(Object* object);
 void BSTEventSource_TESQuestStartStopEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForQuestStartStop(Object* object)
+void TESObjectREFR_Events_UnregisterForQuestStartStop(Object* apSink)
 {
-    BSTEventSource_TESQuestStartStopEvent_UnregisterSink(QSource_TESQuestStartStopEvent(object), object);
+    BSTEventSource_TESQuestStartStopEvent_UnregisterSink(QSource_TESQuestStartStopEvent(apSink), apSink);
 }
 
 // @f4 0x1404370b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1269
@@ -3814,9 +3814,9 @@ Owner* QSource_TESResetEvent(Object* object);
 void BSTEventSource_TESResetEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForReset(Object* object)
+void TESObjectREFR_Events_UnregisterForReset(Object* apSink)
 {
-    BSTEventSource_TESResetEvent_UnregisterSink(QSource_TESResetEvent(object), object);
+    BSTEventSource_TESResetEvent_UnregisterSink(QSource_TESResetEvent(apSink), apSink);
 }
 
 // @f4 0x1404371a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1297
@@ -3840,9 +3840,9 @@ Owner* QSource_TESResolveNPCTemplatesEvent(Object* object);
 void BSTEventSource_TESResolveNPCTemplatesEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(Object* apSink)
 {
-    BSTEventSource_TESResolveNPCTemplatesEvent_UnregisterSink(QSource_TESResolveNPCTemplatesEvent(object), object);
+    BSTEventSource_TESResolveNPCTemplatesEvent_UnregisterSink(QSource_TESResolveNPCTemplatesEvent(apSink), apSink);
 }
 
 // @f4 0x140437200  shared/tesforms/world/TESObjectREFR_Events.cpp:1311
@@ -3850,9 +3850,9 @@ namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent {
 void* QSource_TESResolveNPCTemplatesEvent();
 void BSTEventSource_TESResolveNPCTemplatesEvent_Notify(void* apThis, int* apValue);
 
-void TESObjectREFR_Events_SendResolveNPCTemplatesEvent(unsigned int aiValue)
+void TESObjectREFR_Events_SendResolveNPCTemplatesEvent(unsigned int auiNPCFormID)
 {
-	int iValue = aiValue;
+	int iValue = auiNPCFormID;
 	BSTEventSource_TESResolveNPCTemplatesEvent_Notify(QSource_TESResolveNPCTemplatesEvent(), &iValue);
 }
 }   // namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent
@@ -3864,9 +3864,9 @@ Owner* QSource_TESSceneEvent(Object* object);
 void BSTEventSource_TESSceneEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForScene(Object* object)
+void TESObjectREFR_Events_RegisterForScene(Object* apSink)
 {
-    BSTEventSource_TESSceneEvent_RegisterSink(QSource_TESSceneEvent(object), object);
+    BSTEventSource_TESSceneEvent_RegisterSink(QSource_TESSceneEvent(apSink), apSink);
 }
 
 // @f4 0x140437260  shared/tesforms/world/TESObjectREFR_Events.cpp:1325
@@ -3938,9 +3938,9 @@ Owner* QSource_TESSceneActionEvent(Object* object);
 void BSTEventSource_TESSceneActionEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForSceneAction(Object* object)
+void TESObjectREFR_Events_RegisterForSceneAction(Object* apSink)
 {
-    BSTEventSource_TESSceneActionEvent_RegisterSink(QSource_TESSceneActionEvent(object), object);
+    BSTEventSource_TESSceneActionEvent_RegisterSink(QSource_TESSceneActionEvent(apSink), apSink);
 }
 
 // @f4 0x140437320  shared/tesforms/world/TESObjectREFR_Events.cpp:1350
@@ -4016,9 +4016,9 @@ Owner* QSource_TESScenePhaseEvent(Object* object);
 void BSTEventSource_TESScenePhaseEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForScenePhase(Object* object)
+void TESObjectREFR_Events_RegisterForScenePhase(Object* apSink)
 {
-    BSTEventSource_TESScenePhaseEvent_RegisterSink(QSource_TESScenePhaseEvent(object), object);
+    BSTEventSource_TESScenePhaseEvent_RegisterSink(QSource_TESScenePhaseEvent(apSink), apSink);
 }
 
 // @f4 0x1404373f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1377
@@ -4101,9 +4101,9 @@ Owner* QSource_TESSellEvent(Object* object);
 void BSTEventSource_TESSellEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForSellEvent(Object* object)
+void TESObjectREFR_Events_RegisterForSellEvent(Object* apSink)
 {
-    BSTEventSource_TESSellEvent_RegisterSink(QSource_TESSellEvent(object), object);
+    BSTEventSource_TESSellEvent_RegisterSink(QSource_TESSellEvent(apSink), apSink);
 }
 
 // @f4 0x1404374c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1403
@@ -4182,9 +4182,9 @@ Owner* QSource_TESSleepStartEvent(Object* object);
 void BSTEventSource_TESSleepStartEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForSleepStartEvent(Object* object)
+void TESObjectREFR_Events_RegisterForSleepStartEvent(Object* apSink)
 {
-    BSTEventSource_TESSleepStartEvent_RegisterSink(QSource_TESSleepStartEvent(object), object);
+    BSTEventSource_TESSleepStartEvent_RegisterSink(QSource_TESSleepStartEvent(apSink), apSink);
 }
 
 // @f4 0x140437590  shared/tesforms/world/TESObjectREFR_Events.cpp:1426
@@ -4239,9 +4239,9 @@ Owner* QSource_TESSleepStopEvent(Object* object);
 void BSTEventSource_TESSleepStopEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForSleepStopEvent(Object* object)
+void TESObjectREFR_Events_RegisterForSleepStopEvent(Object* apSink)
 {
-    BSTEventSource_TESSleepStopEvent_RegisterSink(QSource_TESSleepStopEvent(object), object);
+    BSTEventSource_TESSleepStopEvent_RegisterSink(QSource_TESSleepStopEvent(apSink), apSink);
 }
 
 // @f4 0x140437690  shared/tesforms/world/TESObjectREFR_Events.cpp:1448
@@ -4357,9 +4357,9 @@ Owner* QSource_TESSpellCastEvent(Object* object);
 void BSTEventSource_TESSpellCastEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForSpellCast(Object* object)
+void TESObjectREFR_Events_RegisterForSpellCast(Object* apSink)
 {
-    BSTEventSource_TESSpellCastEvent_RegisterSink(QSource_TESSpellCastEvent(object), object);
+    BSTEventSource_TESSpellCastEvent_RegisterSink(QSource_TESSpellCastEvent(apSink), apSink);
 }
 
 // @f4 0x140437780  shared/tesforms/world/TESObjectREFR_Events.cpp:1470
@@ -4437,9 +4437,9 @@ Owner* QSource_TESTopicInfoEvent(Object* object);
 void BSTEventSource_TESTopicInfoEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTopicInfo(Object* object)
+void TESObjectREFR_Events_RegisterForTopicInfo(Object* apSink)
 {
-    BSTEventSource_TESTopicInfoEvent_RegisterSink(QSource_TESTopicInfoEvent(object), object);
+    BSTEventSource_TESTopicInfoEvent_RegisterSink(QSource_TESTopicInfoEvent(apSink), apSink);
 }
 
 // @f4 0x140437840  shared/tesforms/world/TESObjectREFR_Events.cpp:1492
@@ -4538,9 +4538,9 @@ Owner* QSource_TESTrackedStatsEvent(Object* object);
 void BSTEventSource_TESTrackedStatsEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForTrackedStatsEvent(Object* object)
+void TESObjectREFR_Events_RegisterForTrackedStatsEvent(Object* apSink)
 {
-    BSTEventSource_TESTrackedStatsEvent_RegisterSink(QSource_TESTrackedStatsEvent(object), object);
+    BSTEventSource_TESTrackedStatsEvent_RegisterSink(QSource_TESTrackedStatsEvent(apSink), apSink);
 }
 
 // @f4 0x140437940  shared/tesforms/world/TESObjectREFR_Events.cpp:1518
@@ -4563,11 +4563,11 @@ extern "C" void* QSource_TESTrackedStatsEvent();
 extern "C" void BSTEventSource_TESTrackedStatsEvent_Notify(void* self, void* item);
 extern "C" void BSFixedString_dtor(void* self);
 
-extern "C" void TESObjectREFR_Events_SendTrackedStatsEvent(void* src, uint32_t value)
+extern "C" void TESObjectREFR_Events_SendTrackedStatsEvent(void* arStat, uint32_t aiValue)
 {
     uint8_t local[0x10];
-    BSFixedString_ctor_2(local, src);
-    *reinterpret_cast<uint32_t*>(local + 8) = value;
+    BSFixedString_ctor_2(local, arStat);
+    *reinterpret_cast<uint32_t*>(local + 8) = aiValue;
     void* obj = QSource_TESTrackedStatsEvent();
     BSTEventSource_TESTrackedStatsEvent_Notify(obj, local);
     BSFixedString_dtor(local);
@@ -4594,9 +4594,9 @@ Owner* QSource_TESObjectREFRTranslationEvent(Object* object);
 void BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTranslationEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForTranslationEvent(Object* apSink)
 {
-    BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(QSource_TESObjectREFRTranslationEvent(object), object);
+    BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(QSource_TESObjectREFRTranslationEvent(apSink), apSink);
 }
 
 // @f4 0x140437a20  shared/tesforms/world/TESObjectREFR_Events.cpp:1548
@@ -4674,9 +4674,9 @@ Owner* QSource_TESTrapHitEvent(Object* object);
 void BSTEventSource_TESTrapHitEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTrapHit(Object* object)
+void TESObjectREFR_Events_UnregisterForTrapHit(Object* apSink)
 {
-    BSTEventSource_TESTrapHitEvent_UnregisterSink(QSource_TESTrapHitEvent(object), object);
+    BSTEventSource_TESTrapHitEvent_UnregisterSink(QSource_TESTrapHitEvent(apSink), apSink);
 }
 
 // @f4 0x140437ae0  shared/tesforms/world/TESObjectREFR_Events.cpp:1583
@@ -4802,9 +4802,9 @@ Owner* QSource_TESTriggerEvent(Object* object);
 void BSTEventSource_TESTriggerEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTrigger(Object* object)
+void TESObjectREFR_Events_UnregisterForTrigger(Object* apSink)
 {
-    BSTEventSource_TESTriggerEvent_UnregisterSink(QSource_TESTriggerEvent(object), object);
+    BSTEventSource_TESTriggerEvent_UnregisterSink(QSource_TESTriggerEvent(apSink), apSink);
 }
 
 // @f4 0x140437c20  shared/tesforms/world/TESObjectREFR_Events.cpp:1605
@@ -4915,9 +4915,9 @@ Owner* QSource_TESTriggerEnterEvent(Object* object);
 void BSTEventSource_TESTriggerEnterEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTriggerEnter(Object* object)
+void TESObjectREFR_Events_UnregisterForTriggerEnter(Object* apSink)
 {
-    BSTEventSource_TESTriggerEnterEvent_UnregisterSink(QSource_TESTriggerEnterEvent(object), object);
+    BSTEventSource_TESTriggerEnterEvent_UnregisterSink(QSource_TESTriggerEnterEvent(apSink), apSink);
 }
 
 // @f4 0x140437d20  shared/tesforms/world/TESObjectREFR_Events.cpp:1627
@@ -5028,9 +5028,9 @@ Owner* QSource_TESTriggerLeaveEvent(Object* object);
 void BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForTriggerLeave(Object* object)
+void TESObjectREFR_Events_UnregisterForTriggerLeave(Object* apSink)
 {
-    BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(QSource_TESTriggerLeaveEvent(object), object);
+    BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(QSource_TESTriggerLeaveEvent(apSink), apSink);
 }
 
 // @f4 0x140437e20  shared/tesforms/world/TESObjectREFR_Events.cpp:1649
@@ -5141,9 +5141,9 @@ Owner* QSource_TESUniqueIDChangeEvent(Object* object);
 void BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForUniqueIDChange(Object* object)
+void TESObjectREFR_Events_UnregisterForUniqueIDChange(Object* apSink)
 {
-    BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(QSource_TESUniqueIDChangeEvent(object), object);
+    BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(QSource_TESUniqueIDChangeEvent(apSink), apSink);
 }
 
 // @f4 0x140437f20  shared/tesforms/world/TESObjectREFR_Events.cpp:1674
@@ -5178,9 +5178,9 @@ Owner* QSource_TESWaitStartEvent(Object* object);
 void BSTEventSource_TESWaitStartEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForWaitStartEvent(Object* object)
+void TESObjectREFR_Events_RegisterForWaitStartEvent(Object* apSink)
 {
-    BSTEventSource_TESWaitStartEvent_RegisterSink(QSource_TESWaitStartEvent(object), object);
+    BSTEventSource_TESWaitStartEvent_RegisterSink(QSource_TESWaitStartEvent(apSink), apSink);
 }
 
 // @f4 0x140437f90  shared/tesforms/world/TESObjectREFR_Events.cpp:1688
@@ -5221,9 +5221,9 @@ Owner* QSource_TESWaitStopEvent(Object* object);
 void BSTEventSource_TESWaitStopEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForWaitStopEvent(Object* object)
+void TESObjectREFR_Events_RegisterForWaitStopEvent(Object* apSink)
 {
-    BSTEventSource_TESWaitStopEvent_RegisterSink(QSource_TESWaitStopEvent(object), object);
+    BSTEventSource_TESWaitStopEvent_RegisterSink(QSource_TESWaitStopEvent(apSink), apSink);
 }
 
 // @f4 0x140438020  shared/tesforms/world/TESObjectREFR_Events.cpp:1710
@@ -5272,9 +5272,9 @@ Owner* QSource_TESSwitchRaceCompleteEvent(Object* object);
 void BSTEventSource_TESSwitchRaceCompleteEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForSwitchRaceCompleteEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForSwitchRaceCompleteEvent(Object* apSink)
 {
-    BSTEventSource_TESSwitchRaceCompleteEvent_UnregisterSink(QSource_TESSwitchRaceCompleteEvent(object), object);
+    BSTEventSource_TESSwitchRaceCompleteEvent_UnregisterSink(QSource_TESSwitchRaceCompleteEvent(apSink), apSink);
 }
 
 // @f4 0x140438140  shared/tesforms/world/TESObjectREFR_Events.cpp:1746
@@ -5298,9 +5298,9 @@ Owner* QSource_TESConsciousnessEvent(Object* object);
 void BSTEventSource_TESConsciousnessEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForConsciousnessEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForConsciousnessEvent(Object* apSink)
 {
-    BSTEventSource_TESConsciousnessEvent_UnregisterSink(QSource_TESConsciousnessEvent(object), object);
+    BSTEventSource_TESConsciousnessEvent_UnregisterSink(QSource_TESConsciousnessEvent(apSink), apSink);
 }
 
 // @f4 0x1404381a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1761
@@ -5408,9 +5408,9 @@ Owner* QSource_TESLimbCrippleEvent(Object* object);
 void BSTEventSource_TESLimbCrippleEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForLimbCrippleEvent(Object* object)
+void TESObjectREFR_Events_UnregisterForLimbCrippleEvent(Object* apSink)
 {
-    BSTEventSource_TESLimbCrippleEvent_UnregisterSink(QSource_TESLimbCrippleEvent(object), object);
+    BSTEventSource_TESLimbCrippleEvent_UnregisterSink(QSource_TESLimbCrippleEvent(apSink), apSink);
 }
 
 // @f4 0x1404382a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1784
@@ -5471,9 +5471,9 @@ Owner* QSource_TESPickNewIdleEvent(Object* object);
 void BSTEventSource_TESPickNewIdleEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForPickNewIdleEvent(Object* object)
+void TESObjectREFR_Events_RegisterForPickNewIdleEvent(Object* apSink)
 {
-    BSTEventSource_TESPickNewIdleEvent_RegisterSink(QSource_TESPickNewIdleEvent(object), object);
+    BSTEventSource_TESPickNewIdleEvent_RegisterSink(QSource_TESPickNewIdleEvent(apSink), apSink);
 }
 
 // @f4 0x140438370  shared/tesforms/world/TESObjectREFR_Events.cpp:1798
@@ -5555,9 +5555,9 @@ Owner* QSource_TESOnPCDialogueTargetEvent(Object* object);
 void BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPCDialogueTarget(Object* object)
+void TESObjectREFR_Events_RegisterForOnPCDialogueTarget(Object* apSink)
 {
-    BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(QSource_TESOnPCDialogueTargetEvent(object), object);
+    BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(QSource_TESOnPCDialogueTargetEvent(apSink), apSink);
 }
 
 // @f4 0x140438430  shared/tesforms/world/TESObjectREFR_Events.cpp:1819
@@ -5581,9 +5581,9 @@ Owner* QSource_BGSRadiationDamageEvent(Object* object);
 void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForRadiationDamage(Object* object)
+void TESObjectREFR_Events_RegisterForRadiationDamage(Object* apSink)
 {
-    BSTEventSource_BGSRadiationDamageEvent_RegisterSink(QSource_BGSRadiationDamageEvent(object), object);
+    BSTEventSource_BGSRadiationDamageEvent_RegisterSink(QSource_BGSRadiationDamageEvent(apSink), apSink);
 }
 
 // @f4 0x1404384f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1841
@@ -5670,9 +5670,9 @@ Owner* QSource_BGSOnPlayerHealTeammateEvent(Object* object);
 void BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerHealTeammate(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerHealTeammate(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink(QSource_BGSOnPlayerHealTeammateEvent(object), object);
+    BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink(QSource_BGSOnPlayerHealTeammateEvent(apSink), apSink);
 }
 
 // @f4 0x1404385b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1863
@@ -5696,9 +5696,9 @@ Owner* QSource_BGSOnPlayerCompanionDismiss(Object* object);
 void BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerCompanionDismiss(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerCompanionDismiss(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink(QSource_BGSOnPlayerCompanionDismiss(object), object);
+    BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink(QSource_BGSOnPlayerCompanionDismiss(apSink), apSink);
 }
 
 // @f4 0x140438670  shared/tesforms/world/TESObjectREFR_Events.cpp:1884
@@ -5722,9 +5722,9 @@ Owner* QSource_BGSOnPlayerFallLongDistances(Object* object);
 void BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerFallLongDistance(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerFallLongDistance(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(QSource_BGSOnPlayerFallLongDistances(object), object);
+    BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(QSource_BGSOnPlayerFallLongDistances(apSink), apSink);
 }
 
 // @f4 0x140438730  shared/tesforms/world/TESObjectREFR_Events.cpp:1905
@@ -5773,9 +5773,9 @@ Owner* QSource_BGSOnPlayerModArmorWeaponEvent(Object* object);
 void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerModArmorWeapon(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerModArmorWeapon(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(QSource_BGSOnPlayerModArmorWeaponEvent(object), object);
+    BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(QSource_BGSOnPlayerModArmorWeaponEvent(apSink), apSink);
 }
 
 // @f4 0x1404387f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1933
@@ -5798,9 +5798,9 @@ Owner* QSource_BGSOnPlayerCreateRobotEvent(Object* object);
 void BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerCreateRobot(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerCreateRobot(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(QSource_BGSOnPlayerCreateRobotEvent(object), object);
+    BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(QSource_BGSOnPlayerCreateRobotEvent(apSink), apSink);
 }
 
 // @f4 0x140438850  shared/tesforms/world/TESObjectREFR_Events.cpp:1947
@@ -5824,9 +5824,9 @@ Owner* QSource_BGSOnPlayerModRobotEvent(Object* object);
 void BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerModRobot(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerModRobot(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(QSource_BGSOnPlayerModRobotEvent(object), object);
+    BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(QSource_BGSOnPlayerModRobotEvent(apSink), apSink);
 }
 
 // @f4 0x140438910  shared/tesforms/world/TESObjectREFR_Events.cpp:1968
@@ -5877,9 +5877,9 @@ Owner* QSource_BGSOnPlayerFireWeaponEvent(Object* object);
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerFireWeapon(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerFireWeapon(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(QSource_BGSOnPlayerFireWeaponEvent(object), object);
+    BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(QSource_BGSOnPlayerFireWeaponEvent(apSink), apSink);
 }
 
 // @f4 0x1404389e0  shared/tesforms/world/TESObjectREFR_Events.cpp:1990
@@ -5900,9 +5900,9 @@ void TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon(Object* apSink)
 void* QSource_BGSOnPlayerFireWeaponEvent();
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(void* apThis, void** apValue);
 
-void TESObjectREFR_Events_SendOnPlayerFireWeapon(void* apValue)
+void TESObjectREFR_Events_SendOnPlayerFireWeapon(void* apObject)
 {
-	void* pValue = apValue;
+	void* pValue = apObject;
 	BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(QSource_BGSOnPlayerFireWeaponEvent(), &pValue);
 }
 
@@ -5927,9 +5927,9 @@ Owner* QSource_BGSOnPlayerSwimmingEvent(Object* object);
 void BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_UnregisterForOnPlayerSwimming(Object* object)
+void TESObjectREFR_Events_UnregisterForOnPlayerSwimming(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(QSource_BGSOnPlayerSwimmingEvent(object), object);
+    BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(QSource_BGSOnPlayerSwimmingEvent(apSink), apSink);
 }
 
 // @f4 0x140438aa0  shared/tesforms/world/TESObjectREFR_Events.cpp:2019
@@ -5954,9 +5954,9 @@ Owner* QSource_BGSOnPlayerEnterVertibirdEvent(Object* object);
 void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerEnterVertibird(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerEnterVertibird(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(QSource_BGSOnPlayerEnterVertibirdEvent(object), object);
+    BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(QSource_BGSOnPlayerEnterVertibirdEvent(apSink), apSink);
 }
 
 // @f4 0x140438b00  shared/tesforms/world/TESObjectREFR_Events.cpp:2033
@@ -5980,9 +5980,9 @@ Owner* QSource_BGSOnPlayerUseWorkBenchEvent(Object* object);
 void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnPlayerUseWorkBench(Object* object)
+void TESObjectREFR_Events_RegisterForOnPlayerUseWorkBench(Object* apSink)
 {
-    BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(QSource_BGSOnPlayerUseWorkBenchEvent(object), object);
+    BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(QSource_BGSOnPlayerUseWorkBenchEvent(apSink), apSink);
 }
 
 // @f4 0x140438bc0  shared/tesforms/world/TESObjectREFR_Events.cpp:2054
@@ -6006,9 +6006,9 @@ Owner* QSource_BGSOnSpeechChallengeAvailable(Object* object);
 void BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TESObjectREFR_Events_RegisterForOnSpeechChallengeAvailable(Object* object)
+void TESObjectREFR_Events_RegisterForOnSpeechChallengeAvailable(Object* apSink)
 {
-    BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(QSource_BGSOnSpeechChallengeAvailable(object), object);
+    BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(QSource_BGSOnSpeechChallengeAvailable(apSink), apSink);
 }
 
 // @f4 0x140438c80  shared/tesforms/world/TESObjectREFR_Events.cpp:2075
@@ -6031,10 +6031,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_Events_lambda_d2827e7c_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_Events_lambda_d2827e7c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }

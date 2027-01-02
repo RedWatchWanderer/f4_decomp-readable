@@ -146,18 +146,6 @@ void InventoryUserUIInterfaceEntry::AddStackID(unsigned int auiStackID)
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_AddStackID
 
-// @f4 0x140aa0a60  bscore/BSTArray.inl:731
-// src: PDB 1.10.155 name BSTArray::AddUninitialized.
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x2);
-}
-
 // @f4 0x140aa0aa0  bscore/BSTArray.inl:731
 struct InvInterfaceStateChangeEvent;
 template unsigned int BSTArray<BSTEventSink<InvInterfaceStateChangeEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
@@ -213,40 +201,6 @@ uint32_t BSTArray_AddUninitialized_BSTSmallArray(ScrapArray20* array)
     return array->AddUninitialized(functor, capacity, 0x20);
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSInventoryItem_Stack
-
-// @f4 0x140aa0da0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_InventoryItemDisplayData {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize18(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x80)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x18);
-}
-}   // namespace ns_BSTArray_AddUninitialized_InventoryItemDisplayData
-
-// @f4 0x140aa0de0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 120); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Allocate
-
-// @f4 0x140aa0df0  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_120_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_120_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x78);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_120_Allocate
 
 // @f4 0x140aa0e00  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_BroadcastEvent {
@@ -371,42 +325,6 @@ void BSTValueEventSource_RolloverSuppressedEvent_BroadcastEvent(BSTValueEventSou
     Release(lock);
 }
 }   // namespace ns_BSTValueEventSource_RolloverSuppressedEvent_BroadcastEvent
-
-// @f4 0x140aa1120  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Clear {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x8 bytes inline (count after the inline space).
-struct SmallArray8 : public BSTSmallArrayHeapAllocator<0x8>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the heap block of a small array
-
-// src: reasoned name (BSTSmallArray<T>::clear, one instance of the template, written out as a free function; the
-// items need no destructor). Empties the array, freeing the heap block when asked to.
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Clear(SmallArray8* array, bool abFreeMemory)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        if (abFreeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Clear
 
 // @f4 0x140aa1160  bscore/BSTArray.inl:1188
 struct InvInterfaceStateChangeEvent;
@@ -737,7 +655,6 @@ namespace ns_BSTArray_ConstructDefaultItems_InventoryItemDisplayData {
 
 extern InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface(InventoryItemDisplayData*);
 
-
 template <unsigned int Bytes> class BSTSmallArrayHeapAllocator {
 protected:
     unsigned int capacity;
@@ -773,7 +690,6 @@ namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_Create {
 // src: reasoned name, PC_PDB_2019 0x140aa18e0
 
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void* apString, const char* apText, unsigned __int64 auiLength);
-
 
 struct ButtonInfo
 {
@@ -829,35 +745,6 @@ void BSTOptional_BSFixedStringCS_Create_HUDQuickContainerDataModel(OptionalPlace
     optional->present = true;
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_Create_HUDQuickContainerDataModel
-
-// @f4 0x140aa19f0  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Deallocate {
-class ForwardTarget;
-
-void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
-
-// src: reasoned name. An owner holding the target pointer at +0x8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120 {
-    char unk00[0x8];
-    ForwardTarget* pAllocator;  // 8
-};
-
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120* owner)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Deallocate
-
-// @f4 0x140aa1a00  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_128_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_128_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_128_Deallocate
 
 // @f4 0x140aa1a10  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_OpenContainerMenuEventData {
@@ -993,12 +880,6 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_RolloverSuppre
     Unk00(0);
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_RolloverSuppressedEvent
-
-// @f4 0x140aa1a90  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_DestructItems()
-{
-}
 
 // @f4 0x140aa1aa0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1246,137 +1127,6 @@ bool BSTValueEventSink_IsPipboyActiveEvent_HasValueAndValueIs(ValueEventSinkFiel
     return same;
 }
 }   // namespace ns_BSTValueEventSink_IsPipboyActiveEvent_HasValueAndValueIs
-
-// @f4 0x140aa1e80  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_InitialReserve {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x8 bytes inline, seen as its allocator and base parts.
-struct SmallArrayParts8 {
-    BSTSmallArrayHeapAllocator<0x8> allocator;  // 00
-    BSTArrayBase base;                            // after the inline space
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTSmallArray<T>::reserve, one instance of the template). Makes room for count items of 0x2
-// bytes through the small-array allocator's functor.
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_InitialReserve(SmallArrayParts8* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x8>>(&array->allocator), aiReserveSize, 0x2);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_InitialReserve
-
-// @f4 0x140aa1ec0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_InventoryItemDisplayData {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x80), callback, aiReserveSize, 0x18);
-}
-}   // namespace ns_BSTArray_InitialReserve_InventoryItemDisplayData
-
-// @f4 0x140aa1f00  bscore/BSTArray.inl:745
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert {
-// The small-array allocator: the flags/count word at +0x00 and the inline
-// elements at +0x08.  src: reasoned name
-template <int N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t m_uiFlags;   // +0x00
-    uint32_t m_uiPad04;   // +0x04
-    union {
-        void* m_pData;          // +0x08 (heap form)
-        uint16_t m_auInline[4]; // +0x08 (inline form)
-    };
-};
-
-// The small array: the allocator header and the base at +0x10.  src: reasoned name
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<8> m_kAllocator;  // +0x00
-    BSTArrayBase m_kBase;                        // +0x10
-};
-
-// Inserts an uninitialised slot and moves the tail.  src: traced callee
-extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* pBase, void* pFunctor, void* pData,
-                              uint32_t uiCount, uint32_t uiIndex,
-                              uint32_t uiItemSize);
-
-// Inserts the value at the index.  src: reasoned name
-bool BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SmallArray* self, uint32_t aiIndex, uint16_t* aValue)
-{
-    int32_t iFlags = self->m_kAllocator.m_uiFlags;
-    uint32_t uiCount = iFlags & 0x7fffffff;
-    void* pData = (iFlags < 0) ? self->m_kAllocator.m_auInline
-                               : self->m_kAllocator.m_pData;
-
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >
-        functor(&self->m_kAllocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&self->m_kBase, &functor, pData, uiCount, aiIndex,
-                            sizeof(uint16_t));
-    if (bres)
-    {
-        uint16_t* pSlot = (uint16_t*)((self->m_kAllocator.m_uiFlags & 0x80000000)
-                                          ? self->m_kAllocator.m_auInline
-                                          : self->m_kAllocator.m_pData) + aiIndex;
-        if (pSlot != NULL)
-            *pSlot = *aValue;
-    }
-
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert
-
-// @f4 0x140aa2040  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_InsertUninitialized {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x8 bytes inline (count after the inline space).
-struct SmallArray8 : public BSTSmallArrayHeapAllocator<0x8>, public BSTArrayBase {
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSTSmallArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x2-byte items, passing the current items (inline or on the heap) and capacity with the allocator functor.
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_InsertUninitialized(SmallArray8* array, uint32_t aiIndex)
-{
-    uint32_t flags = array->capacityAndFlag;
-    uint32_t capacity = flags & 0x7fffffff;
-    void* data = (flags & 0x80000000) ? array->inlineData : array->heapData;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x8> > allocator(array);
-    BSTArrayBase_InsertUninitialized(array, allocator, data, capacity, aiIndex, 0x2);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_InsertUninitialized
 
 // @f4 0x140aa2090  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_InventoryUserUIInterfaceEntry {
@@ -2932,12 +2682,12 @@ struct Obj_aa3c60 {
 
 extern "C" void __fastcall BSTOptional_ViewCasterUpdateData_SetValue(Opt_aa3c60* dst, Opt_aa3c60* src);
 
-void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* src) {
+void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* arRHS) {
     LockGuard guard(&self->DataLock);
     Opt_aa3c60* dst = &self->EventDataStruct_OptionalValue;
-    if (src != dst) {
-        if (src->has) {
-            BSTOptional_ViewCasterUpdateData_SetValue(dst, src);
+    if (arRHS != dst) {
+        if (arRHS->has) {
+            BSTOptional_ViewCasterUpdateData_SetValue(dst, arRHS);
         } else if (dst->has) {
             if (dst->flag30) {
                 dst->flag30 = 0;
@@ -2993,8 +2743,6 @@ public:
 
     BSSpinLock* lock;
 };
-
-
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -3066,8 +2814,6 @@ public:
     BSSpinLock* lock;
 };
 
-
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -3119,8 +2865,6 @@ enum BSEventNotifyControl {
     Continue = 0,
     Stop = 1
 };
-
-
 
 struct OpenContainerMenuEventData;
 
@@ -3699,42 +3443,6 @@ void* UserEvents_QQuickContainerUp()
 }
 }   // namespace ns_UserEvents_QQuickContainerUp
 
-// @f4 0x140aa4980  bscore/BSTArray.h:844
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name. An owner holding the block store at +8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120 {
-    void* unk00;        // 00
-    BlockStore* pAllocator;  // 08
-};
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x78-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x78);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_Reallocate
-
-// @f4 0x140aa49b0  bscore/BSTSmallArray.inl:50
-namespace ns_BSTSmallArrayHeapAllocator_120_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x78-byte elements.
-void BSTSmallArrayHeapAllocator_120_Reallocate(BlockStore* store, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x78);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_120_Reallocate
-
 // @f4 0x140aa49e0  bscore/bstevent.h:131
 struct ClearQuickContainerEvent;
 template void BSTEventSource<ClearQuickContainerEvent>::RegisterSink(BSTEventSink<ClearQuickContainerEvent>*);
@@ -3800,132 +3508,6 @@ template void BSTArray<BSTEventSink<QuickContainerStateRequiresUpdate>*, BSTArra
 
 // @f4 0x140aa5ac0  bscore/BSTArray.inl:1146
 template void BSTArray<BSTEventSink<RolloverSuppressedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
-
-// @f4 0x140aa5b20  bscore/BSTArray.inl:451
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetAllocSize {
-// The small-array heap allocator whose allocator functor owns the vtable referenced here.
-// src: RTTI/vtable symbol ??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$07@@@@6B@
-template <int N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    BSTArrayBase array;
-};
-
-// Grows an array through its allocator functor. src: callee at 0x141b10f40
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& alloc,
-                   uint32_t capacity, uint32_t minCount, uint32_t itemSize);
-
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetAllocSize(BSTSmallArrayHeapAllocator<8>* self, uint32_t aiAllocSize) {
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > functor(self);
-    BSTArrayBase_SetAllocSize(&self->array, functor, self->unk00 & 0x7fffffffu, aiAllocSize, 2);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetAllocSize
-
-// @f4 0x140aa5b60  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_InventoryItemDisplayData {
-struct InventoryItemDisplayData;  // InventoryItemDisplayData
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>>
-struct InventoryItemDisplayDataArraySmall120 : BSTSmallArrayHeapAllocator<120>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void InventoryItemDisplayDataArraySmall120::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 24  /* sizeof(InventoryItemDisplayData) */);
-}
-}   // namespace ns_BSTArray_SetAllocSize_InventoryItemDisplayData
-
-// @f4 0x140aa5bb0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetSize {
-struct Ushort;  // ushort
-
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<ushort, BSTSmallArrayHeapAllocator<8>>
-struct UshortArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UshortArraySmall8::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 2  /* sizeof(ushort) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetSize
 
 // @f4 0x140aa5c60  bscore/BSTArray.inl:380
 namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_SetSize {
@@ -4538,12 +4120,12 @@ void init_workshop_SC()
 }   // namespace ns_init_workshop_SC
 
 // @f4 0x142bcaa90
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

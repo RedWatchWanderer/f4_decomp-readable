@@ -13,9 +13,9 @@ struct TargetObject
     void** vtable;
 };
 
-void hkbBindable_collectBindables(void* arg, TargetObject* target)
+void hkbBindable_collectBindables(void* arg, TargetObject* collector)
 {
-    ((void (*)(TargetObject*, void*))target->vtable[0])(target, arg);
+    ((void (*)(TargetObject*, void*))collector->vtable[0])(collector, arg);
 }
 
 // @f4 0x1418bab80  Havok/behavior/behavior/node/hkbBindable.cpp:35

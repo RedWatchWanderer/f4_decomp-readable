@@ -10,14 +10,14 @@ struct BasisMatrix {
     float m_pEntry[3][4];
 };
 
-BasisMatrix* NiMatrix3_Congruence(const BasisMatrix* matrix, BasisMatrix* result, const BasisMatrix* basis)
+BasisMatrix* NiMatrix3_Congruence(const BasisMatrix* matrix, BasisMatrix* result, const BasisMatrix* rot)
 {
     BasisMatrix product;
     for (unsigned column = 0; column < 3; ++column) {
         for (unsigned row = 0; row < 3; ++row) {
             product.m_pEntry[row][column] = 0.0f;
             for (unsigned k = 0; k < 3; ++k)
-                product.m_pEntry[row][column] += matrix->m_pEntry[row][k] * basis->m_pEntry[k][column];
+                product.m_pEntry[row][column] += matrix->m_pEntry[row][k] * rot->m_pEntry[k][column];
         }
     }
 
@@ -25,7 +25,7 @@ BasisMatrix* NiMatrix3_Congruence(const BasisMatrix* matrix, BasisMatrix* result
         for (unsigned row = 0; row < 3; ++row) {
             result->m_pEntry[row][column] = 0.0f;
             for (unsigned k = 0; k < 3; ++k)
-                result->m_pEntry[row][column] += product.m_pEntry[k][column] * basis->m_pEntry[k][row];
+                result->m_pEntry[row][column] += product.m_pEntry[k][column] * rot->m_pEntry[k][row];
         }
     }
     return result;

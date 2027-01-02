@@ -216,11 +216,11 @@ float TESObjectCELL_GetExteriorWaterHeight(Cell* cell);
 void TES_AddToInteriorBuffer(TES* manager, Cell* cell);
 void TES_AddToExteriorBuffer(TES* manager, Cell* cell);
 
-bool TES_LoadAndBufferExterior(TES* manager, int16_t aiCellX, int16_t aiCellY, TESWorldSpace* world, uint32_t aiFormID)
+bool TES_LoadAndBufferExterior(TES* manager, int16_t aiCellX, int16_t aiCellY, TESWorldSpace* apWorld, uint32_t aiFormID)
 {
-    if (world)
+    if (apWorld)
     {
-        Cell* pcell = TESWorldSpace_LoadCell(world, aiCellX, aiCellY);
+        Cell* pcell = TESWorldSpace_LoadCell(apWorld, aiCellX, aiCellY);
         if (!pcell)
             return false;
         const uint8_t state = pcell->LoadState();
@@ -1448,20 +1448,20 @@ struct TES
     uint8_t displacedWorldData[0x18];
     int32_t iSaveGridX;
     int32_t iSaveGridY;
-    GridCell** GetGridCellForCell(GridCell* cell);
+    GridCell** GetGridCellForCell(GridCell* apCell);
 };
 
 extern int32_t uGridsToLoad_uValue_str;
 void TESObjectCELL_GetDataXandY(GridCell* cell, int32_t* x, int32_t* y);
 GridCell** GridCellArray_Get(CellGrid* grid, uint32_t x, uint32_t y);
 
-GridCell** TES::GetGridCellForCell(GridCell* cell)
+GridCell** TES::GetGridCellForCell(GridCell* apCell)
 {
-    if (cell && !(cell->cellFlags & 1))
+    if (apCell && !(apCell->cellFlags & 1))
     {
         int32_t ix;
         int32_t iy;
-        TESObjectCELL_GetDataXandY(cell, &ix, &iy);
+        TESObjectCELL_GetDataXandY(apCell, &ix, &iy);
 
         const int32_t centerX = pInteriorCell ? iSaveGridX : iCurrentGridX;
         const int32_t width = uGridsToLoad_uValue_str;
@@ -1482,7 +1482,7 @@ namespace ns_TES_GetCellPriority {
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_VERY_HIGH = 1,
-    kDefaultCellPriority = 5
+    IO_TASK_PRIORITY_VERY_LOW = 5
 };
 
 class NiNode;
@@ -1547,7 +1547,7 @@ extern const IO_TASK_PRIORITY gridPrioityA[7];
 IO_TASK_PRIORITY TES::GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPos)
 {
     const unsigned short kInteriorCell = 1;  // src: reasoned from the cell flags
-    IO_TASK_PRIORITY priority = kDefaultCellPriority;
+    IO_TASK_PRIORITY priority = IO_TASK_PRIORITY_VERY_LOW;
     if (apCell && (apPos || (pInteriorCell != nullptr) ==
                                 (static_cast<unsigned char>(apCell->sCellFlags) & kInteriorCell)))
     {
@@ -2169,23 +2169,23 @@ struct TES
     uint8_t gridData[0x48];
     int32_t iCurrentGridX;
     int32_t iCurrentGridY;
-    void LoadGridCell(TESObjectCELL* cell);
+    void LoadGridCell(TESObjectCELL* apCell);
 };
 
 extern int32_t uGridsToLoad_uValue_str;
 void TESObjectCELL_GetDataXandY(const TESObjectCELL* cell, int32_t* x, int32_t* y);
 void TES_LoadGridCell_int(TES* grid, int32_t indexX, int32_t indexY, int32_t cellX, int32_t cellY);
 
-void TES::LoadGridCell(TESObjectCELL* cell)
+void TES::LoadGridCell(TESObjectCELL* apCell)
 {
-    if (cell->cellFlags & 1)
+    if (apCell->cellFlags & 1)
     {
         return;
     }
 
     int32_t icellx;
     int32_t icelly;
-    TESObjectCELL_GetDataXandY(cell, &icellx, &icelly);
+    TESObjectCELL_GetDataXandY(apCell, &icellx, &icelly);
     const int32_t width = uGridsToLoad_uValue_str;
     const int32_t radius = static_cast<uint32_t>(width) / 2;
     const int32_t igridX = radius - iCurrentGridX + icellx;
@@ -2194,7 +2194,7 @@ void TES::LoadGridCell(TESObjectCELL* cell)
     {
         int32_t ix;
         int32_t iy;
-        TESObjectCELL_GetDataXandY(cell, &ix, &iy);
+        TESObjectCELL_GetDataXandY(apCell, &ix, &iy);
         TES_LoadGridCell_int(this, igridX, igridY, ix, iy);
     }
 }
@@ -3646,7 +3646,7 @@ extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 
-extern "C" void TES_SetCollisionState(void* self, uint8_t flag)
+extern "C" void TES_SetCollisionState(void* self, uint8_t abState)
 {
     void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes) + 0x58);
     void* world;
@@ -3656,7 +3656,7 @@ extern "C" void TES_SetCollisionState(void* self, uint8_t flag)
         world = reinterpret_cast<ExteriorCellSingleton*>(BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS)->spExteriorWorld;
     }
     if (world != nullptr) {
-        *(reinterpret_cast<uint8_t*>(world) + 0x172) = (flag == 0);
+        *(reinterpret_cast<uint8_t*>(world) + 0x172) = (abState == 0);
     }
 }
 
@@ -3825,7 +3825,7 @@ public:
 };
 
 // src: reasoned name for the task priority used when preloading cells
-enum IO_TASK_PRIORITY { kCellPreloadPriority = 5 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_VERY_LOW = 5 };
 
 // src: PC_PDB_2019 (member declaration)
 class ExteriorCellLoader {
@@ -3901,7 +3901,7 @@ void TES::PreloadWorld(TESWorldSpace* apWorld, int aiCellX, int aiCellY, bool ab
 
     if (abBufferSingleCell) {
         pExteriorCellLoader->QueueCellLoad(nullptr, apWorld, static_cast<short>(aiCellX),
-            static_cast<short>(aiCellY), true, kCellPreloadPriority, true);
+            static_cast<short>(aiCellY), true, IO_TASK_PRIORITY_VERY_LOW, true);
         return;
     }
 
@@ -3954,7 +3954,7 @@ void TES::PreloadWorld(TESWorldSpace* apWorld, int aiCellX, int aiCellY, bool ab
         for (short x = static_cast<short>(-radius); x <= radius; ++x) {
             for (short y = static_cast<short>(-radius); y <= radius; ++y) {
                 pExteriorCellLoader->QueueCellLoad(nullptr, apWorld, static_cast<short>(aiCellX + x),
-                    static_cast<short>(aiCellY + y), true, kCellPreloadPriority, false);
+                    static_cast<short>(aiCellY + y), true, IO_TASK_PRIORITY_VERY_LOW, false);
             }
         }
     }
@@ -5488,7 +5488,7 @@ struct BSFadeNode {
     virtual void DeleteThis();
 };
 
-extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* apNode, bool flag)
+extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* apNode, bool abVisible)
 {
     void* rbx = BSFadeNode_FindParentFadeNode(apNode);
     if (rbx != nullptr) {
@@ -5514,7 +5514,7 @@ extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* apNode, bool flag)
         } while (rbx != nullptr);
     }
 
-    if (flag != 0) {
+    if (abVisible != 0) {
         bhkNPCollisionObject_ResetSim(apNode, 1);
         NiUpdateData kupdatedata;
         kupdatedata.fTime = 0.0f;
@@ -5924,7 +5924,7 @@ uint32_t BSRandom_UnsignedInt_uint(uint32_t limit);
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(TES* space, Visitor* visitor, uint64_t target, float radius);
 
 // Collects candidates within a radius into a temporary list, picks one at random into the output.
-bool TES_FindRandomReferenceOfBaseObjectWithinRadius(TES* space, uint64_t origin, uint64_t target, float afRadius, NiPointer_TESObjectREFR* aspOutRef)
+bool TES_FindRandomReferenceOfBaseObjectWithinRadius(TES* space, uint64_t arBaseObject, uint64_t arCenter, float afRadius, NiPointer_TESObjectREFR* aspOutRef)
 {
     NodeList refs;
     refs.allocator.pScrapHeap = 0;
@@ -5934,10 +5934,10 @@ bool TES_FindRandomReferenceOfBaseObjectWithinRadius(TES* space, uint64_t origin
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&refs.allocator);
     BSTArrayBase_InitialReserve(&refs.base, &functor, 0x20, 8);
     NodeList* listPtr = &refs;
-    SearchOrigin filterBaseObject = { origin, &listPtr };
-    SearchFilter filter = { &filterBaseObject, target, afRadius, afRadius * afRadius, true, false };
+    SearchOrigin filterBaseObject = { arBaseObject, &listPtr };
+    SearchFilter filter = { &filterBaseObject, arCenter, afRadius, afRadius * afRadius, true, false };
     Visitor visitor = { &filter };
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(space, &visitor, target, afRadius);
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(space, &visitor, arCenter, afRadius);
     if (refs.base.size != 0) {
         uint32_t index = BSRandom_UnsignedInt_uint(refs.base.size);
         TESObjectREFR* previous = aspOutRef->m_pObject;
@@ -6217,7 +6217,7 @@ uint32_t BSRandom_UnsignedInt_uint(uint32_t limit);
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(TES* space, Visitor* visitor, uint64_t target, float radius);
 
 // Collects candidates within a radius into a temporary list, picks one at random into the output.
-bool TES_FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(TES* space, uint64_t origin, uint64_t target, float afRadius, NiPointer_TESObjectREFR* aspOutRef)
+bool TES_FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(TES* space, uint64_t arBaseObjectsA, uint64_t arCenter, float afRadius, NiPointer_TESObjectREFR* aspOutRef)
 {
     NodeList refs;
     refs.allocator.pScrapHeap = 0;
@@ -6227,10 +6227,10 @@ bool TES_FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(TES* space, uint64_
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&refs.allocator);
     BSTArrayBase_InitialReserve(&refs.base, &functor, 0x20, 8);
     NodeList* listPtr = &refs;
-    SearchOrigin filterBaseObject = { origin, &listPtr };
-    SearchFilter filter = { &filterBaseObject, target, afRadius, afRadius * afRadius, true, false };
+    SearchOrigin filterBaseObject = { arBaseObjectsA, &listPtr };
+    SearchFilter filter = { &filterBaseObject, arCenter, afRadius, afRadius * afRadius, true, false };
     Visitor visitor = { &filter };
-    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(space, &visitor, target, afRadius);
+    TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(space, &visitor, arCenter, afRadius);
     if (refs.base.size != 0) {
         uint32_t index = BSRandom_UnsignedInt_uint(refs.base.size);
         TESObjectREFR* previous = aspOutRef->m_pObject;
@@ -8344,10 +8344,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TES_lambda_b6ad9bf7_operator_call(const uint32_t& key, void* const& item)
+bool TES_lambda_b6ad9bf7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -10298,28 +10298,28 @@ bool IsInArray_TESObjectCELL_BSTArrayHeapAllocator_TESObjectCELL(TESObjectCELLPt
 }   // namespace ns_IsInArray_TESObjectCELL_BSTArrayHeapAllocator_TESObjectCELL
 
 // @f4 0x1401046b0  bscore/bstintrusiverbtree.h:45
-uint8_t* BSTIntrusiveRBTree_Iterate_BSShaderData(uint8_t* node)
+uint8_t* BSTIntrusiveRBTree_Iterate_BSShaderData(uint8_t* apNode)
 {
     uint8_t* res = nullptr;
-    if (node) {
-        uint8_t* left = *reinterpret_cast<uint8_t**>(node + 0x18);
+    if (apNode) {
+        uint8_t* left = *reinterpret_cast<uint8_t**>(apNode + 0x18);
         if (left) {
             uint8_t* r = *reinterpret_cast<uint8_t**>(left + 0x10);
             if (r) {
                 do {
-                    node = r;
+                    apNode = r;
                     r = *reinterpret_cast<uint8_t**>(r + 0x10);
                 } while (r);
-                return node;
+                return apNode;
             }
             return left;
         }
-        uint8_t* parent = reinterpret_cast<uint8_t*>(*reinterpret_cast<uintptr_t*>(node + 0x28) & ~static_cast<uintptr_t>(1));
+        uint8_t* parent = reinterpret_cast<uint8_t*>(*reinterpret_cast<uintptr_t*>(apNode + 0x28) & ~static_cast<uintptr_t>(1));
         while (parent && !res) {
-            if (*reinterpret_cast<uint8_t**>(parent + 0x10) == node) {
+            if (*reinterpret_cast<uint8_t**>(parent + 0x10) == apNode) {
                 res = parent;
             } else {
-                node = parent;
+                apNode = parent;
                 parent = reinterpret_cast<uint8_t*>(*reinterpret_cast<uintptr_t*>(parent + 0x28) & ~static_cast<uintptr_t>(1));
             }
         }
@@ -10684,25 +10684,25 @@ struct TaggedTreeNode {
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
+void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pnewRotationRoot = node->right;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->ParentAndBlack & ~colorMask);
+    TaggedTreeNode* pnewRotationRoot = apNode->right;
+    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->ParentAndBlack & ~colorMask);
     TaggedTreeNode* middle = pnewRotationRoot->left;
 
-    pnewRotationRoot->left = node;
-    node->ParentAndBlack &= colorMask;
-    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
-    node->right = middle;
+    pnewRotationRoot->left = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    apNode->right = middle;
     if (middle) {
         middle->ParentAndBlack &= colorMask;
-        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(node);
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        root = pnewRotationRoot;
-    } else if (parent->left == node) {
+        arpTreeRoot = pnewRotationRoot;
+    } else if (parent->left == apNode) {
         parent->left = pnewRotationRoot;
     } else {
         parent->right = pnewRotationRoot;
@@ -10714,23 +10714,23 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 
 // @f4 0x140104e40  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
-    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
-    const uintptr_t oldParentAndColor = node[5];
+void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, uintptr_t* apNode) {
+    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(apNode[2]);
+    const uintptr_t oldParentAndColor = apNode[5];
     const uintptr_t moved = pivot[3];
-    pivot[3] = reinterpret_cast<uintptr_t>(node);
-    node[5] = (node[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
+    pivot[3] = reinterpret_cast<uintptr_t>(apNode);
+    apNode[5] = (apNode[5] & 1) | reinterpret_cast<uintptr_t>(pivot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node[2] = moved;
+    apNode[2] = moved;
     if (moved) {
         uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
-        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(node);
+        child[5] = (child[5] & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
-    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    const uintptr_t original = reinterpret_cast<uintptr_t>(apNode);
     if (!parent) {
-        *root = replacement;
+        *arpTreeRoot = replacement;
     } else if (parent[3] == original) {
         parent[3] = replacement;
     } else {
@@ -10741,7 +10741,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 
 // @f4 0x140107000  shared/fileio/TES.h:645
 namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences {
-// addr: 0x140107120
+// addr: 0x140107000
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
@@ -10766,7 +10766,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_Colle
 
 // @f4 0x140107090  shared/fileio/TES.h:645
 namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
-// addr: 0x140107120
+// addr: 0x140107090
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
@@ -10816,7 +10816,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_Coll
 
 // @f4 0x1401071b0  shared/fileio/TES.h:645
 namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
-// addr: 0x140107120
+// addr: 0x1401071b0
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
@@ -10841,7 +10841,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_Find
 
 // @f4 0x140107240  shared/fileio/TES.h:645
 namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_CollectReferences {
-// addr: 0x140107120
+// addr: 0x140107240
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
@@ -10866,7 +10866,7 @@ int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_CollectRefer
 
 // @f4 0x1401072d0  shared/fileio/TES.h:645
 namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_FindClosestReference {
-// addr: 0x140107120
+// addr: 0x1401072d0
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };

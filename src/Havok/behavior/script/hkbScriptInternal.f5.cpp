@@ -5565,7 +5565,7 @@ HksObject getrelhandler(lua_State* s, const HksObject* bv, const HksObject* cv, 
 HksObject getcomphandler(lua_State* s, const HksObject* op1, const HksObject* op2, Metamethod event);
 void vm_call_internal(lua_State* s, void* nargs, int nresults, const hksInstruction* pc);
 HksClosure* createHksClosure(lua_State* s, Method* method, HashTable* globals);
-void* getMemoryNoSweep(lua_State* s, unsigned __int64 size, AllocTypes allocType);
+void* getMemory(lua_State* s, unsigned __int64 size, AllocTypes allocType);
 }
 }
 
@@ -6651,7 +6651,7 @@ int hkbInternal_hks_execute_1(lua_State* s, const hksInstruction* init_pc, int c
                     if (!uv)
                     {
                         closure->m_mayHaveUpvalues = 1;
-                        uv = (UpValue*)getMemoryNoSweep(s, sizeof(UpValue), Alloc_Upvalue);
+                        uv = (UpValue*)getMemory(s, sizeof(UpValue), Alloc_Upvalue);
                         memset(&uv->m_storage, 0, sizeof(UpValue) - sizeof(ChunkHeader));
                         uv->loc = base + source;
                         uv->m_next = s->pending;
@@ -7634,7 +7634,7 @@ HksObject operator_outofline(lua_State* s, HksObject left, HksObject right, cons
 }
 void vm_call_internal(lua_State* s, void* nargs, int nresults, const hksInstruction* pc);
 HksClosure* createHksClosure(lua_State* s, Method* method, HashTable* globals);
-void* getMemoryNoSweep(lua_State* s, unsigned __int64 size, AllocTypes allocType);
+void* getMemory(lua_State* s, unsigned __int64 size, AllocTypes allocType);
 }
 }
 
@@ -8881,7 +8881,7 @@ int hkbInternal_hks_execute_2(lua_State* s, const hksInstruction* init_pc, int c
                     if (!uv)
                     {
                         closure->m_mayHaveUpvalues = 1;
-                        uv = (UpValue*)getMemoryNoSweep(s, sizeof(UpValue), Alloc_Upvalue);
+                        uv = (UpValue*)getMemory(s, sizeof(UpValue), Alloc_Upvalue);
                         memset(&uv->m_storage, 0, sizeof(UpValue) - sizeof(ChunkHeader));
                         uv->loc = base + source;
                         uv->m_next = s->pending;
@@ -10089,7 +10089,7 @@ HksObject getcomphandler(lua_State* s, const HksObject* op1, const HksObject* op
 void callBinaryHandler(lua_State* s, const HksObject* bv, const HksObject* cv, Metamethod event, const char* op, const hksInstruction* pc);
 void vm_call_internal(lua_State* s, void* nargs, int nresults, const hksInstruction* pc);
 HksClosure* createHksClosure(lua_State* s, Method* method, HashTable* globals);
-void* getMemoryNoSweep(lua_State* s, unsigned __int64 size, AllocTypes allocType);
+void* getMemory(lua_State* s, unsigned __int64 size, AllocTypes allocType);
 }
 }
 
@@ -11366,7 +11366,7 @@ int hkbInternal_hks_execute_0(lua_State* s, const hksInstruction* init_pc, int c
                     if (!uv)
                     {
                         closure->m_mayHaveUpvalues = 1;
-                        uv = (UpValue*)getMemoryNoSweep(s, sizeof(UpValue), Alloc_Upvalue);
+                        uv = (UpValue*)getMemory(s, sizeof(UpValue), Alloc_Upvalue);
                         memset(&uv->m_storage, 0, sizeof(UpValue) - sizeof(ChunkHeader));
                         uv->loc = base + source;
                         uv->m_next = s->pending;

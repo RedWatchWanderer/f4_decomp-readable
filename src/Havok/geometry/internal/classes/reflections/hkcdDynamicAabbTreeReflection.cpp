@@ -9,10 +9,10 @@
 
 void hkcdDynamicAabbTree_ctor(void* apThis);
 
-void finishLoadedObjecthkcdDynamicAabbTree(void* apThis)
+void finishLoadedObjecthkcdDynamicAabbTree(void* p)
 {
-	if (apThis)
-		hkcdDynamicAabbTree_ctor(apThis);
+	if (p)
+		hkcdDynamicAabbTree_ctor(p);
 }
 
 // @f4 0x141dea0f0  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:74

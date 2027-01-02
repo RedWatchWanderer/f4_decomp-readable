@@ -722,13 +722,13 @@ uint8_t * ExtraDataList_GetOriginalReference(uint8_t *, uint8_t *);
 
 inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 
-uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* a2)
+uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* arItem)
 {
     int bits;
     uint8_t *originalReference;
     uint64_t home_8;
 
-    layout::BGSInventoryItem_Stack* v3 = a2->spStackData.pPtr;
+    layout::BGSInventoryItem_Stack* v3 = arItem->spStackData.pPtr;
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
@@ -2195,17 +2195,17 @@ struct GameVM
     RefObject* pImpl;
 };
 
-void GameVM_QVM(GameVM* source, RefObject** slot)
+void GameVM_QVM(GameVM* source, RefObject** arVM)
 {
     RefObject* incoming = source->pImpl;
-    RefObject* previous = *slot;
+    RefObject* previous = *arVM;
 
     if (incoming != previous)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->uiRefCount);
 
-        *slot = incoming;
+        *arVM = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             delete previous;

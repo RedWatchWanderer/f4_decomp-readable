@@ -504,9 +504,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned int NiFloatInterpolator_ctor_float(unsigned __int64, float);
 unsigned int NiBoolInterpolator_ctor_bool(unsigned __int64, unsigned int);
 
-unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiArg1)
+unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short usIndex)
 {
-	if (!auiArg1)
+	if (!usIndex)
 	{
 	unsigned __int64 r1 = (unsigned __int64)operator new(0x30);
 	if (!r1)
@@ -515,7 +515,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	}
 	return NiFloatInterpolator_ctor_float(r1, 0.0f);
 	}
-	if (auiArg1 == 1)
+	if (usIndex == 1)
 	{
 	unsigned __int64 r4 = (unsigned __int64)operator new(0x30);
 	if (r4)
@@ -1287,8 +1287,8 @@ float NiBlendInterpolator_GetTime(layout::NiBlendInterpolator* self, uint64_t uc
         const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);
         return value4;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
-    const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value2 + 0x18);
+    const uint64_t interpArray = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
+    const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + interpArray + 0x18);
     return value3;
 }
 
@@ -1633,7 +1633,7 @@ struct NiFloatInterpolator
     uint8_t pad0[0x20];
     NiFloatData* m_spFloatData; // +0x20
     int m_uiLastIdx; // +0x28
-    void ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4);
+    void ReplaceKeys(NiFloatKey* pkKeys, unsigned int uiNumKeys, int eType);
 };
 
 struct Object2
@@ -1664,15 +1664,15 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
-void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, int eType)
+void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int uiNumKeys, int eType)
 {
-    if (apArg3 != 0)
+    if (uiNumKeys != 0)
     {
         if (m_spFloatData == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, uiNumKeys, eType);
             }
             Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
@@ -1710,7 +1710,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
                 }
             }
         }
-        NiFloatData_ReplaceAnim(m_spFloatData, pkKeys, apArg3, eType);
+        NiFloatData_ReplaceAnim(m_spFloatData, pkKeys, uiNumKeys, eType);
         m_uiLastIdx = 0;
         return;
     }

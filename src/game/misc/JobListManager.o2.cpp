@@ -111,8 +111,8 @@ class BGSTerrainManager
 public:
 	enum UPDATE_TYPE
 	{
-		UPDATE_TYPE_NONE = 0,
-		UPDATE_TYPE_PARTIAL = 1
+		NONE = 0,
+		PARTIAL = 1
 	};
 
 	void Update(const NiPoint3& arPos, const UPDATE_TYPE& arType, bool abArg);
@@ -153,7 +153,7 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 		BGSTerrainManager* pterrainManager = pworldSpace->GetTerrainManager(false);
 		NiPoint3 cameraPos;
 		PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraPos, true);
-		BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_TYPE_PARTIAL;
+		BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::PARTIAL;
 		pterrainManager->Update(cameraPos, eType, false);
 	}
 	else
@@ -502,10 +502,10 @@ bool JobListManager_lambda_e8fbcecc_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool JobListManager_lambda_1d1cdcb2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_StorageType* appObject)
+bool JobListManager_lambda_1d1cdcb2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_StorageType* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -513,10 +513,10 @@ bool JobListManager_lambda_1d1cdcb2_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
-bool JobListManager_lambda_9a0bb38a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_TriData* appObject)
+bool JobListManager_lambda_9a0bb38a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_TriData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

@@ -294,16 +294,16 @@ struct Obj {
 
 extern "C" void NiExtraDataContainer_CheckLargeSize(Obj* self);
 
-void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
+void NiExtraDataContainer_Add(Obj* self, RefObj* apExtra) {
     AutoWriteLock guard(&self->Lock);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> func(&self->alloc);
     uint32_t idx = self->base.AddUninitialized(func, self->alloc.capacity, sizeof(RefObj*));
     if (idx != static_cast<uint32_t>(-1)) {
         RefObj** slot = static_cast<RefObj**>(self->alloc.data) + idx;
         if (slot) {
-            *slot = obj;
-            if (obj) {
-                _InterlockedIncrement(&obj->m_uiRefCount);
+            *slot = apExtra;
+            if (apExtra) {
+                _InterlockedIncrement(&apExtra->m_uiRefCount);
             }
         }
     }

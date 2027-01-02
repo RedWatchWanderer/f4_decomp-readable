@@ -61,13 +61,13 @@ struct hkRefPtr {
 class hkSkinBinding : public hkRefObject {
 public:
     __forceinline hkSkinBinding(hkaSkeleton* skeleton, const int16_t* mapping, const void* transforms, int32_t count) : skeleton(skeleton) {
-        hkArrayBase_hkMatrix4f_append(&boneMapping, &hkContainerHeapAllocator_s_alloc, mapping, count);
+        hkArrayBase_hkMatrix4f_append(&m_worldFromBoneTransforms, &hkContainerHeapAllocator_s_alloc, mapping, count);
         hkArrayBase_hkStringPtr_append(&this->transforms, &hkContainerHeapAllocator_s_alloc, transforms, count);
     }
     virtual ~hkSkinBinding();
 
     hkRefPtr<hkaSkeleton> skeleton;
-    hkArray<int16_t> boneMapping;
+    hkArray<int16_t> m_worldFromBoneTransforms;
     hkArray<void*> transforms;
 };
 

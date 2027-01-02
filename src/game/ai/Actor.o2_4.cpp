@@ -1,4 +1,13 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYMEMBERS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -7,7 +16,6 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -72,6 +80,8 @@
 #include "NiPointer.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "NewOverloads.h"
 #include "MagicTarget.h"
 #include "fields/HitData.h"
 #include "types/TESPackage.h"
@@ -1507,7 +1517,7 @@ struct BSNavmeshTriangle
 // Reasoned: entry i (24-byte entries at 0x28, count at 0x38), or NULL out of range.
 struct BSNavmesh
 {
-    BSNavmeshTriangle* BSNavmesh_GetTriangle_Safe(uint16_t index);
+    BSNavmeshTriangle* BSNavmesh_GetTriangle_Safe(uint16_t asTriangleIndex);
 
     uint8_t              unk00[0x28];
     BSNavmeshTriangle* Triangles_pBuffer; // 0x28
@@ -1515,10 +1525,10 @@ struct BSNavmesh
     uint32_t             Triangles_iSize;   // 0x38
 };
 
-BSNavmeshTriangle* BSNavmesh::BSNavmesh_GetTriangle_Safe(uint16_t index)
+BSNavmeshTriangle* BSNavmesh::BSNavmesh_GetTriangle_Safe(uint16_t asTriangleIndex)
 {
-    if (index < Triangles_iSize)
-        return &Triangles_pBuffer[index];
+    if (asTriangleIndex < Triangles_iSize)
+        return &Triangles_pBuffer[asTriangleIndex];
     return NULL;
 }
 
@@ -2300,14 +2310,7 @@ template void BSTArray<Actor*, BSScrapArrayAllocator>::MoveItems(unsigned int, u
 template void BSTArray<TESPackage*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140dec530  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_MoveItems {
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_MoveItems
+template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140dec570  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -4703,13 +4706,13 @@ void* DetectionState::QLastVisibleLocation() {
 namespace ns_FixedStrings_QLeftWeaponSpeed {
 extern char FixedStrings_strLeftWeaponSpeed;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QLeftWeaponSpeed() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QLeftWeaponSpeed() const
+const void* FixedStrings::FixedStrings_QLeftWeaponSpeed() const
 {
     return &FixedStrings_strLeftWeaponSpeed;
 }
@@ -4750,13 +4753,13 @@ void* MovementMessageWarpToLocation::QLocation() {
 namespace ns_FixedStrings_QLookAtOutOfRange {
 extern char FixedStrings_strLookAtOutOfRange;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QLookAtOutOfRange() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QLookAtOutOfRange() const
+const void* FixedStrings::FixedStrings_QLookAtOutOfRange() const
 {
     return &FixedStrings_strLookAtOutOfRange;
 }
@@ -4860,13 +4863,13 @@ uint8_t PlayerCharacter_QSpeechChallengeReward(const void* object)
 namespace ns_FixedStrings_QStaggerMagnitude {
 extern char FixedStrings_strStaggerMagnitude;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QStaggerMagnitude() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QStaggerMagnitude() const
+const void* FixedStrings::FixedStrings_QStaggerMagnitude() const
 {
     return &FixedStrings_strStaggerMagnitude;
 }
@@ -4991,13 +4994,13 @@ float bhkCharacterController_QSwimFloatHeight(const bhkCharacterController* self
 namespace ns_FixedStrings_QSyncForwardState {
 extern char FixedStrings_strSyncForwardState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncForwardState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncForwardState() const
+const void* FixedStrings::FixedStrings_QSyncForwardState() const
 {
     return &FixedStrings_strSyncForwardState;
 }
@@ -5007,13 +5010,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncForwardState() const
 namespace ns_FixedStrings_QSyncJumpState {
 extern char FixedStrings_strSyncJumpState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncJumpState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncJumpState() const
+const void* FixedStrings::FixedStrings_QSyncJumpState() const
 {
     return &FixedStrings_strSyncJumpState;
 }
@@ -5023,13 +5026,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncJumpState() const
 namespace ns_FixedStrings_QSyncLocomotionState {
 extern char FixedStrings_strSyncLocomotionState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncLocomotionState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncLocomotionState() const
+const void* FixedStrings::FixedStrings_QSyncLocomotionState() const
 {
     return &FixedStrings_strSyncLocomotionState;
 }
@@ -5039,13 +5042,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncLocomotionState() cons
 namespace ns_FixedStrings_QSyncSightedState {
 extern char FixedStrings_strSyncSightedState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncSightedState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncSightedState() const
+const void* FixedStrings::FixedStrings_QSyncSightedState() const
 {
     return &FixedStrings_strSyncSightedState;
 }
@@ -5055,13 +5058,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncSightedState() const
 namespace ns_FixedStrings_QSyncStrafeState {
 extern char FixedStrings_strSyncStrafeState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncStrafeState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncStrafeState() const
+const void* FixedStrings::FixedStrings_QSyncStrafeState() const
 {
     return &FixedStrings_strSyncStrafeState;
 }
@@ -5071,13 +5074,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncStrafeState() const
 namespace ns_FixedStrings_QSyncTurnState {
 extern char FixedStrings_strSyncTurnState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncTurnState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncTurnState() const
+const void* FixedStrings::FixedStrings_QSyncTurnState() const
 {
     return &FixedStrings_strSyncTurnState;
 }
@@ -5087,13 +5090,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncTurnState() const
 namespace ns_BSBoneMap_QTag {
 extern char BSBoneMap_TagS;
 
-class BGSProcedureRangeExecState
+class BSBoneMap
 {
 public:
     const void* BSBoneMap_QTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSBoneMap_QTag() const
+const void* BSBoneMap::BSBoneMap_QTag() const
 {
     return &BSBoneMap_TagS;
 }
@@ -5210,13 +5213,13 @@ Handle RefrInteraction::RefrInteraction_QTargetHandle()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem {
 extern char BSTScatterTableKernel_deadbeef_BSTFreeListElem;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem() const
 {
     return &BSTScatterTableKernel_deadbeef_BSTFreeListElem;
 }
@@ -5332,13 +5335,13 @@ uint16_t TESFaction::TESFaction_QTrespassCrimeGold()
 namespace ns_FixedStrings_QTweenPosition {
 extern char FixedStrings_strTweenPosition;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QTweenPosition() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QTweenPosition() const
+const void* FixedStrings::FixedStrings_QTweenPosition() const
 {
     return &FixedStrings_strTweenPosition;
 }
@@ -5348,13 +5351,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QTweenPosition() const
 namespace ns_FixedStrings_QTweenRotation {
 extern char FixedStrings_strTweenRotation;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QTweenRotation() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QTweenRotation() const
+const void* FixedStrings::FixedStrings_QTweenRotation() const
 {
     return &FixedStrings_strTweenRotation;
 }
@@ -5531,13 +5534,13 @@ float bhkCharacterController::QVelocityTime()
 namespace ns_FixedStrings_QVelocityZ {
 extern char FixedStrings_strVelocityZ;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QVelocityZ() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QVelocityZ() const
+const void* FixedStrings::FixedStrings_QVelocityZ() const
 {
     return &FixedStrings_strVelocityZ;
 }
@@ -5768,7 +5771,6 @@ template void BSTArray<Actor*, BSScrapArrayAllocator>::Remove(unsigned int, unsi
 template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140df1dc0  bscore/BSTArray.inl:1040
-// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
 void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
@@ -5786,6 +5788,7 @@ void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(uint8_t* field
     entries->MoveItems(items, first, first + count, remaining, 0x10);
     entries->size -= count;
 }
+template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140df1e40  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt {
@@ -5845,12 +5848,12 @@ struct Cls {
     void* pTable;
 };
 
-extern "C" void BSTHashMapBase_RemoveAt_BSTFreeListElem(Cls* self, uint32_t* aKey, void* b)
+extern "C" void BSTHashMapBase_RemoveAt_BSTFreeListElem(Cls* self, uint32_t* aKey, void* aValue)
 {
     uint8_t* rsi = reinterpret_cast<uint8_t*>(self) + 8;
     uint32_t local40;
     BSCRC32_GenerateCRC_2(&local40, *aKey, 0);
-    void* local50 = b;
+    void* local50 = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(rsi, *reinterpret_cast<void**>(rsi + 0x198), local40, aKey, &local50);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSTFreeListElem
@@ -5880,12 +5883,12 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(void* table, void* entries, uint32_t hash, const uint32_t* key, void** value);
 
-bool BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem(layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* table, const uint32_t* aKey, void* value)
+bool BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem(layout::BSTScatterTableBase_unsigned_int_BSTFreeListElem_RawMessageHandlerWrapperType* table, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     void* entries = table->pTable;
-    void* tmp = value;
+    void* tmp = aValue;
     return BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(table, entries, hash, aKey, &tmp);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSTFreeListElem
@@ -5935,69 +5938,10 @@ template void BSTArray<BSTEventSink<bhkCharacterMoveFinishEvent>*, BSTArrayHeapA
 template void BSTArray<BSTEventSink<bhkCharacterStateChangeEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140df2440  bscore/BSTArray.inl:1121
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator {
-
-template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
-protected:
-    unsigned capacity : 31;
-    unsigned isLocal : 1;
-    union {
-        void* heap;
-        unsigned char local[Bytes];
-    };
-    void* GetData() { return isLocal ? local : heap; }
-};
-
-template<class T> class BSTArrayIterator {
-public:
-    T* pCurrent;
-    template<class A> BSTArrayIterator(A& a, unsigned i) {
-        if (a.size == 0)
-            pCurrent = 0;
-        else
-            pCurrent = a.GetData() + i;
-    }
-    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
-};
-
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(Allocator::GetData()); }
-    unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.pCurrent - GetData());
-    }
-    BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
-};
-typedef BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>> DelayArray;
-typedef BSTArrayIterator<IDLE_REPLAY_DELAY> DelayIterator;
-
-template<>
-// src: PC_PDB_2019 0x140df2440
-DelayIterator DelayArray::RemoveFast(DelayIterator aWhere)
-{
-    unsigned index = IndexOf(aWhere);
-    unsigned remaining = size - index - 1;
-    unsigned moved = remaining < 1 ? remaining : 1;
-    const unsigned srcIndex = size - moved;
-    MoveItems(GetData(), index, srcIndex, moved, sizeof(IDLE_REPLAY_DELAY));
-    --size;
-    return DelayIterator(*this, index);
-}
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator
+template BSTArrayIterator<IDLE_REPLAY_DELAY> BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::RemoveFast(BSTArrayIterator<IDLE_REPLAY_DELAY>);
 
 // @f4 0x140df2500  bscore/BSTArray.inl:1146
-// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x10);
-    entries->size -= count;
-}
+template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140df2560  bscore/BSTObjectArena.h:105
 template void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
@@ -6409,38 +6353,8 @@ void HitData_SetAggressor(layout::HitData* dest, const layout::BSPointerHandle_A
 }
 
 // @f4 0x140df2ae0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_SetAllocSize {
-struct SpellItem;  // SpellItem
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<SpellItem*, BSTSmallArrayHeapAllocator<8>>
-struct SpellItemPtrArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void SpellItemPtrArraySmall8::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(SpellItem*));
-}
-}   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_SetAllocSize
+class SpellItem;
+template bool BSTArray<SpellItem*, BSTSmallArrayHeapAllocator<8>>::SetAllocSize(unsigned int);
 
 // @f4 0x140df2b20  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSAnimationGraphChannel {
@@ -6520,21 +6434,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(BSTScatte
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_Actor_3(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_Actor_3(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -6570,21 +6484,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSResponse(BSTScatterTabl
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_Actor_4(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_Actor_4(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSResponse(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSResponse(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -6700,9 +6614,9 @@ void PlayerCharacter_SetCommandActorShouldRespond(char* self, bool abTalk)
 
 // @f4 0x140df31b0  game/ai/PlayerCharacter.h:1187
 // src: reasoned - float setter at 0xcd8
-void PlayerCharacter_SetCommandTimer(void* self, float v)
+void PlayerCharacter_SetCommandTimer(void* self, float afTimer)
 {
-    ((fields::PlayerCharacter *)self)->fCommandTimer = v;
+    ((fields::PlayerCharacter *)self)->fCommandTimer = afTimer;
 }
 
 // @f4 0x140df31c0  game/ai/custompackages/AlarmPackage.h:76
@@ -6786,8 +6700,8 @@ void Script_SetCrimeVictim(uint64_t apform)
 
 // @f4 0x140df3210  game/ai/Actor.h:745
 // src: PDB 1.10.155 name Actor::SetDeadFlag; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetDeadFlag(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetDeadFlag(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x800;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x800;
@@ -6832,15 +6746,15 @@ struct DetectionState_SetDetectionTime_Value
 // Reasoned: stores the value at 0x48.
 struct DetectionState_SetDetectionTime_Object
 {
-    void DetectionState_SetDetectionTime(float value);
+    void DetectionState_SetDetectionTime(float afTime);
 
     uint8_t             unk00[0x48];
     DetectionState_SetDetectionTime_Value fDetectionRunTimeStamp; // 0x48
 };
 
-void DetectionState_SetDetectionTime_Object::DetectionState_SetDetectionTime(float value)
+void DetectionState_SetDetectionTime_Object::DetectionState_SetDetectionTime(float afTime)
 {
-    DetectionState_SetDetectionTime_Value v = { value };
+    DetectionState_SetDetectionTime_Value v = { afTime };
     fDetectionRunTimeStamp = v;
 }
 
@@ -6874,8 +6788,8 @@ void CachedValues::SetDirty(unsigned int aiFlag)
 
 // @f4 0x140df3290  game/ai/Actor.h:1186
 // src: PDB 1.10.155 name Actor::SetDoNotPadDuration; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetDoNotPadDuration(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetDoNotPadDuration(uint32_t* fields, bool abFlag) {
+    if (abFlag) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x1000000;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x1000000;
@@ -6884,8 +6798,8 @@ void Actor_SetDoNotPadDuration(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df32b0  game/ai/Actor.h:1944
 // src: PDB 1.10.155 name Actor::SetDoNotRunSayToCallBack; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetDoNotRunSayToCallBack(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetDoNotRunSayToCallBack(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x400;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x400;
@@ -6894,8 +6808,8 @@ void Actor_SetDoNotRunSayToCallBack(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df32d0  game/ai/Actor.h:2831
 // src: PDB 1.10.155 name Actor::SetEVPBuffered; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetEVPBuffered(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetEVPBuffered(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x10000;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x10000;
@@ -7144,8 +7058,8 @@ extern "C" void ActorPackage_SetFOEnableWorldInteractions(ActorPackage* rcx, boo
 
 // @f4 0x140df3470  game/ai/Actor.h:1203
 // src: PDB 1.10.155 name Actor::SetFadingVoice; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetFadingVoice(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetFadingVoice(uint32_t* fields, bool abFlag) {
+    if (abFlag) {
         reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x80;
     } else {
         reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x80;
@@ -7242,9 +7156,9 @@ void FleePackage::SetFleeSucceeded(bool abflag) { bFleeSucceeded = abflag; }
 
 // @f4 0x140df34e0  bspathfinding/BSPathingActorAttributes.h:152
 
-void BSPathingActorAttributes::SetFloatHeight(float value)
+void BSPathingActorAttributes::SetFloatHeight(float afFloatHeight)
 {
-    fFloatHeight = value;
+    fFloatHeight = afFloatHeight;
 }
 
 // @f4 0x140df34f0  shared/ai/Package.h:260
@@ -7327,8 +7241,8 @@ void Crime::SetGuardResponding(bool abflag)
 
 // @f4 0x140df3540  game/ai/Actor.h:733
 // src: PDB 1.10.155 name Actor::SetHasSceneExtra; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetHasSceneExtra(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetHasSceneExtra(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x8;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x8;
@@ -7434,8 +7348,8 @@ void SetDwordBitAt440Mask8(uint32_t* fields, bool abFlag) {
 
 // @f4 0x140df3610  game/ai/Actor.h:1607
 // src: PDB 1.10.155 name Actor::SetInWater; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetInWater(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetInWater(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x40000;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x40000;
@@ -7517,8 +7431,8 @@ void SetByteBitAt10Mask2(MagicTarget* fields, bool abInvisible) {
 
 // @f4 0x140df3690  game/ai/Actor.h:2402
 // src: PDB 1.10.155 name Actor::SetIsMount; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetIsMount(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetIsMount(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x2;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x2;
@@ -7627,8 +7541,8 @@ void bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetPosition(const 
 
 // @f4 0x140df3c00  game/ai/Actor.h:1928
 // src: PDB 1.10.155 name Actor::SetSpeakingDone; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetSpeakingDone(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetSpeakingDone(uint32_t* fields, bool abDone) {
+    if (abDone) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x20;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x20;
@@ -7693,8 +7607,8 @@ void SetDwordBitAt2D0Mask100(uint32_t* fields, bool abFlags) {
 
 // @f4 0x140df3f90  game/ai/Actor.h:756
 // src: PDB 1.10.155 name Actor::SetWasInFrustum; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetWasInFrustum(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetWasInFrustum(uint32_t* fields, bool abFlags) {
+    if (abFlags) {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) |= 0x200000;
     } else {
         reinterpret_cast<uint32_t&>(reinterpret_cast<Actor*>(fields)->m_uFlags) &= ~0x200000;
@@ -7905,11 +7819,11 @@ struct Container
 
 void AddUnique_TESPackage_BSScrapArrayAllocator(void* object, void** value);
 
-int AddPackagesToListFunc_VisitPackage(Container* object, void* value)
+int AddPackagesToListFunc_VisitPackage(Container* object, void* apPack)
 {
-    if (value != nullptr)
+    if (apPack != nullptr)
     {
-        AddUnique_TESPackage_BSScrapArrayAllocator(object->rListA, &value);
+        AddUnique_TESPackage_BSScrapArrayAllocator(object->rListA, &apPack);
     }
     return BSContainer::Continue;
 }

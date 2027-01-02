@@ -800,10 +800,10 @@ namespace hkbInternal
     struct lua_State;
 
     int lua_isnumber(lua_State* L, int index);
-    int lua_isthread(lua_State* L, int index);
+    int lua_isstring(lua_State* L, int index);
     int luaL_checkinteger(lua_State* L, int index);
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
-    void lua_pushstring(lua_State* L, const char* s);
+    void lua_pushstring(lua_State* s, const char* str);
 }
 
 
@@ -856,7 +856,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneName(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneName");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1), "Expected name or number for bone identifier");
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1), "Expected name or number for bone identifier");
 
     if (hkbInternal::lua_isnumber(L, 1))
     {
@@ -888,7 +888,7 @@ namespace hkbInternal
     struct lua_State;
 
     int lua_isnumber(lua_State* L, int index);
-    int lua_isthread(lua_State* L, int index);
+    int lua_isstring(lua_State* L, int index);
     int luaL_checkinteger(lua_State* L, int index);
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
     void lua_pushinteger(lua_State* L, int n);
@@ -927,7 +927,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneParent(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneParent");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1), "Expected name or number for bone identifier");
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1), "Expected name or number for bone identifier");
 
     const hkaSkeleton* skeleton = accessSkeleton(L, getOptions(L));
     int boneIndex;
@@ -1680,7 +1680,7 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    void lua_pushstring(lua_State* L, const char* s);
+    void lua_pushstring(lua_State* s, const char* str);
 }
 
 
@@ -1965,7 +1965,7 @@ class hkbContext
 {
 public:
     char m_reserved0[0x10];
-    hkbContext* m_context;
+    hkbContext* m_behavior;
     char m_reserved1[0xe8];
     hkbSymbolIdMap* m_table;
 };
@@ -2000,7 +2000,7 @@ private:
 
     static int checkNumArgs(hkbInternal::lua_State*, int, int, const char*);
     static const LuaOptions* getOptions(hkbInternal::lua_State*);
-    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State*, const hkbContext*);
+    static const hkbBehaviorGraph* accessContext(hkbInternal::lua_State*, const hkbContext*);
     static const hkbCharacter* accessCharacter(hkbInternal::lua_State*, const hkbContext*);
     static int hklua_error(hkbInternal::lua_State*, bool, const char*, ...);
     static void setVariableValueInternal(hkbInternal::lua_State*, int, int, int, bool, const hkbContext&);
@@ -2015,7 +2015,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     int nArgs = checkNumArgs(L, 2, 3, "setVariable");
     const char* name = hkbInternal::luaL_checklstring(L, 1, 0);
     const LuaOptions* options = getOptions(L);
-    const hkbContext* behavior = accessBehavior(L, options);
+    const hkbContext* behavior = accessContext(L, options);
     const hkbCharacter* character = accessCharacter(L, behavior);
     int variableId = character->m_world->getVariableId(name);
     hklua_error(L, variableId >= 0, "Variable \"%s\" was not found", name);
@@ -5220,9 +5220,9 @@ void* hkbLuaBase_hkVector4_check(void* L, int i)
 // @f4 0x1419fe060  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:214
 bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-bool hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
+bool hkbLuaBase_hkVector4_isType(void* L, void* i)
 {
-    return hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkVector4");
 }
 
 // @f4 0x1419fe080  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:219
@@ -7167,14 +7167,14 @@ void* hkbLuaBase_hkQsTransform_check(void*,uint32_t);
 bool hkQsTransformf_isApproximatelyEqual(void* a, void* b, float tolerance);
 void hkbLuaBase_bool_push(void* self, bool value);
 
-int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* self)
+int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 3, "hkQsTransform:isApproximatelyEqual");
-    float tolerance = hkbLuaBase_hkReal_check(self, 3);
-    void* b = hkbLuaBase_hkQsTransform_check(self, 2);
-    void* a = hkbLuaBase_hkQsTransform_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkQsTransform:isApproximatelyEqual");
+    float tolerance = hkbLuaBase_hkReal_check(L, 3);
+    void* b = hkbLuaBase_hkQsTransform_check(L, 2);
+    void* a = hkbLuaBase_hkQsTransform_check(L, 1);
     bool equal = hkQsTransformf_isApproximatelyEqual(a, b, tolerance);
-    hkbLuaBase_bool_push(self, equal);
+    hkbLuaBase_bool_push(L, equal);
     return 1;
 }
 
@@ -8131,7 +8131,7 @@ void hkbPlaneDockingTarget_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a021f0  Havok/common/base/math/qstransform/hkQsTransformf.h:30
 namespace ns_hkQsTransformf_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141a021f0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

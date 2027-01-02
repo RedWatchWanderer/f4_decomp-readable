@@ -57,11 +57,11 @@ class TESFile {
 
 public:
     bool GetChunkData(void* data, unsigned int size);
-    template <class T> bool GetChunkDataStructStream(T& output);
+    template <class T> bool GetChunkDataStructStream(T& aStruct);
 };
 
 // src: PC_PDB_2019 0x1402d1610
-template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& output) {
+template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& aStruct) {
     BSStreamer::BaseT<BSStreamer::ScrapAllocator> stream(m_actualChunkSize);
     stream.SetVersion(m_currentform_sFormVersion);
     const bool bres = GetChunkData(stream.GetBuffer(), stream.GetSize());
@@ -69,8 +69,8 @@ template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& output) {
         unsigned int first = 0;
         unsigned int second = 0;
         stream >> first >> second;
-        output.eResistance = first;
-        output.pSpell = second;
+        aStruct.eResistance = first;
+        aStruct.pSpell = second;
     }
     return bres;
 }

@@ -272,15 +272,15 @@ struct Cls_141c3d440_arg2 {
     void* m_pkOstr;
 };
 
-extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440_arg2* arg)
+extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440_arg2* kStream)
 {
     NiTimeController_SaveBinary(self);
-    void* rbx = arg->m_pkOstr;
+    void* rbx = kStream->m_pkOstr;
     void** vtable = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, uint64_t*, uint32_t);
     uint64_t result = reinterpret_cast<Fn30>(vtable[6])(rbx, &self->unk48, 2);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
-    reinterpret_cast<NiStream*>(arg)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkLookAt));
+    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkLookAt));
 }
 
 // @f4 0x141c3d4a0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:205
@@ -300,7 +300,7 @@ public:
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
     void* unk48;
-    NiAVObject* lookAtTarget;  // 50
+    NiAVObject* m_pkLookAt;  // 50
 };
 
 bool NiTimeController_IsEqual(NiLookAtController* controller, NiLookAtController* other);  // the base IsEqual
@@ -312,10 +312,10 @@ bool IsEqual(NiLookAtController* controller, NiLookAtController* pkObject)
     if (!NiTimeController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if ((controller->lookAtTarget && !pkObject->lookAtTarget) || (!controller->lookAtTarget && pkObject->lookAtTarget)) {
+    if ((controller->m_pkLookAt && !pkObject->m_pkLookAt) || (!controller->m_pkLookAt && pkObject->m_pkLookAt)) {
         return false;
     }
-    if (controller->lookAtTarget && !controller->lookAtTarget->IsEqual(pkObject->lookAtTarget)) {
+    if (controller->m_pkLookAt && !controller->m_pkLookAt->IsEqual(pkObject->m_pkLookAt)) {
         return false;
     }
     return true;

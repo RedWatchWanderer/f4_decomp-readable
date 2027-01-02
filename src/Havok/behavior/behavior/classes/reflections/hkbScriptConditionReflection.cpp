@@ -59,13 +59,13 @@ private:
 class hkbScriptCondition
 {
 public:
-    hkbScriptCondition(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbScriptCondition(hkFinishLoadedObjectFlag flag) : m_conditionScript(flag) {}
 
     virtual void Slot0();
 
 private:
     char m_pad[0x8];
-    hkStringPtr m_name;
+    hkStringPtr m_conditionScript;
 
 };
 
@@ -136,14 +136,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbScriptCondition_operator_delete(GameObject* object, uint64_t index)
+void hkbScriptCondition_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141de64e0  Havok/behavior/behavior/condition/script/hkbScriptCondition.h:35

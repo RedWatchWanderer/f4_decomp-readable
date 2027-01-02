@@ -726,16 +726,16 @@ struct NiTransformInterpolator {
     uint32_t m_kTransformValue_m_kRotate_m_fZ;      // 0x30
     uint32_t m_kTransformValue_m_fScale;  // 0x34
     NiTransformData* m_spData;    // 0x38
-    void SetPoseRotate(const uint32_t* words);
+    void SetPoseRotate(const uint32_t* kRotate);
 };
 
 // Copies the four words and refreshes the target when one is set.  src: PDB 1.10.155 (name)
-void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
+void NiTransformInterpolator::SetPoseRotate(const uint32_t* kRotate)
 {
-    m_kTransformValue_m_kRotate_m_fW = words[0];
-    m_kTransformValue_m_kRotate_m_fX = words[1];
-    m_kTransformValue_m_kRotate_m_fY = words[2];
-    m_kTransformValue_m_kRotate_m_fZ = words[3];
+    m_kTransformValue_m_kRotate_m_fW = kRotate[0];
+    m_kTransformValue_m_kRotate_m_fX = kRotate[1];
+    m_kTransformValue_m_kRotate_m_fY = kRotate[2];
+    m_kTransformValue_m_kRotate_m_fZ = kRotate[3];
 
     if (m_spData != NULL)
         NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, NiAnimationKey::NOINTERP);
@@ -747,11 +747,11 @@ uint64_t NiTransformData_ReplaceScaleAnim(uint64_t, uint32_t, uint32_t, uint32_t
 void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
 {
     reinterpret_cast<fields::NiTransformInterpolator*>(self)->m_kTransformValue_m_fScale = fScale;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (value2 == 0) {
+    const uint64_t transformData = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    if (transformData == 0) {
         return;
     }
-    NiTransformData_ReplaceScaleAnim(value2, 0, 0, NiAnimationKey::NOINTERP);
+    NiTransformData_ReplaceScaleAnim(transformData, 0, 0, NiAnimationKey::NOINTERP);
 }
 
 // @f4 0x141c26cc0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:73
@@ -762,11 +762,11 @@ void NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate
     *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kTranslate);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kTranslate + 0x4);
     *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kTranslate + 0x8);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (value7 == 0) {
+    const uint64_t transformData = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    if (transformData == 0) {
         return;
     }
-    NiTransformData_ReplacePosAnim(value7, 0, 0, NiAnimationKey::NOINTERP);
+    NiTransformData_ReplacePosAnim(transformData, 0, 0, NiAnimationKey::NOINTERP);
 }
 
 // @f4 0x141c26db0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:53

@@ -14,6 +14,11 @@
 #include "types/Calendar.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/COMMAND_TYPE.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/PLAYER_ACTION.h"
+#include "enums/PackageNS_CRIME_TYPE.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -34,14 +39,6 @@ class Crime;
 class ProcessLists;
 class TESDataHandler;
 
-namespace PackageNS {
-    enum CRIME_TYPE { kCrimeSteal = 0 };
-}
-
-enum DETECTION_PRIORITY { kDetectionPriority3 = 3 };
-enum PLAYER_ACTION { kPlayerAction4 = 4 };
-enum DIALOGUE_SUBTYPE { kDialogueSubtype2E = 0x2e, DST_COMBAT_STEAL_NC = 0x37 };
-enum COMMAND_TYPE { kCommandType6 = 6 };
 
 template<int V0, int V1> class BSUntypedPointerHandle;
 
@@ -443,9 +440,9 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     if (pTargetActor &&
         !(uiValue & 1 ? TargetHasIgnoreKeyword(pTargetActor) : TargetHasIgnoreKeyword(pTargetActor)) &&
-        pTargetActor->GetIgnoreCrime(PackageNS::kCrimeSteal, this, apRef, uiValue))
+        pTargetActor->GetIgnoreCrime(PackageNS::CRIME_TYPE_STEAL, this, apRef, uiValue))
     {
-        pTargetActor->SayCrimeDialogue(PackageNS::kCrimeSteal, this, apRef, DST_COMBAT_STEAL_NC);
+        pTargetActor->SayCrimeDialogue(PackageNS::CRIME_TYPE_STEAL, this, apRef, DST_COMBAT_STEAL_NC);
         return;
     }
 
@@ -460,7 +457,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     if (apObj)
     {
         pCrime = new Crime(
-            PackageNS::kCrimeSteal,
+            PackageNS::CRIME_TYPE_STEAL,
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef),
             GetActorHandle(),
             apObj,
@@ -470,7 +467,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     else
     {
         pCrime = new Crime(
-            PackageNS::kCrimeSteal,
+            PackageNS::CRIME_TYPE_STEAL,
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef),
             GetActorHandle(),
             0,
@@ -540,7 +537,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     if (pVictim->IsDead(true))
     {
     }
-    else if (pVictim->RequestDetectionLevel(pPlayer, kDetectionPriority3) > 0)
+    else if (pVictim->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_NORMAL) > 0)
     {
         bDetected = true;
     }
@@ -601,7 +598,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
             bWarn = false;
         }
     }
-    else if (!pPlayer->IsActionInList(kPlayerAction4))
+    else if (!pPlayer->IsActionInList(PLAYER_ACTION_Z_KEY_OBJECT))
     {
         m_uFlags |= 0x8000u;
         iThiefCrimeStamp = BSTSingletonSDMBase_pinstanceS_Calendar->GetPackedDate();
@@ -609,7 +606,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     if (bWarn)
     {
-        pCurrentProcess->SetCommandType(kCommandType6);
+        pCurrentProcess->SetCommandType(COMMAND_RETRIEVE);
         pVictim->InitiateStealWarning(pWarnOwner);
         return;
     }
@@ -622,7 +619,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     {
         NiPointer<Actor> spcriminal = pCrime->GetCriminalHandle().get();
         pVictim->AddFactionMinorCrime(1);
-        SayCrimeDialogue(pCrime->ecrime, spcriminal, apRef, kDialogueSubtype2E);
+        SayCrimeDialogue(pCrime->ecrime, spcriminal, apRef, DST_COMBAT_STEAL);
 
         if (binhigh && bDetected)
         {
@@ -657,7 +654,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
                     if (!pwitness && pcrimfaction && pcrimefac != pcrimfaction &&
                         !(0.0f >= pcrimfaction->fCrimeGoldMultiplier) &&
                         spactor->HasFactionThatCaresAboutCrime(pcrimefac) &&
-                        spactor->RequestDetectionLevel(pPlayer, kDetectionPriority3) > 0)
+                        spactor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_NORMAL) > 0)
                     {
                         if (spactor->IsGuard())
                         {
@@ -672,7 +669,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
                     }
 
                     if (!bDetected &&
-                        spactor->RequestDetectionLevel(this, kDetectionPriority3) > 0 &&
+                        spactor->RequestDetectionLevel(this, DETECTION_PRIORITY_NORMAL) > 0 &&
                         spactor->HasFactionThatCaresAboutCrime(pcrimefac))
                     {
                         bDetected = true;

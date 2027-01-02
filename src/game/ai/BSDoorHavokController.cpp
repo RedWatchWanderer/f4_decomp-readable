@@ -26,10 +26,10 @@ struct Arg1
 
 void NiTimeController_CopyMembers();
 
-void BSDoorHavokController_CopyMembers(void*, Arg1* apArg1)
+void BSDoorHavokController_CopyMembers(void*, Arg1* pkDest)
 {
 	NiTimeController_CopyMembers();
-	apArg1->m_uFlags &= 0xfff7;
+	pkDest->m_uFlags &= 0xfff7;
 }
 
 // @f4 0x140e90ab0  game/ai/BSDoorHavokController.cpp:40

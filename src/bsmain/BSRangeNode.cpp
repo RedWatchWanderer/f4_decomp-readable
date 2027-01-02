@@ -67,15 +67,15 @@ BSRangeNode* BSRangeNode::CreateClone(NiCloningProcess& arCloneData)
 extern "C" void BSNiNode_CopyMembers(void* self);
 extern "C" void BSRangeNode_SetCurrent(void* self, uint8_t value);
 
-extern "C" void BSRangeNode_CopyMembers(void* self, void* other)
+extern "C" void BSRangeNode_CopyMembers(void* self, void* pDest)
 {
     uint8_t* src = reinterpret_cast<uint8_t*>(self);
-    uint8_t* dst = reinterpret_cast<uint8_t*>(other);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(pDest);
     BSNiNode_CopyMembers(self);
     dst[0x142] = src[0x142];
     dst[0x143] = src[0x143];
     uint8_t value = src[0x141];
-    BSRangeNode_SetCurrent(other, value);
+    BSRangeNode_SetCurrent(pDest, value);
 }
 
 // @f4 0x141cbfde0  bsmain/BSRangeNode.cpp:95

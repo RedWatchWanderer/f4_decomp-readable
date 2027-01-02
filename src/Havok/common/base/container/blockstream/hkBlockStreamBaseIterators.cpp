@@ -616,15 +616,15 @@ void* hkBlockStreamBase_Modifier_advanceToNewBlock(hkBlockStreamBase::Modifier* 
 }   // namespace ns_hkBlockStreamBase_Modifier_advanceToNewBlock
 
 // @f4 0x14175e9f0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hkBlockStreamBaseIterators(int apArg1, int apArg2)
+int hkMath_min2_int_int_hkBlockStreamBaseIterators(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x14175ea00  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkBlockStreamBase_Block: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_hkBlockStreamBase_Block(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_hkBlockStreamBase_Block(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x14175ea10  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:81

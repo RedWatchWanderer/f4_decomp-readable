@@ -14,6 +14,7 @@ class TESObjectCELL;
 class BGSAIWorldLocationInteriorCell : public BGSTypedItem<BGSAIWorldLocationInteriorCell,BGSAIWorldLocation>
 {
 public:
+    BGSAIWorldLocationInteriorCell();
     virtual ~BGSAIWorldLocationInteriorCell();
     virtual IAIWorldLocation *Clone() const;
     virtual bool IsMobile() const;

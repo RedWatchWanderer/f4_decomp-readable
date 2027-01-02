@@ -981,9 +981,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* text, uint32_t flags);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2(TargetArray* array, TargetEntry* data, uint32_t hash, SourceElement* element, SourceDetail* detail, NoOpFunctor* functor);
 void BSTScatterTableBase_Rehash_SimpleValue(TargetArray* array);
 
-void BSScript_BoundScript_GetProperties(Source* source, Target* arOutput, bool clear)
+void BSScript_BoundScript_GetProperties(Source* source, Target* arOutput, bool abClearExisting)
 {
-    if (clear)
+    if (abClearExisting)
     {
         TargetEntry* entry = arOutput->array.data;
         if (entry != 0)
@@ -1059,19 +1059,19 @@ struct EntryList {
     Record records[1];
 };
 
-EntryList* BSScript_BoundScript_ctor(EntryList* self, const void* source, uint32_t flags, uint32_t count, Record* copyFrom)
+EntryList* BSScript_BoundScript_ctor(EntryList* self, const void* asType, uint32_t aeDiffType, uint32_t auiPropertyCount, Record* apProperties)
 {
     self->first = 0;
-    BSFixedString_ctor_2(&self->handle08, source);
-    self->flags = flags;
-    self->count = count;
+    BSFixedString_ctor_2(&self->handle08, asType);
+    self->flags = aeDiffType;
+    self->count = auiPropertyCount;
 
-    if (copyFrom) {
+    if (apProperties) {
         for (uint32_t uiprop = 0; uiprop < self->count; ++uiprop) {
             Record* record = &self->records[uiprop];
             if (record) {
-                BSFixedString_ctor_2(record, &copyFrom[uiprop]);
-                BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&record->kind, &copyFrom[uiprop].kind);
+                BSFixedString_ctor_2(record, &apProperties[uiprop]);
+                BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&record->kind, &apProperties[uiprop].kind);
             }
         }
     } else {
@@ -1615,8 +1615,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ed52ef63 {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1625,7 +1625,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1689,8 +1689,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ed52ef63<Worked
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2775,14 +2775,14 @@ template bool BSTArray<ns_BSTArray_InitialReserve_PropertySetting::PropertySetti
 
 // @f4 0x142701630  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 
@@ -2924,14 +2924,14 @@ void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uin
 
 // @f4 0x142701960  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - index;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
 
-    memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
-    memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 1, count * sizeof(uint64_t), apNode + auiStart, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 8, count * sizeof(uint64_t), apNode + auiStart + 7, count * sizeof(uint64_t));
 }
 
 // @f4 0x142b47ae0  bsscript/bsscriptconstants.h:46

@@ -544,15 +544,15 @@ public:
     virtual void Unk003();
     virtual void Unk004();    virtual void OnEnabled(); // 0x28
 
-    void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool on);
+    void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool abDisabled);
 
     uint32_t uiRefCount;
     uint32_t uiFlags; // 0x0c
 };
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled_Object::BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool on)
+void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled_Object::BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool abDisabled)
 {
-    if (on)
+    if (abDisabled)
     {
         uiFlags |= 1;
         OnEnabled();
@@ -863,7 +863,7 @@ namespace BSCurrent {
 }
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -914,8 +914,8 @@ public:
     }
 
     template <class Functor> void ForEach(Functor aFunctor) {
-        BSContainer::ForEachResult eresult = BSContainer::kContinue;
-        for (iterator it = begin(), last = end(); it != last && eresult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (iterator it = begin(), last = end(); it != last && eresult == BSContainer::Continue; ++it)
             eresult = aFunctor(*it);
     }
 
@@ -1009,7 +1009,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::Update(float afDeltaTime)
     hknpBSWorld *pworld = pcurCell ? pcurCell->GetbhkWorld()->spWorldNP : 0;
     RemovePostUpdate.ForEach([&](hknpBodyId aBodyId) -> BSContainer::ForEachResult {
         Remove(aBodyId, pworld);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     });
     RemovePostUpdate.clear();
 }
@@ -1694,12 +1694,12 @@ namespace ns_Find_BGSWaterCollisionManager_RefInWater_bool {
 template<class T> struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* items() const { return static_cast<T*>(data); }
 };
-uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue, uint32_t start,
+uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue, uint32_t aiStartIndex,
     bool (*arFunctor)(void* item, uint32_t* arValue))
 {
     uint32_t isize = arArray->size;
     uint32_t iretIndex = 0xffffffff;
-    for (uint32_t i = start; i < isize && iretIndex == 0xffffffff; ++i)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xffffffff; ++i)
     {
         uint32_t current = arValue->iBits;
         if (arFunctor(arArray->items()[i], &current))
@@ -1814,8 +1814,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_88d50a50 {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1824,7 +1824,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1881,7 +1881,7 @@ struct SetForEachConstShimFunctor {
     BSContainer::ForEachResult operator()(hknpBodyId const& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -1906,8 +1906,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_88d50a50<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -3436,12 +3436,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager
 
 // @f4 0x142bbf4e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

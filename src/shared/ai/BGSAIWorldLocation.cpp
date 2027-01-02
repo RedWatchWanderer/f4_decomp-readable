@@ -1054,22 +1054,22 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_R
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSAnimationDBData_BShkbHkxDB_1024_RightLeft
 
 // @f4 0x140001d10  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_right;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_right;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_right) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_right) {
         RbNode* y = n->m_right;
         RbNode* middle = y->m_left;
         unsigned __int64 parent = n->m_parentColor;
@@ -1083,38 +1083,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_left == n)
             ((RbNode*)parent)->m_left = y;
         else
             ((RbNode*)parent)->m_right = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_left;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_left;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_right;
-    l->m_right = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_right = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_left = lr;
+    apGrandparent->m_left = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_right == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_right == apGrandparent)
         ((RbNode*)parent2)->m_right = l;
     else
         ((RbNode*)parent2)->m_left = l;
@@ -1124,22 +1124,22 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_
 }
 
 // @f4 0x140001e60  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_right;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_right;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_right) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_right) {
         RbNode* y = n->m_right;
         RbNode* middle = y->m_left;
         unsigned __int64 parent = n->m_parentColor;
@@ -1153,38 +1153,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_L
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_left == n)
             ((RbNode*)parent)->m_left = y;
         else
             ((RbNode*)parent)->m_right = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_left;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_left;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_right;
-    l->m_right = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_right = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_left = lr;
+    apGrandparent->m_left = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_right == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_right == apGrandparent)
         ((RbNode*)parent2)->m_right = l;
     else
         ((RbNode*)parent2)->m_left = l;
@@ -1194,22 +1194,22 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_L
 }
 
 // @f4 0x140001fb0  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_left;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_left;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_left) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_left) {
         RbNode* y = n->m_left;
         RbNode* middle = y->m_right;
         unsigned __int64 parent = n->m_parentColor;
@@ -1223,38 +1223,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_right == n)
             ((RbNode*)parent)->m_right = y;
         else
             ((RbNode*)parent)->m_left = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_right;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_right;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_left;
-    l->m_left = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_left = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_right = lr;
+    apGrandparent->m_right = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_left == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_left == apGrandparent)
         ((RbNode*)parent2)->m_left = l;
     else
         ((RbNode*)parent2)->m_right = l;
@@ -1264,22 +1264,22 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_
 }
 
 // @f4 0x140002100  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_left;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_left;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_left) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_left) {
         RbNode* y = n->m_left;
         RbNode* middle = y->m_right;
         unsigned __int64 parent = n->m_parentColor;
@@ -1293,38 +1293,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_R
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_right == n)
             ((RbNode*)parent)->m_right = y;
         else
             ((RbNode*)parent)->m_left = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_right;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_right;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_left;
-    l->m_left = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_left = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_right = lr;
+    apGrandparent->m_right = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_left == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_left == apGrandparent)
         ((RbNode*)parent2)->m_left = l;
     else
         ((RbNode*)parent2)->m_right = l;
@@ -1395,25 +1395,25 @@ struct TaggedTreeNode {
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
+void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pnewRotationRoot = node->pRight;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->ParentAndBlack & ~colorMask);
+    TaggedTreeNode* pnewRotationRoot = apNode->pRight;
+    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->ParentAndBlack & ~colorMask);
     TaggedTreeNode* middle = pnewRotationRoot->pLeft;
 
-    pnewRotationRoot->pLeft = node;
-    node->ParentAndBlack &= colorMask;
-    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
-    node->pRight = middle;
+    pnewRotationRoot->pLeft = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    apNode->pRight = middle;
     if (middle) {
         middle->ParentAndBlack &= colorMask;
-        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(node);
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        root = pnewRotationRoot;
-    } else if (parent->pLeft == node) {
+        arpTreeRoot = pnewRotationRoot;
+    } else if (parent->pLeft == apNode) {
         parent->pLeft = pnewRotationRoot;
     } else {
         parent->pRight = pnewRotationRoot;
@@ -2484,7 +2484,7 @@ void BSResource_EntryDBBase_CallFactoryCreate_BSStaticTriShapeDB(Context03b00 a_
 }
 
 // @f4 0x140003b30  bsresource/BSResourceEntryDB.h:620
-// addr: 0x14000dcf0
+// addr: 0x140003b30
 // src: reasoned name
 
 extern "C" void BShkbHkxDB_DBTraits_Create(void*, void*, void*, void*, void*);
@@ -4973,9 +4973,9 @@ void BGSSaveGameBuffer_SaveData(void* self, const uint8_t* apData, uint32_t auiS
 
 // @f4 0x140006c70  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x140006c70
+// src: PC_PDB_2019 0x140006c70
+// src: public symbol name, PC_PDB_2019 0x140006c70
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB;
@@ -5012,9 +5012,9 @@ void Streamer::BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(StreamRequ
 
 // @f4 0x140006d00  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSAnimationDBData {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x140006d00
+// src: PC_PDB_2019 0x140006d00
+// src: public symbol name, PC_PDB_2019 0x140006d00
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;
@@ -5459,20 +5459,20 @@ struct QueuedSlotEntry
 
 // Hands the store's pending value to the entry's slot, clears the slot and drops
 // the store's queued count.
-void BSResource_Streamer_TableRemove_BSAnimationDBData(PendingStoreSmall* store, QueuedSlotEntry* entry)
+void BSResource_Streamer_TableRemove_BSAnimationDBData(PendingStoreSmall* store, QueuedSlotEntry* apReq)
 {
-    *entry->ppTableSlot = store->pTombstone;
-    entry->ppTableSlot = 0;
+    *apReq->ppTableSlot = store->pTombstone;
+    apReq->ppTableSlot = 0;
     --store->TableActive;
 }
 
 // @f4 0x140007190  bscore/bsautolock.h:46
 // Publishes the null replacement across all threads: fence first, then the
 // atomic swap that hands back the previous value.
-void BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
+void BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* aLock)
 {
     _mm_mfence();
-    _InterlockedExchange(target, 0);
+    _InterlockedExchange(aLock, 0);
 }
 
 // @f4 0x1400071a0  bscore/BSNonReentrantSpinLock.h:72

@@ -859,7 +859,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
     char pad00[0x250];
-    ActorValueInfo* combatState;
+    ActorValueInfo* pSUSPICIOUS;
 };
 
 
@@ -956,10 +956,10 @@ public:
 void Actor::NotifyCombatStateChanged(ACTOR_COMBAT_STATE aeState) {
     if (aeState > ACTOR_COMBAT_STATE_NONE) {
         float targetVal = (aeState == ACTOR_COMBAT_STATE_COMBAT) ? 2.0f : 1.0f;
-        const ActorValueInfo& av = *BSTSingletonImplicit<ActorValue>::QInstance().combatState;
+        const ActorValueInfo& av = *BSTSingletonImplicit<ActorValue>::QInstance().pSUSPICIOUS;
         float curVal = avOwner.GetActorValue(av);
         float newVal = (curVal > targetVal) ? curVal : targetVal;
-        const ActorValueInfo& av2 = *BSTSingletonImplicit<ActorValue>::QInstance().combatState;
+        const ActorValueInfo& av2 = *BSTSingletonImplicit<ActorValue>::QInstance().pSUSPICIOUS;
         avOwner.SetActorValue(av2, newVal);
     }
 
@@ -4148,14 +4148,14 @@ struct Actor {
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
-    uint32_t ForEachAttackState(void* target);
+    uint32_t ForEachAttackState(void* arFunctor);
 };
 
-uint32_t Actor::ForEachAttackState(void* target)
+uint32_t Actor::ForEachAttackState(void* arFunctor)
 {
     void* table = pCurrentProcess;
     bool bfoundMeleeAttackState = false;
-    EntryFilter filter = { &bfoundMeleeAttackState, target };
+    EntryFilter filter = { &bfoundMeleeAttackState, arFunctor };
     uint8_t kind = 0x2b;
     EntryFilter* filterRef = &filter;
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(table);

@@ -101,13 +101,13 @@ struct TESFile { char pad[0x2b0]; uint16_t m_currentform_sFormVersion; };
 extern "C" void BGSTypedFormValuePair_Load(void*);
 extern "C" void BGSTypedFormValuePair_ChangeIntToFloat(void*);
 
-void BGSPropertySheet_Load(void* self, TESFile* arg)
+void BGSPropertySheet_Load(void* apSheet, TESFile* apFile)
 {
-    if (!self || !arg)
+    if (!apSheet || !apFile)
         return;
-    char* p = (char*)self + 8;
+    char* p = (char*)apSheet + 8;
     BGSTypedFormValuePair_Load(p);
-    if (arg->m_currentform_sFormVersion < 0x5e)
+    if (apFile->m_currentform_sFormVersion < 0x5e)
         BGSTypedFormValuePair_ChangeIntToFloat(p);
 }
 
@@ -134,13 +134,13 @@ void BGSPropertySheet_InitComponent(BGSPropertySheet* apArg1)
 struct Value {
     uint32_t value;
 
-    Value& BGSPropertySheet_lambda_87bab08d_ctor(const Value& other);
+    Value& BGSPropertySheet_lambda_87bab08d_ctor(const Value& _AeNewPriority);
 };
 
 // Copies the value from another wrapper and returns this one.
-Value& Value::BGSPropertySheet_lambda_87bab08d_ctor(const Value& other)
+Value& Value::BGSPropertySheet_lambda_87bab08d_ctor(const Value& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -164,9 +164,9 @@ bool BGSPropertySheet_lambda_87bab08d_operator_call(const uint32_t& key, void* c
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSPropertySheet_lambda_4ec7a831_operator_call(void*, void* entry)
+bool BGSPropertySheet_lambda_4ec7a831_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

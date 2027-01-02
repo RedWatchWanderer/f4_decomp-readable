@@ -31,10 +31,10 @@
 
 extern "C" void Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry(void* object, int zero, void* extra, void* value);
 
-void Scaleform_Alg_QuickSort_TmpTextMeshEntry(void* object, void* value)
+void Scaleform_Alg_QuickSort_TmpTextMeshEntry(void* arr, void* less)
 {
-    void* extra = *reinterpret_cast<void**>(static_cast<char*>(object) + 8);
-    Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry(object, 0, extra, value);
+    void* extra = *reinterpret_cast<void**>(static_cast<char*>(arr) + 8);
+    Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry(arr, 0, extra, less);
     goto done;
 done:;
 }
@@ -2191,17 +2191,17 @@ struct FillData {
 extern const uint8_t Scaleform_Render_VertexXY16iCF32_Format[];
 FillData* Scaleform_Render_FillData_ctor_FillType(FillData* value, uint32_t kind);
 
-void Scaleform_Render_VectorGlyphShape_GetFillData(void* unused, FillData* out) {
+void Scaleform_Render_VectorGlyphShape_GetFillData(void* unused, FillData* data) {
     FillData temp;
     FillData* source = Scaleform_Render_FillData_ctor_FillType(&temp, Scaleform::Render::Fill_VColor);
-    out->Type = source->Type;
-    out->data.intValue = source->data.intValue;
-    out->data.numberValue = source->data.numberValue;
-    out->data.objectValue = source->data.objectValue;
-    out->PrimFill = source->PrimFill;
-    out->FillMode = source->FillMode;
-    out->PrimFill = Scaleform::Render::PrimFill_VColor;
-    out->pVFormat = Scaleform_Render_VertexXY16iCF32_Format;
+    data->Type = source->Type;
+    data->data.intValue = source->data.intValue;
+    data->data.numberValue = source->data.numberValue;
+    data->data.objectValue = source->data.objectValue;
+    data->PrimFill = source->PrimFill;
+    data->FillMode = source->FillMode;
+    data->PrimFill = Scaleform::Render::PrimFill_VColor;
+    data->pVFormat = Scaleform_Render_VertexXY16iCF32_Format;
 }
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_GetFillData
 
@@ -2219,13 +2219,13 @@ struct Arg2
 };
 #pragma pack(pop)
 
-void Scaleform_Render_TextMeshProvider_GetFillMatrix(void*, void*, Arg2* apArg2)
+void Scaleform_Render_TextMeshProvider_GetFillMatrix(void*, void*, Arg2* matrix)
 {
-	apArg2->u0 = 0x3f800000;
-	apArg2->u14 = 0x3f800000;
-	apArg2->u8 = 0;
-	apArg2->M_1_0 = 0;
-	apArg2->M_1_3 = 0;
+	matrix->u0 = 0x3f800000;
+	matrix->u14 = 0x3f800000;
+	matrix->u8 = 0;
+	matrix->M_1_0 = 0;
+	matrix->M_1_3 = 0;
 }
 
 // @f4 0x14246c550  Scaleform/render/Render_TextMeshProvider.cpp:283
@@ -2236,16 +2236,16 @@ struct Rows2x4
 };
 
 // Writes the identity rows (1,0,0,0) and (0,1,0,0); the first two arguments are unused.
-void Scaleform_Render_VectorGlyphShape_GetFillMatrix(void* unused1, void* unused2, Rows2x4* out)
+void Scaleform_Render_VectorGlyphShape_GetFillMatrix(void* unused1, void* mesh, Rows2x4* matrix)
 {
-    out->m[0] = 1.0f;
-    out->m[1] = 0.0f;
-    out->m[2] = 0.0f;
-    out->m[3] = 0.0f;
-    out->m[4] = 0.0f;
-    out->m[5] = 1.0f;
-    out->m[6] = 0.0f;
-    out->m[7] = 0.0f;
+    matrix->m[0] = 1.0f;
+    matrix->m[1] = 0.0f;
+    matrix->m[2] = 0.0f;
+    matrix->m[3] = 0.0f;
+    matrix->m[4] = 0.0f;
+    matrix->m[5] = 1.0f;
+    matrix->m[6] = 0.0f;
+    matrix->m[7] = 0.0f;
 }
 
 // @f4 0x14246c570  Scaleform/render/Render_GlyphCache.h:296
@@ -5454,13 +5454,13 @@ struct Params
     float c3;               // 0xcc
 };
 
-float Scaleform_Render_TextMeshProvider_snapX(void* unused, Params* p)
+float Scaleform_Render_TextMeshProvider_snapX(void* unused, Params* data)
 {
-    float x = p->NewLineX;
-    float y = p->NewLineY;
-    float f = floorf(y * p->a1 + x * p->a0 + p->a3 + 0.5f);
-    float u = y * p->b1 + x * p->b0;
-    return f * p->c0 + (u + p->b3) * p->c1 + p->c3;
+    float x = data->NewLineX;
+    float y = data->NewLineY;
+    float f = floorf(y * data->a1 + x * data->a0 + data->a3 + 0.5f);
+    float u = y * data->b1 + x * data->b0;
+    return f * data->c0 + (u + data->b3) * data->c1 + data->c3;
 }
 
 // @f4 0x1424722b0  Scaleform/render/Render_TextMeshProvider.cpp:1950

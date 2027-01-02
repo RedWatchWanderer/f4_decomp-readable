@@ -310,7 +310,7 @@ namespace NVFlex {
 
 enum DebrisType
 {
-    DT_None = 0
+    DT_BONE = 0
 };
 
 struct CreatureTemplate
@@ -457,7 +457,7 @@ struct HeapFunctor { const void *const *vtable; BSTArrayHeapAllocator *allocator
 
 extern void *AllocateDefaultAlignedBytes(size_t);
 namespace NVFlex {
-enum DebrisType { UnknownDebris = 25 };
+enum DebrisType { DT_UNKNOWN = 25 };
 struct DebrisTemplate {
   void *path, *asset;
   float scale, frequency, normalVelocity, randomVelocity, lifetime;
@@ -524,7 +524,7 @@ void LoadDebrisPrefs() {
     float scale, frequency, normalVelocity = 50.0f, randomVelocity = 1.0f, particleSpacingScale = 1.0f, lifetime = FLT_MAX;
     if (sscanf(buf, "%s %s %f %f %f %f %f %f\n", material, nif, &scale, &frequency, &normalVelocity, &randomVelocity, &particleSpacingScale, &lifetime) <= 0) continue;
     DebrisType type = StringToDebrisType(material);
-    if (type != UnknownDebris) {
+    if (type != DT_UNKNOWN) {
       DebrisTemplate *debris = LoadDebris(nif, scale, particleSpacingScale);
       if (debris) {
         debris->frequency = frequency;
@@ -539,7 +539,7 @@ void LoadDebrisPrefs() {
       float strengthMin = 1.0f, strengthMax = 1.0f;
       if (sscanf(buf, "%s %s %d %s %f %f %d %d", material, creatureName, &formId, matType, &strengthMin, &strengthMax, &countMin, &countMax) > 1) {
         type = StringToDebrisType(matType);
-        if (type == UnknownDebris) continue;
+        if (type == DT_UNKNOWN) continue;
         CreatureDebris *debris = new CreatureDebris;
         debris->creatureName = new char[strlen(creatureName)+1];
         strcpy(debris->creatureName, creatureName);
@@ -728,25 +728,25 @@ char* std_Allocate_char_Debris(size_t _Count)
 }   // namespace ns_std_Allocate_char_Debris
 
 // @f4 0x140260650  VC/fstream:37
-bool std_Fgetc_char(uint8_t* out, FILE* stream)
+bool std_Fgetc_char(uint8_t* _Byte, FILE* _File)
 {
-    int _Meta = fgetc(stream);
+    int _Meta = fgetc(_File);
     if (_Meta == -1)
         return false;
-    *out = (uint8_t)_Meta;
+    *_Byte = (uint8_t)_Meta;
     return true;
 }
 
 // @f4 0x140260680  VC/fstream:82
-bool std_Fputc_char(char character, FILE* stream)
+bool std_Fputc_char(char _Byte, FILE* _File)
 {
-    return fputc(character, stream) != -1;
+    return fputc(_Byte, _File) != -1;
 }
 
 // @f4 0x1402606a0  VC/fstream:106
-bool std_Ungetc_char(const uint8_t& character, FILE* stream)
+bool std_Ungetc_char(const uint8_t& _Byte, FILE* _File)
 {
-    return ungetc(character, stream) != -1;
+    return ungetc(_Byte, _File) != -1;
 }
 
 // @f4 0x140260800  bscore/BSTArray.inl:43
@@ -2258,9 +2258,9 @@ template std::basic_string<char,std::char_traits<char>,std::allocator<char> > &s
 
 // @f4 0x140262a00  VC/iosfwd:558
 // src: fills count characters with one value and returns the destination.
-char* AssignRepeatedCharacter(char* destination, size_t count, char value)
+char* AssignRepeatedCharacter(char* _First, size_t _Count, char _Ch)
 {
-    return std::char_traits<char>::assign(destination, count, value);
+    return std::char_traits<char>::assign(_First, _Count, _Ch);
 }
 
 // @f4 0x140262a90  VC/fstream:339
@@ -2329,9 +2329,9 @@ int std_char_traits_char_eof()
 
 // @f4 0x140262b70  VC/iosfwd:593
 // Compares the 32-bit values the two pointers refer to.
-bool std_char_traits_char_eq_int_type(const int *first, const int *second)
+bool std_char_traits_char_eq_int_type(const int *_Left, const int *_Right)
 {
-    return *first == *second;
+    return *_Left == *_Right;
 }
 
 // @f4 0x140262b80  VC/system_error:415
@@ -2342,9 +2342,9 @@ struct std_error_code {
 };
 
 // Tells whether the key belongs to `owner` and carries `id`.
-bool std_error_category_equivalent_error_code(const void* owner, const std_error_code* key, uint32_t id)
+bool std_error_category_equivalent_error_code(const void* owner, const std_error_code* _Code, uint32_t _Errval)
 {
-    return owner == key->_Mycat && key->_Myval == id;
+    return owner == _Code->_Mycat && _Code->_Myval == _Errval;
 }
 
 // @f4 0x140262ba0  VC/system_error:408
@@ -2421,12 +2421,12 @@ const char* GetIostreamErrorCategoryName(const std::error_category*)
 }   // namespace ns_std_Iostream_error_category_name
 
 // @f4 0x140262ec0  VC/iosfwd:599
-int std_char_traits_char_not_eof(const int* value)
+int std_char_traits_char_not_eof(const int* _Meta)
 {
     int result = 0;
-    if (*value != -1)
+    if (*_Meta != -1)
     {
-        result = *value;
+        result = *_Meta;
     }
     return result;
 }

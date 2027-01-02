@@ -1,4 +1,13 @@
 // Functions of bspathfinding/MovementActorAvoidanceParameters in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -7,6 +16,9 @@
 #include <new>
 #include <float.h>
 #include "types/MovementActorAvoidanceParameters.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
+#include "BSTArrayFind.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -272,10 +284,10 @@ bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActor
 // @f4 0x1425627e0  bspathfinding/MovementActorAvoidanceParameters.cpp:91
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
-extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, uint32_t mode)
+extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, uint32_t aeType)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (mode <= 1) {
+    if (aeType <= 1) {
         uint32_t flags = *reinterpret_cast<uint32_t*>(p);
         void* data;
         if ((flags & 0x80000000U) != 0) {
@@ -289,7 +301,7 @@ extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* sel
         }
     }
     *reinterpret_cast<uint32_t*>(p + 0x18) &= 0xFFFFFFFCU;
-    *reinterpret_cast<uint32_t*>(p + 0x18) |= mode;
+    *reinterpret_cast<uint32_t*>(p + 0x18) |= aeType;
 }
 
 // @f4 0x142562830  bspathfinding/MovementActorAvoidanceParameters.cpp:109
@@ -462,48 +474,10 @@ void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* a
 }
 
 // @f4 0x142562be0  bscore/bstarrayalg.h:197
-// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start,
-    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor) {
-    uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
-        const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
-            result = i;
-        }
-    }
-    return result;
-}
+template unsigned int Find<unsigned int, ArrayEqualFunctor<unsigned int, unsigned int>, BSTSmallArrayHeapAllocator<4>, unsigned int>(const BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>&, const unsigned int&, unsigned int, const ArrayEqualFunctor<unsigned int, unsigned int>&);
 
 // @f4 0x142562c40  bscore/bstarrayalg.h:220
-struct SearchArray
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t iSize;
-};
-
-int Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int(SearchArray* object, const uint32_t& target)
-{
-    uint32_t count = object->iSize;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (object->flags & 0x80000000u)
-            entries = object->localEntries;
-        else
-            entries = object->heapEntries;
-        if (entries[i] == target)
-            found = (int)i;
-    }
-    return found;
-}
+template unsigned int Find<unsigned int, BSTSmallArrayHeapAllocator<4>, unsigned int>(const BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>&, const unsigned int&);
 
 // @f4 0x142562ca0  bspathfinding/bspathingstream.h:152
 namespace ns_BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4 {
@@ -600,13 +574,7 @@ bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPat
 
 // @f4 0x142562db0  bscore/BSTArray.inl:43
 void BSTArrayBase_ctor(void*);
-
-void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
+template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::BSTArray();
 
 // @f4 0x142562de0  bscore/BSTSmallArray.inl:129
 void BSTArrayBase_ctor(void*);
@@ -681,229 +649,22 @@ void SmallArray::BSTSmallArray_unsigned_int_1_dtor()
 }   // namespace ns_BSTSmallArray_unsigned_int_1_dtor
 
 // @f4 0x142562ef0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<4> allocator;  // 00
-    BSTArrayBase base;                        // 10
-
-    uint32_t BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (iindex != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add
+template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::Add(const unsigned int&);
 
 // @f4 0x142562f70  bscore/BSTArray.inl:731
-// src: PDB 1.10.155 name BSTArray::AddUninitialized.
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
-}
+template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::AddUninitialized();
 
 // @f4 0x142562fb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear {
-// BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-};
-
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4 {
-    void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 10
-};
-
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear
+template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::Clear(bool);
 
 // @f4 0x142563010  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems {
-extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct Array_1405f4ce0 {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    BSTArrayBase base;
-};
-
-extern "C" void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems(Array_1405f4ce0* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* items;
-    if ((self->flags & 0x80000000U) != 0) {
-        items = &self->data;
-    } else {
-        items = self->data;
-    }
-    BSTArrayBase_MoveItems(&self->base, items, aiDestIndex, aiSrcIndex, aiCount, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems
+template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142563060  bscore/BSTArray.inl:1146
-// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x4);
-    entries->size -= count;
-}
+template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1425630c0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize {
-// The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
-// class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;
-    uint32_t unused4;
-    union {
-        void* heap;
-        char local[N];
-    };
-    uint32_t GetCapacity() const
-    {
-        return capacityAndFlag & 0x7FFFFFFF;
-    }
-    void* GetData()
-    {
-        if (capacityAndFlag & 0x80000000) {
-            return local;
-        }
-        return heap;
-    }
-};
-
-struct Array_1425630c0 : public BSTSmallArrayHeapAllocator<4>, public BSTArrayBase {
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes an array of 4-byte items with a 4-byte inline buffer to `count` items (BSTArrayBase_SetAllocSize).
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize(Array_1425630c0* array, uint32_t aiAllocSize)
-{
-    uint32_t capacity = array->GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(array);
-    BSTArrayBase_SetAllocSize(array, functor, capacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize
+template bool BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::SetAllocSize(unsigned int);
 
 // @f4 0x142563100  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize {
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<uint, BSTSmallArrayHeapAllocator<4>>
-struct UintArraySmall4 : BSTSmallArrayHeapAllocator<4>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UintArraySmall4::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 4  /* sizeof(uint) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize
+template bool BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::SetSize(unsigned int);

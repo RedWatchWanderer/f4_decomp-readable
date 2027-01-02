@@ -709,7 +709,7 @@ struct NiSkinPartition {
 struct BoneSet {
     const uint16_t* m_pBase;
     uint32_t m_uiAlloced;
-    uint32_t size;
+    uint32_t m_uiUsed;
 
     bool NiSkinPartition_BoneSet_Contains(const BoneSet& kThat) const;
 };
@@ -718,11 +718,11 @@ struct BoneSet {
 bool NiSkinPartition::BoneSet::NiSkinPartition_BoneSet_Contains(const NiSkinPartition::BoneSet& kThat) const
 {
     uint32_t uiThis = 0;
-    for (uint32_t uiThat = 0; uiThat < kThat.size; ++uiThat) {
-        while (uiThis < size && m_pBase[uiThis] < kThat.m_pBase[uiThat]) {
+    for (uint32_t uiThat = 0; uiThat < kThat.m_uiUsed; ++uiThat) {
+        while (uiThis < m_uiUsed && m_pBase[uiThis] < kThat.m_pBase[uiThat]) {
             ++uiThis;
         }
-        if (uiThis == size || m_pBase[uiThis] != kThat.m_pBase[uiThat]) {
+        if (uiThis == m_uiUsed || m_pBase[uiThis] != kThat.m_pBase[uiThat]) {
             return false;
         }
         ++uiThis;

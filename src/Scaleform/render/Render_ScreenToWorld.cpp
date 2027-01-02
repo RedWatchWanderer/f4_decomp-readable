@@ -282,13 +282,13 @@ struct Arg1
 
 void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(unsigned __int64, void*);
 
-void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0, Arg1* apArg1)
+void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0, Arg1* ptOut)
 {
 	Localm18 kLocalm18;
 	Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(auiArg0, &kLocalm18);
 	float v1 = kLocalm18.y;
-	apArg1->x = kLocalm18.x;
-	apArg1->y = v1;
+	ptOut->x = kLocalm18.x;
+	ptOut->y = v1;
 }
 
 // @f4 0x14239d500  Scaleform/render/Render_Matrix4x4.h:337

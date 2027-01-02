@@ -74,7 +74,7 @@ struct Elem {
 };
 
 // Allocates an array of 64-byte elements initialized to -1.0f using MemoryManager.
-Elem* NiBezPosKey_CreateArray(uint32_t count)
+Elem* NiBezPosKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Elem[count];
+    return new Elem[uiNumKeys];
 }

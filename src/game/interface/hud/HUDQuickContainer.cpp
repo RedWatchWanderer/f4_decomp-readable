@@ -125,7 +125,6 @@ public:
 };
 }
 
-
 class BSTSmallArrayHeapAllocatorCore {
 public:
     void Deallocate() throw();
@@ -201,7 +200,6 @@ public:
     BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
 };
 
-
 class QuickContainerStateEvent {};
 class ControlsRemappedEvent {};
 
@@ -248,7 +246,6 @@ public:
     bool bRegistered;
     uint8_t pad0A[14];
 };
-
 
 class ButtonHintBar : public BSGFxShaderFXTarget {
 public:
@@ -324,7 +321,6 @@ public:
 
 }} // namespace Scaleform::GFx
 
-
 // ---- engine types used by the calls (private stand-ins; sizes from the PDB field spans)
 class BSGFxObject : public Scaleform::GFx::Value {
 public:
@@ -336,8 +332,6 @@ public:
     bool Invoke(const char* apName, Scaleform::GFx::Value* apResult, const Scaleform::GFx::Value* apArgs, unsigned auiNumArgs);
     char m_pad[0x18];   // sizeof(BSGFxObject) == 0x38
 };
-
-
 
 class ButtonHintData {
 public:
@@ -463,7 +457,6 @@ void HUDQuickContainer::PopulateItemList(const QuickContainerStateData& arState)
 
 // @f4 0x140a8ac10  game/interface/hud/HUDQuickContainer.cpp:151
 namespace ns_HUDQuickContainer_RefreshRolloverIconsFromMappings {
-
 
 struct HUDQuickContainer
 {
@@ -2465,7 +2458,6 @@ namespace ns_BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent {
 // BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent: when the record is set up, releases its three name strings and the rest of its
 // state, then marks it as not set up.
 
-
 void BSFixedStringCS_dtor(NameString* a_name);
 void BSFixedString_dtor(NameString* a_name);
 
@@ -2515,7 +2507,6 @@ struct MovieCallbackList
     uint32_t count;
     uint32_t nextIndex;
 };
-
 
 struct ButtonHintData
 {
@@ -2687,6 +2678,11 @@ void* BSTEventSink<QuickContainerStateEvent>::BSTEventSink_QuickContainerStateEv
 
 // @f4 0x140a8d210
 namespace ns_BSTValueEventSink_ControlsRemappedEvent_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2735,7 +2731,10 @@ BSTValueEventSink<ControlsRemappedEvent>* BSTValueEventSink_ControlsRemappedEven
 {
     sink->BSTValueEventSink<ControlsRemappedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        operator delete(sink);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
     }
     return sink;
 }
@@ -2951,27 +2950,6 @@ uint32_t BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_AddUninitialized(Sm
     return array->AddUninitialized(allocator, capacity, 0x38);
 }
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_AddUninitialized
-
-// @f4 0x140a8d950  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 280); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Allocate
-
-// @f4 0x140a8d960  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_280_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_280_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x118);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_280_Allocate
 
 // @f4 0x140a8d970  bscore/BSTArray.inl:1188
 template<class T0> class BSTValueRequestEvent;
@@ -3199,8 +3177,6 @@ public:
     bool bHasValue;
 };
 
-
-
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event>
 {
@@ -3248,45 +3224,6 @@ void BSTOptional_QuickContainerStateData_Create(OptionalPlacedFb8* optional, con
     optional->present = true;
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_Create
-
-// @f4 0x140a8dde0  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Deallocate {
-class ForwardTarget;
-
-void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
-
-// src: reasoned name. An owner holding the target pointer at +0x8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280 {
-    char unk00[0x8];
-    ForwardTarget* pAllocator;  // 8
-};
-
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280* owner)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Deallocate
-
-// @f4 0x140a8ddf0  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_280_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_280_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_280_Deallocate
-
-// @f4 0x140a8de00  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_120_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate
 
 // @f4 0x140a8de10  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent {
@@ -4319,42 +4256,6 @@ void* UserEvents_QReadyWeapon()
 }
 }   // namespace ns_UserEvents_QReadyWeapon
 
-// @f4 0x140a8ee50  bscore/BSTArray.h:844
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name. An owner holding the block store at +8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280 {
-    void* unk00;        // 00
-    BlockStore* pAllocator;  // 08
-};
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x118-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x118);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Reallocate
-
-// @f4 0x140a8ee80  bscore/BSTSmallArray.inl:50
-namespace ns_BSTSmallArrayHeapAllocator_280_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x118-byte elements.
-void BSTSmallArrayHeapAllocator_280_Reallocate(BlockStore* store, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x118);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_280_Reallocate
-
 // @f4 0x140a8eeb0  bscore/bstevent.h:131
 template void BSTEventSource<ControlsRemappedEvent>::RegisterSink(BSTEventSink<ControlsRemappedEvent>*);
 
@@ -4597,12 +4498,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDQuickContainer()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDQuickContainer
 
 // @f4 0x142bca990
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

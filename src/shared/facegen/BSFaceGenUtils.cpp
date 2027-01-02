@@ -971,7 +971,7 @@ enum SEX
     SEX_NONE = -1,   // src: reasoned name
     SEX_MALE = 0,    // src: reasoned name
     SEX_FEMALE = 1,  // src: reasoned name
-    SEX_TOTAL = 2    // src: reasoned name
+    SEX_COUNT = 2    // src: reasoned name
 };
 
 namespace BSResource {
@@ -1003,7 +1003,7 @@ const char* BSFaceGenUtils::GetAsNearestDetailDDSFile(char* apDest, SEX aeSex, u
     const char* presult = 0;
     BSResource::ID scratchID = { 0, 0, 0 };
     char sexChar = 'M';
-    if (apModel && auiAge <= 100 && aeSex < SEX_TOTAL && aeSex != SEX_NONE) {
+    if (apModel && auiAge <= 100 && aeSex < SEX_COUNT && aeSex != SEX_NONE) {
         char porigFilename[260];
         strcpy_s(porigFilename, sizeof(porigFilename), apModel);
         char* pextension = strrchr(porigFilename, '.');
@@ -1563,11 +1563,11 @@ struct Local8
 
 void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(unsigned __int64, void*);
 
-void BSFaceGenUtils_UpdateBodyTintOnActor(Actor* apThis, unsigned __int64 arTintColor)
+void BSFaceGenUtils_UpdateBodyTintOnActor(Actor* apActor, unsigned __int64 arTintColor)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = arTintColor;
-	unsigned __int64 r0 = apThis->Get3D();
+	unsigned __int64 r0 = apActor->Get3D();
 	BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(r0, &kLocal8);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateBodyTintOnActor
@@ -1731,11 +1731,11 @@ struct Local8
 
 void BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(unsigned __int64, void*);
 
-void BSFaceGenUtils_UpdateHairColorOnActor(Actor* apThis, unsigned __int64 arTintColor)
+void BSFaceGenUtils_UpdateHairColorOnActor(Actor* apActor, unsigned __int64 arTintColor)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = arTintColor;
-	unsigned __int64 r0 = apThis->Get3D();
+	unsigned __int64 r0 = apActor->Get3D();
 	BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(r0, &kLocal8);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateHairColorOnActor
@@ -2128,24 +2128,24 @@ void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* actor, Procedure* procedure);
 void BSTArray_ForEach_RemoveHeadPartOnActorFunctor(ProcedureArray* children, Actor* const* actor);
 void BSFaceGenUtils_AddHeadPartOnActor(Actor* actor, Procedure* procedure);
 
-void BSFaceGenUtils_ReplaceHeadPartOnActor(Actor* actor, Procedure* apOldHeadPart, Procedure* apNewHeadPart)
+void BSFaceGenUtils_ReplaceHeadPartOnActor(Actor* apActor, Procedure* apOldHeadPart, Procedure* apNewHeadPart)
 {
-    if (actor->GetProcedureState())
+    if (apActor->GetProcedureState())
     {
         if (apOldHeadPart)
         {
-            BSFaceGenUtils_RemoveHeadPartOnActor(actor, apOldHeadPart);
-            Actor* owner = actor;
+            BSFaceGenUtils_RemoveHeadPartOnActor(apActor, apOldHeadPart);
+            Actor* owner = apActor;
             BSTArray_ForEach_RemoveHeadPartOnActorFunctor(apOldHeadPart->GetChildren(), &owner);
         }
         if (apNewHeadPart)
         {
-            BSFaceGenUtils_AddHeadPartOnActor(actor, apNewHeadPart);
+            BSFaceGenUtils_AddHeadPartOnActor(apActor, apNewHeadPart);
             ProcedureArray* children = apNewHeadPart->GetChildren();
             Procedure** child = children->GetIterator(0);
             Procedure** end = children->GetIterator(children->count);
             for (; child != end; ++child)
-                BSFaceGenUtils_AddHeadPartOnActor(actor, *child);
+                BSFaceGenUtils_AddHeadPartOnActor(apActor, *child);
         }
     }
 }
@@ -2358,76 +2358,76 @@ namespace BSFaceGenUtils {
     NiColor GetBlendedSkinTone(const TESNPC& firstParent, const TESNPC& secondParent);
 
     // src: PC_PDB_2019 0x14068c900
-    void ApplyGeneticsToActor(const TESNPC& firstParent, const TESNPC& secondParent, TESNPC& actor, TESNPC* apBaseNPC) {
-        const SEX firstSex = const_cast<TESNPC&>(firstParent).GetSex();
-        GeneticParent preferredParent = actor.GetSex() == firstSex ? kFirstParent : kSecondParent;
+    void ApplyGeneticsToActor(const TESNPC& arNPC1, const TESNPC& arNPC2, TESNPC& arFaceNPC, TESNPC* apBaseNPC) {
+        const SEX firstSex = const_cast<TESNPC&>(arNPC1).GetSex();
+        GeneticParent preferredParent = arFaceNPC.GetSex() == firstSex ? kFirstParent : kSecondParent;
         {
-            const ReplaceActorHair replaceHair = { actor };
-            const TESNPC* hairSource = preferredParent == kFirstParent ? &firstParent : &secondParent;
-            if (&firstParent == pPlayer->GetNPC()) {
-                hairSource = &firstParent;
-            } else if (&secondParent == pPlayer->GetNPC()) {
-                hairSource = &secondParent;
+            const ReplaceActorHair replaceHair = { arFaceNPC };
+            const TESNPC* hairSource = preferredParent == kFirstParent ? &arNPC1 : &arNPC2;
+            if (&arNPC1 == pPlayer->GetNPC()) {
+                hairSource = &arNPC1;
+            } else if (&arNPC2 == pPlayer->GetNPC()) {
+                hairSource = &arNPC2;
             }
 
             const BGSHeadPart* const parentHair = hairSource->GetHeadPart(BGSHeadPart::kHair);
             if (parentHair) {
-                BGSHeadPart* poldPart = actor.GetHeadPart(BGSHeadPart::kHair);
+                BGSHeadPart* poldPart = arFaceNPC.GetHeadPart(BGSHeadPart::kHair);
                 BGSHeadPart* pnewPart = nullptr;
-                TESDataHandler_ForEachFormOfType_lambda_aa13ca36(BSTSingletonSDMBase_pinstanceS_TESDataHandler, HDPT_ID, FindInheritedHair(actor, parentHair, pnewPart));
+                TESDataHandler_ForEachFormOfType_lambda_aa13ca36(BSTSingletonSDMBase_pinstanceS_TESDataHandler, HDPT_ID, FindInheritedHair(arFaceNPC, parentHair, pnewPart));
                 if (pnewPart)
                     BSFaceGenUtils_lambda_d30e6137_operator_call(replaceHair, poldPart, pnewPart);
             }
         }
 
-        if (DefaultRace_pForm && actor.pFormRace != DefaultRace_pForm) {
-            const BGSColorForm* phair = firstParent.GetHairColor();
+        if (DefaultRace_pForm && arFaceNPC.pFormRace != DefaultRace_pForm) {
+            const BGSColorForm* phair = arNPC1.GetHairColor();
             if (phair)
-                actor.SetHairColor(const_cast<BGSColorForm*>(phair));
+                arFaceNPC.SetHairColor(const_cast<BGSColorForm*>(phair));
         }
 
         {
-            const NiColor skinToneColor = GetBlendedSkinTone(firstParent, secondParent);
+            const NiColor skinToneColor = GetBlendedSkinTone(arNPC1, arNPC2);
             const unsigned int skinColor = skinToneColor.PackRGB();
-            if (actor.GetTintingTemplate()) {
-                const auto skinTone = actor.GetTintingTemplate()->GetFirstEntryForSlot(BGSCharacterTint::kSkinTone);
+            if (arFaceNPC.GetTintingTemplate()) {
+                const auto skinTone = arFaceNPC.GetTintingTemplate()->GetFirstEntryForSlot(BGSCharacterTint::kSkinTone);
                 if (skinTone) {
-                    actor.SetTintingData(skinTone->usUniqueID, 1.0f, skinColor);
+                    arFaceNPC.SetTintingData(skinTone->usUniqueID, 1.0f, skinColor);
                     if (apBaseNPC)
                         apBaseNPC->SetTintingData(skinTone->usUniqueID, 1.0f, skinColor);
                 }
             }
         }
 
-        if (firstParent.pFormRace == secondParent.pFormRace && firstParent.pFormRace == actor.pFormRace) {
-            TESRace* const race = firstParent.pFormRace;
+        if (arNPC1.pFormRace == arNPC2.pFormRace && arNPC1.pFormRace == arFaceNPC.pFormRace) {
+            TESRace* const race = arNPC1.pFormRace;
 
-            const unsigned int uiregionCount = race->GetFacialBoneRegionCount(const_cast<TESNPC&>(firstParent).GetSex());
+            const unsigned int uiregionCount = race->GetFacialBoneRegionCount(const_cast<TESNPC&>(arNPC1).GetSex());
             for (unsigned int index = 0; index < uiregionCount; ++index) {
-                const auto firstRegion = race->GetFacialBoneRegionByIndex(const_cast<TESNPC&>(firstParent).GetSex(), index);
+                const auto firstRegion = race->GetFacialBoneRegionByIndex(const_cast<TESNPC&>(arNPC1).GetSex(), index);
                 const char* name = GetTextAfterLocalizationId(firstRegion->Name);
-                const auto pregion2 = race->GetFacialBoneRegion(const_cast<TESNPC&>(secondParent).GetSex(), name);
+                const auto pregion2 = race->GetFacialBoneRegion(const_cast<TESNPC&>(arNPC2).GetSex(), name);
                 if (pregion2) {
                     BGSCharacterMorph::Transform ktransform1;
-                    firstParent.GetFacialBoneRegionTransform(firstRegion->uiID, ktransform1);
+                    arNPC1.GetFacialBoneRegionTransform(firstRegion->uiID, ktransform1);
                     BGSCharacterMorph::Transform secondTransform;
-                    secondParent.GetFacialBoneRegionTransform(pregion2->uiID, secondTransform);
+                    arNPC2.GetFacialBoneRegionTransform(pregion2->uiID, secondTransform);
                     const float firstWeight = BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions_uValue_str;
                     const float secondWeight = 1.0f - firstWeight;
                     BGSCharacterMorph::Transform ktransformOut;
                     ktransformOut.kPosition = ktransform1.kPosition * firstWeight + secondTransform.kPosition * secondWeight;
                     ktransformOut.kRotation = ktransform1.kRotation * firstWeight + secondTransform.kRotation * secondWeight;
                     ktransformOut.kScale = ktransform1.kScale * firstWeight + secondTransform.kScale * secondWeight;
-                    actor.SetFacialBoneRegionTransform(preferredParent == kFirstParent ? firstRegion->uiID : pregion2->uiID, ktransformOut);
+                    arFaceNPC.SetFacialBoneRegionTransform(preferredParent == kFirstParent ? firstRegion->uiID : pregion2->uiID, ktransformOut);
                 }
             }
 
-            actor.ResetMorphSliderValues();
-            race->ForEachMorphGroup(const_cast<TESNPC&>(firstParent).GetSex(),
-                                    lambda_174deb3653c65a5bca6baf64c542baf8(firstParent, actor, race, secondParent, preferredParent));
+            arFaceNPC.ResetMorphSliderValues();
+            race->ForEachMorphGroup(const_cast<TESNPC&>(arNPC1).GetSex(),
+                                    lambda_174deb3653c65a5bca6baf64c542baf8(arNPC1, arFaceNPC, race, arNPC2, preferredParent));
             if (preferredParent == kSecondParent) {
-                const ApplyUnpairedMorphs applyUnpaired = { race, firstParent, actor };
-                race->ForEachMorphGroup(const_cast<TESNPC&>(secondParent).GetSex(), applyUnpaired);
+                const ApplyUnpairedMorphs applyUnpaired = { race, arNPC1, arFaceNPC };
+                race->ForEachMorphGroup(const_cast<TESNPC&>(arNPC2).GetSex(), applyUnpaired);
             }
         }
     }
@@ -4752,9 +4752,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenUtils_lambda_2d29e79c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BSFaceGenUtils_lambda_2d29e79c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6182,17 +6182,17 @@ class TESDataHandler {public:
 };
 // src: PC_PDB_2019 0x140691c20
 // lambda_aa13ca36f8b140f2a04217d8eb9593e1, readable capture equivalent HeadPartMatch.
-template<>void TESDataHandler::ForEachFormOfType<HeadPartMatch>(ENUM_FORM_ID type,const HeadPartMatch&functor){
- auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
+template<>void TESDataHandler::ForEachFormOfType<HeadPartMatch>(ENUM_FORM_ID aeType,const HeadPartMatch&arFunc){
+ auto callback=[&arFunc](TESForm*form)->BSContainer::ForEachResult {
   BGSHeadPart*part=static_cast<BGSHeadPart*>(form);
   BSContainer::ForEachResult result=BSContainer::Continue;
   if(part){
-   if(part->Type()==2&&part->GetIsValidForRace(functor.arFaceNPC->Race())&&part->AllowsSex(functor.arFaceNPC->GetSex())&&part->Texture()==functor.pparentPart->Texture())functor.pnewPart=part;
-   result=static_cast<BSContainer::ForEachResult>(functor.pnewPart==0);
+   if(part->Type()==2&&part->GetIsValidForRace(arFunc.arFaceNPC->Race())&&part->AllowsSex(arFunc.arFaceNPC->GetSex())&&part->Texture()==arFunc.pparentPart->Texture())arFunc.pnewPart=part;
+   result=static_cast<BSContainer::ForEachResult>(arFunc.pnewPart==0);
   }
   return result;
  };
- const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
+ const BSTArray<TESForm*>& forms=Forms(aeType);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
  for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_aa13ca36
@@ -7447,59 +7447,59 @@ Item* std_Allocate_float(size_t _Count)
 
 // @f4 0x140692b50  VC/xutility:2485
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_float_float_BSFaceGenUtils(unsigned int *source, unsigned int *end, unsigned int *target)
+unsigned int *std_Move_float_float_BSFaceGenUtils(unsigned int *_First, unsigned int *_Last, unsigned int *_Dest)
 {
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
+    size_t count = (size_t)(_Last - _First);
+    memmove(_Dest, _First, count * sizeof(unsigned int));
+    return _Dest + count;
 }
 
 // @f4 0x140692b90  VC/xutility:2474
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_float_float_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
+unsigned int *std_Move_float_float_Scalar_ptr_iterator_tag(unsigned int *_First, unsigned int *_Last, unsigned int *_Dest)
 {
-    size_t _Count = (size_t)(end - source);
-    memmove(target, source, _Count * sizeof(unsigned int));
-    return target + _Count;
+    size_t _Count = (size_t)(_Last - _First);
+    memmove(_Dest, _First, _Count * sizeof(unsigned int));
+    return _Dest + _Count;
 }
 
 // @f4 0x140692bd0  VC/vector:1557
-uint32_t* std_vector_float_std_allocator_float_Umove_float(uint32_t* object, uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
+uint32_t* std_vector_float_std_allocator_float_Umove_float(uint32_t* object, uint32_t* _First, uint32_t* _Last, uint32_t* _Ptr)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
+    size_t count = _Last - _First;
+    return (uint32_t*)memmove(_Ptr, _First, count * sizeof(uint32_t)) + count;
 }
 
 // @f4 0x140692c00  VC/xmemory:659
-void std_Uninit_def_fill_n_float_unsigned_int64_float(uint32_t* destination, uint64_t count)
+void std_Uninit_def_fill_n_float_unsigned_int64_float(uint32_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
 // @f4 0x140692c20  VC/xmemory:458
-uint32_t* std_Uninit_move_float_float_float(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
+uint32_t* std_Uninit_move_float_float_float(uint32_t* _First, uint32_t* _Last, uint32_t* _Dest)
 {
-    size_t _Count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, _Count * sizeof(uint32_t)) + _Count;
+    size_t _Count = _Last - _First;
+    return (uint32_t*)memmove(_Dest, _First, _Count * sizeof(uint32_t)) + _Count;
 }
 
 // @f4 0x140692c50  VC/xmemory:668
-void std_Uninitialized_default_fill_n_float(uint32_t* destination, uint64_t count)
+void std_Uninitialized_default_fill_n_float(uint32_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
 // @f4 0x140692c70  VC/xmemory:471
-uint32_t* std_Uninitialized_move_float_float_std_Wrap_alloc_std_allocator_float(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
+uint32_t* std_Uninitialized_move_float_float_std_Wrap_alloc_std_allocator_float(uint32_t* _First, uint32_t* _Last, uint32_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
+    size_t count = _Last - _First;
+    return (uint32_t*)memmove(_Dest, _First, count * sizeof(uint32_t)) + count;
 }
 
 // @f4 0x140692d00  bscore/BSTArray.inl:43
@@ -8512,7 +8512,7 @@ struct float_Vector {
     size_t _Unused_capacity() const { return _Myend - _Mylast; }
     size_t capacity() const { return _Myend - _Myfirst; }
 
-    void _Reserve(size_t count);
+    void _Reserve(size_t _Count);
     // Grows by half, or at least to count.  src: modding community (Buffout 4 PDB)
     size_t _Grow_to(size_t count) const
     {
@@ -8531,12 +8531,12 @@ struct float_Vector {
 };
 
 // Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
-void float_Vector::_Reserve(size_t count)
+void float_Vector::_Reserve(size_t _Count)
 {
-    if (_Unused_capacity() < count) {
-        if (max_size() - size() < count)
+    if (_Unused_capacity() < _Count) {
+        if (max_size() - size() < _Count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_float_std_allocator_float_Reallocate(_Grow_to(size() + count));
+        std_vector_float_std_allocator_float_Reallocate(_Grow_to(size() + _Count));
     }
 }
 
@@ -8621,28 +8621,28 @@ struct ValueList
     uint32_t* _Mylast;
     uint32_t* _Myend;
 
-    ValueIterator std_vector_float_std_allocator_float_erase(ValueIterator first, ValueIterator last);
+    ValueIterator std_vector_float_std_allocator_float_erase(ValueIterator _First_arg, ValueIterator _Last_arg);
 };
 
-ValueIterator ValueList::std_vector_float_std_allocator_float_erase(ValueIterator first, ValueIterator last)
+ValueIterator ValueList::std_vector_float_std_allocator_float_erase(ValueIterator _First_arg, ValueIterator _Last_arg)
 {
-    if (first._Ptr == _Myfirst && last._Ptr == _Mylast)
+    if (_First_arg._Ptr == _Myfirst && _Last_arg._Ptr == _Mylast)
     {
         // Orphan iterators before clearing the complete range.
         imp_Orphan_all_Container_base0_std_QEAAXXZ(this);
         _Mylast = _Myfirst;
     }
-    else if (first._Ptr != last._Ptr)
+    else if (_First_arg._Ptr != _Last_arg._Ptr)
     {
-        uint32_t* destination = first._Ptr;
-        uint32_t* source = last._Ptr;
+        uint32_t* destination = _First_arg._Ptr;
+        uint32_t* source = _Last_arg._Ptr;
         const ptrdiff_t remaining = _Mylast - source;
         const size_t bytes = static_cast<size_t>(remaining) * sizeof(uint32_t);
         memmove(destination, source, bytes);
         _Mylast = destination + remaining;
     }
 
-    return first;
+    return _First_arg;
 }
 
 // @f4 0x140694af0  facegen/matrixvt.hpp:942
@@ -8681,17 +8681,17 @@ struct UIntVector {
     uint32_t* _Mylast;   // 08
     uint32_t* _Myend;    // 10
 
-    void std_vector_float_std_allocator_float_push_back(const uint32_t& value);
+    void std_vector_float_std_allocator_float_push_back(const uint32_t& _Val);
 };
 // vector::_Reserve(count).
 void std_vector_float_std_allocator_float_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_float_std_allocator_float_push_back(const uint32_t& value)
+void UIntVector::std_vector_float_std_allocator_float_push_back(const uint32_t& _Val)
 {
-    if (&value < _Mylast && _Myfirst <= &value)
+    if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t _Idx = &value - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_float_std_allocator_float_Reserve(this, 1);
@@ -8705,7 +8705,7 @@ void UIntVector::std_vector_float_std_allocator_float_push_back(const uint32_t& 
         {
             std_vector_float_std_allocator_float_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(value);
+        new (_Mylast) uint32_t(_Val);
         ++_Mylast;
     }
 }

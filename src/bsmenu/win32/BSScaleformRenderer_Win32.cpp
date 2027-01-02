@@ -640,11 +640,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SFRendererInitializedEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_SFRendererInitializedEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<SFRendererInitializedEvent>*,BSTEventSink<SFRendererInitializedEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1892,13 +1892,13 @@ template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAl
 
 // @f4 0x14204ed10  Scaleform/src/render/Render_Image.h:1150
 namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// TextureManager virtual slot 2: returns zero.
+class TextureManager {
 public:
     virtual int Scaleform_Render_TextureManager_CreateDSBuffer();
 };
 
-int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
+int TextureManager::Scaleform_Render_TextureManager_CreateDSBuffer() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer

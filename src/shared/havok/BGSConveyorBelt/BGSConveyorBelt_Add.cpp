@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "enums/BGSConveyorBelt_Errors.h"
 
 class NiAVObject;
 
@@ -54,7 +55,6 @@ public:
 
 namespace BGSConveyorBelt
 {
-enum Errors { kAdded = 0, kAlreadyAdded = 4 }; // names inferred
 
 class ConveyorBelt : public InitActionI
 {
@@ -99,7 +99,7 @@ BGSConveyorBelt::Errors BGSConveyorBelt::Add(TESObjectREFR& arReference, const B
         if (attached)
             action->OnInit(arReference);
         actions->Append(std::unique_ptr<InitActionI>(action));
-        eResult = kAdded;
+        eResult = ERR_OK;
     } else {
         belt->LinVelLS = arLinearVelocityLS;
         belt->UpdateVelocity(belt->LinVelLS);
@@ -108,7 +108,7 @@ BGSConveyorBelt::Errors BGSConveyorBelt::Add(TESObjectREFR& arReference, const B
             belt->Reverse = aReverse;
             belt->UpdateVelocity(belt->LinVelLS);
         }
-        eResult = kAlreadyAdded;
+        eResult = ERR_ALREADY_ADDED;
     }
     return eResult;
 }

@@ -12,6 +12,7 @@
 #include <new>
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshTriangle.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x142558eb0  bspathfinding/BSNavmeshRaycast.h:78
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -71,10 +72,6 @@ public:
 
 struct BSFastNavmeshEdgeHandle;
 
-// EDGE_EXTRA_INFO_TYPE (name: PC_PDB_2019 symbols; -1 = no extra info, as GetEdgeType's callers test it; reasoned enumerator name).
-enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_TYPE_NONE = -1
-};
 
 // The navmesh (name and methods: PC_PDB_2019 symbols; arrays at 0x10 and 0x28 from the bytes).
 class BSNavmesh {
@@ -83,7 +80,7 @@ public:
 
     int FindExitEdge(unsigned short ausTri, const NiPoint3& arRayStart, const NiPoint3& arRayEnd, NiPoint3& arIntersection);
     bool ComputeTriangleZForLocation(unsigned short ausTri, const NiPoint3& arLocation, float& arfZ) const;
-    bool GetEdgeVertices(unsigned short ausTri, int aiEdge, NiPoint3* apVert0, NiPoint3* apVert1);
+    bool GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3* apRetVert1, NiPoint3* apRetVert2);
     static EDGE_EXTRA_INFO_TYPE GetEdgeType(const BSFastNavmeshEdgeHandle& arEdge);
     static bool GetMatchingEdge(const BSFastNavmeshEdgeHandle& arEdge, BSFastNavmeshEdgeHandle& arMatchingEdge);
 
@@ -103,7 +100,7 @@ public:
 // src: PC_PDB_2019 symbols (BSNavmeshMath::LineSegmentToLine2DIntersection)
 class BSNavmeshMath {
 public:
-    static bool LineSegmentToLine2DIntersection(const NiPoint3& arSegment0, const NiPoint3& arSegment1, const NiPoint3& arLine0, const NiPoint3& arLine1, float& arfParameter);
+    static bool LineSegmentToLine2DIntersection(const NiPoint3& arSegment1, const NiPoint3& arSegment2, const NiPoint3& arLine1, const NiPoint3& arLine2, float& arfReturnParameter);
 };
 
 // The edge handles (names: PC_PDB_2019; layouts from the bytes; reasoned field names).
@@ -188,7 +185,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
             bres = arTraverseFunctor(hcurrentEdge, hmatchingEdge, eType);
             if (!bres)
                 break;
-            if (eType != EDGE_EXTRA_INFO_TYPE_NONE) {
+            if (eType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.pNavMesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);

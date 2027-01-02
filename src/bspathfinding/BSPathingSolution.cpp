@@ -134,7 +134,6 @@ public:
     BSTArrayBase base;
 };
 
-
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     BSPathingSolution(const BSPathingSolution& arPath);
@@ -615,7 +614,6 @@ private:
     unsigned char navigationData[0x24];
 };
 
-
 class BSPathingNode {
 public:
     BSPathingLocation Location;
@@ -628,7 +626,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
-
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
@@ -743,7 +740,6 @@ namespace ns_BSPathingSolution_FindTangentOnPath {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-
 class BSPathingSpline {
 public:
   NiPoint3 c3, c2, c1, c0, SplineDelta;
@@ -851,7 +847,6 @@ public:
     NiPoint3 Tangent;       // +0x38
     float unk44;
 };
-
 
 class BSPathingNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1646,11 +1641,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSPathingSolution(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSPathingSolution(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1661,11 +1656,11 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution(BSTScatterTableKernel* table,
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1989,36 +1984,6 @@ InitializedOwner* BSTArray_ctor_SmoothHeights(InitializedOwner* self)
     return self;
 }
 
-// @f4 0x1424a2d70  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor {
-void BSTArrayBase_ctor(BSTArrayBase* array);
-
-// Allocator of a small array: bit 31 of capacity marks the inline buffer as in use.
-struct SmallArrayAllocator {
-    uint32_t capacity;
-    union {
-        void* heap;
-        void* local[14];
-    } storage;
-};
-
-// Small array: the allocator with its 0x70-byte inline buffer, then the element count at +0x78.
-struct BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
-    SmallArrayAllocator ExtendedBuffer;
-    BSTArrayBase base;
-
-    BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor();
-};
-
-// Constructor: marks the inline buffer as the storage and constructs the element count.
-BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor()
-{
-    ExtendedBuffer.capacity = 0x80000000;
-    BSTArrayBase_ctor(&base);
-    return this;
-}
-}   // namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor
-
 // @f4 0x1424a2df0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSVirtualPathingNode_2_ctor {
 extern "C" {
@@ -2263,6 +2228,12 @@ IBSTCreator<BSPathingSolution>* AutoRegisterCreator_BSPathingSolution_BSTSmartPo
 
 // @f4 0x1424a31d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingSolution {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingSolution>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2278,7 +2249,9 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterFactory_scalar_deleting_dtor_B
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -2286,6 +2259,12 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterFactory_scalar_deleting_dtor_B
 
 // @f4 0x1424a3220
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_BSPathingSolution {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingSolution>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2301,7 +2280,9 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterPathing_scalar_deleting_dtor_B
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -2710,16 +2691,16 @@ struct Item {
 void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(BSTArray_BSPathingNode_BSScrapArrayAllocator* target, uint32_t count);
 void BSPathingNode_Read(Item* item, void* source);
 
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSPathingStreamRead* source, BSTArray_BSPathingNode_BSScrapArrayAllocator* arRetVal)
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSPathingStreamRead* arStream, BSTArray_BSPathingNode_BSScrapArrayAllocator* arRetVal)
 {
     uint32_t count;
-    source->DoRead(&count);
+    arStream->DoRead(&count);
     BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(arRetVal, count);
 
     for (uint32_t i = 0; i < count; ++i)
     {
         Item* items = (Item*)arRetVal->pBuffer;
-        BSPathingNode_Read(&items[i], source);
+        BSPathingNode_Read(&items[i], arStream);
     }
 
     return true;
@@ -2747,14 +2728,14 @@ struct BSTArray_BSPathingNode {
     void* pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, BSTArray_BSPathingNode* arRetVal)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(BSPathingStreamRead* arStream, BSTArray_BSPathingNode* arRetVal)
 {
     uint32_t isize;
-    self->vtable->slot4(self, &isize);
+    arStream->vtable->slot4(arStream, &isize);
     BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         uint8_t* base = static_cast<uint8_t*>(arRetVal->pBuffer);
-        BSPathingNode_Read(base + static_cast<uint64_t>(i) * 0x48, self);
+        BSPathingNode_Read(base + static_cast<uint64_t>(i) * 0x48, arStream);
     }
     return true;
 }
@@ -2948,21 +2929,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(BSTScat
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2990,13 +2971,13 @@ void BSTScatterTableBase_Rehash_BSPathingSolution(layout::BSTScatterTableBase_un
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_BSPathingSolution(reinterpret_cast<char*>(a_map), a_map->pTable, hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_BSPathingSolution(reinterpret_cast<char*>(a_map), a_map->pTable, hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingSolution(a_map);
 	}
 }
@@ -3142,7 +3123,6 @@ public:
         uint8_t localBuf[112];
     };
 };
-
 
 struct Elem {
     uint8_t unk00[0x38];

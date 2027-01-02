@@ -112,9 +112,9 @@ bool FindBestExitAngle(const BSScrapArray<BSFastNavmeshEdgeLocation> &arClosestE
 }
 
 struct BSPathSmootherPOV {
-  enum POV_TYPE { Invalid = -1, StartSide = 6, GoalSide = 7, StartExit = 8, GoalExit = 9 };
+  enum POV_TYPE { POV_TYPE_INVALID = -1, POV_TYPE_NAVMESH_START_EDGE_HELPER = 6, POV_TYPE_NAVMESH_GOAL_EDGE_HELPER = 7, POV_TYPE_AVOIDNODE_START_HELPER = 8, POV_TYPE_AVOIDNODE_GOAL_HELPER = 9 };
 
-  BSPathSmootherPOV() : eType(Invalid), SphereData(NiPoint3::ZERO, 0.0f), fCostFactor(1.0f), pAvoidNode(0) {}
+  BSPathSmootherPOV() : eType(POV_TYPE_INVALID), SphereData(NiPoint3::ZERO, 0.0f), fCostFactor(1.0f), pAvoidNode(0) {}
   static void *operator new(size_t aSize) {
     return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(aSize, 8);
   }
@@ -183,7 +183,7 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
       const float fCos = bestEdgeExitAngle.fCos;
       for (unsigned int i = 0; i < 3;) {
         BSPathSmootherPOV *pPOV = new BSPathSmootherPOV;
-        pPOV->eType = BSPathSmootherPOV::StartExit;
+        pPOV->eType = BSPathSmootherPOV::POV_TYPE_AVOIDNODE_START_HELPER;
         const float fDistance = (++i) * fRadius / 3.0f;
         pPOV->SphereData.Center = NiPoint3(startTriLoc.Location.x + fCos * fDistance,
                                           startTriLoc.Location.y + fSin * fDistance,
@@ -198,14 +198,14 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
     NiPoint3 offset = NiPoint3::UNIT_Z.UnitCross(toStart) * fRadius * fOnePlusEpsilonC;
 
     BSPathSmootherPOV *pLeftPOV = new BSPathSmootherPOV;
-    pLeftPOV->eType = BSPathSmootherPOV::StartSide;
+    pLeftPOV->eType = BSPathSmootherPOV::POV_TYPE_NAVMESH_START_EDGE_HELPER;
     NiPoint3 leftBias = toStart * 0.01f;
     pLeftPOV->SphereData.Center = closestEdgeToStart.Location + offset + leftBias;
     pLeftPOV->SphereData.fRadius = fRadius;
     StartEdgeHelperPOVs.Add(pLeftPOV);
 
     BSPathSmootherPOV *ppov2 = new BSPathSmootherPOV;
-    ppov2->eType = BSPathSmootherPOV::StartSide;
+    ppov2->eType = BSPathSmootherPOV::POV_TYPE_NAVMESH_START_EDGE_HELPER;
     NiPoint3 rightBias = toStart * 0.01f;
     ppov2->SphereData.Center = closestEdgeToStart.Location - offset + rightBias;
     ppov2->SphereData.fRadius = fRadius;
@@ -225,7 +225,7 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
       const NiPoint3 direction = bestEdgeExitAngle.Direction();
       for (unsigned int i = 0; i < 3; ++i) {
         BSPathSmootherPOV *pPOV = new BSPathSmootherPOV;
-        pPOV->eType = BSPathSmootherPOV::GoalExit;
+        pPOV->eType = BSPathSmootherPOV::POV_TYPE_AVOIDNODE_GOAL_HELPER;
         const float fDistance = (i + 1) * fRadius / 3.0f;
         pPOV->SphereData.Center = NiPoint3(goalTriLoc.Location.x + direction.x * fDistance,
                                           goalTriLoc.Location.y + direction.y * fDistance,
@@ -241,13 +241,13 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
     NiPoint3 offset = EdgeNormal(toGoal) * fRadius * fOnePlusEpsilonC;
 
     BSPathSmootherPOV *pLeftPOV = new BSPathSmootherPOV;
-    pLeftPOV->eType = BSPathSmootherPOV::GoalSide;
+    pLeftPOV->eType = BSPathSmootherPOV::POV_TYPE_NAVMESH_GOAL_EDGE_HELPER;
     pLeftPOV->SphereData.Center = edgePoint + offset + toGoal * 0.01f;
     pLeftPOV->SphereData.fRadius = fRadius;
     GoalEdgeHelperPOVs.Add(pLeftPOV);
 
     BSPathSmootherPOV *ppov2 = new BSPathSmootherPOV;
-    ppov2->eType = BSPathSmootherPOV::GoalSide;
+    ppov2->eType = BSPathSmootherPOV::POV_TYPE_NAVMESH_GOAL_EDGE_HELPER;
     ppov2->SphereData.Center = edgePoint - offset + toGoal * 0.01f;
     ppov2->SphereData.fRadius = fRadius;
     GoalEdgeHelperPOVs.Add(ppov2);

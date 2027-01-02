@@ -19,6 +19,7 @@
 #include "types/UISaveLoadManager.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "MemoryManager.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
@@ -456,7 +457,7 @@ public:
 
 extern BGSSaveLoadManager* pSaveLoadManager;
 
-bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* data, uint32_t count, int mode);
+bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* pdata, uint32_t idx, int count);
 void Scaleform_GFx_Movie_CreateObject(void* movie, GfxValue* value, uint32_t arg2, uint32_t arg3, uint32_t arg4);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* object, void* data, const char* name, const GfxValue* value, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, GfxValue* value, void* data);
@@ -1207,11 +1208,6 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
 // Its init state (2 when ready).  src: reasoned
 
 namespace BSContainer {
-// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1219,7 +1215,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1272,8 +1268,8 @@ void StringTable::BSTScatterTableBase_ForEachImpl_lambda_1f2d4251<Work1f2d4251>(
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

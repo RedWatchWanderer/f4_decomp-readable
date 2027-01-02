@@ -306,7 +306,7 @@ public:
 class hknpDecoratorShape : public hknpShape
 {
 public:
-    const hknpShape* m_child;   // 0x30
+    const hknpShape* m_coreShape;   // 0x30
     unsigned char pad38[8];
 };
 
@@ -320,7 +320,7 @@ public:
 // src: PC_PDB_2019 0x141e14570
 int hknpMaskedShape::getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsigned int previousKey, const GetShapeKeysConfig& config) const
 {
-    const hknpShape* child = m_child;
+    const hknpShape* child = m_coreShape;
     GetShapeKeysConfig childConfig = config;
     childConfig.m_mask = m_mask;
     return child->getShapeKeys(shapeKeysOut, capacity, previousKey, childConfig);
@@ -498,12 +498,10 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpAabbQuery;
-
 class hknpDecoratorShape : public hknpShape {
 public:
-    const hknpShape* m_childShape;
-    int m_childShapeSize;
+    const hknpShape* m_coreShape;
+    int m_coreShapeSize;
 };
 
 class hknpMaskedShape : public hknpDecoratorShape {
@@ -532,7 +530,7 @@ void hknpMaskedShape::queryAabbImpl(
 {
     hknpShapeQueryInfo maskedTargetShapeInfo = targetShapeInfo;
     maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
-    m_childShape->queryAabbImpl(
+    m_coreShape->queryAabbImpl(
         queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, hits, nmpInOut);
 }
 }   // namespace ns_hknpMaskedShape_queryAabbImpl_hkArray
@@ -654,12 +652,10 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpAabbQuery;
-
 class hknpDecoratorShape : public hknpShape {
 public:
-    const hknpShape* m_childShape;
-    int m_childShapeSize;
+    const hknpShape* m_coreShape;
+    int m_coreShapeSize;
 };
 
 class hknpMaskedShape : public hknpDecoratorShape {
@@ -688,7 +684,7 @@ void hknpMaskedShape::queryAabbImpl(
 {
     hknpShapeQueryInfo maskedTargetShapeInfo = targetShapeInfo;
     maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
-    m_childShape->queryAabbImpl(
+    m_coreShape->queryAabbImpl(
         queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, collector, nmpInOut);
 }
 }   // namespace ns_hknpMaskedShape_queryAabbImpl_hknpCollisionQueryCollector
@@ -847,9 +843,9 @@ struct hknpMaskedShape {
     uint64_t m_mask;
 };
 
-hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, const BuildSurfaceGeometryConfig& config, hkGeometry* geometry)
+hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, const BuildSurfaceGeometryConfig& config, hkGeometry* geometryOut)
 {
-    hkGeometry childConfig = *geometry;
+    hkGeometry childConfig = *geometryOut;
     hkResult result = { &config };
     childConfig.unknown008 = object->m_mask;
     object->m_coreShape->buildSurfaceGeometry(config, &childConfig);

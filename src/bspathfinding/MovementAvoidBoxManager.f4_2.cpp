@@ -410,8 +410,6 @@ struct hknpCollisionResult
     hkPadSpu<hkUint32> m_hitResult;
 };
 
-class hknpCollisionFilter;
-
 // src: PDB 1.10.155 (members and layout); a private stand-in until include/ has it
 struct hknpClosestPointsQuery : public hknpCollisionQuery
 {

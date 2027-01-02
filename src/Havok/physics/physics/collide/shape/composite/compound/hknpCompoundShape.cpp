@@ -216,9 +216,9 @@ struct Object
 };
 
 
-void hknpCompoundShape_postFinish(Object* apArg1)
+void hknpCompoundShape_postFinish(Object* data)
 {
-    apArg1->vf30();
+    data->vf30();
 }
 
 // @f4 0x14165a310  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:119
@@ -1088,7 +1088,7 @@ struct hknpShapeSignals;
 
 struct hknpShapeSignals
 {
-    uint8_t pad0[0x8];
+    uint8_t m_shapeMutated[0x8];
     unsigned char m8; // +0x8
 };
 
@@ -1106,14 +1106,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpCompoundShape_operator_delete(GameObject* object, uint64_t index)
+void hknpCompoundShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14165b8e0
@@ -1412,7 +1412,7 @@ struct Pool
 void hkFreeListArray_grow_hknpShapeInstance(Pool* pool, int32_t size);
 void hknpShapeInstance_ctor_hknpCompoundShape(Node* node, void* arg);
 
-uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIndex, void* arg)
+uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIndex, void* valueToCopy)
 {
     if (pool->m_firstFree < 0)
         hkFreeListArray_grow_hknpShapeInstance(pool, 8);
@@ -1420,7 +1420,7 @@ uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIn
     int32_t index = pool->m_firstFree;
     Node* node = (Node*)((char*)pool->m_elements_m_data + ((int64_t)(int16_t)index << 7));
     pool->m_firstFree = node->nextFree;
-    hknpShapeInstance_ctor_hknpCompoundShape(node, arg);
+    hknpShapeInstance_ctor_hknpCompoundShape(node, valueToCopy);
     *outIndex = (uint16_t)index;
     return outIndex;
 }
@@ -1557,12 +1557,12 @@ struct SignalSlot {
 struct Signal {
     uintptr_t m_slots;
 
-    void Fire(bool arg);
+    void Fire(bool p0);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x14165bf20
-void Signal::Fire(bool arg) {
+void Signal::Fire(bool p0) {
     m_slots &= ~2ull;
     m_slots |= 1ull;
     uintptr_t* prev = &m_slots;
@@ -1573,7 +1573,7 @@ void Signal::Fire(bool arg) {
             delete cur;
             *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);
         } else {
-            cur->Call(arg);
+            cur->Call(p0);
             if (cur->flags & 3) {
                 delete cur;
                 *prev = (static_cast<uint32_t>(*prev) & 3u) | reinterpret_cast<uintptr_t>(next);

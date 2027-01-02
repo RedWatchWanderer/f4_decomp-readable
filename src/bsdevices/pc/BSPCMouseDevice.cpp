@@ -144,37 +144,37 @@ struct State
     int32_t lAccumMouseMoveX;          // 0x74
     int32_t lAccumMouseMoveY;          // 0x78
 
-    void BSPCMouseDevice_ProcessWinPCRawInput(Event* e);
+    void BSPCMouseDevice_ProcessWinPCRawInput(Event* apInputData);
 };
 
-void State::BSPCMouseDevice_ProcessWinPCRawInput(Event* e)
+void State::BSPCMouseDevice_ProcessWinPCRawInput(Event* apInputData)
 {
-    if (e->flags & 1)
+    if (apInputData->flags & 1)
         byCurrButtonFlags |= 1;
-    if (e->flags & 2)
+    if (apInputData->flags & 2)
         byCurrButtonFlags &= ~1;
-    if (e->flags & 4)
+    if (apInputData->flags & 4)
         byCurrButtonFlags |= 2;
-    if (e->flags & 8)
+    if (apInputData->flags & 8)
         byCurrButtonFlags &= ~2;
-    if (e->flags & 0x10)
+    if (apInputData->flags & 0x10)
         byCurrButtonFlags |= 4;
-    if (e->flags & 0x20)
+    if (apInputData->flags & 0x20)
         byCurrButtonFlags &= ~4;
-    if (e->flags & 0x40)
+    if (apInputData->flags & 0x40)
         byCurrButtonFlags |= 8;
-    if (e->flags & 0x80)
+    if (apInputData->flags & 0x80)
         byCurrButtonFlags &= ~8;
-    if (e->flags & 0x100)
+    if (apInputData->flags & 0x100)
         byCurrButtonFlags |= 0x10;
-    if (e->flags & 0x200)
+    if (apInputData->flags & 0x200)
         byCurrButtonFlags &= ~0x10;
-    if (e->flags == 0x400)
-        sWheelDelta = e->value;
-    if (e->type == 0)
+    if (apInputData->flags == 0x400)
+        sWheelDelta = apInputData->value;
+    if (apInputData->type == 0)
     {
-        lAccumMouseMoveX += e->dx;
-        lAccumMouseMoveY += e->dy;
+        lAccumMouseMoveX += apInputData->dx;
+        lAccumMouseMoveY += apInputData->dy;
     }
 }
 

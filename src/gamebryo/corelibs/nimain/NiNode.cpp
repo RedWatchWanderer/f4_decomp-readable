@@ -1231,16 +1231,16 @@ struct SearchOwner {
 extern "C" void* NiAVObject_GetObjectByName(void* self, void* arg);
 
 // Returns the first lookup hit, or NULL when nothing matches.
-void* NiNode_GetObjectByName(SearchOwner* self, void* arg)
+void* NiNode_GetObjectByName(SearchOwner* self, void* kName)
 {
-    void* found = NiAVObject_GetObjectByName(self, arg);
+    void* found = NiAVObject_GetObjectByName(self, kName);
     if (found != NULL)
         return found;
 
     for (uint32_t i = 0; i < self->m_kChildren_m_usSize; ++i) {
         Searchable* pkChild = self->m_kChildren_m_pBase[i];
         if (pkChild != NULL) {
-            void* result = pkChild->GetObjectByName(arg);
+            void* result = pkChild->GetObjectByName(kName);
             if (result != NULL)
                 return result;
         }
@@ -1752,14 +1752,14 @@ struct Vtbl2 {
     void (*UpdateUpwardPass)(void* self, void* arg);
 };
 
-extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
+extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arData)
 {
     Vtbl* vt = self->vtable;
     void* pParent = self->m_pkParent;
-    vt->UpdateWorldBound(self, arg);
+    vt->UpdateWorldBound(self, arData);
     if (pParent != nullptr) {
         Vtbl2* vt2 = *reinterpret_cast<Vtbl2**>(pParent);
-        vt2->UpdateUpwardPass(pParent, arg);
+        vt2->UpdateUpwardPass(pParent, arData);
     }
 }
 
@@ -3235,17 +3235,17 @@ public:
 
 struct ControlledObject
 {
-    void NiAVObject_UpdateObjectControllers(UpdateContext* a_context);
+    void NiAVObject_UpdateObjectControllers(UpdateContext* UpdateData);
 
     unsigned char pad00[0x18];
     ChainedController* m_spControllers;
 };
 
-void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* a_context)
+void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* UpdateData)
 {
-    if (a_context->flags & 1) {
+    if (UpdateData->flags & 1) {
         for (ChainedController* pkControl = m_spControllers; pkControl; pkControl = pkControl->m_spNext) {
-            pkControl->Update(a_context);
+            pkControl->Update(UpdateData);
         }
     }
 }

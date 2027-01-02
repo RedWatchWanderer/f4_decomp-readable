@@ -9,56 +9,56 @@
 // @f4 0x14212a1a0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x14212a2b0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x14212a2f0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x14212a350  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x14212a3b0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_GFx_Resource_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_GFx_Resource_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -1154,12 +1154,12 @@ struct RefHolder {
     RefTarget* pObject;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign(RefHolder* holder, RefTarget* value)
+RefHolder* Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign(RefHolder* holder, RefTarget* src)
 {
     RefTarget* current = holder->pObject;
     if (current)
         current->Release();
-    holder->pObject = value;
+    holder->pObject = src;
     return holder;
 }
 
@@ -2930,11 +2930,11 @@ struct Formatter
     virtual void format(void* out, const char* format, void* args);
 };
 
-void Scaleform_Log_LogMessage(Formatter* self, const char* format, ...)
+void Scaleform_Log_LogMessage(Formatter* self, const char* fmt, ...)
 {
-    void* args = &format + 1;
+    void* args = &fmt + 1;
     uint32_t flags = 0x1000;
-    self->format(&flags, format, args);
+    self->format(&flags, fmt, args);
 }
 
 // @f4 0x14212e7a0  Scaleform/gfx/GFx_Log.h:252
@@ -3649,15 +3649,15 @@ void ArrayDataBase<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPol
 // @f4 0x14212f5a0  Scaleform/kernel/SF_Std.h:400
 extern uint16_t Scaleform_UnicodeSpaceBits[];
 
-uint32_t Scaleform_SFiswspace(wchar_t character)
+uint32_t Scaleform_SFiswspace(wchar_t charCode)
 {
-    uint32_t kind = Scaleform_UnicodeSpaceBits[character >> 8];
+    uint32_t kind = Scaleform_UnicodeSpaceBits[charCode >> 8];
     if (kind == 0)
         return 0;
     if (kind == 1)
         return kind;
-    uint32_t field = (character >> 4) & 0xf;
-    uint32_t index = character & 0xf;
+    uint32_t field = (charCode >> 4) & 0xf;
+    uint32_t index = charCode & 0xf;
     uint32_t bits = Scaleform_UnicodeSpaceBits[kind + field];
     return (bits & (1u << index)) != 0;
 }

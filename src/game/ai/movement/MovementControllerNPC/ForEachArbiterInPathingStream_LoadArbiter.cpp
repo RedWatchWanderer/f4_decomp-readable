@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTSingletonImplicit.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
 // src: PC_PDB_2019 (BSCRC32 is a namespace)
@@ -12,14 +13,6 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
 
 // src: PC_PDB_2019 (BSPathingStreamRead: a virtual reader; slot 4 reads a 32-bit value, slot 8 a byte)
 class BSPathingStreamRead
@@ -181,7 +174,7 @@ struct LoadArbiter
 {
     BSContainer::ForEachResult operator()(BSPathingStreamRead& arStream)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BSFixedString arbiterType;
         unsigned char ucarbiterType;
         arStream.ReadUInt8(&ucarbiterType);
@@ -205,7 +198,7 @@ struct LoadArbiter
         if (sparbiter)
             sparbiter->LoadGame(arStream);
         else
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         return eResult;
     }
 
@@ -221,10 +214,10 @@ void ForEachArbiterInPathingStream(F& arFunctor, BSPathingStreamRead& arStream)
 {
     unsigned int isavedArbiterCount = 0;
     arStream.DoRead(&isavedArbiterCount);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (unsigned int i = 0; i < isavedArbiterCount; ++i)
     {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         eResult = arFunctor(arStream);
     }

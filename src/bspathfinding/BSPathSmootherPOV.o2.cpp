@@ -1,4 +1,12 @@
 // Functions of bspathfinding/BSPathSmootherPOV in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -13,6 +21,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSPathSmootherPOV.h"
 #include "BSTArray.inl"
+#include "shared/AStarNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
 #include "MemoryManager.h"
 #include "types/BSPathingRequest.h"
 
@@ -154,11 +164,11 @@ enum ANGLE_DIRECTION : int;
 struct AngleSinCosArc
 {
     AngleSinCosArc(AngleSinCos aStart, AngleSinCos aEnd, ANGLE_DIRECTION aDirection)
-        : start(aStart), end(aEnd), direction(aDirection) {}
+        : start(aStart), end(aEnd), Dir(aDirection) {}
 
     AngleSinCos start;          // 0x00
     AngleSinCos end;            // 0x08
-    ANGLE_DIRECTION direction;  // 0x10
+    ANGLE_DIRECTION Dir;  // 0x10
 };
 
 
@@ -560,46 +570,9 @@ StaticAvoidNodeScrapBSTArray* StaticAvoidNodeScrapBSTArray::BSTArray(uint32_t ai
 template unsigned int BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::Add(BSPathSmootherPOV* const&);
 
 // @f4 0x1424d4590  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSPathSmootherPOVNode {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<96> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 12 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x68
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSPathSmootherPOVNode(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSPathSmootherPOVNode
+struct BSPathSmootherPOVNode;
+struct BSPathSmootherPOVLink;
+template unsigned int BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*, BSTSmallArrayHeapAllocator<96>>::Add(AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>* const&);
 
 // @f4 0x1424d4610  bscore/BSTArray.inl:584
 class BSNavmesh;
@@ -656,35 +629,7 @@ uint32_t BSPathSmootherPOVNodeArrayScrap::Add(const BSPathSmootherPOVNode& aValu
 template unsigned int BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d4950  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSPathSmootherPOVNode {
-// The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
-// class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;
-    uint32_t unused4;
-    union {
-        void* heap;
-        char local[N];
-    };
-    uint32_t GetCapacity() const
-    {
-        return capacityAndFlag & 0x7FFFFFFF;
-    }
-};
-
-struct Array : public BSTSmallArrayHeapAllocator<0x60>, public BSTArrayBase {
-};
-
-// Adds one uninitialised 8-byte item to an array with a 0x60-byte inline buffer; returns its index.
-uint32_t BSTArray_AddUninitialized_BSPathSmootherPOVNode(Array* array)
-{
-    uint32_t capacity = array->GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60> > functor(array);
-    return array->AddUninitialized(functor, capacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSPathSmootherPOVNode
+template unsigned int BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*, BSTSmallArrayHeapAllocator<96>>::AddUninitialized();
 
 // @f4 0x1424d4990  bscore/BSTArray.inl:731
 class BSNavmesh;

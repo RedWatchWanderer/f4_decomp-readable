@@ -204,64 +204,6 @@ bool BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
 }
 }   // namespace ns_BSTArray_CopyTo_BGSProcedureRangeExecState
 
-// @f4 0x14001e930
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
-
-    ParamArray array;  // 00
-    bool                 flag;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParamList  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::BGSProcedureTyped();
-
 // @f4 0x140020f40  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo {
 // The deleter a hash map of actor handles to range-leader records is visited with: each record is destroyed (its
@@ -292,7 +234,6 @@ struct BSTArray
     BSTArrayHeapAllocator allocator;
     BSTArrayBase          base;
 };
-
 
 // src: PDB 1.10.155 (member)
 class BSUntypedPointerHandle
@@ -363,7 +304,7 @@ struct Item {
     uint32_t Waypoint_uiFlags;
 };
 
-uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
+uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* aValue)
 {
     uint32_t count = self->iAllocSize;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
@@ -371,13 +312,13 @@ uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
     if (iindex != 0xFFFFFFFFu) {
         Item* slot = &((Item*)self->pBuffer)[iindex];
         if (slot) {
-            slot->fHeuristicScore = src->fHeuristicScore;
-            slot->fTime = src->fTime;
-            slot->Waypoint_Position_x = src->Waypoint_Position_x;
-            slot->Waypoint_Position_y = src->Waypoint_Position_y;
-            slot->Waypoint_Position_z = src->Waypoint_Position_z;
-            slot->Waypoint_usTriangleIndex = src->Waypoint_usTriangleIndex;
-            slot->Waypoint_uiFlags = src->Waypoint_uiFlags;
+            slot->fHeuristicScore = aValue->fHeuristicScore;
+            slot->fTime = aValue->fTime;
+            slot->Waypoint_Position_x = aValue->Waypoint_Position_x;
+            slot->Waypoint_Position_y = aValue->Waypoint_Position_y;
+            slot->Waypoint_Position_z = aValue->Waypoint_Position_z;
+            slot->Waypoint_usTriangleIndex = aValue->Waypoint_usTriangleIndex;
+            slot->Waypoint_uiFlags = aValue->Waypoint_uiFlags;
         }
     }
     return iindex;
@@ -389,10 +330,10 @@ template unsigned int BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5
 // @f4 0x1400241b0  bscore/BSTArray.inl:1486
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 
-void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t count)
+void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, count, 0x1c);
+    BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, aiReserveSize, 0x1c);
 }
 
 // @f4 0x140024230  bscore/BSTArray.inl:745
@@ -406,14 +347,14 @@ struct Arr {
 bool BSTArrayBase_InsertUninitialized(void*, void*, void*, uint32_t, uint32_t, uint32_t);
 void BSPathingNode_ctor_2(void*, void*);
 
-bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t index, void* value)
+bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t aiIndex, void* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->pBuffer, self->capacity, index, 0x48);
+    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->pBuffer, self->capacity, aiIndex, 0x48);
     if (bres) {
-        void* p = (char*)self->pBuffer + (uint64_t)index * 72;
+        void* p = (char*)self->pBuffer + (uint64_t)aiIndex * 72;
         if (p)
-            BSPathingNode_ctor_2(p, value);
+            BSPathingNode_ctor_2(p, aValue);
     }
     return bres;
 }

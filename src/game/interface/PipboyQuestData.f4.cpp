@@ -2227,24 +2227,24 @@ struct ScatterTable {
     ScatterEntry* pTerminator;
 
     // src: PC_PDB_2019 0x140c39080
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(ScatterEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler);
 };
 
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
-    (void)functor;
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(ScatterEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[(uiSize - 1) & hash];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
-            new (phead) ScatterEntry(key, val, pTerminator);
+            new (phead) ScatterEntry(aKey, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
             ScatterEntry* cur = phead;
             bool found = false;
             do {
-                if (cur->key == key) {
-                    cur->val = val;
+                if (cur->key == aKey) {
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -2253,13 +2253,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC(&homeHash, &phead->key, sizeof(ScatterKey), 0);
-                    ScatterEntry* home = &entries[(uiSize - 1) & homeHash];
+                    ScatterEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
-                        new (spare) ScatterEntry(key, val, phead->pNext);
+                        new (spare) ScatterEntry(aKey, aValue, phead->pNext);
                         phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -2268,7 +2268,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        new (phead) ScatterEntry(key, val, pTerminator);
+                        new (phead) ScatterEntry(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }

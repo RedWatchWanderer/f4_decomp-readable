@@ -131,7 +131,7 @@ void hkErrStream_dtor(__int64);
 __int64 hkOstream_operator_shl_char_2(__int64, __int64);
 void hkOstream_operator_shl_hkStringPtr(__int64, __int64);
 
-int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
+int hknpRagdollUtils_getNumMatchingBodies(__int64 skel, __int64 system)
 {
     struct Locals {
         __int64 first;
@@ -152,9 +152,9 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     __int64 value8;
     unsigned int result = 0;
     unsigned int index = 0;
-    __int64 ptr = obj2;
+    __int64 ptr = system;
     int value = result;
-    if (((fields::hkaSkeleton *)obj)->m_bones_m_size > (int)result) {
+    if (((fields::hkaSkeleton *)skel)->m_bones_m_size > (int)result) {
         cursor = 0;
         do {
             index2 = 0;
@@ -162,7 +162,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
             if (reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_size > (int)index2) {
                 index3 = 0;
                 do {
-                    value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
+                    value2 = *(__int64 *)&((fields::hkaSkeleton *)skel)->m_bones_m_data;
                     value3 = *(__int64*)(*(__int64*)(ptr + 0x40) + index3 + 32);
                     value4 = *(__int64*)(cursor + value2);
                     value5 = value3 & -2;
@@ -194,7 +194,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
             ++result;
             cursor += 16;
             value = result;
-        } while ((int)result < ((fields::hkaSkeleton *)obj)->m_bones_m_size);
+        } while ((int)result < ((fields::hkaSkeleton *)skel)->m_bones_m_size);
         result = index;
     }
     return result;
@@ -537,9 +537,9 @@ hkSimdFloat32 hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(hknpPhys
 // src: PC_PDB_2019 0x1419c4080
 void hkStringPtr_ctor(void*);
 
-void hkArrayUtil_construct_hkaBone(char* p, int n)
+void hkArrayUtil_construct_hkaBone(char* t, int n)
 {
-    char* cur = p;
+    char* cur = t;
     __int64 i = n;
     if (i <= 0) return;
     do
@@ -670,7 +670,7 @@ struct hkaBone;
 
 struct hkaBone
 {
-    uint8_t pad0[0x8];
+    uint8_t m_name[0x8];
     unsigned char m_lockTranslation; // +0x8
 };
 
@@ -798,7 +798,7 @@ void hknpRagdollUtils_ConstraintTreeNode_operator_new(void)
 
 // @f4 0x1419c44d0  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:29
 namespace ns_hknpRagdollUtils_ConstraintTreeNode_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x1419c44d0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -858,7 +858,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x1419c4580  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419c4580
 // src: reasoned name
 
 class hkMemoryAllocator {

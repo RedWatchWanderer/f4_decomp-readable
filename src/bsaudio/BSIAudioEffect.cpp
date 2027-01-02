@@ -1,4 +1,8 @@
 // Functions of bsaudio/BSIAudioEffect in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -10,7 +14,6 @@
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include "shared/BSIAudioEffectParameters.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FixedString.h"
 #include "shared/IBSTCreator.h"
 #include "shared/StreamBuffer.h"
@@ -20,6 +23,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x141aeb9b0  bsaudio/BSIAudioEffect.cpp:15
 // src: RTTI
@@ -120,13 +124,13 @@ unsigned int LocalBSOverdrive::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSOverdriveParams_GetNameS {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSOverdriveParams
 {
 public:
     const void* BSAudioEffects_BSOverdriveParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetNameS() const
+const void* BSOverdriveParams::BSAudioEffects_BSOverdriveParams_GetNameS() const
 {
     return &BSAudioEffects_sBSOverdriveParamsNameC;
 }
@@ -514,13 +518,13 @@ unsigned int LocalBSStateVariableFilter::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetNameS {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSStateVariableFilterParams
 {
 public:
     const void* BSAudioEffects_BSStateVariableFilterParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
+const void* BSStateVariableFilterParams::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
 {
     return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
 }
@@ -942,13 +946,13 @@ unsigned int LocalBSDelayEffect::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetNameS {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSDelayEffectParams
 {
 public:
     const void* BSAudioEffects_BSDelayEffectParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNameS() const
+const void* BSDelayEffectParams::BSAudioEffects_BSDelayEffectParams_GetNameS() const
 {
     return &BSAudioEffects_sBSDelayEffectParamsNameC;
 }
@@ -1395,11 +1399,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1410,11 +1414,11 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BS
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1458,8 +1462,8 @@ extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCre
 
 // @f4 0x141aecea0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSDelayEffectParams {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_BSDelayEffectParams[];
 extern const void* const AutoRegisterCreator_vftable_BSDelayEffectParams[];
 
@@ -1472,14 +1476,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BSAudioEffects::BSDelayEffectParams, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSDelayEffectParams;
@@ -1492,8 +1496,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSD
 
 // @f4 0x141aecef0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSOverdriveParams {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
 extern const void* const AutoRegisterCreator_vftable_BSOverdriveParams[];
 
@@ -1506,14 +1510,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BSAudioEffects::BSOverdriveParams, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSOverdriveParams;
@@ -1526,8 +1530,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSO
 
 // @f4 0x141aecf40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSStateVariableFilterParams {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_BSStateVariableFilterParams[];
 extern const void* const AutoRegisterCreator_vftable_BSStateVariableFilterParams[];
 
@@ -1540,14 +1544,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BSAudioEffects::BSStateVariableFilterParams, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSStateVariableFilterParams;
@@ -1560,6 +1564,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSS
 
 // @f4 0x141aecf90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSDelayEffectParams {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects
 {
     class BSDelayEffectParams;
@@ -1650,6 +1655,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_BSO
 
 // @f4 0x141aed030  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSStateVariableFilterParams {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects
 {
     class BSStateVariableFilterParams;
@@ -2511,45 +2517,21 @@ BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilte
 
 // @f4 0x141aeda50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
+namespace BSAudioEffects { class BSDelayEffectParams; }
+template void BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>::Destroy(const BSIAudioEffectParameters*) const;
 
 // @f4 0x141aeda70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
+namespace BSAudioEffects { class BSOverdriveParams; }
+template void BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>::Destroy(const BSIAudioEffectParameters*) const;
 
 // @f4 0x141aeda90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffectParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
+namespace BSAudioEffects { class BSStateVariableFilterParams; }
+template void BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::Destroy(const BSIAudioEffectParameters*) const;
 
 // @f4 0x141aedab0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -2675,21 +2657,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2892,6 +2874,7 @@ void init_EffectIDA()
 
 // @f4 0x142aeb720  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_init_BSAudioEffects_sBSDelayEffectParamsCreator {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects {
 class BSDelayEffectParams;
 }
@@ -3019,6 +3002,7 @@ void InitializeBSDelayEffectFixedString()
 
 // @f4 0x142aeb860  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_init_BSAudioEffects_sBSOverdriveParamsCreator {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects {
 class BSOverdriveParams;
 }
@@ -3144,6 +3128,7 @@ void InitializeBSOverdriveFixedString()
 
 // @f4 0x142aeb9a0  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsCreator {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects {
 class BSStateVariableFilterParams;
 }

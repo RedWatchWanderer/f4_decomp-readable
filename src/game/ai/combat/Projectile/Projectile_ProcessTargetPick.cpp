@@ -232,8 +232,8 @@ public:
     hknpCollisionQueryCollector* pnpCollector;
     enum COLLECTOR_TYPE : uint32_t
     {
-        kAllHits = 0,
-        kAllHitsAlternate = 2
+        ALL_HIT = 0,
+        ALL_HIT_TEMP = 2
     };
     COLLECTOR_TYPE eCollectorType;
     bool IncrementPickTime;
@@ -614,7 +614,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                     bhkPickData actorPick(filter, from, to);
                     sgRayCollector.reset();
                     actorPick.pnpCollector = &sgRayCollector;
-                    actorPick.eCollectorType = bhkPickData::kAllHits;
+                    actorPick.eCollectorType = bhkPickData::ALL_HIT;
                     NiAVObject* pactor3D = arPickData.GetNiAVObject(point);
                     bool hitFound = collectTrigger(pactor3D, actorPick, false);
                     actorPick.SortAllCollectorHits();

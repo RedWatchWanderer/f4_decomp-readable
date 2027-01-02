@@ -17,6 +17,8 @@
 #include <DirectXMath.h>
 #include "ENUM_FORM_ID.h"
 #include "enums/Explosion_Flags.h"
+#include "enums/MagicSystem_CastingSource.h"
+#include "enums/PLAYER_ACTION.h"
 
 class TESObjectREFR;
 class Actor;
@@ -135,18 +137,6 @@ public:
     unsigned int GetPushType() const { return (uiDataFlags >> 2) & 3; }
 };
 
-class TESImageSpaceModifier;
-
-namespace MagicSystem
-{
-    enum CastingSource
-    {
-        CastingSource0 = 0,
-        CastingSource1 = 1,
-        CastingSource2 = 2,
-        CastingSource3 = 3
-    };
-}
 
 class MagicCaster
 {
@@ -567,11 +557,6 @@ public:
     static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* pModifier, float fStrength, NiAVObject* pObject);
 };
 
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION0 = 0,
-    PLAYER_ACTION9 = 9
-};
 
 class PlayerCharacter
 {
@@ -719,7 +704,7 @@ void Explosion::ProcessTargets()
                 TESObjectREFR_Events::SendHit(sptargetRef, sprefrCause, uiSourceID, 0, BSFixedString::QEmptyString());
 
                 if (sptargetRef->IsBit23() && hOwner.iBits == hPlayer)
-                    pPlayer->AddPlayerAction(PLAYER_ACTION9, sptargetRef);
+                    pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, sptargetRef);
 
                 if (pActor)
                 {
@@ -740,7 +725,7 @@ void Explosion::ProcessTargets()
                             if (pCaster)
                                 penchantmentCaster = &pCaster->magicCaster;
                             else if (pownerActor)
-                                penchantmentCaster = pownerActor->GetMagicCaster(MagicSystem::CastingSource3);
+                                penchantmentCaster = pownerActor->GetMagicCaster(MagicSystem::INSTANT);
                             else
                                 penchantmentCaster = 0;
                             if (penchantmentCaster)

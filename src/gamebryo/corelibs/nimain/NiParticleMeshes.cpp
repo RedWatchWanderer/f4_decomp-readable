@@ -193,16 +193,16 @@ struct TargetData {
     uint8_t flag;
 };
 
-void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
+void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* UpdateData) {
     uint32_t* field_170 = (uint32_t*)((uint8_t*)rcx + 0x170);
-    uint32_t val_rdx = *(uint32_t*)rdx;
+    uint32_t val_rdx = *(uint32_t*)UpdateData;
     *field_170 = val_rdx;
 
     uint8_t* field_174 = (uint8_t*)rcx + 0x174;
-    TargetData* data_rdx = (TargetData*)rdx;
+    TargetData* data_rdx = (TargetData*)UpdateData;
     *field_174 = data_rdx->flag & 1;
 
-    BSGeometry_UpdateDownwardPass(rcx, rdx);
+    BSGeometry_UpdateDownwardPass(rcx, UpdateData);
 }
 
 // @f4 0x141bd4310  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:79

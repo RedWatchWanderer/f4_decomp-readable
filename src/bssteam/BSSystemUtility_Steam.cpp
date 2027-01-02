@@ -36,10 +36,13 @@ struct CCallResult
 {
     uint8_t  m_auGap08[8];
     uint64_t m_hAPICall;  // 0x10
+    T*       m_pObj;      // 0x18
+    void (T::*m_Func)(U* pvParam, bool bIOFailure);  // 0x20
 
     ~CCallResult();
 
-    virtual void Run();
+    // src: RTTI (slot 0; Steamworks CCallResult::Run(void*, bool, SteamAPICall_t))
+    virtual void Run(void* pvParam, bool bIOFailure, uint64_t hSteamAPICall);
 };
 
 template <class T, class U>
@@ -54,8 +57,13 @@ CCallResult<T, U>::~CCallResult()
 }
 
 template <class T, class U>
-void CCallResult<T, U>::Run()
+void CCallResult<T, U>::Run(void* pvParam, bool bIOFailure, uint64_t hSteamAPICall)
 {
+    if (hSteamAPICall == m_hAPICall)
+    {
+        m_hAPICall = 0;
+        (m_pObj->*m_Func)(static_cast<U*>(pvParam), bIOFailure);
+    }
 }
 
 template struct CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>;

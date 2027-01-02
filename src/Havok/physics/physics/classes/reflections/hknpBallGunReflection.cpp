@@ -7,10 +7,10 @@
 
 void hknpBallGun_ctor(void* apThis);
 
-void finishLoadedObjecthknpBallGun(void* apThis)
+void finishLoadedObjecthknpBallGun(void* p)
 {
-	if (apThis)
-		hknpBallGun_ctor(apThis);
+	if (p)
+		hknpBallGun_ctor(p);
 }
 
 // @f4 0x141e02ad0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:172

@@ -149,6 +149,10 @@ class BoundAnimationData
 public:
     ~BoundAnimationData();
 
+    static BoundAnimationData* Create(const BSFixedString& arAnimationPath, const float aDuration, const BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationData,
+                                      const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationData,
+                                      const BSScrapArray<BSTTuple<float, BSFixedString> >& arEventA, const bool abCreatedAtRuntime);
+
     unsigned int uiRefCount;
 };
 
@@ -184,6 +188,20 @@ public:
         T* pOld = pPtr;
         if (pOld)
             RefManager::Release(pOld);
+    }
+
+    const BSTSmartPointer& operator=(T* apPtr)
+    {
+        T* pOld = pPtr;
+        if (apPtr != pOld)
+        {
+            if (apPtr)
+                RefManager::Acquire(apPtr);
+            pPtr = apPtr;
+            if (pOld)
+                RefManager::Release(pOld);
+        }
+        return *this;
     }
 
     T* pPtr;
@@ -485,18 +503,20 @@ class AnimationClipDataSingleton
 private:
     bool ReadSubgraphDataHelper(BSResourceNiBinaryStream& arFileToReadFrom, SubgraphIdentifier const& arIdentifierC, _FILETIME const& arSavedTimeC,
                                 bool abShouldStoreC, bool abAlwaysInMemoryC, bool abShouldBoundAnimationsLinkC);
-    bool AddBoundAnimationDataHelper(const BSFixedString& arAnimationName, float afOffset, const BSScrapArray<BSTTuple<float, NiPoint3> >& arPositionsA,
-                                     const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationsA,
-                                     const BSScrapArray<BSTTuple<float, BSFixedString> >& arAnnotationsA, bool abAlwaysInMemory, bool abAddRef,
-                                     bool abShouldBoundAnimationsLink, BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>& arspData);
+    bool AddBoundAnimationDataHelper(const BSFixedString& arAnimationPathC, float aDuration, const BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationDataC,
+                                     const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationDataC,
+                                     const BSScrapArray<BSTTuple<float, BSFixedString> >& arEventAC, bool aCreatedAtRuntimeC, bool aReplaceOldBindingsC,
+                                     bool abShouldBoundAnimationsLinkC, BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>& aspStoredBinding);
     void AddSubgraphDataHelper(const SubgraphIdentifier& arIdentifierC, const BSFixedString& arAnimationFilepath,
                                BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& arSubgraphAnimationMapping,
                                BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& arBoundAnimationDataA,
                                const _FILETIME& arSavedTimeC, bool abAlwaysInMemoryC, bool abShouldBoundAnimationsLinkC);
-    bool StoreSubgraphData(const SubgraphIdentifier& arIdentifierC, SubgraphClipData* apData);
-    SubgraphClipData* FindSubgraphData(const SubgraphIdentifier& arIdentifierC)
+    // SetAt of the table of subgraphs: an entry that is there gets the new value
+    void SetSubgraphData(const SubgraphIdentifier& arIdentifierC, SubgraphClipData* apData);
+    // GetAt of the same table
+    bool FindSubgraphData(const SubgraphIdentifier& arIdentifierC, SubgraphClipData*& arpData)
     {
-        SubgraphClipData* pFound = 0;
+        bool bFound = false;
         SubgraphEntry* pEntry = pSubgraphEntries;
         if (pEntry)
         {
@@ -509,21 +529,16 @@ private:
                 {
                     if (pEntry->key.ulIdentifier == arIdentifierC.ulIdentifier)
                     {
-                        pFound = pEntry->value;
+                        arpData = pEntry->value;
+                        bFound = true;
                         break;
                     }
                     pEntry = pEntry->pNext;
                 } while (pEntry != pSubgraphSentinel);
             }
         }
-        return pFound;
+        return bFound;
     }
-    void ReleaseSubgraphData(SubgraphClipData* apData);
-    void GrowSubgraphData();
-    void LinkSubgraphData(const SubgraphIdentifier& arIdentifierC);
-    bool StoreBoundAnimationData(const BSFixedString& arAnimationName, BoundAnimationData* apData);
-    void GrowBoundAnimationData();
-    void LinkBoundAnimationData(BoundAnimationData* apData, BoundAnimationData* apOther);
     BoundAnimationData* FindBoundAnimationData(const BSFixedString& arAnimationName)
     {
         BoundAnimationData* pFound = 0;
@@ -580,151 +595,129 @@ public:
     SubgraphEntry* pSubgraphEntries;
     BSReadWriteLock ClipDataSingletonLock;
 };
-// Q14: the clip data of one subgraph takes over the mapping table and the bound animation array it is built from
+template <class T>
+inline void BSSwap(T& arA, T& arB)
+{
+    T temp = arA;
+    arA = arB;
+    arB = temp;
+}
+
+// src: PC_PDB_2019 (0x58 bytes)
 struct SubgraphClipData
 {
-    SubgraphClipData(const BSFixedString& arAnimationFilepath, BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& arMapping,
-                     BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& arBoundA,
-                     const _FILETIME& arSavedTimeC, bool abAlwaysInMemory, bool abLink);
+    SubgraphClipData(const BSFixedString& arRootBehaviorC, BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& rmAnimationToAnimationFilepath,
+                     BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& aspBoundAnimHolder,
+                     const bool abShouldBePermanent, const bool abBindingsAddedToSingletonC);
 
-    BSFixedString AnimationFilepath;
-    BSFixedString* pMappingEntries;
-    unsigned int uiMappingCapacity;
-    unsigned int uiMappingFree;
-    void* pBoundData;
-    unsigned int uiBoundCapacity;
-    unsigned int uiBoundSize;
-    _FILETIME SavedTime;
-    bool bAlwaysInMemory;
-    bool bLink;
+    BSFixedString RootBehaviorName;                                                                 // 0x00
+    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> mAnimationToAnimationFilepath;    // 0x08
+    BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> spBoundAnimHolderA;    // 0x38
+    bool bPermanent;                                                                                // 0x50
+    bool bBindingsAddedToSingleton;                                                                 // 0x51
 };
 
-SubgraphClipData::SubgraphClipData(const BSFixedString& arAnimationFilepath, BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& arMapping,
-                                   BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& arBoundA,
-                                   const _FILETIME& arSavedTimeC, bool abAlwaysInMemory, bool abLink)
-    : AnimationFilepath(arAnimationFilepath)
+// Names the root behavior and takes over the animation file map and the bound animations.
+// src: PC_PDB_2019 0x1416161c0
+SubgraphClipData::SubgraphClipData(const BSFixedString& arRootBehaviorC, BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& rmAnimationToAnimationFilepath,
+                                   BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& aspBoundAnimHolder,
+                                   const bool abShouldBePermanent, const bool abBindingsAddedToSingletonC)
+    : RootBehaviorName(arRootBehaviorC), bPermanent(abShouldBePermanent), bBindingsAddedToSingleton(abBindingsAddedToSingletonC)
 {
-    pMappingEntries = reinterpret_cast<BSFixedString*>(arMapping.pEntries);
-    uiMappingCapacity = arMapping.uiCapacity;
-    uiMappingFree = arMapping.uiFree;
-    arMapping.pEntries = 0;
-    arMapping.uiCapacity = 0;
-    arMapping.uiFree = 0;
-    arMapping.uiLastFree = 0;
-    pBoundData = arBoundA.data;
-    uiBoundCapacity = arBoundA.capacity;
-    uiBoundSize = arBoundA.size;
-    arBoundA.data = 0;
-    arBoundA.capacity = 0;
-    arBoundA.size = 0;
-    SavedTime = arSavedTimeC;
-    bAlwaysInMemory = abAlwaysInMemory;
-    bLink = abLink;
+    BSSwap(rmAnimationToAnimationFilepath.uiCapacity, mAnimationToAnimationFilepath.uiCapacity);
+    BSSwap(rmAnimationToAnimationFilepath.uiFree, mAnimationToAnimationFilepath.uiFree);
+    BSSwap(rmAnimationToAnimationFilepath.uiLastFree, mAnimationToAnimationFilepath.uiLastFree);
+    BSSwap(rmAnimationToAnimationFilepath.pSentinel, mAnimationToAnimationFilepath.pSentinel);
+    BSSwap(rmAnimationToAnimationFilepath.pEntries, mAnimationToAnimationFilepath.pEntries);
+    BSSwap(aspBoundAnimHolder.size, spBoundAnimHolderA.size);
+    BSSwap(aspBoundAnimHolder.capacity, spBoundAnimHolderA.capacity);
+    BSSwap(aspBoundAnimHolder.data, spBoundAnimHolderA.data);
 }
 
+void* SubgraphClipData_scalar_deleting_dtor(SubgraphClipData* apData, unsigned int auiFlags);
 
-// Q14: same-unit body of the helper ahead of the reader: it hands the table and the array to new clip data and stores it
-void AnimationClipDataSingleton::AddSubgraphDataHelper(const SubgraphIdentifier& arIdentifierC, const BSFixedString& arAnimationFilepath,
-                                                       BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& arSubgraphAnimationMapping,
-                                                       BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& arBoundAnimationDataA,
-                                                       const _FILETIME& arSavedTimeC, bool abAlwaysInMemoryC, bool abShouldBoundAnimationsLinkC)
+// The next two stand in front of their caller, as in the original file.
+// src: PC_PDB_2019 0x14160f060
+void AnimationClipDataSingleton::AddSubgraphDataHelper(const SubgraphIdentifier& arIdentifierC, const BSFixedString& arRootGraphNameC,
+                                                       BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& arOutputSubgraphFileToFilepath,
+                                                       BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>& arBoundAnimationA,
+                                                       const _FILETIME& arSavedTimeC, bool abShouldBePermanentC, bool abShouldBoundAnimationsLinkC)
 {
+    bool bShouldAdd = true;
+    SubgraphClipData* poldSubgraphClipData = 0;
     ClipDataSingletonLock.LockForRead();
-    SubgraphClipData* pExisting = FindSubgraphData(arIdentifierC);
+    bool bFound = FindSubgraphData(arIdentifierC, poldSubgraphClipData);
     ClipDataSingletonLock.UnlockRead();
-    if (pExisting)
-        ReleaseSubgraphData(pExisting);
-    void* pMemory = MemoryManager::Instance().Allocate(sizeof(SubgraphClipData), 0, false);
-    SubgraphClipData* pData = pMemory ? new (pMemory) SubgraphClipData(arAnimationFilepath, arSubgraphAnimationMapping, arBoundAnimationDataA, arSavedTimeC,
-                                                                       abAlwaysInMemoryC, abShouldBoundAnimationsLinkC) : 0;
-    ClipDataSingletonLock.LockForWrite();
+    if (bFound)
     {
-        unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, arIdentifierC.ulIdentifier, 0);
-        while (!StoreSubgraphData(arIdentifierC, pData))
-            GrowSubgraphData();
-        if (abAlwaysInMemoryC)
+        // only data that is to stay for good takes the place of what is there
+        if (abShouldBePermanentC)
         {
-            BSCRC32::GenerateCRC(uiHash, arIdentifierC.ulIdentifier, uiHash);
-            while (!StoreSubgraphData(arIdentifierC, pData))
-                GrowSubgraphData();
+            if (poldSubgraphClipData)
+                SubgraphClipData_scalar_deleting_dtor(poldSubgraphClipData, 1);
+        }
+        else if (poldSubgraphClipData)
+        {
+            bShouldAdd = false;
         }
     }
-    ClipDataSingletonLock.UnlockWrite();
-    if (pExisting)
+    else
     {
         ClipDataSingletonLock.LockForWrite();
-        while (!StoreSubgraphData(arIdentifierC, pExisting))
-            GrowSubgraphData();
+        if (!FindSubgraphData(arIdentifierC, poldSubgraphClipData))
+            SetSubgraphData(arIdentifierC, 0);
         ClipDataSingletonLock.UnlockWrite();
     }
-    if (abShouldBoundAnimationsLinkC)
+    ClipDataSingletonLock.LockForRead();
+    if (bShouldAdd)
     {
-        ClipDataSingletonLock.LockForRead();
-        if (FindSubgraphData(arIdentifierC) == pData)
-            LinkSubgraphData(arIdentifierC);
-        ClipDataSingletonLock.UnlockRead();
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(SubgraphClipData), 0, false);
+        SetSubgraphData(arIdentifierC, pMemory ? new (pMemory) SubgraphClipData(arRootGraphNameC, arOutputSubgraphFileToFilepath, arBoundAnimationA,
+                                                                               abShouldBePermanentC, abShouldBoundAnimationsLinkC) : 0);
     }
+    ClipDataSingletonLock.UnlockRead();
 }
 
-BoundAnimationData* AnimationClipDataSingleton_ReadClipGeneratorDataHelper_part(const BSFixedString& arAnimationName, float afOffset, const BSScrapArray<BSTTuple<float, NiPoint3> >& arPositionsA,
-                                  const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationsA,
-                                  const BSScrapArray<BSTTuple<float, BSFixedString> >& arAnnotationsA, bool abLink);   // stand-in: BoundAnimationData factory
-
-// Q14: same-unit body of the helper ahead of the reader: it finds or builds the bound data and hands it back through the smart pointer
-bool AnimationClipDataSingleton::AddBoundAnimationDataHelper(const BSFixedString& arAnimationName, float afOffset, const BSScrapArray<BSTTuple<float, NiPoint3> >& arPositionsA,
-                                                             const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationsA,
-                                                             const BSScrapArray<BSTTuple<float, BSFixedString> >& arAnnotationsA, bool abAlwaysInMemory, bool abAddRef,
-                                                             bool abShouldBoundAnimationsLink, BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>& arspData)
+// src: PC_PDB_2019 0x14160fa50
+// Hands back the bound animation with this path: the one that is stored, or a new one.
+bool AnimationClipDataSingleton::AddBoundAnimationDataHelper(const BSFixedString& arAnimationPathC, float aDuration, const BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationDataC,
+                                                             const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationDataC,
+                                                             const BSScrapArray<BSTTuple<float, BSFixedString> >& arEventAC, bool aCreatedAtRuntimeC, bool aReplaceOldBindingsC,
+                                                             bool abShouldBoundAnimationsLinkC, BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>& aspStoredBinding)
 {
-    ClipDataSingletonLock.LockForRead();
-    BoundAnimationData* pData = FindBoundAnimationData(arAnimationName);
-    ClipDataSingletonLock.UnlockRead();
-    bool bCreated = false;
-    if (!pData)
+    bool bResult = false;
+    if (arAnimationPathC.QLength() != 0)
     {
-        pData = AnimationClipDataSingleton_ReadClipGeneratorDataHelper_part(arAnimationName, afOffset, arPositionsA, arRotationsA, arAnnotationsA, abShouldBoundAnimationsLink);
-        if (!pData)
-            return false;
-        ClipDataSingletonLock.LockForWrite();
-        BoundAnimationData* pExisting = FindBoundAnimationData(arAnimationName);
-        if (pExisting)
+        BSTSmartPointer<BoundAnimationData> spExisting;
+        ClipDataSingletonLock.LockForRead();
+        BoundAnimationData* pboundData = FindBoundAnimationData(arAnimationPathC);
+        if (pboundData)
         {
-            BSTSmartPointerIntrusiveRefCount::Release(pData);
-            pData = pExisting;
+            BSTSmartPointerIntrusiveRefCount::Acquire(pboundData);
+            spExisting.pPtr = pboundData;
+        }
+        ClipDataSingletonLock.UnlockRead();
+
+        if (!spExisting.pPtr)
+        {
+            if (abShouldBoundAnimationsLinkC)
+            {
+                ClipDataSingletonLock.LockForWrite();
+                aspStoredBinding = BoundAnimationData::Create(arAnimationPathC, aDuration, arTranslationDataC, arRotationDataC, arEventAC, true);
+                ClipDataSingletonLock.UnlockWrite();
+            }
+            else
+            {
+                aspStoredBinding = BoundAnimationData::Create(arAnimationPathC, aDuration, arTranslationDataC, arRotationDataC, arEventAC, false);
+            }
         }
         else
         {
-            while (!StoreBoundAnimationData(arAnimationName, pData))
-                GrowBoundAnimationData();
-            if (abAlwaysInMemory)
-            {
-                while (!StoreBoundAnimationData(arAnimationName, pData))
-                    GrowBoundAnimationData();
-            }
-            bCreated = true;
+            aspStoredBinding = spExisting.pPtr;
         }
-        ClipDataSingletonLock.UnlockWrite();
+        bResult = aspStoredBinding.pPtr != 0;
     }
-    for (unsigned int i = 0; i < arAnnotationsA.size; ++i)
-    {
-        const BSTTuple<float, BSFixedString>& rKey = static_cast<const BSTTuple<float, BSFixedString>*>(arAnnotationsA.data)[i];
-        if (rKey.first > afOffset)
-        {
-            ClipDataSingletonLock.LockForRead();
-            BoundAnimationData* pOther = FindBoundAnimationData(rKey.second);
-            ClipDataSingletonLock.UnlockRead();
-            if (pOther && pOther != pData)
-                LinkBoundAnimationData(pData, pOther);
-        }
-    }
-    if (abAddRef)
-        BSTSmartPointerIntrusiveRefCount::Acquire(pData);
-    BoundAnimationData* pOld = arspData.pPtr;
-    arspData.pPtr = pData;
-    if (pOld)
-        BSTSmartPointerIntrusiveRefCount::Release(pOld);
-    return bCreated || abAddRef;
+    return bResult;
 }
 
 // src: PC_PDB_2019 0x14160f370

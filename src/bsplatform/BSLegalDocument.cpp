@@ -43,7 +43,7 @@ namespace BSPlatform
         // src: PC_PDB_2019 (BSPlatform::BSLegalDocument::DocumentType); 5 is the "no type yet" value
         enum DocumentType
         {
-            DT_NONE = 5
+            LEGAL_OTHER = 5
         };
 
         BSLegalDocument();
@@ -55,7 +55,7 @@ namespace BSPlatform
         std::unique_ptr<char[]> upBody;                                     // 38
     };
 
-    BSLegalDocument::BSLegalDocument() : iDocumentId(-1), eType(DT_NONE)
+    BSLegalDocument::BSLegalDocument() : iDocumentId(-1), eType(LEGAL_OTHER)
     {
     }
 }
@@ -99,7 +99,7 @@ namespace BSPlatform
     public:
         enum DocumentType
         {
-            kDocType_Unknown = 5
+            LEGAL_OTHER = 5
         };
 
         BSLegalDocument(const bnet::LegalDocument& arLegalDocument);
@@ -126,7 +126,7 @@ BSStringT<T, Size, Policy>::BSStringT()
 // src: PC_PDB_2019 0x14256c2b0
 BSPlatform::BSLegalDocument::BSLegalDocument(const bnet::LegalDocument& arLegalDocument)
     : iDocumentId(-1),
-      eType(kDocType_Unknown),
+      eType(LEGAL_OTHER),
       sInternalName(),
       sInternalType(),
       sInternalURL(),
@@ -219,7 +219,7 @@ class BSLegalDocument
 public:
     enum DocumentType
     {
-        kDocumentTypeNone = 0
+        LEGAL_TERMS_OF_SERVICE = 0
     };
 
     BSLegalDocument& operator=(const BSLegalDocument& rhs);
@@ -472,7 +472,7 @@ namespace BSPlatform {
 class BSLegalDocument {
 public:
     void SetDocument(const bnet::LegalDocument& arLegalDocument);
-    enum DocumentType { DOCUMENT_TYPE_NONE };
+    enum DocumentType { LEGAL_TERMS_OF_SERVICE };
     void Clear();
     int iDocumentId;
     DocumentType eType;
@@ -576,11 +576,11 @@ void operator_delete_array(void* object);
 
 // Moves the object the source holder owns into the target holder: the source is cleared, and the target's old object
 // is released with operator_delete_array unless it is the same one. Returns the target.
-void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(layout::std_unique_ptr_char_0* target, void** source)
+void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(layout::std_unique_ptr_char_0* target, void** _Right)
 {
-    if (reinterpret_cast<void**>(target) != source) {
-        void* moved = *source;
-        *source = 0;
+    if (reinterpret_cast<void**>(target) != _Right) {
+        void* moved = *_Right;
+        *_Right = 0;
         if (moved != target->_Myptr) {
             operator_delete_array(target->_Myptr);
             target->_Myptr = reinterpret_cast<char*>(moved);
@@ -605,11 +605,11 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t(void** hold
 void operator_delete_array(void* object);
 
 // Replaces the object the holder points to: releases the old one with operator_delete_array unless it is the same one.
-void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(layout::std_unique_ptr_char_0* holder, void* object)
+void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(layout::std_unique_ptr_char_0* holder, void* _Ptr)
 {
-    if (object != holder->_Myptr) {
+    if (_Ptr != holder->_Myptr) {
         operator_delete_array(holder->_Myptr);
-        holder->_Myptr = reinterpret_cast<char*>(object);
+        holder->_Myptr = reinterpret_cast<char*>(_Ptr);
     }
 }
 

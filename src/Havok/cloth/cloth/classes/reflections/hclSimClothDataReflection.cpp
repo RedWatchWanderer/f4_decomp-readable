@@ -447,12 +447,12 @@ struct ArrayStorage
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate(ArrayStorage* array, MemoryAllocator* allocator)
+void hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate(ArrayStorage* array, MemoryAllocator* alloc)
 {
     const int32_t capacityAndFlags = array->m_capacityAndFlags;
     array->m_size = 0;
     if (capacityAndFlags >= 0)
-        allocator->bufFree(array->m_data, (capacityAndFlags & 0x3fffffff) * 16);
+        alloc->bufFree(array->m_data, (capacityAndFlags & 0x3fffffff) * 16);
 
     array->m_data = 0;
     array->m_capacityAndFlags = INT32_MIN;

@@ -811,7 +811,7 @@ struct ImageSpaceEffect
     uint16_t pEffectInputs_m_usMaxSize;             // +0x80
     uint16_t pEffectInputs_m_usSize;          // +0x82
     uint16_t pEffectInputs_m_usESize;              // +0x84
-    void SetEffectInputs(uint32_t index, uint32_t value1, uint32_t value2, uint32_t value3, uint32_t value4);
+    void SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1, uint32_t aiInput2, uint32_t aiFilterMode1, uint32_t aiFilterMode2);
 };
 
 void ImageSpaceEffect::SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1,
@@ -1092,7 +1092,7 @@ namespace BSGraphics
         TEXTURE_FILTER_MODE_NEAREST,
         TEXTURE_FILTER_MODE_BILERP,
         TEXTURE_FILTER_MODE_TRILERP,
-        TF_Anisotropic
+        TEXTURE_FILTER_MODE_ANISO
     };
 }
 

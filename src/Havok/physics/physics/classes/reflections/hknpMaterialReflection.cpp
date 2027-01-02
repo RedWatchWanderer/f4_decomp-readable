@@ -80,10 +80,10 @@ void cleanupLoadedObjecthknpMaterialDescriptor(Object* p)
 
 void hknpRefMaterial_ctor(void* apThis);
 
-void finishLoadedObjecthknpRefMaterial(void* apThis)
+void finishLoadedObjecthknpRefMaterial(void* p)
 {
-	if (apThis)
-		hknpRefMaterial_ctor(apThis);
+	if (p)
+		hknpRefMaterial_ctor(p);
 }
 
 // @f4 0x141a5e550  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:248

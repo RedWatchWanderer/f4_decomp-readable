@@ -10,6 +10,7 @@ struct PathFollowerStateUpdateData;
 class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFollowerAction
 {
 public:
+    MovementMessageActivateDoor();
     virtual ~MovementMessageActivateDoor();
     virtual bool Init(const PathFollowerStateUpdateData &, float, float &);
 

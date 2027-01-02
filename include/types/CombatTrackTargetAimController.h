@@ -7,5 +7,6 @@
 class CombatTrackTargetAimController : public CombatAimController
 {
 public:
+    CombatTrackTargetAimController();
     virtual ~CombatTrackTargetAimController();
 };

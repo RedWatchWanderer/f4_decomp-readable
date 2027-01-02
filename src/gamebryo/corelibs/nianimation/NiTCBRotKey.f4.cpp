@@ -154,7 +154,7 @@ protected:
 
 class NiTCBRotKey : public NiRotKey {
 protected:
-    static bool Insert(float time, NiAnimationKey*& keys, unsigned int& count);
+    static bool Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys);
     static void FillDerivedVals(NiAnimationKey* keys, unsigned int count, unsigned char keySize);
 
 private:
@@ -166,8 +166,8 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c545e0
-bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNumKeys) {
-    NiTCBRotKey* pkTCBRotKeys = static_cast<NiTCBRotKey*>(keys);
+bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys) {
+    NiTCBRotKey* pkTCBRotKeys = static_cast<NiTCBRotKey*>(pkKeys);
     const unsigned char keySize = sizeof(NiTCBRotKey);
     unsigned int index;
     if (OkayToInsert(fTime, pkTCBRotKeys, uiNumKeys, index, keySize)) {
@@ -188,7 +188,7 @@ bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNum
 
         ++uiNumKeys;
         delete[] pkTCBRotKeys;
-        keys = pkNewKeys;
+        pkKeys = pkNewKeys;
         FillDerivedVals(pkNewKeys, uiNumKeys, keySize);
         return true;
     }

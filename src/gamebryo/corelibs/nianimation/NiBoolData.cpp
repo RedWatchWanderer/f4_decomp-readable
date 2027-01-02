@@ -312,7 +312,7 @@ struct NiBoolData
     uint8_t pad14[0x4];
     void* m_pkKeys;
     int m_eType;
-    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiBoolData* apArg4);
+    void GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiBoolData* aspBoolData);
 };
 
 struct NiPointer_NiBoolData
@@ -338,13 +338,13 @@ extern "C" void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiBoolData* apArg4)
+void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiBoolData* aspBoolData)
 {
     NiRefObject* spDeepCopy;
     unsigned int uiNewNumKeys;
     NiAnimationKey* pkNewKeys;
     (&spDeepCopy)[0] = 0;
-    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, aspBoolData);
     Object4* value8 = (Object4*)spDeepCopy;
     if (spDeepCopy != 0)
     {
@@ -360,16 +360,16 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
         NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, numKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m_pObject != (void*)value8)
+    if (aspBoolData->m_pObject != (void*)value8)
     {
-        Object5* ptmp = apArg4->m_pObject;
+        Object5* ptmp = aspBoolData->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m_pObject;
+            void* value9 = aspBoolData->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             ptmp = (Object5*)value9;
         }
-        (&apArg4->m_pObject)[0] = (Object5*)value8;
+        (&aspBoolData->m_pObject)[0] = (Object5*)value8;
         if (ptmp != 0)
         {
             long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);

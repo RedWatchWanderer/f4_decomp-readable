@@ -1098,8 +1098,6 @@ template bool BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::InitialReserv
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
 {
 }
-class BGSCollisionLayer;
-template void BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::NoOpFunctor(const unsigned int&, BGSCollisionLayer* const&);
 
 // @f4 0x1404a8350  bscore/BSTScatterTable.h:1615
 class BGSCollisionLayer;

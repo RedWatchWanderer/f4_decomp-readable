@@ -183,15 +183,15 @@ struct NiPSysVolumeEmitter {
     NiObject* m_pkEmitterObj; // +0x70
 };
 
-void NiPSysVolumeEmitter_ProcessClone(NiPSysVolumeEmitter* self, NiCloningProcess* cloning)
+void NiPSysVolumeEmitter_ProcessClone(NiPSysVolumeEmitter* self, NiCloningProcess* kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, kCloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    kCloning->cloneMap.Lookup((NiObject*)self, clone);
     NiPSysVolumeEmitter* dest = (NiPSysVolumeEmitter*)clone;
     if (self->m_pkEmitterObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->m_pkEmitterObj, fieldClone);
+        bool cloned = kCloning->cloneMap.Lookup(self->m_pkEmitterObj, fieldClone);
         dest->m_pkEmitterObj = cloned ? fieldClone : self->m_pkEmitterObj;
     }
 }

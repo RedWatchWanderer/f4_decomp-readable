@@ -103,7 +103,7 @@ extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str;
 extern __declspec(thread) TESForm *Script_pCrimeVictim;
 class ActionInput {
 public:
-  enum ACTIONPRIORITY { Normal = 2 };
+  enum ACTIONPRIORITY { AP_TRY = 2 };
   struct Data {
     union {
       float f;
@@ -295,7 +295,7 @@ void ProcessGuardWarn(AIProcess *process, Actor *apActor, Actor *apWarnActor) {
     }
     if (process->pHigh->bPickNewIdle) {
       BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-      TESActionData action(ActionInput::Normal, apActor, defaults.objects[93],
+      TESActionData action(ActionInput::AP_TRY, apActor, defaults.objects[93],
                            target, ActionInput::Data(0));
       if (BGSAnimationSystemUtils_RunActionOnActorGetFile(*apActor, action, process->pHigh->LoadingDynamicIdleFilename,
                         false) &&

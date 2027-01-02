@@ -10,7 +10,7 @@
 #include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e165c0  bshavok/bhkQuadOrientationController.cpp:51
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace bhkQuadOrientationControllerUnit {
 
@@ -152,7 +152,7 @@ bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterCon
             bhkQuadOrientationControllerUnit::BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent> > current = pParents->ParentA.begin();
             bhkQuadOrientationControllerUnit::BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent> > last = pParents->ParentA.end();
             while (current != last) {
-                if (bhkQuadOrientationController_lambda_39e30753_operator_call(visit, *current) != BSContainer::kContinue)
+                if (bhkQuadOrientationController_lambda_39e30753_operator_call(visit, *current) != BSContainer::Continue)
                     break;
                 ++current;
             }

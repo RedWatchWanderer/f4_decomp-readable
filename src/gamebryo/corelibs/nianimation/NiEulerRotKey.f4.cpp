@@ -77,7 +77,7 @@ struct NiEulerRotKey;
 
 
 extern "C" {
-extern void NiQuaternion_ctor(void* quat, float x, float y, float z, float w);
+extern void NiQuaternion_ctor(void* quat, float w, float x, float y, float z);
 }
 
 class NiAnimationKey {

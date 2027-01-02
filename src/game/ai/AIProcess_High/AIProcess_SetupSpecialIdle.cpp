@@ -129,7 +129,7 @@ class ActionInput
   public:
     enum ACTIONPRIORITY
     {
-        Normal = 2
+        AP_TRY = 2
     };
     struct Data
     {
@@ -276,7 +276,7 @@ bool SetupSpecialIdle(AIProcess* process, Actor& arActor, DEFAULT_OBJECT aeDefau
         if (apIdle || process->pHigh->bPickNewIdle)
         {
             BGSDefaultObjectManager& defaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-            TESActionData actionData(ActionInput::Normal, &arActor, defaults.objects[aeDefaultAction],
+            TESActionData actionData(ActionInput::AP_TRY, &arActor, defaults.objects[aeDefaultAction],
                                      actionTarget, 0.0f);
             if (apIdle)
             {

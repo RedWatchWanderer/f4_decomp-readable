@@ -12,6 +12,7 @@ class TESWorldSpace;
 class PathingCell : public BSPathingCell
 {
 public:
+    PathingCell();
     virtual ~PathingCell();
     virtual unsigned int GetType() const;
     TESForm *GetParentSpace() const;

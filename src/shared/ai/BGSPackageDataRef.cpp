@@ -405,7 +405,6 @@ public:
     uint32_t iBits;
 };
 
-
 inline bool IsHandleValid(uint32_t handle)
 {
     uint32_t index = handle & 0x1FFFFF;
@@ -608,9 +607,6 @@ void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 // @f4 0x1406b1770  shared/ai/BGSPackageDataRef.cpp:58
 namespace ns_BGSPackageDataRef_InternalLoad {
 struct TESFile;
-
-
-
 
 struct BGSPackageDataRef
 {
@@ -1019,9 +1015,6 @@ void* BGSPackageDataRef_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BGSPackageDataPointerTemplate_Compare_IAITarget {
 // src: PC_PDB_2019 0x1406b2080
 
-
-
-
 // The name of the package-data type this selector stores.
 extern const BSFixedString kPackageDataRef2TypeName;
 
@@ -1139,20 +1132,6 @@ void* CreateBGSPackageDataRef()
     return 0;
 }
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Create
-
-// @f4 0x1406b2290  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IPackageData_DESTRUCTOR_DECLARED
-#define IPackageData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406b22b0  shared/ai/BGSNamedPackageData.h:532
 namespace ns_BGSPackageDataPointerTemplate_InitItem_IAITarget {

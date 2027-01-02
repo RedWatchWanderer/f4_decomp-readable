@@ -119,16 +119,16 @@ public:
     virtual void PreUpdateAnimationGraphManager(SmartPointer<RefCounted>* package);
     virtual void PostUpdateAnimationGraphManager(SmartPointer<RefCounted>* package);
 
-    bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* form);
+    bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* arUpdateData);
 };
 
 // Builds a package for form.
-bool PackageBuilder::IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* form) {
+bool PackageBuilder::IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* arUpdateData) {
     bool result = false;
     SmartPointer<RefCounted> package;
-    if ((form->bForceUpdate != 0 || ShouldUpdateAnimation()) && GetAnimationGraphManagerImpl(&package)) {
+    if ((arUpdateData->bForceUpdate != 0 || ShouldUpdateAnimation()) && GetAnimationGraphManagerImpl(&package)) {
         PreUpdateAnimationGraphManager(&package);
-        BSAnimationGraphManager_Update(package.object, form);
+        BSAnimationGraphManager_Update(package.object, arUpdateData);
         PostUpdateAnimationGraphManager(&package);
         result = true;
     }
@@ -441,27 +441,27 @@ public:
     virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels(); virtual void PostCreateAnimationGraphManager();
     virtual void PostChangeAnimationManager(BSTSmartPointer_BSAnimationGraphManager* target, ObjectRef* ref);     // 0x68
 
-    bool IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* target);
+    bool IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* aspAnimGraphMgr);
 };
 
 void BSAnimationGraphManager_Deactivate(BSAnimationGraphManager* object);
 void BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(BSAnimationGraphManager* object, IAnimationGraphManagerHolder** owner);
 void IAnimationGraphManagerHolder_InitializeGraphManager(IAnimationGraphManagerHolder* owner, BSTSmartPointer_BSAnimationGraphManager* target);
 
-bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* target)
+bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* aspAnimGraphMgr)
 {
     ObjectRef spoldManager;
     GetAnimationGraphManagerImpl(&spoldManager);
-    if (target->pPtr)
+    if (aspAnimGraphMgr->pPtr)
     {
-        BSAnimationGraphManager_Deactivate(target->pPtr);
+        BSAnimationGraphManager_Deactivate(aspAnimGraphMgr->pPtr);
         IAnimationGraphManagerHolder* self = this;
-        BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(target->pPtr, &self);
-        IAnimationGraphManagerHolder_InitializeGraphManager(this, target);
+        BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(aspAnimGraphMgr->pPtr, &self);
+        IAnimationGraphManagerHolder_InitializeGraphManager(this, aspAnimGraphMgr);
     }
-    bool bretVal = SetAnimationGraphManagerImpl(target);
-    if (bretVal && target->pPtr != spoldManager.pPtr)
-        PostChangeAnimationManager(target, &spoldManager);
+    bool bretVal = SetAnimationGraphManagerImpl(aspAnimGraphMgr);
+    if (bretVal && aspAnimGraphMgr->pPtr != spoldManager.pPtr)
+        PostChangeAnimationManager(aspAnimGraphMgr, &spoldManager);
     return bretVal;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_SetAndReinitializeGraphManager

@@ -152,7 +152,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -170,7 +170,7 @@ public:
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  if (f.m_finishing) m_flagByte = 0x4d;
+  if (f.m_finishing) m_type = 0x4d;
 }
 
 // @f4 0x141edefe0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.h:21
@@ -201,14 +201,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbGetWorldFromModelModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbGetWorldFromModelModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141edf060

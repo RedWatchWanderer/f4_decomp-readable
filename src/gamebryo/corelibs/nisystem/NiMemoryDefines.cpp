@@ -2326,13 +2326,13 @@ public:
 extern NiMemManager* __restrict NiMemManager_ms_pkMemManager;
 
 // Allocates memory through the Gamebryo allocator (at least one byte, 8-byte aligned).  src: modding community (CommonLibF4 + Address Library)
-void* NiMalloc(size_t size)
+void* NiMalloc(size_t stSizeInBytes)
 {
     size_t alignment = 8;
-    if (!size) {
-        size = 1;
+    if (!stSizeInBytes) {
+        stSizeInBytes = 1;
     }
-    size_t bytes = size;
+    size_t bytes = stSizeInBytes;
     return NiMemManager_ms_pkMemManager->m_pkAllocator->Allocate(bytes, alignment, NI_MALLOC, false, 0, -1, 0);
 }
 }   // namespace ns_NiMalloc
@@ -2347,10 +2347,10 @@ public:
 
 extern uint64_t NiMemManager_ms_pkMemManager;
 
-uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
+uint64_t NiAlignedMalloc(uint64_t stSizeInBytes, uint64_t stAlignment)
 {
-    uint64_t outputValue1 = arg2;
-    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    uint64_t outputValue1 = stAlignment;
+    uint64_t outputValue2 = (stSizeInBytes == 0) ? static_cast<uint64_t>(1) : stSizeInBytes;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->Allocate(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
@@ -2383,16 +2383,16 @@ extern NiMemManager* NiMemManager_ms_pkMemManager;
 
 void* NiMalloc(size_t a_size);
 
-void* _NiRealloc(void* pvMem, size_t a_size)
+void* _NiRealloc(void* pvMem, size_t stSizeInBytes)
 {
-	if (a_size == 0 && pvMem) {
+	if (stSizeInBytes == 0 && pvMem) {
 		NiMemManager_ms_pkMemManager->allocator->Deallocate(pvMem, kNiMemEvent_Free, static_cast<size_t>(-1));
 		return 0;
 	}
 	if (!pvMem)
-		return NiMalloc(a_size);
+		return NiMalloc(stSizeInBytes);
 	{
-		size_t size = a_size;
+		size_t size = stSizeInBytes;
 		NiAllocator* allocator = NiMemManager_ms_pkMemManager->allocator;
 		size_t alignment = 8;
 		return allocator->Reallocate(pvMem, size, alignment, kNiMemEvent_Reallocate, false, static_cast<size_t>(-1), 0, -1, 0);
@@ -2527,10 +2527,10 @@ public:
 
 extern uint64_t NiMemManager_ms_pkMemManager;
 
-uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
+uint64_t NiExternalAlignedMalloc(uint64_t stSizeInBytes, uint64_t stAlignment)
 {
-    uint64_t outputValue1 = arg2;
-    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    uint64_t outputValue1 = stAlignment;
+    uint64_t outputValue2 = (stSizeInBytes == 0) ? static_cast<uint64_t>(1) : stSizeInBytes;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->AllocateExternal(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
@@ -2633,9 +2633,9 @@ namespace ns_NiExternalAlignedRealloc {
 
 enum NiMemEventType
 {
-    NI_EXTERNALALIGNEDMALLOC = 13,
-    NI_EXTERNALALIGNEDREALLOC = 14,
-    NI_EXTERNALALIGNEDFREE = 16
+    NI_EXTERNAL_ALIGNEDMALLOC = 13,
+    NI_EXTERNAL_ALGINEDREALLOC = 14,
+    NI_EXTERNAL_ALIGNEDFREE = 16
 };
 
 class NiAllocator
@@ -2691,12 +2691,12 @@ inline NiMemManager& NiMemManager::GetMemManager()
 inline void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment)
 {
     return NiMemManager::GetMemManager().ExternalAllocate(stSizeInBytes, stAlignment,
-        NI_EXTERNALALIGNEDMALLOC, false, 0, -1, 0);
+        NI_EXTERNAL_ALIGNEDMALLOC, false, 0, -1, 0);
 }
 
 inline void NiExternalAlignedFree(void* pvMemory)
 {
-    NiMemManager::GetMemManager().m_pkAllocator->DeallocateExternal(pvMemory, NI_EXTERNALALIGNEDFREE,
+    NiMemManager::GetMemManager().m_pkAllocator->DeallocateExternal(pvMemory, NI_EXTERNAL_ALIGNEDFREE,
         (size_t)-1);
 }
 
@@ -2713,7 +2713,7 @@ void* _NiExternalAlignedRealloc(void* pvMem, size_t stSizeInBytes, size_t stAlig
     }
 
     return NiMemManager::GetMemManager().ExternalReallocate(pvMem, stSizeInBytes, stAlignment,
-        NI_EXTERNALALIGNEDREALLOC, false, (size_t)-1, 0, -1, 0);
+        NI_EXTERNAL_ALGINEDREALLOC, false, (size_t)-1, 0, -1, 0);
 }
 }   // namespace ns_NiExternalAlignedRealloc
 

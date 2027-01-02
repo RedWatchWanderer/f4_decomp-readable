@@ -84,7 +84,7 @@ extern "C" {
 void* BGSPrimitive_CreateBox(const NiPoint3& extents, const NiColorA& color);
 void* BGSPrimitive_CreateSphere(float radius, const NiColorA& color);
 void* BGSPrimitive_CreatePlane(const NiPoint2& extents, const NiColorA& color);
-void* BGSPrimitive_CreateLine(float radius, const NiColorA& color);
+void* BGSPrimitive_CreateLine(float fLength, const NiColorA& aColor);
 void* BGSPrimitive_CreateEllipsoid(const NiPoint3& extents, const NiColorA& color);
 }
 
@@ -138,8 +138,8 @@ class BGSPrimitivePlane;
 class BGSPrimitive {
 public:
     enum PRIMITIVE_TYPE {
-        NONE = 0,
-        PLANE = 3
+        PRIMITIVE_NONE = 0,
+        PRIMITIVE_PLANE = 3
     };
 
     BGSPrimitive() : spNode(0) {}
@@ -158,7 +158,7 @@ public:
 
 class BGSPrimitivePlane : public BGSPrimitive {
 public:
-    BGSPrimitivePlane() { eType = PLANE; }
+    BGSPrimitivePlane() { eType = PRIMITIVE_PLANE; }
 
     virtual ~BGSPrimitivePlane();
 };
@@ -174,7 +174,7 @@ BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColo
     pPlane->Radii.y = 1.0f;
     pPlane->Radii.z = aSize.y * 0.5f;
     pPlane->SetColor(aColor);
-    pPlane->eType = PLANE;
+    pPlane->eType = PRIMITIVE_PLANE;
     etMemContextS = saved.value;
     return pPlane;
 }
@@ -386,9 +386,9 @@ BGSPrimitiveSphere* BGSPrimitiveSphere_ctor(BGSPrimitiveSphere* apThis)
 extern NiColorA BGSPrimitive_Color;
 
 
-void BGSPrimitiveSphere::SetColor(const NiColorA& color)
+void BGSPrimitiveSphere::SetColor(const NiColorA& aColor)
 {
-    BGSPrimitive_Color = color;
+    BGSPrimitive_Color = aColor;
 }
 
 // @f4 0x1401bcb90  shared/misc/BGSPrimitive.cpp:568

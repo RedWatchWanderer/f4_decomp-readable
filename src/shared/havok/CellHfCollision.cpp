@@ -300,12 +300,12 @@ static void Release(hkReferencedObject* p)
     }
 }
 
-void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
+void CellHfCollision_LoadChunkData(TESFile& arFile, Sink* arLoadHfDataA)
 {
-    unsigned int uibufferSizeC = reader.m_actualChunkSize;
+    unsigned int uibufferSizeC = arFile.m_actualChunkSize;
     char* buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, uibufferSizeC, 8);
-    TESFile_GetChunkData_uint(&reader, buffer, uibufferSizeC);
+    TESFile_GetChunkData_uint(&arFile, buffer, uibufferSizeC);
     hkReferencedObject* entry = hkSerializeUtil_loadObject_hknpShape(buffer, uibufferSizeC, 0);
     AddRef(entry);
     hkReferencedObject* argument = entry;
@@ -3032,16 +3032,16 @@ struct Owner
     RefTarget* m_spCollisionObject;
 };
 
-void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* incoming)
+void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* pkCollisionObject)
 {
     RefTarget* previous = owner->m_spCollisionObject;
 
-    if (previous != incoming)
+    if (previous != pkCollisionObject)
     {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->m_uiRefCount);
+        if (pkCollisionObject != 0)
+            _InterlockedIncrement(&pkCollisionObject->m_uiRefCount);
 
-        owner->m_spCollisionObject = incoming;
+        owner->m_spCollisionObject = pkCollisionObject;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
@@ -4161,7 +4161,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 void* hkRefCountedProperties_ctor(void* object);
 void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, void* value, int unused);
 
-void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
+void hknpShape::setProperty(uint16_t propertyKey, hkReferencedObject* propertyObject)
 {
     if (*(void* *)&(this)->m_properties == 0)
     {
@@ -4172,7 +4172,7 @@ void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
             object = hkRefCountedProperties_ctor(object);
         *(void* *)&(this)->m_properties = object;
     }
-    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, index, value, hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
+    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, propertyKey, propertyObject, hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
 }
 
 

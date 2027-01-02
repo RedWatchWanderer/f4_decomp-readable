@@ -411,7 +411,7 @@ public:
 
 protected:
     char m_reserved[0x3B];
-    unsigned char m_nodeType;   // +0x43
+    unsigned char m_type;   // +0x43
 };
 
 class hkbDelayedModifier : public hkbNode
@@ -428,7 +428,7 @@ hkbDelayedModifier::hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbNode(
 {
     if (flag.m_finishing)
     {
-        m_nodeType = 0x48;
+        m_type = 0x48;
     }
 }
 
@@ -460,14 +460,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbDelayedModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbDelayedModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ecf160

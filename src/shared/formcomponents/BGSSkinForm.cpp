@@ -36,7 +36,7 @@ void BGSSkinForm_ClearDataComponent()
 }
 
 // @f4 0x140147210  shared/formcomponents/BGSSkinForm.cpp:73
-class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* pcopy=dynamic_cast<BGSSkinForm*>(value);if(pcopy)pFormSkin=pcopy->pFormSkin;}
+class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* apCopyFC){BGSSkinForm* pcopy=dynamic_cast<BGSSkinForm*>(apCopyFC);if(pcopy)pFormSkin=pcopy->pFormSkin;}
 
 // @f4 0x140147260  shared/formcomponents/BGSSkinForm.cpp:123
 namespace ns_BGSSkinForm_InitComponent {

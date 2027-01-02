@@ -546,23 +546,23 @@ void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(hkQsTransformf* bone
 class hkaSampleAndCombineUtils
 {
 public:
-    static void copyReferencePose(hkQsTransformf* pose, float* floats, const hkQsTransformf* referencePose,
+    static void copyReferencePose(hkQsTransformf* bonesOut, float* floatsOut, const hkQsTransformf* referencePose,
                                   unsigned int numBones, const float* referenceFloats, unsigned int numFloats);
 };
 
 // src: PC_PDB_2019 0x141889b90
-void hkaSampleAndCombineUtils::copyReferencePose(hkQsTransformf* pose, float* floats,
+void hkaSampleAndCombineUtils::copyReferencePose(hkQsTransformf* bonesOut, float* floatsOut,
                                                const hkQsTransformf* referencePose, unsigned int numBones,
                                                const float* referenceFloats, unsigned int numFloats)
 {
-    hkString::memCpy16(pose, referencePose, static_cast<int>(numBones * (sizeof(hkQsTransformf) / 16)));
-    hkString::memCpy4(floats, referenceFloats, static_cast<int>(numFloats));
+    hkString::memCpy16(bonesOut, referencePose, static_cast<int>(numBones * (sizeof(hkQsTransformf) / 16)));
+    hkString::memCpy4(floatsOut, referenceFloats, static_cast<int>(numFloats));
 }
 
 // @f4 0x141889bf0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils(int apArg1, int apArg2)
+int hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils(int x, int y)
 {
-    return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
+    return ((unsigned int)x < (unsigned int)y ? x : y);
 }
 
 // @f4 0x141889c00  Havok/common/base/container/array/hkarray.inl:480

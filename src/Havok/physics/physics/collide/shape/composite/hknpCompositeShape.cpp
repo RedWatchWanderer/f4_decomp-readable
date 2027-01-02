@@ -196,7 +196,7 @@ void hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_dtor(hkArra
 
 // @f4 0x1414e3140  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1414e3140
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -252,14 +252,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpCompositeShape_operator_delete(GameObject* object, uint64_t index)
+void hknpCompositeShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1414e3270
@@ -364,7 +364,7 @@ template void hkArrayBase<char>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1414e3700  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hknpCompositeShape {
-// addr: 0x1416dd8e0
+// addr: 0x1414e3700
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -436,16 +436,16 @@ struct hkStringBuf
     void* m_string_m_data;
     int m_string_m_size;
     int m_string_m_capacityAndFlags;
-    void setLength(int apArg2);
+    void setLength(int length);
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, hkStringBuf*, int, int);
 
-void hkStringBuf::setLength(int apArg2)
+void hkStringBuf::setLength(int length)
 {
     int tmp;
-    int newSize = apArg2 + 1;
+    int newSize = length + 1;
     int capacity = m_string_m_capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
     {
@@ -454,7 +454,7 @@ void hkStringBuf::setLength(int apArg2)
     }
     (&m_string_m_size)[0] = newSize;
     void* data = m_string_m_data;
-    ((unsigned char*)data)[(__int64)apArg2] = 0;
+    ((unsigned char*)data)[(__int64)length] = 0;
 }
 }   // namespace ns_hkStringBuf_setLength
 

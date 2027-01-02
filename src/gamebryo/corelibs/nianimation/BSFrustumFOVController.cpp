@@ -44,7 +44,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* BSFrustumFOVController_CreateClone(void* self, void* arg) {
+void* BSFrustumFOVController_CreateClone(void* self, void* kCloning) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -56,7 +56,7 @@ void* BSFrustumFOVController_CreateClone(void* self, void* arg) {
     } else {
         pkObject = 0;
     }
-    NiFloatInterpController_CopyMembers(self, pkObject, arg);
+    NiFloatInterpController_CopyMembers(self, pkObject, kCloning);
     return pkObject;
 }
 

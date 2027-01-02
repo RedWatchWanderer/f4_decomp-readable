@@ -76,41 +76,41 @@ struct BGSExplosionData {
     uint32_t extendedAttributes[5];
     uint32_t attributes[10];
 
-    void BGSExplosionData_LoadFrom(ScrapStreamer* reader);
+    void BGSExplosionData_LoadFrom(ScrapStreamer* arStreamer);
 };
 
-void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
+void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* arStreamer) {
     uint32_t uilight = 0;
     uint32_t uisound1 = 0;
     uint32_t uisound2 = 0;
     uint32_t uiimpactDataSet = 0;
     uint32_t uiimpactPlacedObject = 0;
     uint32_t uispawnProjectile = 0;
-    reader->ReadBytes(&uilight, 4);
-    reader->ReadBytes(&uisound1, 4);
-    reader->ReadBytes(&uisound2, 4);
-    reader->ReadBytes(&uiimpactDataSet, 4);
-    reader->ReadBytes(&uiimpactPlacedObject, 4);
-    reader->ReadBytes(&uispawnProjectile, 4);
-    reader->ReadBytes(&attributes[0], 4);
-    reader->ReadBytes(&attributes[1], 4);
-    if (reader->usVersion >= 97)
-        reader->ReadBytes(&attributes[2], 4);
-    reader->ReadBytes(&attributes[3], 4);
-    reader->ReadBytes(&attributes[4], 4);
-    reader->ReadBytes(&attributes[5], 4);
-    reader->ReadBytes(&attributes[6], 4);
-    reader->ReadBytes(&attributes[7], 4);
-    if (reader->usVersion >= 70)
-        reader->ReadBytes(&attributes[8], 4);
-    if (reader->usVersion >= 91)
-        reader->ReadBytes(&attributes[9], 4);
-    if (reader->usVersion >= 112) {
-        reader->ReadBytes(&extendedAttributes[0], 4);
-        reader->ReadBytes(&extendedAttributes[1], 4);
-        reader->ReadBytes(&extendedAttributes[2], 4);
-        reader->ReadBytes(&extendedAttributes[3], 4);
-        reader->ReadBytes(&extendedAttributes[4], 4);
+    arStreamer->ReadBytes(&uilight, 4);
+    arStreamer->ReadBytes(&uisound1, 4);
+    arStreamer->ReadBytes(&uisound2, 4);
+    arStreamer->ReadBytes(&uiimpactDataSet, 4);
+    arStreamer->ReadBytes(&uiimpactPlacedObject, 4);
+    arStreamer->ReadBytes(&uispawnProjectile, 4);
+    arStreamer->ReadBytes(&attributes[0], 4);
+    arStreamer->ReadBytes(&attributes[1], 4);
+    if (arStreamer->usVersion >= 97)
+        arStreamer->ReadBytes(&attributes[2], 4);
+    arStreamer->ReadBytes(&attributes[3], 4);
+    arStreamer->ReadBytes(&attributes[4], 4);
+    arStreamer->ReadBytes(&attributes[5], 4);
+    arStreamer->ReadBytes(&attributes[6], 4);
+    arStreamer->ReadBytes(&attributes[7], 4);
+    if (arStreamer->usVersion >= 70)
+        arStreamer->ReadBytes(&attributes[8], 4);
+    if (arStreamer->usVersion >= 91)
+        arStreamer->ReadBytes(&attributes[9], 4);
+    if (arStreamer->usVersion >= 112) {
+        arStreamer->ReadBytes(&extendedAttributes[0], 4);
+        arStreamer->ReadBytes(&extendedAttributes[1], 4);
+        arStreamer->ReadBytes(&extendedAttributes[2], 4);
+        arStreamer->ReadBytes(&extendedAttributes[3], 4);
+        arStreamer->ReadBytes(&extendedAttributes[4], 4);
     }
     forms[0] = uilight;
     forms[1] = uisound1;
@@ -632,16 +632,16 @@ struct Flags {
     char unknown000[0x134];
     uint32_t Data_uiFlags;
 
-    void BGSExplosion_SetFlag(uint32_t mask, bool on);
+    void BGSExplosion_SetFlag(uint32_t aeFlag, bool abValue);
 };
 
 // Sets or clears the masked flags.
-void Flags::BGSExplosion_SetFlag(uint32_t mask, bool on)
+void Flags::BGSExplosion_SetFlag(uint32_t aeFlag, bool abValue)
 {
-    if (on)
-        Data_uiFlags |= mask;
+    if (abValue)
+        Data_uiFlags |= aeFlag;
     else
-        Data_uiFlags &= ~mask;
+        Data_uiFlags &= ~aeFlag;
 }
 
 // @f4 0x1402edb40  shared/tesforms/objects/BGSExplosion.cpp:329
@@ -1226,9 +1226,9 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectT
 }
 
 // @f4 0x1402ee360  game/ai/combat/Explosion.h:366
-bool Explosion_IsFlagSet(const layout::Explosion* object, uint32_t mask) {
+bool Explosion_IsFlagSet(const layout::Explosion* object, uint32_t aeFlag) {
   const layout::Explosion* bytes = object;
-  return (bytes->uiFlags & mask) != 0;
+  return (bytes->uiFlags & aeFlag) != 0;
 }
 
 // @f4 0x1429c1620  bsanimation/BSSubGraphDataTypes.h:71

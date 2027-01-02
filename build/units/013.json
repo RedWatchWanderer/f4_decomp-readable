@@ -29825,7 +29825,7 @@
 },
 {
 "address":"0x140d0cba0",
-"symbol":"?std_system_category@BGSProcedureRangeExecState@ns_std_system_category@@QEBAPEBXXZ",
+"symbol":"?std_system_category@std@ns_std_system_category@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -31394,9 +31394,9 @@
 "?vHk2BSScaleSC_m128_f32_2_BGSStoryManager@ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryManager@@3MA":"0x145a57f68",
 "?vHk2BSScaleSC_m128_f32_2_BGSStoryManagerQuestFinder@ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryManagerQuestFinder@@3MA":"0x145a57fb8",
 "?vHk2BSScaleSC_m128_f32_2_BGSStoryTeller@ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller@@3MA":"0x145a58008",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSTArrayBase_dtor":"0x141b10fc0",
 "BSTArrayHeapAllocator_dtor":"0x141b11250",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "BSTSmallArrayHeapAllocatorCore_Deallocate":"0x141b11be0",
 "DeferredSceneRemovalA":"0x145a588b8",
 "DeferredSceneRemovalA_iSize":"0x145a588c8",
@@ -35849,11 +35849,11 @@
 "?vHk2BSScaleSC_m128_f32_2_DebugTextMods@ns_init_bhkConvert_vHk2BSScaleSC_DebugTextMods@@3MA":"0x145a5f878",
 "?vHk2BSScaleSC_m128_f32_2_DropItemCommand@ns_init_bhkConvert_vHk2BSScaleSC_DropItemCommand@@3MA":"0x145a5fad8",
 "?vHk2BSScaleSC_m128_f32_2_ViewCaster@ns_init_bhkConvert_vHk2BSScaleSC_ViewCaster@@3MA":"0x145a5f708",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSResource_EntryDBBaseUtil_ReleaseEntryAction":"0x141b6e100",
 "BSResource_EntryQueue_Push_NiNode":"0x14000e6f0",
 "BSTSingletonSDMBase_pinstanceS_BSModelDB":"0x1458cd0a0",
 "BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel":"0x145a5f890",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "Interface3D_Renderer_GetByName":"0x140ae5ca0",
 "Interface3D_Renderer_Release":"0x140ae5ad0",
 "InterfaceStrings_QBackgroundScreenModel":"0x14204cab0",

@@ -387,13 +387,13 @@ private:
 class hkbAuxiliaryNodeInfo
 {
 public:
-    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_referenceBehaviorName(flag) {}
 
     virtual void Slot0();
 
 private:
     char m_pad[0x10];
-    hkStringPtr m_name;
+    hkStringPtr m_referenceBehaviorName;
     char m_rest[8];
 };
 
@@ -928,13 +928,13 @@ private:
 class hkbEventRaisedInfo
 {
 public:
-    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_eventName(flag) {}
 
     virtual void Slot0();
 
 private:
     char m_pad[0x10];
-    hkStringPtr m_name;
+    hkStringPtr m_eventName;
     char m_rest[8];
 };
 
@@ -1530,7 +1530,7 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph<hkRefP
 
 // @f4 0x141deb0a0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:511
 namespace ns_hkbAuxiliaryNodeInfo_ctor {
-// addr: 0x141a98a50
+// addr: 0x141deb0a0
 // src: RTTI (hkxVertexAnimation constructor)
 
 

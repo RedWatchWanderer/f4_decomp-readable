@@ -930,7 +930,7 @@ struct DecoratorShape {
     long long unk00, unk08, unk10, unk18, unk20, unk28;
     Target* target;
 };
-void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->queryAabbImpl(a,b,c,d,e); }
+void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int queryContext,int query,int queryShapeInfo,int targetShapeFilterData,int targetShapeInfo) { shape->target->queryAabbImpl(queryContext,query,queryShapeInfo,targetShapeFilterData,targetShapeInfo); }
 
 // @f4 0x1418979e0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:160
 namespace ns_hknpDecoratorShape_buildMassProperties {
@@ -1037,14 +1037,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpDecoratorShape_operator_delete(GameObject* object, uint64_t index)
+void hknpDecoratorShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141897a70

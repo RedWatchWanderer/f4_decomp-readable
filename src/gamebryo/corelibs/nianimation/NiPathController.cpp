@@ -387,16 +387,16 @@ static __forceinline void WriteField(ChunkRecord* aRecord, Chunk* aChunk, unsign
 
 // Writes the chunk's five fields and flushes the record twice.
 // src: reasoned name
-void NiPathController_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
+void NiPathController_LoadBinary(Chunk* aChunk, ChunkRecord* kStream)
 {
     NiTimeController_LoadBinary(aChunk);
-    WriteField(aRecord, aChunk, 0x48, 2);
-    WriteField(aRecord, aChunk, 0x84, 4);
-    WriteField(aRecord, aChunk, 0x74, 4);
-    WriteField(aRecord, aChunk, 0x78, 4);
-    WriteField(aRecord, aChunk, 0x7C, 2);
-    NiStream_ReadLinkID(aRecord);
-    NiStream_ReadLinkID(aRecord);
+    WriteField(kStream, aChunk, 0x48, 2);
+    WriteField(kStream, aChunk, 0x84, 4);
+    WriteField(kStream, aChunk, 0x74, 4);
+    WriteField(kStream, aChunk, 0x78, 4);
+    WriteField(kStream, aChunk, 0x7C, 2);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c40680  gamebryo/corelibs/nianimation/NiPathController.cpp:671
@@ -1586,9 +1586,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPathController_BankDir(NiStream* apThis, void* value)
+void NiStreamLoadEnum_NiPathController_BankDir(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
 	pStream->iPos += pStream->DoRead(value, 4);
 }
 

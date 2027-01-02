@@ -23,9 +23,9 @@ struct Object
 
 void Scaleform_Render_FileHeaderReaderImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned char);
 
-Object* Scaleform_Render_FileHeaderReader_8_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* Scaleform_Render_FileHeaderReader_8_ctor(Object* apThis, unsigned __int64 file, unsigned __int64 header, unsigned __int64 headerSize)
 {
-	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->Buffer, 8);
+	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, file, header, headerSize, &apThis->Buffer, 8);
 	return apThis;
 }
 
@@ -82,16 +82,16 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern bool Scaleform_MemoryFile_vftable[];
 void Scaleform_String_ctor_SF_String(void*, void*, void*, int);
 
-void* Scaleform_MemoryFile_ctor_String(MemoryFile* apArg1, String* apArg2, void* apArg3, int32_t apArg4)
+void* Scaleform_MemoryFile_ctor_String(MemoryFile* apArg1, String* fileName, void* pBuffer, int32_t buffSize)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     (&apArg1->m0)[0] = Scaleform_MemoryFile_vftable;
     (&apArg1->RefCount)[0] = 1;
-    Scaleform_String_ctor_SF_String(&apArg1->m10, apArg2, apArg3, apArg4);
-    (&apArg1->FileData)[0] = apArg3;
-    (&apArg1->FileSize)[0] = apArg4;
+    Scaleform_String_ctor_SF_String(&apArg1->m10, fileName, pBuffer, buffSize);
+    (&apArg1->FileData)[0] = pBuffer;
+    (&apArg1->FileSize)[0] = buffSize;
     (&apArg1->FileIndex)[0] = 0;
-    apArg1->Valid = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(apArg2->pData))))->m0 & 0x7fffffffffffffff) != 0 && apArg3) && 0 < apArg4 ? 1 : 0);
+    apArg1->Valid = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(fileName->pData))))->m0 & 0x7fffffffffffffff) != 0 && pBuffer) && 0 < buffSize ? 1 : 0);
     return apArg1;
 }
 

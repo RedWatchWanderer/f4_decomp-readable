@@ -27,10 +27,10 @@
 #include "BSTObjectArena.h"
 
 // @f4 0x1413edcc0  bsmain/BSModelDB.h:365
-TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -44,10 +44,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSTESFormBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSTESFormBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -1700,14 +1700,14 @@ bool NativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub(
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub
 
 // @f4 0x1413efd40  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESForm_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESForm_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESForm_IsValid()
 {
     return vtable != 0;
 }

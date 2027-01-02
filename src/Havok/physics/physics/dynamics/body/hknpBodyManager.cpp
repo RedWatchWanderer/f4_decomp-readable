@@ -848,7 +848,7 @@ __forceinline int32_t CompareNames(const char* a, const char* b) {
 }
 
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint8_t flags;
     uint8_t unk41[0x4f];
 };
@@ -1094,7 +1094,7 @@ void hknpBodyManager::prefetchActiveBodies()
 // @f4 0x1416e4b80  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:433
 namespace ns_hknpBodyManager_rebuildActiveBodyArray {
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint8_t flags;
     uint8_t unk41[0x2b];
     int32_t m_broadPhaseId;
@@ -1135,7 +1135,7 @@ void hknpBodyManager::rebuildActiveBodyArray()
 namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap {
 struct hknpBody
 {
-    char pad00[0x40];
+    char m_transform[0x40];
     uint32_t m_flags;         // 0x40
     char pad44[0x24];
     int m_motionId;              // 0x68
@@ -1549,7 +1549,7 @@ namespace ns_hknpBodyManager_addSingleBodyToActiveGroup {
 
 struct hknpBody
 {
-    char pad00[0x40];
+    char m_transform[0x40];
     unsigned int m_flags;                                 // +0x40
     char pad44[0x24];
     int m_motionId;                                       // +0x68
@@ -1594,7 +1594,7 @@ void hknpBodyManager::addSingleBodyToActiveGroup(hknpBodyId bodyId)
 namespace ns_hknpBodyManager_addBodyGroupToActiveGroup {
 struct hknpBody
 {
-    char pad00[0x40];
+    char m_transform[0x40];
     uint32_t m_flags;             // 0x40
     char pad44[0x60 - 0x44];
     int32_t m_id;                 // 0x60
@@ -1672,7 +1672,7 @@ struct hknpBody
     uint64_t m_unk60;
     uint64_t m_unk68;
     uint64_t m_unk70;
-    int m_activeListIndex;
+    int m_indexIntoActiveListOrDeactivatedIslandId;
     hkUint32 m_unk7c;
     uint64_t m_motionToBodyRotation;
     uint64_t m_userData;
@@ -1709,17 +1709,17 @@ void hknpBodyManager::removeSingleBodyFromActiveList(hknpBodyId bodyId)
 {
     hknpBody& body = m_bodies[bodyId.value()];
     int lastIndex = m_activeBodyIds.getSize() - 1;
-    int activeIndex = body.m_activeListIndex;
+    int activeIndex = body.m_indexIntoActiveListOrDeactivatedIslandId;
     if (activeIndex < lastIndex)
     {
         hknpBodyId lastBodyId = m_activeBodyIds[lastIndex];
-        m_bodies[lastBodyId.value()].m_activeListIndex = activeIndex;
+        m_bodies[lastBodyId.value()].m_indexIntoActiveListOrDeactivatedIslandId = activeIndex;
         m_activeBodyIds[activeIndex] = lastBodyId;
     }
     m_activeBodyIds.popBack();
     body.m_flags &= ~8u;
     body.m_flags |= 0x1000u;
-    body.m_activeListIndex = 0x7fffffff;
+    body.m_indexIntoActiveListOrDeactivatedIslandId = 0x7fffffff;
     m_bodyIdToCellIndexMap[bodyId.value()] = 0xff;
 }
 }   // namespace ns_hknpBodyManager_removeSingleBodyFromActiveList
@@ -1737,7 +1737,7 @@ public:
         IS_SCHEDULED_FOR_ADD = 0x40000
     };
 
-    char m_unused[0x40];
+    char m_transform[0x40];
     hkFlags<FlagsEnum, unsigned int> m_flags;    // 40
     char m_unused2[0x4c];
 };
@@ -1899,26 +1899,26 @@ void hknpBodyManager::clearAllScheduledBodyChanges()
 
 // @f4 0x1416e52b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // src: PDB 1.10.155 name hkMath::max2; description (ours): returns the larger of two signed integers.
-int hkMath_max2_int_2(int a, int b) {
-    return a > b ? a : b;
+int hkMath_max2_int_2(int x, int y) {
+    return x > y ? x : y;
 }
 
 // @f4 0x1416e52c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // src: PDB 1.10.155 name hkMath::min2; description (ours): returns the smaller of two signed integers.
-int hkMath_min2_int(int a, int b) {
-    return a < b ? a : b;
+int hkMath_min2_int(int x, int y) {
+    return x < y ? x : y;
 }
 
 // @f4 0x1416e52d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // src: PDB 1.10.155 name hkMath::min2; description (ours): returns the smaller of two unsigned integers.
-unsigned hkMath_min2_unsigned_int(unsigned a, unsigned b) {
-    return a < b ? a : b;
+unsigned hkMath_min2_unsigned_int(unsigned x, unsigned y) {
+    return x < y ? x : y;
 }
 
 // @f4 0x1416e52e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // src: PDB 1.10.155 name hkMath::max2; description (ours): returns the larger of two unsigned integers.
-unsigned hkMath_max2_unsigned_int(unsigned a, unsigned b) {
-    return a > b ? a : b;
+unsigned hkMath_max2_unsigned_int(unsigned x, unsigned y) {
+    return x > y ? x : y;
 }
 
 // @f4 0x1416e52f0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:217
@@ -1974,13 +1974,13 @@ struct Dst
 };
 
 // Copies up to the destination's capacity of dwords.  src: reasoned name
-void hkBitFieldBase_copy(Dst* dst, Src* src)
+void hkBitFieldBase_copy(Dst* dst, Src* other)
 {
-    int32_t count = src->m_storage_m_words_m_size;
+    int32_t count = other->m_storage_m_words_m_size;
     if (dst->m_storage_m_words_m_size < count)
         count = dst->m_storage_m_words_m_size;
 
-    uint32_t* s = src->m_storage_m_words_m_data;
+    uint32_t* s = other->m_storage_m_words_m_data;
     uint32_t* d = dst->m_storage_m_words_m_data;
     if (count <= 0)
         return;
@@ -2429,7 +2429,7 @@ protected:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x1416e5e00
-    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL def)
+    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL val)
     {
         {
             int numElems = m_numElems & static_cast<int>(NUM_ELEMS_MASK);
@@ -2453,7 +2453,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }
@@ -2561,7 +2561,7 @@ struct HashEntry {
 };
 
 struct HashTable {
-    void* hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValue) const;
+    void* hkMapBase_getWithDefault_ushort(uint16_t key, void* def) const;
 
     HashEntry* m_elem;
     uint32_t m_numElems;
@@ -2569,7 +2569,7 @@ struct HashTable {
 };
 
 // Returns the value stored for key, or defaultValue.
-void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValue) const {
+void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* def) const {
     if (m_hashMod > 0) {
         uint32_t index = ((key >> 4) * 0x9e3779b1) & m_hashMod;
         uint16_t current = m_elem[index].key;
@@ -2581,7 +2581,7 @@ void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValu
             current = m_elem[index].key;
         }
     }
-    return defaultValue;
+    return def;
 }
 
 // @f4 0x1416e6110  Havok/common/base/container/pointermap/hkMap.h:125
@@ -2890,22 +2890,22 @@ void hkArrayUtil_reserve(uint32_t* result, void* info, hkArray* self, int newCap
 void hkStringPtr_ctor_2(hkStringPtr* self, const hkStringPtr* other) throw();
 void hkStringPtr_dtor(hkStringPtr* self) throw();
 
-void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int newSize, const hkStringPtr* fill)
+void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int size, const hkStringPtr* fill)
 {
     int capacity = self->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize)
+    if (capacity < size)
     {
         int grown = capacity * 2;
-        int newCapacity = newSize < grown ? grown : newSize;
+        int newCapacity = size < grown ? grown : size;
         uint32_t result;
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, self, newCapacity, 8);
     }
-    int last = self->m_size - newSize - 1;
-    hkStringPtr* tail = self->m_data + newSize;
+    int last = self->m_size - size - 1;
+    hkStringPtr* tail = self->m_data + size;
     for (int i = last; i >= 0; --i)
         hkStringPtr_dtor(&tail[i]);
     int oldSize = self->m_size;
-    int count = newSize - oldSize;
+    int count = size - oldSize;
     hkStringPtr* e = self->m_data + oldSize;
     if (count > 0) {
         uint64_t n = (uint32_t)count;
@@ -2916,7 +2916,7 @@ void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int new
             --n;
         } while (n != 0);
     }
-    self->m_size = newSize;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hknpBodyManager
 

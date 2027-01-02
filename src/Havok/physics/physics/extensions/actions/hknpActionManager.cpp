@@ -694,10 +694,10 @@ struct Predicate {
 void hkAlgorithm_quickSortRecursive_uint_less(void* items, int low, int high, Predicate predicate);
 
 // src: reasoned; runs hkAlgorithm_quickSortRecursive_uint_less over [0, count - 1] when there are at least two items (a sort entry point). Name unknown.
-void hkAlgorithm_quickSort_unsigned_int_hkAlgorithm_less_unsigned_int(void* items, int count, Predicate predicate)
+void hkAlgorithm_quickSort_unsigned_int_hkAlgorithm_less_unsigned_int(void* pArr, int iSize, Predicate cmpLess)
 {
-    if (count > 1) {
-        hkAlgorithm_quickSortRecursive_uint_less(items, 0, count - 1, predicate);
+    if (iSize > 1) {
+        hkAlgorithm_quickSortRecursive_uint_less(pArr, 0, iSize - 1, cmpLess);
     }
 }
 
@@ -1936,12 +1936,12 @@ unsigned int hknpWorld::getBodyCapacity()
 }   // namespace ns_hknpWorld_getBodyCapacity
 
 // @f4 0x1414d6ec0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx(void* a, void* b, int c)
+int hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -1950,12 +1950,12 @@ int hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx(void* a, void* b, int c
 }
 
 // @f4 0x1414d6ee0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -1964,12 +1964,12 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx(void* a, 
 }
 
 // @f4 0x1414d6f00  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hkVector4f(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hkVector4f(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -1978,12 +1978,12 @@ int hkSignal2_MemberSlot_matchMethod_hkVector4f(void* a, void* b, int c)
 }
 
 // @f4 0x1414d6f20  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpActionManagerEx(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpActionManagerEx(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

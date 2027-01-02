@@ -785,24 +785,6 @@ void* std_move_NiPointer(void* _Arg)
 }
 }   // namespace ns_std_move_NiPointer
 
-// @f4 0x14000d300  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor {
-extern "C" void BSTArrayBase_ctor(void*);
-
-struct S {
-    uint32_t f0;
-    char pad[0x1c];
-    uintptr_t arr; // 0x20
-};
-
-S* BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor(S* self)
-{
-    self->f0 = 0x80000000;
-    BSTArrayBase_ctor(&self->arr);
-    return self;
-}
-}   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor
-
 // @f4 0x14000d330  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSActorPathingMessage_1_ctor {
 extern "C" void BSTArrayBase_ctor(void*);
@@ -1300,9 +1282,7 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-
 struct BSTSmartPointerIntrusiveRefCount;
-
 
 template <class T, class RefManager>
 class BSTSmartPointer
@@ -1876,12 +1856,12 @@ char* BSPathManager_QInstance()
 
 // @f4 0x14000ea20  bssystem/BSTSmartPointer.h:428
 void BSPathingSolution_dtor(void*);
-void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* rc)
+void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* apPtr)
 {
-    if (!rc) return;
-    if (_InterlockedDecrement(rc) == 0) {
-        BSPathingSolution_dtor(rc);
-        MemoryManager::Instance().Deallocate(rc, false);
+    if (!apPtr) return;
+    if (_InterlockedDecrement(apPtr) == 0) {
+        BSPathingSolution_dtor(apPtr);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 
@@ -2378,9 +2358,9 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 
 // @f4 0x14000f080  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_NiNode {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x14000f080
+// src: PC_PDB_2019 0x14000f080
+// src: public symbol name, PC_PDB_2019 0x14000f080
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_NiNode;
@@ -2732,12 +2712,12 @@ struct CountedEntry {
     uint64_t field_8;
 };
 
-extern CountedEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Walks the table backwards from its end, releasing each object reference.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper() {
     int index = 0x1fffff;
-    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         --cursor;
         NiRefObject* object = cursor->object;

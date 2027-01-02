@@ -1982,18 +1982,18 @@ struct Dest {
 
 union U32 { uint32_t v; uint8_t b[4]; };
 
-void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* r)
+void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* arStreamer)
 {
-    dst->b0 = *r->pLoc++;
-    dst->b1 = *r->pLoc++;
-    dst->b2 = *r->pLoc++;
-    dst->b3 = *r->pLoc++;
+    dst->b0 = *arStreamer->pLoc++;
+    dst->b1 = *arStreamer->pLoc++;
+    dst->b2 = *arStreamer->pLoc++;
+    dst->b3 = *arStreamer->pLoc++;
     U32 tmp;
     tmp.v = 0;
-    tmp.b[0] = *r->pLoc++;
-    tmp.b[1] = *r->pLoc++;
-    tmp.b[2] = *r->pLoc++;
-    tmp.b[3] = *r->pLoc++;
+    tmp.b[0] = *arStreamer->pLoc++;
+    tmp.b[1] = *arStreamer->pLoc++;
+    tmp.b[2] = *arStreamer->pLoc++;
+    tmp.b[3] = *arStreamer->pLoc++;
     dst->q8 = tmp.v;
 }
 
@@ -2227,9 +2227,9 @@ void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout
 
 // @f4 0x1400706d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* EffectSetting_lambda_eec18c97_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* EffectSetting_lambda_eec18c97_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

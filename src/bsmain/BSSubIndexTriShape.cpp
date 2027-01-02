@@ -1050,13 +1050,13 @@ extern "C" void BSSubIndexTriShape_SetSegmentData(RefCountedObject* self, RefCou
 namespace ns_BSSegmentDataStorage_Tag {
 extern char BSSegmentDataStorage_TagS;
 
-class BGSProcedureRangeExecState
+class BSSegmentDataStorage
 {
 public:
     const void* BSSegmentDataStorage_Tag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSegmentDataStorage_Tag() const
+const void* BSSegmentDataStorage::BSSegmentDataStorage_Tag() const
 {
     return &BSSegmentDataStorage_TagS;
 }

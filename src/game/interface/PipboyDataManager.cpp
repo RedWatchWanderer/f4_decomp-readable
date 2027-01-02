@@ -464,12 +464,12 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" void PipboyDataManager_Populate(void* self, uint8_t flag)
+extern "C" void PipboyDataManager_Populate(void* self, uint8_t abNewGame)
 {
     Obj** arr = reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(self) + 0xCC0);
     for (uint32_t i = 0; i < 0xB; ++i) {
         Obj* obj = arr[i];
-        obj->vtable->func08(obj, flag);
+        obj->vtable->func08(obj, abNewGame);
     }
 }
 
@@ -588,7 +588,7 @@ public:
 class LockedProcessor : public PrimaryBase, public SecondaryBase
 {
 public:
-	void PipboyDataManager_SerializeChanges(void* a_request, bool a_flag);
+	void PipboyDataManager_SerializeChanges(void* arSerializer, bool aFullSerialize);
 
 	uint64_t unk010;  // 010
 	uint64_t RootObject_pParentValue;  // 018
@@ -999,11 +999,11 @@ public:
 	Lock* DataGroups[11];  // CC0
 };
 
-void LockedProcessor::PipboyDataManager_SerializeChanges(void* a_request, bool a_flag)
+void LockedProcessor::PipboyDataManager_SerializeChanges(void* arSerializer, bool aFullSerialize)
 {
 	for (int32_t i = 0; i < 11; ++i)
 		DataGroups[i]->PipboyDataGroup_LockDataGroup();
-	Process(a_request, a_flag);
+	Process(arSerializer, aFullSerialize);
 	for (int32_t i = 0; i < 11; ++i)
 		DataGroups[i]->PipboyDataGroup_UnlockDataGroup();
 }
@@ -1250,11 +1250,11 @@ struct Sub {
     void* unk08;
 };
 
-extern "C" void PipboyDataManager_ForEachDataGroup_lambda_f8f713aa(void* self, void* src)
+extern "C" void PipboyDataManager_ForEachDataGroup_lambda_f8f713aa(void* self, void* arFunc)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     Sub** arr = reinterpret_cast<Sub**>(p + 0xCC0);
-    uint8_t* s = reinterpret_cast<uint8_t*>(src);
+    uint8_t* s = reinterpret_cast<uint8_t*>(arFunc);
     for (uint64_t count = 0xB; count != 0; --count) {
         Sub* obj = *arr;
         uint8_t* sp = *reinterpret_cast<uint8_t**>(s);
@@ -3509,12 +3509,12 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyDataManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyDataManager
 
 // @f4 0x142bd2420
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

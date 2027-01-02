@@ -543,9 +543,9 @@ bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, layout::BSRe
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool NVGodrays_lambda_5e0ff5a4_operator_call(void*, void** handle)
+bool NVGodrays_lambda_5e0ff5a4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

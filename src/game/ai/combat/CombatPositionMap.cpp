@@ -1,4 +1,17 @@
 // Functions of game/ai/combat/CombatPositionMap in the original source (src: PDB 1.10.155).
+#define AITIMER_SPECIAL_MEMBERS
+#define BGSWORLDLOCATION_SPECIAL_MEMBERS
+#define BSFASTNAVMESH_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -11,8 +24,6 @@
 #include <new>
 #include <cstdint>
 #include <xmmintrin.h>
-#include "shared/BSTHashMapTraits.h"
-#include "shared/BSTScatterTableTraits.h"
 #include "shared/DeletableObject.h"
 #include "shared/HashMap.h"
 #include "shared/ManagedObject.h"
@@ -26,23 +37,23 @@
 #include "shared/ScatterTable.h"
 #include "shared/Writer.h"
 #include "BSTSingletonSDM.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "shared/ActorHandle.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
-#include "shared/BGSSaveGameBuffer.h"
 #include "BSTArray_inst.h"
-#include "shared/CombatObjectBase.h"
-#include "NewOverloads.h"
+#include "MemoryManager.h"
 #include "NiPointer.h"
 #include "types/CombatPosition.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPositionMap.h"
 #include "enums/BSContainer.h"
+#include "combat/CombatObjectBase.h"
+#include "combat/CombatPositionTracker.h"
+#include "BSTCreateFactoryManager.h"
+#include "BSTCreateFactory.h"
+#include "NewOverloads.h"
 
 // @f4 0x1408bf7b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
@@ -133,6 +144,9 @@ extern "C" void CombatPosition_LoadGame(void* self, void* apLoadGameBuffer)
 
 // @f4 0x1408bf9a0  game/ai/combat/CombatPositionMap.cpp:68
 namespace ns_CombatPositionMap_ctor {
+template <class Key, class Value> struct BSTHashMapTraits {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+template <class Key, class Value> struct BSTScatterTableTraits {};
 class CombatPositionMap;
 extern "C" CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
@@ -230,6 +244,14 @@ void CombatPositionMap_dtor(void* self)
 
 // @f4 0x1408c0760  game/ai/combat/CombatPositionMap.cpp:284
 namespace ns_CombatPositionMap_ReservePosition {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1408c0760
 
 namespace BSCRC32 {
@@ -366,7 +388,7 @@ public:
     enum POSITION {
         PRIMARY = 0,
         SECONDARY = 1,
-        POS_COUNT = 2
+        POSITION_COUNT = 2
     };
 
     class Key {
@@ -829,6 +851,7 @@ void CombatPositionTracker::CombatPositionTracker_SaveGame(BGSSaveGameBuffer* ap
 
 // @f4 0x1408c2110  game/ai/combat/CombatPositionMap.cpp:698
 namespace ns_CombatPositionTracker_LoadGame {
+class BGSSaveGameBuffer {};
 // src: PC_PDB_2019 0x1408c2110 (CombatPositionTracker::LoadGame, Game/AI/Combat/CombatPositionMap.cpp)
 // After the base class has read its state, read the tracked actor's handle and, when that actor has a combat
 // controller, register again for the path-state and movement events the tracker listens to.
@@ -1457,8 +1480,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_CombatPositionMap {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1467,7 +1490,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1530,8 +1553,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CombatPositionMap<Work
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->key, entry->Value);
         do {
             ++entry;
@@ -1698,125 +1721,10 @@ Registrant* AutoRegisterCombatObject_CombatPositionTracker_ctor(Registrant* obje
 }   // namespace ns_AutoRegisterCombatObject_CombatPositionTracker_ctor
 
 // @f4 0x1408c2f00  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPositionTracker {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatPositionTracker;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPositionTracker, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPositionTracker, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPositionTracker, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPositionTracker
+template AutoRegisterCreator<CombatPositionTracker, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(const unsigned int&);
 
 // @f4 0x1408c2f50  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatPositionTracker {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPositionTracker;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPositionTracker
+template AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(const unsigned int&);
 
 // @f4 0x1408c3140  game/ai/combat/combatdelegate.h:87
 extern "C" {
@@ -1900,6 +1808,10 @@ void* AutoRegisterCombatObject_CombatPositionTracker_scalar_deleting_dtor(Polymo
 
 // @f4 0x1408c36c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPositionTracker {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1924,6 +1836,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPositionTracker_ScalarD
 
 // @f4 0x1408c3710
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPositionTracker {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 template <class Object>
 class IBSTCreator
@@ -1947,6 +1863,10 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x1408c3760
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPositionTracker {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2098,17 +2018,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatPositionMap(void*, void* apBl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPositionMap
 
 // @f4 0x1408c3a40  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy {
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy(DeletableObject* object) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy
+template void BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x1408c3a60  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_CombatPositionMap(void* apEntry)
@@ -2456,16 +2366,16 @@ void BSTHashMapBase_QContainsKey_CombatPositionMap(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap
 
 // @f4 0x1408c3df0  bscore/BSTScatterTable.h:360
-unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 value, int value2, __int64 obj2)
+unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 ptr;
     unsigned int value4;
     __int64 value3 = 0;
-    if (value != 0) {
-        ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)value2) << 5) + value;
+    if (apTable != 0) {
+        ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)auiHashValue) << 5) + apTable;
         if (ptr != 0 && *(__int64*)(ptr + 0x18) != value3) {
-            value4 = *(int*)obj2;
-            while (*(int*)ptr != (int)value4 || *(int*)(ptr + 4) != (int)(unsigned int)*(int*)(obj2 + 4)) {
+            value4 = *(int*)aKey;
+            while (*(int*)ptr != (int)value4 || *(int*)(ptr + 4) != (int)(unsigned int)*(int*)(aKey + 4)) {
                 ptr = *(__int64*)(ptr + 0x18);
                 if (ptr == 0 || ptr == *(__int64*)(obj + 0x10)) goto done2;
             }
@@ -2706,20 +2616,20 @@ inline BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* GetFreeEntry(B
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries, uint32_t auiHashValue, const BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apEntry)
+bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;
@@ -2744,13 +2654,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatPositionMap(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_CombatPositionMap(map);
 }
 
@@ -2995,12 +2905,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPositionMap()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatPositionMap
 
 // @f4 0x142bc5b30
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

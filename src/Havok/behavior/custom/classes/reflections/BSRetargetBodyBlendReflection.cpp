@@ -8,10 +8,10 @@
 
 void BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSRetargetBodyBlend(void* apThis)
+void finishLoadedObjectBSRetargetBodyBlend(void* p)
 {
-	if (apThis)
-		BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df22d0  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:75

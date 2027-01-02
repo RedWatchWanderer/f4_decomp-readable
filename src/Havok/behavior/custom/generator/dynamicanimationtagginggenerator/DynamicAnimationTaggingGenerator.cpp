@@ -19,7 +19,7 @@ struct GeneratorPartitionInfoStandIn {
 struct DynamicAnimationTaggingGenerator {
     const void* vtable;                           // 0x00
     unsigned char pad08[0x28];                    // 0x08
-    uint64_t flags;                               // 0x30
+    uint64_t m_userData;                               // 0x30
     unsigned char pad38[0x18];                    // 0x38
     GeneratorPartitionInfoStandIn partitionInfo;  // 0x50
     uint64_t m_syncInfo;                             // 0x78
@@ -39,7 +39,7 @@ DynamicAnimationTaggingGenerator* DynamicAnimationTaggingGenerator_ctor(DynamicA
     self->vtable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&self->partitionInfo);
     self->m_syncInfo = 0;
-    self->flags |= 1;
+    self->m_userData |= 1;
     self->vtable = DynamicAnimationTaggingGenerator_vftable;
     self->defaultGenerator = nullptr;
     return self;
@@ -54,9 +54,9 @@ public:
     hkbNode(hkFinishLoadedObjectFlag flag);
     virtual void nodeVirtual();
     char m_pad08[0x28];
-    uint64_t m_flags;
+    uint64_t m_userData;
     char m_pad38[0x0b];
-    uint8_t m_nodeType;
+    uint8_t m_type;
     char m_pad44[0x0c];
 };
 
@@ -65,7 +65,7 @@ public:
     hkbGenerator(hkFinishLoadedObjectFlag flag)
         : hkbNode(flag), m_partitionInfo()
     {
-        m_flags |= 1;
+        m_userData |= 1;
     }
     virtual void generatorVirtual();
     hkbGeneratorPartitionInfo m_partitionInfo;
@@ -76,14 +76,16 @@ class DynamicAnimationTaggingGenerator : public hkbGenerator {
 public:
     DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag);
     virtual void taggingVirtual();
-    hkbGeneratorSyncInfo* m_pDefaultGenerator;
+    hkbGeneratorSyncInfo* m_syncInfo;
+    unsigned char m_pad80[0x10];
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag aFlag)
     : hkbGenerator(aFlag)
 {
     if (aFlag.m_finishing) {
-        m_nodeType = 0x15;
+        m_type = 0x15;
     }
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag

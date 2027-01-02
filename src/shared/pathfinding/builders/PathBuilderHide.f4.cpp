@@ -305,15 +305,15 @@ uint32_t PathingRequestHide_GetClassType();
 bool PathBuilderHide_BuildHidePath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide(Handler* handler, const CountedRef& aspRequest, SharedBlockRef aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestHide_GetClassType()) {
-        CountedObject* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestHide_GetClassType()) {
+        CountedObject* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        bret = PathBuilderHide_BuildHidePath(&copy, &source);
+        bret = PathBuilderHide_BuildHidePath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {

@@ -405,14 +405,14 @@ struct BGSObjectVisibilityManager {
 	char pad1[0x78 - 0x58 - sizeof(Table)];
 	void* ReferenceVisibilityMap_pTable;
 
-	void BGSObjectVisibilityManager_RemoveReference(TESObjectREFR& src);
+	void BGSObjectVisibilityManager_RemoveReference(TESObjectREFR& arRef);
 };
 
-void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESObjectREFR& src)
+void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESObjectREFR& arRef)
 {
-	if (src.data_pObjectReference->IsEnabled()) {
+	if (arRef.data_pObjectReference->IsEnabled()) {
 		uint32_t tmp1;
-		uint32_t* id = TESObjectREFR_GetHandle(&src, &tmp1);
+		uint32_t* id = TESObjectREFR_GetHandle(&arRef, &tmp1);
 		uint32_t converted;
 		BSCRC32_GenerateCRC_2(&converted, *id, 0);
 		uint8_t tmp2;
@@ -873,8 +873,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -925,9 +925,9 @@ void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(const VisibilityBoxTabl
     if (t->pTable)
         end = t->pTable + t->uiCapacity;
 
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     while (it != end) {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         char cUnused;
         eResult = static_cast<BSContainer::ForEachResult>(
@@ -2650,23 +2650,23 @@ struct BSTScatterTableKernel {
 
     // Inserts a pre-built entry into the scatter table, resolving bucket collisions.
     // src: PC_PDB_2019 0x1401bb810
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSTScatterTableEntry& entry);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry& apEntry);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry& apEntry) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry& apEntry) {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(BSTScatterTableEntry), &apEntry, sizeof(BSTScatterTableEntry));
             phead->pNext = pTerminator;
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, apTable);
             uint32_t homeHash;
             BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
-            BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
+            BSTScatterTableEntry* home = &apTable[(uiSize - 1) & homeHash];
             if (phead == home) {
                 memcpy_s(pentry, sizeof(BSTScatterTableEntry), &apEntry, sizeof(BSTScatterTableEntry));
                 pentry->pNext = phead->pNext;

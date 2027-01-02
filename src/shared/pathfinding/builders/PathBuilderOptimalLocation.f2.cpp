@@ -159,7 +159,7 @@ extern const BSTSmartPointer<BSPathingCell>& BSPathingLocation_GetCell(const BSP
 extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation*, FindTriangleForLocationFilter&) throw();
 
 struct BSPathingLocation {
-    NiPoint3 point;
+    NiPoint3 Location;
     char pad0[0x1e];
     uint8_t uiFlags;
     uint8_t uiClientData;
@@ -180,8 +180,8 @@ public:
     char pad1[0x54];
     unsigned char traversal;
     char pad2[0x63];
-    float innerRadius;
-    float outerRadius;
+    float fMinDistance;
+    float fMaxDistance;
     float minDistance;
     float maxDistance;
 };
@@ -260,9 +260,9 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
         uint16_t ustri = 0xffff;
         BSTSmartPointer<BSNavmesh> spNavMesh;
         if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest->start, spNavMesh, ustri)) {
-            NiPoint3 goal = aspRequest->goal.point;
-            float radius = (aspRequest->innerRadius + aspRequest->outerRadius) * 0.5f;
-            NiPoint3 start = aspRequest->start.point;
+            NiPoint3 goal = aspRequest->goal.Location;
+            float radius = (aspRequest->fMinDistance + aspRequest->fMaxDistance) * 0.5f;
+            NiPoint3 start = aspRequest->start.Location;
                 NiPoint3 direction = goal - start;
             float distance = direction.Unitize();
             Pathing* pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -274,7 +274,7 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
                 ExpiredNavmeshesAutoReadLock lockNavmeshes;
                 BSPathingLocation optimalPathingLocation(newOptimalLocation, aspRequest->start);
                 BSFastNavmeshTriLocation startNode(spNavMesh, ustri);
-                NiPoint3 startLocation = aspRequest->start.point;
+                NiPoint3 startLocation = aspRequest->start.Location;
                 FindTriangleForLocationTraversableFilter filter2(aspRequest->traversal, 0.0f, 64.0f);
                 if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&optimalPathingLocation, filter2))
                     optimalPathingLocation.uiFlags |= 2;

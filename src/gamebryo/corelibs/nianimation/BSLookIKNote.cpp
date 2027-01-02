@@ -193,12 +193,12 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 
-    BSLookIKNote() : BSAnimNote(kLookIK), fGain(0.0f), eState(kInactive) {}
+    BSLookIKNote() : BSAnimNote(kLookIK), fGain(0.0f), eState(BS_LIK_NONE) {}
 
 private:
     enum LOOKIK_STATE
     {
-        kInactive = 0 // src: reasoned name for the initial state
+        BS_LIK_NONE = 0 // src: reasoned name for the initial state
     };
 
     float fGain;
@@ -339,7 +339,7 @@ public:
 class BSLookIKNote : public BSAnimNote
 {
 public:
-    enum LOOKIK_STATE { LOOKIK_STATE_0 = 0 };
+    enum LOOKIK_STATE { BS_LIK_NONE = 0 };
 
     BSLookIKNote();
     virtual ~BSLookIKNote();
@@ -349,7 +349,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c48fd0
-BSLookIKNote::BSLookIKNote() : BSAnimNote(ANT_LOOKIK), fGain(0.0f), eState(LOOKIK_STATE_0)
+BSLookIKNote::BSLookIKNote() : BSAnimNote(ANT_LOOKIK), fGain(0.0f), eState(BS_LIK_NONE)
 {
 }
 }   // namespace ns_BSLookIKNote_ctor
@@ -450,9 +450,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(NiStream* apThis, void* value)
+void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
 	pStream->iPos += pStream->DoRead(value, 4);
 }
 

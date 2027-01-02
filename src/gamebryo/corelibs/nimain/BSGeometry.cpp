@@ -649,17 +649,17 @@ public:
 
 extern void NiAVObject_UpdateDownwardPass(ParticleObject*, ParticleTraversal*);
 
-void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* traversal)
+void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* UpdateData)
 {
-    ++traversal->count;
-    NiAVObject_UpdateDownwardPass(object, traversal);
+    ++UpdateData->count;
+    NiAVObject_UpdateDownwardPass(object, UpdateData);
 
-    if (traversal->flags & 1)
-        object->UpdatePropertyControllers(traversal);
+    if (UpdateData->flags & 1)
+        object->UpdatePropertyControllers(UpdateData);
 
     ParticleProperty* property = object->property;
     if (property && (property->flags & (UINT64_C(1) << 62)) > 0)
-        traversal->flags |= 0x200000;
+        UpdateData->flags |= 0x200000;
 }
 
 // @f4 0x141bb0df0  gamebryo/corelibs/nimain/BSGeometry.cpp:133
@@ -1356,12 +1356,12 @@ struct HandleHolder {
 };
 
 // Stores the handle and, when present, the pointer it carries.  src: reasoned name
-void BSGeometry_SetRendererData(HandleHolder* self, void* handle)
+void BSGeometry_SetRendererData(HandleHolder* self, void* apRendererData)
 {
-    self->pRendererData = handle;
+    self->pRendererData = apRendererData;
 
-    if (handle != NULL)
-        self->uiVertexDesc = *reinterpret_cast<void**>(handle);
+    if (apRendererData != NULL)
+        self->uiVertexDesc = *reinterpret_cast<void**>(apRendererData);
 }
 
 // @f4 0x141bb1600  gamebryo/corelibs/nimain/BSGeometry.cpp:460

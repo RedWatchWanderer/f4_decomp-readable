@@ -203,10 +203,10 @@ public:
     char     Pad0[0x20];
     FlashUI* UI;
     FlashUI& GetUI() { return *UI; }
-    // The kit binds the game's VM::ThrowTypeError (0x1420d8800) as ThrowUninitializedError and its
-    // VM::ThrowRangeError (0x1420d87c0) as ThrowSecurityError (shifted map names; tools/LESSONS.md 2026-11-27).
-    void ThrowUninitializedError(const Error& e);
-    void ThrowSecurityError(const Error& e);
+    // The kit binds the game's VM::ThrowTypeError (0x1420d8800) as ThrowTypeError and its
+    // VM::ThrowRangeError (0x1420d87c0) as ThrowRangeError (shifted map names; tools/LESSONS.md 2026-11-27).
+    void ThrowTypeError(const Error& e);
+    void ThrowRangeError(const Error& e);
     void ThrowError(const Error& e);
 };
 
@@ -342,7 +342,7 @@ void ByteArray::readFile(SPtr<Instances::fl_utils::ByteArray>& result, const ASS
     VM& vm = GetVM();
 
     if (filename.IsNull())
-        return GetVM().ThrowUninitializedError(VM::Error(VM::eNullArgumentError, vm));
+        return GetVM().ThrowTypeError(VM::Error(VM::eNullArgumentError, vm));
 
     SysFile file;
     if (file.Open(
@@ -354,7 +354,7 @@ void ByteArray::readFile(SPtr<Instances::fl_utils::ByteArray>& result, const ASS
         const SInt64 size = file.LGetLength();
 
         if (size >= SF_MAX_SINT)
-            return vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+            return vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
 
         InstanceTraits::fl_utils::ByteArray& itr = GetInstanceTraits();
         result = itr.MakeInstance(itr);

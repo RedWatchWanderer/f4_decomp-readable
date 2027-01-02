@@ -10,6 +10,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "types/BGSSaveLoadHeader.h"
+#include "enums/DifficultyLevel.h"
 
 class DynamicMemoryManagementPol
 {
@@ -125,10 +126,6 @@ extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILET
 class TESWorldSpace : public TESForm {};
 class TESObjectCELL : public TESForm {};
 
-enum DifficultyLevel
-{
-    kDifficultySurvival = 6
-};
 
 class TESDataHandler
 {
@@ -378,7 +375,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
 
     char psuffix[4] = {};
     unsigned int suffixLength = 0;
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == kDifficultySurvival)
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == DIFFICULTY_TRUE_SURVIVAL)
     {
         psuffix[suffixLength++] = 'S';
     }

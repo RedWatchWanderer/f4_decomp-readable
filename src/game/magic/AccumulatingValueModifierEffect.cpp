@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* AccumulatingValueModifierEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* AccumulatingValueModifierEffect_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -47,25 +47,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140c4d020  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -209,7 +209,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
     char pad[0x270];
-    ActorValueInfo* pValue;
+    ActorValueInfo* pWARD_POWER;
 };
 
 
@@ -273,7 +273,7 @@ void AccumulatingValueModifierEffect::Start()
     if (this->pTarget) {
         Actor* ptargetActor = this->pTarget->GetTargetAsActor();
         if (ptargetActor) {
-            if (this->pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
+            if (this->pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pWARD_POWER) {
                 float fMax = -1.0f;
                 ActiveEffectList* pList = this->pTarget->GetActiveEffectList();
                 if (pList) {
@@ -285,7 +285,7 @@ void AccumulatingValueModifierEffect::Start()
                         for (; first != last; ++first) {
                             if (*first && (*first)->QEffectSetting()->data_eArchetype == 0x20) {
                                 ActiveEffect* pEffect = *first;
-                                if (pEffect->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
+                                if (pEffect->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pWARD_POWER) {
                                     float fLast = pEffect->fMagnitude;
                                     if (fLast > fMax) fMax = fLast;
                                 }
@@ -585,9 +585,9 @@ bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int*
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool AccumulatingValueModifierEffect_lambda_f7e28341_operator_call(void*, void** handle)
+bool AccumulatingValueModifierEffect_lambda_f7e28341_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -825,11 +825,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140c4dd00  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindMaxMagnitudeVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindMaxMagnitudeVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FindMaxMagnitudeVisitor();
 
@@ -837,7 +837,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FindMaxMagnitudeVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_FindMaxMagnitudeVisitor()
 {
     unk18++;
     BSTArray_ForEach_FindMaxMagnitudeVisitor(this);
@@ -897,11 +897,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c4de00  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FinishActiveEffectVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FinishActiveEffectVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FinishActiveEffectVisitor();
 
@@ -909,7 +909,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
 {
     unk18++;
     BSTArray_ForEach_FinishActiveEffectVisitor(this);
@@ -991,16 +991,16 @@ void MagicTarget::ForEachActiveEffect(FinishActiveEffectVisitor* arFunc)
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arspEffect)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspEffect);
     if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
         if (value1 != value2) {
             const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(callResult1 + 0xd0);
             if (value4 == 0x20) {
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arspEffect);
                 const uint64_t callResult2 = BSTSingletonImplicit_ActorValue_QInstance();
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult2 + 0x270);
                 const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5 + 0x98);
@@ -1254,12 +1254,12 @@ void init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect()
 }
 
 // @f4 0x142bd4710
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

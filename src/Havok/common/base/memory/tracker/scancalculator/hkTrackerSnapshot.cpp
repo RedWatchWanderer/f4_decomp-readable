@@ -24,7 +24,7 @@ struct hkMemorySnapshot
 		const void* m_start;
 		int m_size;
 		int m_sourceId;
-		int m_status;
+		int m_traceId;
 	};
 	hkMemoryAllocator* m_mem;
 	hkArrayBase<Allocation> m_allocations;
@@ -449,10 +449,10 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t itemSize);
 
-Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array, void* lock)
+Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array, void* alloc)
 {
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x20);
+        hkArrayUtil_reserveMore(alloc, array, 0x20);
 
     return array->m_data + array->m_size++;
 }

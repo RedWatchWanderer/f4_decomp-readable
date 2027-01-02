@@ -1160,15 +1160,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {
@@ -1334,20 +1334,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint16_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(
-        BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint16_t*    value);
+        BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint16_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(
-    BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* entries,
+    BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint16_t*    aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1364,11 +1364,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoO
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, entries);
+                BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -1762,14 +1762,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     ScatterEntry24* presult = NULL;
-    if (entries) {
-        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* pentry = SlotFor(table, apTable, aHashValue);
         if (pentry && pentry->pNext) {
             do {
-                if (pentry->Key == *key) {
+                if (pentry->Key == *aKey) {
                     presult = pentry;
                     break;
                 }
@@ -2372,7 +2372,7 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry);
 };
 
 extern "C" {
@@ -2382,19 +2382,19 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(BS
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        Entry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
             phead->pNext = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, apTable);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            Entry* pcoll = &apTable[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
                 pentry->pNext = phead->pNext;

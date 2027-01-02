@@ -258,14 +258,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries, uint32_t hash, const uint64_t* key, const NiPointer_CombatObjectBase* value);
+    bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* apTable, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_CombatObjectBase* aValue);
 };
 
 // src: PC_PDB_2019 0x1402645c0
-bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_CombatObjectBase* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* apTable, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_CombatObjectBase* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, sentinel);
             --freeCount;
@@ -282,11 +282,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(this, entries);
+                BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -354,10 +354,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 FactoryCreator* BSTFactoryManager_GetFactory_CombatObjectBase(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatObjectBase(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatObjectBase(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -2547,7 +2547,7 @@ struct CombatObjectSaveLoadManager
 {
     uint8_t pad0[0x8];
     unsigned char m8;
-    void SetObject(void* apArg2, CombatObjectBase* apArg3);
+    void SetObject(void* auiCombatObjectID, CombatObjectBase* apCombatObject);
 };
 
 struct BSTScatterTableBase
@@ -2560,14 +2560,14 @@ unsigned char BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOp
 void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(BSTScatterTableBase*);
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
-void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjectBase* apArg3)
+void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjectBase* apCombatObject)
 {
     int tmp2;
     int8_t tmp3;
-    void* tmp = apArg3;
-    if (0 != apArg3)
+    void* tmp = apCombatObject;
+    if (0 != apCombatObject)
     {
-        _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
+        _InterlockedIncrement((long*)&apCombatObject->m_uiRefCount);
     }
     BSTScatterTableBase* sub = (BSTScatterTableBase*)&m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, auiCombatObjectID, 0);
@@ -2579,11 +2579,11 @@ void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjec
             BSTScatterTableBase_Rehash_uint64_CombatObjectBase(sub);
         } while ((BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(sub, sub->pTable, value2, &auiCombatObjectID, &tmp, &tmp3)) == 0);
     }
-    if (0 != apArg3)
+    if (0 != apCombatObject)
     {
-        if (_InterlockedDecrement((long*)&apArg3->m_uiRefCount) == 0)
+        if (_InterlockedDecrement((long*)&apCombatObject->m_uiRefCount) == 0)
         {
-            apArg3->DeleteThis();
+            apCombatObject->DeleteThis();
         }
     }
 }

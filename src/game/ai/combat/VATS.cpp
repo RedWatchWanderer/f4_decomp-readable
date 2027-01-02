@@ -876,20 +876,20 @@ struct NiRefObject
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 unsigned char ActionPoints_IsAttackAction(int);
 
-unsigned char VATS_IsValidForCritical(VATSCommand* apArg1)
+unsigned char VATS_IsValidForCritical(VATSCommand* arCommand)
 {
     void* value2;
     void* value;
     NiRefObject* sub;
     long result;
     TESObjectREFR* tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m8, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&arCommand->m8, &tmp);
     Object3* value3;
     unsigned char value4;
     if (tmp != 0)
     {
         value = tmp;
-        if (!((((tmp->IsDead(0) == 0 && ActionPoints_IsAttackAction(apArg1->eAction) != 0) && (apArg1->m122 & 2) == 0) && (apArg1->m122 & 1) == 0) && (apArg1->m122 & 4) == 0))
+        if (!((((tmp->IsDead(0) == 0 && ActionPoints_IsAttackAction(arCommand->eAction) != 0) && (arCommand->m122 & 2) == 0) && (arCommand->m122 & 1) == 0) && (arCommand->m122 & 4) == 0))
         {
             value2 = value;
             goto L_64;
@@ -1179,9 +1179,9 @@ public:
 	uint32_t uiRefCount;
 	uint32_t eAction;
 	BSPointerHandle<TESObjectREFR> hTarget;
-	NiPointer<NiAVObject> spAimObj;
+	NiPointer<NiAVObject> spAimAtObj;
 	char pad18[0x108 - 0x18];
-	float fAPCost;
+	float fActionPointCost;
 	char pad10c[0x120 - 0x10c];
 	void SetupReload(BSPointerHandle<TESObjectREFR> ahTarget)
 	{
@@ -1207,9 +1207,9 @@ public:
 void VATS::SetupReloadCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& aspReloadCommand, BSPointerHandle<TESObjectREFR> ahTarget, const NiPointer<NiAVObject>& aspAimObj)
 {
 	aspReloadCommand->SetupReload(ahTarget);
-	aspReloadCommand->fAPCost = ActionPoints::GetActionPoints(ActionPoints::RELOAD, true, false);
+	aspReloadCommand->fActionPointCost = ActionPoints::GetActionPoints(ActionPoints::RELOAD, true, false);
 	aspReloadCommand->ucFlags |= 8;
-	aspReloadCommand->spAimObj = aspAimObj;
+	aspReloadCommand->spAimAtObj = aspAimObj;
 }
 }   // namespace ns_VATS_SetupReloadCommand
 
@@ -2568,7 +2568,7 @@ void BGSCameraShot_SetCameraLocation(SceneSettings* settings, SceneNode* node);
 void BGSCameraShot_SetCameraTarget(SceneSettings* settings, SceneNode* node);
 void VATSCameraContext_StartCameraImagespaceMod(SceneController* controller);
 
-uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedReference)
+uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& arEvent)
 {
     Reference* const* selected = &observer->primary;
     if (!observer->primary)
@@ -2578,7 +2578,7 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
 
     SceneSettings* settings = observer->controller->pCamera;
     Reference* pfollowProjectile = *selected;
-    if (settings && pfollowProjectile && pfollowProjectile == loadedReference)
+    if (settings && pfollowProjectile && pfollowProjectile == arEvent)
     {
         if (settings->Data_eLocation == 1 && !BGSCameraShot_GetLocationNode(settings))
         {
@@ -2801,6 +2801,7 @@ public:
     float damageMultiplier;
     float uiLoadedAmmoCount;
     uint8_t attackCount;
+    uint8_t flags;                // 0x121
 };
 
 static_assert(offsetof(VATSCommand, actionType) == 0x04, "VATSCommand::actionType offset");
@@ -2818,14 +2819,36 @@ namespace VATSUtils
     void StopCommandAction(const VATSCommand& command, Actor& attacker);
 }
 
-// src: reasoned name for the stateless command removal predicate (lambda in VATS::FreeHeadAction)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1
+    };
+}
+
+// The lambda of VATS::FreeHeadAction (the name is ours): a melee attack is to be removed when its target is gone or
+// dead, or when it is flagged and the target has more health than iVATSStrangerMaxHP.
 struct InvalidCommandPredicate
 {
-    bool operator()(const VATSCommandPtr& command) const
-    {
-        return command.pointer == nullptr;
-    }
+    BSContainer::ForEachResult operator()(VATSCommandPtr& command, bool& remove) const;
 };
+
+bool GetSmartPointer(const ObjectRefHandle& handle, NiPointer<TESObjectREFR>& pointer);   // src: PC_PDB_2019 0x14000ab60
+extern int iVATSStrangerMaxHP_uValue_str;
+
+// src: PC_PDB_2019 0x140fe8870
+inline BSContainer::ForEachResult InvalidCommandPredicate::operator()(VATSCommandPtr& command, bool& remove) const
+{
+    if (ActionPoints_IsAttackAction(command->actionType)) {
+        NiPointer<TESObjectREFR> target = { nullptr };
+        GetSmartPointer(command->targetHandle, target);
+        remove = !target.pointer || target.pointer->IsDead(false) ||
+            ((command->flags & 1) && target.pointer->GetHealth() > static_cast<float>(iVATSStrangerMaxHP_uValue_str));
+    }
+    return BSContainer::Continue;
+}
 
 // src: PC_PDB_2019 BSTArrayIterator
 template <class T>
@@ -2895,18 +2918,22 @@ public:
         return result;
     }
 
-    // Q14: Stand-in body for BSTArray::ConditionalRemove<lambda> (0x140fe9d40), a header
-    // template defined in VATS.cpp whose body the compiler inspects to see the empty
-    // predicate is untouched, keeping the second home slot free for saved registers.
+    void RemoveFast(uint32_t index, uint32_t count);
+
+    // src: PC_PDB_2019 0x140fe9d40
+    // Removes the elements the predicate marks, until it asks to stop. Its body is in view here because the compiler
+    // looks at it for the caller's stack.
     void ConditionalRemove(const InvalidCommandPredicate& predicate, bool fastRemove)
     {
+        BSContainer::ForEachResult result = BSContainer::Continue;
         T* it = empty() ? nullptr : GetData();
-        while (it != (empty() ? nullptr : GetData() + size)) {
-            if (predicate(*it)) {
+        while (it != (empty() ? nullptr : GetData() + size) && result == BSContainer::Continue) {
+            bool remove = false;
+            result = predicate(*it, remove);
+            if (remove) {
                 uint32_t idx = static_cast<uint32_t>(it - GetData());
                 if (fastRemove) {
-                    Remove(idx, 1);
-                    Remove(idx, 1);
+                    RemoveFast(idx, 1);
                 } else {
                     RemoveRange(idx, 1);
                 }
@@ -5193,16 +5220,16 @@ struct SegmentedDwordArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* array, const uint32_t* value,
+int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* arObjectArena, const uint32_t* arValue,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    uint32_t* end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    uint32_t* end = arObjectArena->Normalize(arObjectArena->writeCursor);
     uint32_t* current = it.current;
     DwordBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -6840,9 +6867,9 @@ void* Projectile_GetImpactData_VATS_Object::Projectile_GetImpactData_VATS() cons
 void* Projectile_GetImpacts(void* self) { return (char*)self + 0x110; }
 
 // @f4 0x140fec330  bscore/BSTArray.inl:865
-int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -7458,7 +7485,7 @@ template void BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::Remov
 
 // @f4 0x140fed630  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x140fed630
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -7721,7 +7748,7 @@ public:
     BGSCameraPath* pCameraPath;
     void* pCameraList;
     BGSCameraShot* pCamera;
-    ImageSpaceModifierInstanceForm* pImageSpaceInstance;
+    ImageSpaceModifierInstanceForm* pImagespaceMod;
 };
 
 // src: PC_PDB_2019 0x140feda10
@@ -7730,13 +7757,13 @@ void VATSCameraContext::StartCameraImagespaceMod()
     BGSCameraShot* shot = pCamera;
     if (shot) {
         struct ImodHolder { TESImageSpaceModifier* p; } imod = { shot->pFormImageSpaceModifying };
-        if (pImageSpaceInstance) {
+        if (pImagespaceMod) {
             float fStart = fVATSImageSpaceTransitionTime_uValue_str;
             NiAVObject* pTarget = shot->GetImagespaceTarget();
-            pImageSpaceInstance->StartTransition(imod.p, fStart, 1.0f, pTarget);
+            pImagespaceMod->StartTransition(imod.p, fStart, 1.0f, pTarget);
         } else {
             ImageSpaceModifierInstanceForm* inst = ImageSpaceModifierInstanceForm::Trigger(imod.p, 1.0f, shot->GetImagespaceTarget());
-            pImageSpaceInstance = inst;
+            pImagespaceMod = inst;
             if (inst) {
                 inst->flags |= 1;
             }

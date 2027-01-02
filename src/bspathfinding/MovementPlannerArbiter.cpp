@@ -532,7 +532,6 @@ public:
     uint8_t pad08[0x10];
 };
 
-
 class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
 public:
     virtual bool AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
@@ -636,12 +635,12 @@ struct LocalMovementPlannerArbiter
 
     // Installs a new intrusive-refcounted plan, releasing the previous one.
     // description (ours): (MovementPlannerArbiter virtual function slot 1).
-    void SetTranslationArbitration(RefCountedObject*& a_plan);
+    void SetTranslationArbitration(RefCountedObject*& aspTranslationArbitration);
 };
 
-void LocalMovementPlannerArbiter::SetTranslationArbitration(RefCountedObject*& a_plan)
+void LocalMovementPlannerArbiter::SetTranslationArbitration(RefCountedObject*& aspTranslationArbitration)
 {
-    RefCountedObject* pNew = a_plan;
+    RefCountedObject* pNew = aspTranslationArbitration;
     RefCountedObject* pOld = m_currentPlan;
     if (pNew == pOld)
         return;
@@ -785,11 +784,11 @@ void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPat
 }   // namespace ns_MovementPlannerArbiter_SaveGame
 
 // @f4 0x14253b730  bspathfinding/MovementPlannerArbiter.cpp:755
-extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* obj)
+extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* arStream)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    reinterpret_cast<BSPathingStreamRead*>(obj)->DoRead(*reinterpret_cast<bool*>(p + 0x24));
-    reinterpret_cast<BSPathingStreamRead*>(obj)->DoRead(*reinterpret_cast<float*>(p + 0x20));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<bool*>(p + 0x24));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(p + 0x20));
 }
 
 // @f4 0x14253ccd0  bspathfinding/MovementPlannerArbiter.cpp:51
@@ -1323,11 +1322,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_IMovementPlannerAgent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<IMovementPlannerAgent*,IMovementPlannerAgent*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1358,133 +1357,6 @@ uint32_t ObjectArray::Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovement
     return index;
 }
 }   // namespace ns_Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovementPlannerAgent
-
-// @f4 0x14253d640  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementPlannerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementPlannerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementArbiter>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementPlannerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementPlannerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerArbiter
-
-// @f4 0x14253d690  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementPlannerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementArbiter;
-class MovementPlannerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementArbiter>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerArbiter
 
 // @f4 0x14253d6e0  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor {
@@ -1810,8 +1682,6 @@ struct MovementPlannerAgentSecondaryBase {
     virtual ~MovementPlannerAgentSecondaryBase();
 };
 
-
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1838,7 +1708,6 @@ public:
     virtual ~MovementPlannerArbiter();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1850,6 +1719,12 @@ template void InstantiateVtable<MovementPlannerArbiter>();
 
 // @f4 0x14253e0b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1865,7 +1740,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1873,6 +1750,12 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x14253e100
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1888,7 +1771,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1896,6 +1781,12 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x14253e150
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPlannerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1911,7 +1802,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -2051,7 +1944,7 @@ void* WeightedModifierVisitor<NiPoint3>::VisitReturnData_scalar_deleting_dtor_Ni
 
 // @f4 0x14253e380
 namespace ns_WeightedModifierVisitor_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const WeightedModifierVisitor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -2061,7 +1954,7 @@ struct EventSink {
     EventSink* WeightedModifierVisitor_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::WeightedModifierVisitor_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = WeightedModifierVisitor_vftable;
@@ -2194,6 +2087,10 @@ struct IMovementParameters
     int uiRefCount; // +0x8
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlannerAgentReturnDataSmallDelta* apArg1, int apArg2)
 {
@@ -2207,7 +2104,11 @@ void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlan
     }
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -2472,42 +2373,6 @@ void BSTArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253e940  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Create {
-class MovementArbiter;
-
-class MovementPlannerArbiter;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-MovementArbiter* MovementPlannerArbiter_ctor(void* memory);  // MovementPlannerArbiter's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementPlannerArbiter on the
-// engine heap for this creator.
-MovementArbiter* Create(BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>* creator)
-{
-    void* memory = operator new(0x70);
-    if (memory) {
-        return MovementPlannerArbiter_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Create
-
-// @f4 0x14253e990  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementArbiter_DESTRUCTOR_DECLARED
-#define MovementArbiter_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-
 // @f4 0x14253e9b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -2658,7 +2523,6 @@ struct W4Self
     uint32_t iIndex; // 0x10
     int32_t  index;   // 0x14
 };
-
 
 bool VisitReturnData_GetFirst_MovementVector(W4Self* self, W4Mod* out) {
     W4Inner* inner = self->rData;
@@ -2905,7 +2769,7 @@ struct VisitReturnData_GetNext_NiPoint3_Outer {
     int32_t unk14;
 };
 
-extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint3_Outer* self, uint32_t* out)
+extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint3_Outer* self, uint32_t* arRetModifier)
 {
     ++self->iIndex;
     VisitReturnData_GetNext_NiPoint3_Inner* inner = self->rData;
@@ -2916,10 +2780,10 @@ extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint
         uint64_t offset = static_cast<uint64_t>(count) << 7;
         offset += static_cast<int64_t>(self->unk14);
         uint32_t* src = reinterpret_cast<uint32_t*>(base + offset);
-        out[0] = src[0];
-        out[1] = src[1];
-        out[2] = src[2];
-        out[3] = src[3];
+        arRetModifier[0] = src[0];
+        arRetModifier[1] = src[1];
+        arRetModifier[2] = src[2];
+        arRetModifier[3] = src[3];
     }
     return valid;
 }

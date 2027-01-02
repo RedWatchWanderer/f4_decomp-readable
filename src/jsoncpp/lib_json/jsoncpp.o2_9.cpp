@@ -194,10 +194,10 @@ struct PointerVector {
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(PointerVector* vector, size_t count);
 
 // Appends a copy of an element, handling a source that lies inside the vector.
-void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back(PointerVector* vector, void** value)
+void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back(PointerVector* vector, void** _Val)
 {
-    if (value < vector->_Mylast && vector->_Myfirst <= value) {
-        size_t index = value - vector->_Myfirst;
+    if (_Val < vector->_Mylast && vector->_Myfirst <= _Val) {
+        size_t index = _Val - vector->_Myfirst;
         if (vector->_Mylast == vector->_Myend)
             std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(vector, 1);
         void** slot = vector->_Mylast;
@@ -208,7 +208,7 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back(Poin
             std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(vector, 1);
         void** slot = vector->_Mylast;
         if (slot)
-            *slot = *value;
+            *slot = *_Val;
     }
     ++vector->_Mylast;
 }

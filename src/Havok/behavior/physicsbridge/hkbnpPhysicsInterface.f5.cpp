@@ -179,7 +179,7 @@ public:
 };
 class hkbnpRagdollInterface : public hkbRagdollInterface {
 public:
-    hkUint64 unk10; hkUint64 unk18; hkUint64 unk20; hkUint64 unk28; hkUint64 unk30; hkUint64 unk38; hkUint64 unk40; hkUint64 unk48; hkUint64 unk50; hkUint64 unk58;
+    hkUint64 m_physicsInterface; hkUint64 m_ragdoll; hkUint64 unk20; hkUint64 unk28; hkUint64 unk30; hkUint64 unk38; hkUint64 unk40; hkUint64 unk48; hkUint64 unk50; hkUint64 unk58;
     float getOriginalMassOfBody(hknpBodyId) const;
 };
 // Q14: stand-in for the bridge interface; only the vtable slots, the world pointer and the two type methods are used

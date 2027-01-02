@@ -80,9 +80,9 @@ class hkbCharacterSetup {
 public:
     char m_pad0[0x20];
     hkRefPtr<const hkaSkeleton> m_animationSkeleton;
-    char m_pad1[8];
+    char m_ragdollToAnimationSkeletonMapper[8];
     hkRefPtr<const hkaSkeletonMapper> m_animationToRagdollSkeletonMapper;
-    char m_pad2[8];
+    char m_animationBindingSet[8];
     hkRefPtr<hkbCharacterData> m_data;
 
     const hkbCharacterData* getData() const { return m_data; }
@@ -229,7 +229,7 @@ struct ScopedOutput : hkbGeneratorOutput {
 struct hkbBlenderGeneratorChild {
     char m_pad[0x30];
     hkRefPtr<hkbGenerator> m_generator;
-    char m_pad2[8];
+    char m_boneWeights[8];
     hkReal m_weight;
 };
 

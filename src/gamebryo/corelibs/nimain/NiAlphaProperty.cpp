@@ -197,11 +197,11 @@ struct Record
 
 void NiProperty_SaveBinary(Record* record, SaveContext* context);
 
-void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
+void NiAlphaProperty_SaveBinary(Record* record, SaveContext* kStream)
 {
-    NiProperty_SaveBinary(record, context);
-    context->m_pkOstr->WriteField(&record->m_uFlags, sizeof(record->m_uFlags));
-    context->m_pkOstr->WriteField(&record->m_ucAlphaTestRef, sizeof(record->m_ucAlphaTestRef));
+    NiProperty_SaveBinary(record, kStream);
+    kStream->m_pkOstr->WriteField(&record->m_uFlags, sizeof(record->m_uFlags));
+    kStream->m_pkOstr->WriteField(&record->m_ucAlphaTestRef, sizeof(record->m_ucAlphaTestRef));
 }
 
 // @f4 0x141bab180  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:79

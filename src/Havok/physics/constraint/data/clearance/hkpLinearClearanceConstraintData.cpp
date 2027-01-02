@@ -444,14 +444,14 @@ struct Holder
     Shared* m_atoms_m_motor_m_motor;
 };
 
-void hkpLinearClearanceConstraintData_setMotor(Holder* self, Shared* incoming)
+void hkpLinearClearanceConstraintData_setMotor(Holder* self, Shared* motor)
 {
-    if (incoming)
-        incoming->AddRef();
+    if (motor)
+        motor->AddRef();
     Shared* old = self->m_atoms_m_motor_m_motor;
     if (old)
         old->Release();
-    self->m_atoms_m_motor_m_motor = incoming;
+    self->m_atoms_m_motor_m_motor = motor;
 }
 
 // @f4 0x141f73820  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:159
@@ -503,9 +503,9 @@ hkBool hkpLinearClearanceConstraintData::isValid() const
 // @f4 0x141f738d0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:137
 void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
 
-void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void* src)
+void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(static_cast<char*>(object) + 0x20, 0x118, src);
+    hkpConstraintData_getConstraintInfoUtil(static_cast<char*>(object) + 0x20, 0x118, infoOut);
 }
 
 // @f4 0x141f738f0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:142
@@ -518,10 +518,10 @@ struct Object
 };
 
 
-void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* wantRuntime, Object* infoOut)
 {
-    apArg3->m_numSolverResults = 0xe;
-    apArg3->m_sizeOfExternalRuntime = 0x78;
+    infoOut->m_numSolverResults = 0xe;
+    infoOut->m_sizeOfExternalRuntime = 0x78;
 }
 
 // @f4 0x141f73900  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:70
@@ -588,9 +588,9 @@ void* hkpLinearClearanceConstraintData_Atoms_getAtoms(void* object)
 
 // @f4 0x141f739a0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:167
 // Returns its argument unchanged.
-void* hkpLinearClearanceConstraintData_getRuntime(void* object)
+void* hkpLinearClearanceConstraintData_getRuntime(void* runtime)
 {
-    return object;
+    return runtime;
 }
 
 // @f4 0x141f739b0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:78

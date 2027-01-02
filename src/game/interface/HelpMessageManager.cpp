@@ -648,9 +648,9 @@ uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arData)
 {
-    char* value1 = *reinterpret_cast<char**>(arData);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>((arData + 0x30)) = BGSMessage_GetConvertedDescription(value1, (arData + 0x10));
+    char* messageForm = *reinterpret_cast<char**>(arData);
+    if (messageForm != 0) {
+        *reinterpret_cast<uint32_t*>((arData + 0x30)) = BGSMessage_GetConvertedDescription(messageForm, (arData + 0x10));
     }
     return 1;
 }
@@ -689,13 +689,13 @@ int Find_BGSMessage(BSTArray_HelpMessageManager_Data* arArray, SearchValue* arVa
 }   // namespace ns_Find_BGSMessage
 
 // @f4 0x141277a60  bscore/bstarrayalg.h:197
-uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_HelpMessageManager_Data(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 16);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 16);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arr + 0) + i * 64ULL;
-        if (*reinterpret_cast<const uint64_t*>(p + 8) == *key) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arArray + 0) + i * 64ULL;
+        if (*reinterpret_cast<const uint64_t*>(p + 8) == *arValue) {
             idx = i;
         }
     }
@@ -941,10 +941,10 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
     *reinterpret_cast<uint32_t*>((self + 0x2C)) = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
     *reinterpret_cast<uint32_t*>((self + 0x30)) = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
     *reinterpret_cast<uint32_t*>((self + 0x34)) = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
-    uint8_t value11 = *((arg1 + 0x38));
-    *((self + 0x38)) = value11;
-    uint8_t value12 = *((arg1 + 0x39));
-    *((self + 0x39)) = value12;
+    uint8_t active = *((arg1 + 0x38));
+    *((self + 0x38)) = active;
+    uint8_t generateCompletionEvent = *((arg1 + 0x39));
+    *((self + 0x39)) = generateCompletionEvent;
     return self;
 }
 
@@ -989,13 +989,13 @@ Data* HelpMessageManager_Data_ctor_2(Data* record)
 extern void BSTArray_ConstructItems_HelpMessageManager(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t BSTArray_Data_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
+uint32_t BSTArray_Data_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x40);
     if (iindex != UINT32_MAX) {
-        BSTArray_ConstructItems_HelpMessageManager(fields, iindex, 1, value);
+        BSTArray_ConstructItems_HelpMessageManager(fields, iindex, 1, aValue);
     }
     return iindex;
 }

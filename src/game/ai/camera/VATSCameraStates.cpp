@@ -498,16 +498,16 @@ struct Data {
 
 // src: reasoned name. Fills the entry: takes a reference to the source's object, clears the middle word and stores
 // the extra value.
-VATSCamera::LookAtCameraState::Data* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(VATSCamera::LookAtCameraState::Data* entry, CountedReference28* const* source, void* extra)
+VATSCamera::LookAtCameraState::Data* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(VATSCamera::LookAtCameraState::Data* entry, CountedReference28* const* aspREFRTarget, void* arState)
 {
-    entry->spREFRTarget = *source;
-    CountedReference28* reference = *source;
+    entry->spREFRTarget = *aspREFRTarget;
+    CountedReference28* reference = *aspREFRTarget;
     if (reference) {
         _InterlockedIncrement(&reference->m_uiRefCount);
     }
     entry->spREFRTarget = reference;
     entry->spObjectTarget = 0;
-    entry->State = extra;
+    entry->State = arState;
     return entry;
 }
 
@@ -1095,9 +1095,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool VATSCameraStates_lambda_d4a0b0e0_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool VATSCameraStates_lambda_d4a0b0e0_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -1954,12 +1954,10 @@ void init_bhkConvert_vHk2BSScaleSC_VATSCameraStates()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSCameraStates
 
 // @f4 0x142bc4090
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -20350,22 +20350,22 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_IGCQueue(ObjectArray* array, ListedObject** object, const ArrayEqualFunctor<IGCQueue*,IGCQueue*>& arFunctor)
+bool RemoveFirstEqualFast_IGCQueue(ObjectArray* arArray, ListedObject** arValue, const ArrayEqualFunctor<IGCQueue*,IGCQueue*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<ListedObject**>(array->allocator.data)[i] == *object) {
+    for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<ListedObject**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
     if (index != 0xFFFFFFFF) {
         uint32_t count = 1;
-        uint32_t tail = array->base.size - index - 1;
+        uint32_t tail = arArray->base.size - index - 1;
         if (tail < count) {
             count = tail;
         }
-        array->base.MoveItems(array->allocator.data, index, array->base.size - count, count, sizeof(ListedObject*));
-        --array->base.size;
+        arArray->base.MoveItems(arArray->allocator.data, index, arArray->base.size - count, count, sizeof(ListedObject*));
+        --arArray->base.size;
     }
     return index != 0xFFFFFFFF;
 }

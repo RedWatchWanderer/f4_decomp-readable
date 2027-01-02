@@ -555,11 +555,11 @@ struct Object3
 };
 
 
-Object2* hkpLimitedHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* apArg3)
+Object2* hkpLimitedHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
 {
     int value = apArg1->m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
     apArg2->m_enum = 0;
-    apArg3->m0 = value;
+    inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
 
@@ -755,8 +755,8 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     uint8_t   m_solvingMethod;
     uint8_t   m_bodiesToNotify;
     hkUFloat8 m_velocityStabilizationFactor;
-    uint8_t   m_pad5;
-    float     m_maxImpulse;
+    uint8_t   m_enableLinearImpulseLimit;
+    float     m_breachImpulse;
     float     m_inertiaStabilizationFactor;
     uint8_t   m_pad10[8];
 
@@ -766,7 +766,7 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
           m_bodiesToNotify(0)
     {
         m_velocityStabilizationFactor = 1.0f;
-        m_pad5 = 0;
+        m_enableLinearImpulseLimit = 0;
     }
 };
 
@@ -786,7 +786,7 @@ struct hkpLimitedHingeConstraintData {
 
 hkpLimitedHingeConstraintData::Atoms::Atoms()
 {
-    m_ballSocket.m_maxImpulse = 3.402820018375656e+38f;
+    m_ballSocket.m_breachImpulse = 3.402820018375656e+38f;
     m_ballSocket.m_inertiaStabilizationFactor = 0.0f;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor
@@ -866,14 +866,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpLimitedHingeConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpLimitedHingeConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14192b2f0

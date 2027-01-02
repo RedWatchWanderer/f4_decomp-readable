@@ -9,10 +9,10 @@
 
 void hkbCharacterSetup_ctor(void* apThis);
 
-void finishLoadedObjecthkbCharacterSetup(void* apThis)
+void finishLoadedObjecthkbCharacterSetup(void* p)
 {
-	if (apThis)
-		hkbCharacterSetup_ctor(apThis);
+	if (p)
+		hkbCharacterSetup_ctor(p);
 }
 
 // @f4 0x141de0c00  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:90

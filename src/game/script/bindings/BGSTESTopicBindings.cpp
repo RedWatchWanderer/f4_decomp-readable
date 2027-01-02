@@ -14,9 +14,9 @@
 struct Data { unsigned char unknown[0x20]; unsigned uiFlags; };
 struct TESTopic { unsigned char unknown[0x38]; Data* pOwnerBranch; };
 
-void GameScript_mem_Topic_Add(void*, void*, TESTopic* self)
+void GameScript_mem_Topic_Add(void*, void*, TESTopic* apSelf)
 {
-    self->pOwnerBranch->uiFlags |= 1;
+    apSelf->pOwnerBranch->uiFlags |= 1;
 }
 
 // @f4 0x14144e9c0  game/script/bindings/BGSTESTopicBindings.cpp:35
@@ -25,9 +25,9 @@ struct Holder {
 };
 
 // Reports entry 78 as "Topic".  src: STRING "Topic"
-void GameScript_BindTESTopicTypeToScript(Holder* holder)
+void GameScript_BindTESTopicTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(78, "Topic");
+    apVM->pPtr->RegisterObjectType(78, "Topic");
 }
 
 // @f4 0x14144eae0  bsscript/bsscriptnativefunctionimpl.inl:56

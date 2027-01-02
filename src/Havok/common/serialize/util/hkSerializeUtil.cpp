@@ -216,7 +216,7 @@ void hkIstream_dtor(Stream* stream);
 // Reads a stream, working out from it which format it holds.
 void* hkSerializeUtil_load_hkStreamReader(void* device, void* format, const OpenedSource* source);
 
-void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, StreamSource* options)
+void* hkSerializeUtil_load_int(StagedBlock* buf, int buflen, void* resultOut, StreamSource* options)
 {
     hkPackfileHeader packfileActual;
 
@@ -226,13 +226,13 @@ void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, 
     packfileActual.flag28 = 0;
     packfileActual.m_flags = 0;
 
-    if (block->magic00 == kBlockMagic && block->magic04 == kBlockTag &&
-        hkString_memCmp(&block->m_layoutRules, &hkStructureLayout_HostLayoutRules, sizeof(block->m_layoutRules)) == 0 &&
-        hkString_strCmp(block->m_contentsVersion, hkVersionUtil_getCurrentVersion()) == 0) {
+    if (buf->magic00 == kBlockMagic && buf->magic04 == kBlockTag &&
+        hkString_memCmp(&buf->m_layoutRules, &hkStructureLayout_HostLayoutRules, sizeof(buf->m_layoutRules)) == 0 &&
+        hkString_strCmp(buf->m_contentsVersion, hkVersionUtil_getCurrentVersion()) == 0) {
         void* staged;
-        void* entry = classSignaturesUpToDate(&staged, block, hkSerializeUtil_LoadOptions_getClassNameRegistry(options));
+        void* entry = classSignaturesUpToDate(&staged, buf, hkSerializeUtil_LoadOptions_getClassNameRegistry(options));
         if (*(const uint8_t*)entry != 0) {
-            return hkNativePackfileUtils_load(block, buflen, 0);
+            return hkNativePackfileUtils_load(buf, buflen, 0);
         }
     }
 
@@ -242,7 +242,7 @@ void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, 
 
     Stream stream;
 
-    Stream* reading = hkIstream_ctor_int(&stream, block, buflen);
+    Stream* reading = hkIstream_ctor_int(&stream, buf, buflen);
     void* read = hkSerializeUtil_load_hkStreamReader(reading->m_streamReader, resultOut, &opened);
     hkIstream_dtor(&stream);
 
@@ -856,10 +856,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
 
-void LocalHkDeallocateStack(void* p, int numBytes)
+void LocalHkDeallocateStack(void* ptr, int numBytes)
 {
     int alignedBytes = (numBytes + 127) & ~127;
-    hkMemoryRouter::getInstance().stack().fastBlockFree(p, alignedBytes);
+    hkMemoryRouter::getInstance().stack().fastBlockFree(ptr, alignedBytes);
 }
 
 // @f4 0x141502f00  Havok/common/base/container/localarray/hklocalbuffer.h:69
@@ -2524,9 +2524,9 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getValue(void)
 void hkMapBase_getWithDefault_uint64(void* a, void* b, int64_t value);
 
 // Forwards with the value widened.
-void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getWithDefault(void* a, void* b, int32_t value)
+void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getWithDefault(void* a, void* key, int32_t def)
 {
-    hkMapBase_getWithDefault_uint64(a, b, value);
+    hkMapBase_getWithDefault_uint64(a, key, def);
 }
 
 // @f4 0x141504850  Havok/common/base/container/stringmap/hkstringmap.h:87
@@ -2544,17 +2544,17 @@ struct UInt16Array {
     int32_t m_size;    // 08
     int32_t m_capacityAndFlags;// 0C
 
-    int32_t hkArrayBase_unsigned_short_indexOf(const uint16_t& value, int32_t start, int32_t end) const;
+    int32_t hkArrayBase_unsigned_short_indexOf(const uint16_t& value, int32_t startIdx, int32_t endIdx) const;
 };
 
 // hkArray::indexOf: the first index in [start, end) holding `value` (end < 0 means the whole array), or -1.
-int32_t UInt16Array::hkArrayBase_unsigned_short_indexOf(const uint16_t& value, int32_t start, int32_t end) const
+int32_t UInt16Array::hkArrayBase_unsigned_short_indexOf(const uint16_t& value, int32_t startIdx, int32_t endIdx) const
 {
-    if (end < 0)
+    if (endIdx < 0)
     {
-        end = m_size;
+        endIdx = m_size;
     }
-    for (int32_t i = start; i < end; ++i)
+    for (int32_t i = startIdx; i < endIdx; ++i)
     {
         if (m_data[i] == value)
         {
@@ -2735,9 +2735,9 @@ int PeekStreamReader::peek() {
 // @f4 0x141504af0  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:29
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* self, void* value, void* ptr);
 
-void hkTypeInfoRegistry_registerTypeInfo(void* self, void** arg)
+void hkTypeInfoRegistry_registerTypeInfo(void* self, void** info)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((char*)self + 0x10, *arg, arg);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((char*)self + 0x10, *info, info);
 }
 
 // @f4 0x141504b00  Havok/common/serialize/data/hkDataObjectImpl.h:87
@@ -2823,11 +2823,11 @@ struct SourceObject
 
 void* hkDataWorldNative_wrapObject(void* context, void* key, void* arg, void* allocator);
 
-CountedObject** ForwardingPackfileListerer_wrapObject(SourceObject* source, CountedObject** out, void* key, void* arg)
+CountedObject** ForwardingPackfileListerer_wrapObject(SourceObject* source, CountedObject** out, void* object, void* klass)
 {
-    if (key != 0)
+    if (object != 0)
     {
-        CountedObject* result = (CountedObject*)hkDataWorldNative_wrapObject(*(void**)((char*)source + 0x18), key, arg, arg);
+        CountedObject* result = (CountedObject*)hkDataWorldNative_wrapObject(*(void**)((char*)source + 0x18), object, klass, klass);
         *out = result;
         if (result != 0)
         {

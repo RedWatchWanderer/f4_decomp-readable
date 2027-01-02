@@ -12,6 +12,7 @@ class BSFixedString;
 class MovementHandlerAgentAnimationDriven : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentAnimationDriven();
     virtual ~MovementHandlerAgentAnimationDriven();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);
     virtual void LoadGame(BSPathingStreamRead &);

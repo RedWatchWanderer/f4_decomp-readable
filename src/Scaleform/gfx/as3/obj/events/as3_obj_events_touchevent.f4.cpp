@@ -10823,8 +10823,8 @@ public:
         ASString Message;
     };
 
-    // The kit binds the game's VM::ThrowTypeError as ThrowUninitializedError (shifted map names).
-    void ThrowUninitializedError(const Error& e);
+    // The kit binds the game's VM::ThrowTypeError as ThrowTypeError (shifted map names).
+    void ThrowTypeError(const Error& e);
     void ExecuteUnsafe(const Value& func, const Value& _this, Value& result, unsigned argc, const Value* argv)
     {
         ExecuteInternalUnsafe(func, _this, result, argc, argv);
@@ -10935,7 +10935,7 @@ void EventDispatcher::dispatchEvent(bool& result, Instances::fl_events::Event* e
 {
     if (!event)
     {
-        GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+        GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
         return;
     }
 
@@ -10971,7 +10971,7 @@ void EventDispatcher::dispatchEvent(bool& result, Instances::fl_events::Event* e
     if (!newEvent)
     {
         Value v(GetVM().GetStringManager().CreateConstString("event"));
-        GetVM().ThrowUninitializedError(VM::Error(VM::eNullPointerError, GetVM()));
+        GetVM().ThrowTypeError(VM::Error(VM::eNullPointerError, GetVM()));
         return;
     }
     newEvent->Target = this;

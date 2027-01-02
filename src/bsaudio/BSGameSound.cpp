@@ -231,28 +231,28 @@ float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
 // @f4 0x141aeefa0  bsaudio/BSGameSound.cpp:472
 __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, __int64);
 
-int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj, const char* apDebugID)
+int BSGameSound_CalcEnvFastSeekSample(int auiCurrSample, int auiTotalSamples, int auiLoopStartSample, int auiLoopEndSample, __int64 arCuePointA, const char* apDebugID)
 {
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
-    unsigned int uiprevCue = value3;
-    unsigned int size = *(int*)(obj + 0x10);
-    unsigned int value7 = value;
-    unsigned int result = value4;
+    unsigned int uiprevCue = auiLoopStartSample;
+    unsigned int size = *(int*)(arCuePointA + 0x10);
+    unsigned int value7 = auiCurrSample;
+    unsigned int result = auiLoopEndSample;
     if (size != 0) {
-        bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
+        bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(arCuePointA, (__int64)&auiCurrSample);
         if ((unsigned int)bSTArrayHeapAllocator == -1) {
             value9 = size - 1;
         } else {
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
             value9 = (unsigned int)bSTArrayHeapAllocator - 1;
         }
-        uiprevCue = *(int*)((char*)*(__int64*)obj + value9 * 4);
+        uiprevCue = *(int*)((char*)*(__int64*)arCuePointA + value9 * 4);
         done:
         if (value7 > uiprevCue) {
-            result = value7 - uiprevCue + value4;
+            result = value7 - uiprevCue + auiLoopEndSample;
         }
-        result = result > (unsigned int)value2 ? value4 : result;
+        result = result > (unsigned int)auiTotalSamples ? auiLoopEndSample : result;
     }
     return result;
 }

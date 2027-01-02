@@ -427,8 +427,8 @@ struct Unknown_ContextScope
 class MenuEventHandler
 {
 public:
-    bool GameScript_MenuEventHandler_LoadGame(BSScript::IVMSaveLoadInterface* handles, BSScript::IHandleReaderWriter* argument, BSStorage* storage,
-                       uint16_t version, Unknown_Extra* extra);
+    bool GameScript_MenuEventHandler_LoadGame(BSScript::IVMSaveLoadInterface* aSaveLoadInterface, BSScript::IHandleReaderWriter* aHandleReaderWriter, BSStorage* aStorage,
+                       uint16_t aLoadedVersion, Unknown_Extra* arDataValid);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -443,28 +443,28 @@ public:
     Unknown_Table secondTable;
 };
 
-bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(BSScript::IVMSaveLoadInterface* aSaveLoadInterface, BSScript::IHandleReaderWriter* aHandleReaderWriter, BSStorage* storage,
+bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(BSScript::IVMSaveLoadInterface* aSaveLoadInterface, BSScript::IHandleReaderWriter* aHandleReaderWriter, BSStorage* aStorage,
                                           uint16_t aLoadedVersion, Unknown_Extra* arDataValid)
 {
     Unknown_ContextScope context(18);
-    Unknown_KeyReader reader = { storage };
+    Unknown_KeyReader reader = { aStorage };
     bool retVal;
     {
         Unknown_Locker lock(&MenuOpenCloseLock);
-        retVal = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
+        retVal = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
     Unknown_Locker lock(&LooksMenuEventLock);
     BSTArray_Clear_BSScript_Object(&list, true);
     if (aLoadedVersion >= 6) {
-        retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &list, arDataValid);
+        retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, aStorage, &list, arDataValid);
     }
     if (aLoadedVersion >= 8) {
         if (aLoadedVersion >= 10) {
             Unknown_Locker secondTableLock(&TutorialEventLock);
-            retVal = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
+            retVal = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
         } else {
             Unknown_RefArray throwAway;
-            retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &throwAway, arDataValid);
+            retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, aStorage, &throwAway, arDataValid);
         }
     }
     return retVal;

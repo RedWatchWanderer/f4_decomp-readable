@@ -14,12 +14,12 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSAction.h"
 #include "types/TESConditionItem.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x140dacfa0  game/ai/Actor.cpp:30494
 class TESIdleForm;
 
-// src: reasoned name for the flight state set after a failed hover action.
-enum FLY_STATE { kFlyStateHovering = 3 };
 
 extern "C" void BSFixedString_ctor(BSFixedString*);
 extern "C" void BSFixedString_dtor(BSFixedString*);
@@ -29,7 +29,7 @@ extern "C" unsigned int PathingRequestFlyHover_GetClassType();
 // src: PC_PDB_2019 0x14016a990, with the layout from Actor::StopHover.
 class ActionInput {
 public:
-    enum ACTIONPRIORITY { kNormal = 0 };
+    enum ACTIONPRIORITY { AP_IMPERATIVE = 0 };
 
     struct Data {
         Data() : value(0.0f) {}
@@ -100,7 +100,7 @@ public:
     virtual ~TESActionData() {}
 
     TESActionData(TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data)
-        : BGSActionData(kNormal, subject, action, target, data) {}
+        : BGSActionData(AP_IMPERATIVE, subject, action, target, data) {}
 };
 
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
@@ -108,12 +108,10 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
 class BGSDefaultObjectManager;
 
 
-// src: Actor::StopHover, with the start-hover action index inferred from its slot.
-enum DEFAULT_OBJECT { kActionStartHover = 0x4f, kTotalDefaultObjects = 0x18a };
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
-    TESForm* objects[kTotalDefaultObjects];
+    TESForm* objects[DO_COUNT];
 };
 
 // src: Actor::StopHover, which uses the same event-name member.
@@ -232,7 +230,7 @@ extern "C" void Actor_SetupGraphTweener(Actor*, const NiPoint3&, const NiPoint3&
 extern "C" void Actor_StartHover(Actor* actor)
 {
     const BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
-    BGSAction* action = reinterpret_cast<BGSAction*>(defaults.objects[kActionStartHover]);
+    BGSAction* action = reinterpret_cast<BGSAction*>(defaults.objects[DO_ACTION_HOVER_START]);
     TESObjectREFR* subject = actor;
     TESActionData actionData(subject, action, nullptr, ActionInput::Data());
 
@@ -251,5 +249,5 @@ extern "C" void Actor_StartHover(Actor* actor)
     }
 
     if (!BSTSingletonSDMBase_pinstanceS_ActorMediator->DoAction(actionData))
-        Actor_SetFlyState(actor, kFlyStateHovering);
+        Actor_SetFlyState(actor, FLY_STATE_HOVERING);
 }

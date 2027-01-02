@@ -863,11 +863,11 @@ struct EntryArray
     uint32_t iSize;
 };
 
-int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* array, Entry* const& entry)
+int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arArray, Entry* const& arValue)
 {
     int32_t result = -1;
     uint32_t index = 0;
-    if (array->iSize)
+    if (arArray->iSize)
     {
         size_t byteOffset = 0;
         do
@@ -875,12 +875,12 @@ int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arra
             if (result != -1)
                 break;
             Entry* const* current = reinterpret_cast<Entry* const*>(
-                reinterpret_cast<const uint8_t*>(array->pBuffer) + byteOffset);
-            if (*current == entry)
+                reinterpret_cast<const uint8_t*>(arArray->pBuffer) + byteOffset);
+            if (*current == arValue)
                 result = index;
             ++index;
             byteOffset += sizeof(*current);
-        } while (index < array->iSize);
+        } while (index < arArray->iSize);
     }
     return result;
 }
@@ -1598,7 +1598,7 @@ void* std_Func_base_scalar_deleting_dtor_BSShaderProperty(TriggerEnterEventSink*
 
 // @f4 0x1428386d0
 namespace ns_std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSTArray_NVFlex_DebrisData[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -1608,7 +1608,7 @@ struct EventSink {
     EventSink* std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSTArray_NVFlex_DebrisData;
@@ -1715,7 +1715,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_0f372fe2(void** self, uint32_t f
 
 // @f4 0x1428388b0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2e935399 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_uint[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -1725,7 +1725,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_2e935399(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_2e935399(uint32_t flags)
 {
     vftable = std_Func_base_vftable_uint;

@@ -44,19 +44,19 @@ struct hknpCharacterStateManager {
 };
 
 // description (ours): (stores a reference to object in slot index)
-void hknpCharacterStateManager_registerState(hknpCharacterStateManager* owner, hkReferencedObject& object, int index)
+void hknpCharacterStateManager_registerState(hknpCharacterStateManager* owner, hkReferencedObject& state, int stateType)
 {
-    object.addReference();
-    LocalHkRefPtr& slot = owner->slots[index];
+    state.addReference();
+    LocalHkRefPtr& slot = owner->slots[stateType];
     if (slot.object)
         slot.object->removeReference();
-    slot.object = &object;
+    slot.object = &state;
 }
 
 // @f4 0x141721160  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.cpp:48
-unsigned __int64 hknpCharacterStateManager_getState(const unsigned __int64* values, int index)
+unsigned __int64 hknpCharacterStateManager_getState(const unsigned __int64* values, int stateType)
 {
-    return values[static_cast<__int64>(index) + 2];
+    return values[static_cast<__int64>(stateType) + 2];
 }
 
 // @f4 0x141721170  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.h:25

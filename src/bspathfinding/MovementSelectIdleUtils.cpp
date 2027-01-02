@@ -250,8 +250,8 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     float afDeceleration,
     float afDistanceToGoal,
     float afSpeedAtGoal,
-    bool flag1,
-    bool flag2,
+    bool abCheckFinalHeadingC,
+    bool abCheckFinalMovementRotationC,
     IdleResultMovementData& arResultData)
 {
     MovementSelectIdleUtils::SelectClosestIdleToMovementSelectionData filter;
@@ -259,8 +259,8 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     filter.rStateC = arStateC;
     filter.pPathFollowingInterfaceC = arPathFollowingInterfaceC;
     filter.fDistanceToGoalC = afDistanceToGoal;
-    filter.bCheckFinalHeadingC = flag1;
-    filter.bCheckFinalMovementRotationC = flag2;
+    filter.bCheckFinalHeadingC = abCheckFinalHeadingC;
+    filter.bCheckFinalMovementRotationC = abCheckFinalMovementRotationC;
 
     bool bres = arSelectIdleInterface.SelectIdle(arMovementDataC, &filter, &arResultData);
     if (bres)

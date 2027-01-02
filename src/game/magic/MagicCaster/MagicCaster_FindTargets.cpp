@@ -32,6 +32,7 @@
 #include "shared/MagicItemTraversalFunctor.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "enums/BSContainer_ForEachResult.h"
 class TESBoundObject;
 class TESObjectCELL;
 class AlchemyItem;
@@ -39,14 +40,6 @@ class MagicTarget;
 class Actor;
 class Projectile;
 class EffectItem;
-namespace BSContainer
-{
-  enum ForEachResult
-  {
-    STOP = 0,
-    CONTINUE = 1
-  };
-}
 class MagicItem;
 class BGSProjectile;
 template<> class BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
@@ -861,13 +854,13 @@ public:
   template <class TFunctor>
   BSContainer::ForEachResult ForEach(TFunctor& arFunctor)
   {
-    BSContainer::ForEachResult result = BSContainer::CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     BSTArrayIterator<T> it = begin();
     BSTArrayIterator<T> itEnd = end();
     for (; it != itEnd; ++it)
     {
       result = arFunctor(*it);
-      if (result != BSContainer::CONTINUE)
+      if (result != BSContainer::Continue)
         break;
     }
     return result;
@@ -1572,7 +1565,7 @@ BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TES
         rCaster->ExplodeActor(spactor, spactor->kLocation, pEffectItem);
     }
   }
-  return BSContainer::CONTINUE;
+  return BSContainer::Continue;
 }
 
 // Q14: a matrix entry read and written as one SIMD value

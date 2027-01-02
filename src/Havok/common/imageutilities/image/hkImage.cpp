@@ -198,9 +198,9 @@ void hkImage_createImage(uint64_t imageInfo)
 }   // namespace ns_hkImage_createImage
 
 // @f4 0x142038830  Havok/common/imageutilities/image/hkImage.cpp:40
-int hkImage_getSizeOf(int mode)
+int hkImage_getSizeOf(int dataType)
 {
-    switch (mode)
+    switch (dataType)
     {
     case 0: return 1;
     case 1: return 2;
@@ -326,9 +326,9 @@ uint64_t hkDefaultImage_accessData(Scaleform_ArrayDataBase_GetCapacity_ButtonAct
 }
 
 // @f4 0x142038960  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkImage(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkImage(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x142038970  Havok/common/base/container/array/hkArrayUtil.inl:52
@@ -513,14 +513,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDefaultImage_operator_delete(GameObject* object, uint64_t index)
+void hkDefaultImage_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x142038b20  Havok/common/imageutilities/image/hkImage.h:17
@@ -528,14 +528,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkImage_operator_delete(GameObject* object, uint64_t index)
+void hkImage_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x142038b70  Havok/common/base/container/array/hkarray.inl:583
@@ -668,7 +668,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -676,7 +676,7 @@ HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* sl
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0xc);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0xc);
     }
     else
     {

@@ -965,7 +965,7 @@ namespace UIUtils
 namespace SendHUDMessage
 {
     // src: PC_PDB_2019 0x140ae1e90
-    void ShowHUDMessage(const char* apText, const char* apSubText, bool abWarning, bool abDoSubText);
+    void ShowHUDMessage(const char* apcMessageA, const char* apcSoundA, bool abThrottle, bool abWarning);
 }
 
 

@@ -50,10 +50,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-
-
-
-
 template <class T>
 class NiPointer {
 public:
@@ -129,7 +125,6 @@ private:
     T* object;
 };
 
-
 class IMovementQueryPathingState : public IMovementInterface {
 public:
     virtual void ReservedSlot1();
@@ -154,7 +149,6 @@ public:
     virtual void ReservedSlot2();
     virtual const IMovementInterface* GetInterface(const BSFixedString& id) const;
 };
-
 
 class CombatController {
 public:
@@ -355,8 +349,6 @@ public:
 
 };
 
-
-
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -502,7 +494,6 @@ void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericSh
 namespace ns_CombatPathingRequestMultiGoal_LoadGame {
 // Shared declarations of the combat pathing unit.  src: PC_PDB_2019 0x1411eef20 (callee signatures)
 
-
 class PathingStreamLoadGame : public BSPathingStreamRead
 {
 public:
@@ -512,7 +503,6 @@ public:
 private:
     BGSLoadGameBuffer* m_pLoadGameBuffer;
 };
-
 
 class CombatPathingRequest
 {
@@ -621,108 +611,6 @@ CombatPathingDebugData::CombatPathingDebugData(const BSFixedString& arName) : sp
 }
 }   // namespace ns_CombatPathingDebugData_ctor
 
-// @f4 0x1411f0730  game/ai/combat/CombatPathBuilder.inl:53
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal {
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
-// src: RTTI
-class Actor : public NiRefObject {};
-template<class T> struct NiPointer {
-    T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
-    template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
-};
-void CombatPathBuilderOpen_ctor(void* self, const NiPointer<NiRefObject>& actor, void* data);
-// src: RTTI
-class __declspec(novtable) CombatPathBuilderOpen {
-public:
-    CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
-    virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
-    static void operator delete(void* p);
-    char pad[0x110];
-};
-// src: RTTI
-template<class B, class G, class S> class CombatPathBuilderT : public B {
-public:
-    CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
-    virtual ~CombatPathBuilderT();
-};
-// src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal(Actor* apRequest, void* arspSolution)
-{
-    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
-}
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal
-
-// @f4 0x1411f0820  game/ai/combat/CombatPathBuilder.inl:53
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal {
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
-// src: RTTI
-class Actor : public NiRefObject {};
-template<class T> struct NiPointer {
-    T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
-    template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
-};
-void CombatPathBuilderStandard_ctor(void* self, const NiPointer<NiRefObject>& actor, void* data);
-// src: RTTI
-class __declspec(novtable) CombatPathBuilderStandard {
-public:
-    CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
-    virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
-    static void operator delete(void* p);
-    char pad[0x1c8];
-};
-// src: RTTI
-template<class B, class G, class S> class CombatPathBuilderT : public B {
-public:
-    CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
-    virtual ~CombatPathBuilderT();
-};
-// src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal(Actor* apRequest, void* arspSolution)
-{
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
-}
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal
-
-// @f4 0x1411f0920  game/ai/combat/CombatPathBuilder.inl:53
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard {
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
-// src: RTTI
-class Actor : public NiRefObject {};
-template<class T> struct NiPointer {
-    T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
-    template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
-};
-void CombatPathBuilderStandard_ctor(void* self, const NiPointer<NiRefObject>& actor, void* data);
-// src: RTTI
-class __declspec(novtable) CombatPathBuilderStandard {
-public:
-    CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
-    virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
-    static void operator delete(void* p);
-    char pad[0x1c8];
-};
-// src: RTTI
-template<class B, class G, class S> class CombatPathBuilderT : public B {
-public:
-    CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
-    virtual ~CombatPathBuilderT();
-};
-// src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(Actor* apRequest, void* arspSolution)
-{
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(apRequest), arspSolution);
-}
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard
-
 // @f4 0x1411f1020  game/ai/movement/StaticAvoidNodeManager.h:136
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1411f1020
@@ -753,16 +641,16 @@ public:
     char pad00[0x20];
     AvoidNodeMap kAvoidNodes; // +0x20
     BSSpinLock Lock;                   // +0x48
-    template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& aFunctor);
+    template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& arFunctor);
 };
 
-template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& aFunctor)
+template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (kAvoidNodes.size())
     {
         BSAutoLock<BSSpinLock> kLocker(Lock);
-        MapVisitor<F> kVisitor = { &eresult, &aFunctor };
+        MapVisitor<F> kVisitor = { &eresult, &arFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_e605f7e8(kVisitor);
     }
     return eresult;
@@ -819,7 +707,6 @@ public:
     CombatPathingSearchArea* pSearchPolicy;
     BSPathingSolution* pGoalPolicy;
 };
-
 
 class CombatPathingRequestMultiGoal : public CombatPathingRequest
 {
@@ -1207,16 +1094,16 @@ struct Record : public Base_BSPathingLocation_ctor
 
 struct RecordStorage
 {
-    void BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count);
+    void BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t aiStartIndex, uint32_t aiCount);
 
     Record* records;
 };
 
 // Default-constructs count records in place, starting at index start.
-void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count)
+void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Record* ploc = records + start;
-    for (uint32_t i = 0; i < count; ++i, ++ploc)
+    Record* ploc = records + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
         new (ploc) Record();
 }
 
@@ -1324,7 +1211,6 @@ class CombatPathingSearchArea : public CombatObject, public CombatMathUtilities:
 public:
     virtual ~CombatPathingSearchArea();
 };
-
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

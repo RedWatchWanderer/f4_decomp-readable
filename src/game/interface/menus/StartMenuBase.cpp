@@ -753,22 +753,22 @@ struct ClipList
 
 struct ClipRegistry
 {
-    void StartMenuBase_SetUpPanelBackground(MovieClip* a_clip);
+    void StartMenuBase_SetUpPanelBackground(MovieClip* arPanel);
 
     unsigned char pad00[0x70];
     ClipList clips;
 };
 
-void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
+void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* arPanel)
 {
     {
         ClipList* list = &clips;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&list->allocator);
         uint32_t index = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(MovieClip*));
-        new (static_cast<MovieClip**>(list->allocator.data) + index) MovieClip*(a_clip);
+        new (static_cast<MovieClip**>(list->allocator.data) + index) MovieClip*(arPanel);
     }
-    a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, 1.0f);
-    a_clip->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
+    arPanel->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, 1.0f);
+    arPanel->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
 }
 
 // @f4 0x140bbe2b0  bsmain/BSQueuedResourceCollection.h:216
@@ -1702,12 +1702,12 @@ void init_bhkConvert_vHk2BSScaleSC_StartMenuBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StartMenuBase
 
 // @f4 0x142bd00b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -909,7 +909,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f28450  Havok/geometry/collide/datastructures/planar/predicates/hkcdPlanarGeometryPredicates.h:65
 namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141f28450
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -945,14 +945,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdPlanarGeometryPlanesCollection_operator_delete(GameObject* object, uint64_t index)
+void hkcdPlanarGeometryPlanesCollection_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f284f0
@@ -1184,14 +1184,14 @@ struct DataBlock {
     uint64_t v3;
 };
 
-void hkInt64Vector4_set(DataBlock* dst, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack50)
+void hkInt64Vector4_set(DataBlock* dst, uint64_t x, uint64_t y, uint64_t z, uint64_t stack50)
 {
     __m128i x0;
-    x0.m128i_u64[0] = rdx;
-    x0.m128i_u64[1] = r8;
+    x0.m128i_u64[0] = x;
+    x0.m128i_u64[1] = y;
 
     __m128i x1;
-    x1.m128i_u64[0] = r9;
+    x1.m128i_u64[0] = z;
     x1.m128i_u64[1] = stack50;
 
     _mm_store_si128((__m128i*)&dst->v0, x0);

@@ -1900,7 +1900,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
 
 // @f4 0x141a4ff60  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart {
-// addr: 0x141a4fea0
+// addr: 0x141a4ff60
 // src: hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart game code layout
 
 struct hkbInternal_hks_HksDynamicVector_Node
@@ -3224,8 +3224,6 @@ struct GlobalState {
     HksObject typeNames[16];
 };
 
-struct lua_State;
-
 }  // namespace hkbInternal
 
 static __forceinline uint32_t getType(hkbInternal::HksObject o) { return o.t & 0xfU; }
@@ -3423,8 +3421,6 @@ struct GlobalState {
     uint8_t unk1d8[0x1e0];
     HksObject typeNames[16];
 };
-
-struct lua_State;
 
 }  // namespace hkbInternal
 
@@ -4284,9 +4280,9 @@ struct HksObject
 };
 }
 
-unsigned int hkbInternal_hks_obj_type(const hkbInternal::HksObject* apValue)
+unsigned int hkbInternal_hks_obj_type(const hkbInternal::HksObject* obj)
 {
-    unsigned int uiType = apValue->t & 0xF;
+    unsigned int uiType = obj->t & 0xF;
     if (uiType == 9 || uiType == 10)
     {
         return 6;
@@ -10965,10 +10961,10 @@ void StructInst::insert(lua_State* s, const HksObject* key, const HksObject* val
 void* hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(void* self, void* a, uint32_t b, uint32_t c, float d);
 void hkbInternal_hks_HashTable_insertNumber(void* result, void* a, float b, void* c);
 
-void hkbInternal_hks_StructInst_insertNumber(void* self, void* a, float b, void* c)
+void hkbInternal_hks_StructInst_insertNumber(void* self, void* s, float key, void* value)
 {
-    void* result = hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(self, a, 0, 0, b);
-    hkbInternal_hks_HashTable_insertNumber(result, a, b, c);
+    void* result = hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(self, s, 0, 0, key);
+    hkbInternal_hks_HashTable_insertNumber(result, s, key, value);
 }
 
 // @f4 0x141a55690  Havok/script/vm/virtualmachine/hksstruct.inl:161
@@ -21052,7 +21048,7 @@ struct Preprocessor
     CompilerParseAcceptor* m_nextAcceptor;
 };
 
-extern "C" void hkbInternal_hks_Preprocessor_Action_initBoolUint(Message* message, uint32_t kind, void* context, uint32_t arg2, uint32_t arg3);
+extern "C" void hkbInternal_hks_Preprocessor_Action_initBoolUint(Message* message, uint32_t type, void* stateInterface, uint32_t arg1, uint32_t arg2);
 extern "C" int hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* owner, Message message);
 
 void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, int arg1, uint32_t arg2)

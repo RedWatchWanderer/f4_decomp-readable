@@ -110,14 +110,14 @@ extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(Imag
 class CosineInterpolator
 {
 public:
-    float CosInterpolate(float from, float to, float t) const;
+    float CosInterpolate(float from, float b, float x) const;
 };
 
 // description (ours): (blend weight (1 - cos(t * pi)) / 2 between from and to).
-float CosineInterpolator::CosInterpolate(float from, float to, float t) const
+float CosineInterpolator::CosInterpolate(float from, float b, float x) const
 {
-    float weight = (1.0f - cosf(t * 3.14159265f)) * 0.5f;
-    return (1.0f - weight) * from + weight * to;
+    float weight = (1.0f - cosf(x * 3.14159265f)) * 0.5f;
+    return (1.0f - weight) * from + weight * b;
 }
 
 // @f4 0x1423fb9e0  Scaleform/render/Render_DrawableImage_SW.cpp:51
@@ -1598,17 +1598,17 @@ struct Histogram {
     int y1;
     uint32_t* bins;
 
-    void ExecuteSW(RenderTarget* rt, ImageInfo* info);
+    void ExecuteSW(RenderTarget* context, ImageInfo* dst);
 };
 
 static inline int minInt(int a, int b) {
     return a < b ? a : b;
 }
 
-void Histogram::ExecuteSW(RenderTarget* rt, ImageInfo* info) {
-    PixelAccessor* acc = rt->inner->GetTextureManager()->GetImageSwizzler();
+void Histogram::ExecuteSW(RenderTarget* context, ImageInfo* dst) {
+    PixelAccessor* acc = context->inner->GetTextureManager()->GetImageSwizzler();
     PixelCtx ctx;
-    ctx.info = info;
+    ctx.info = dst;
     ctx.p08 = 0;
     ctx.d18 = 0;
     ctx.q20 = 0;
@@ -1620,13 +1620,13 @@ void Histogram::ExecuteSW(RenderTarget* rt, ImageInfo* info) {
     if (y < 0) {
         y = 0;
     }
-    for (; y < minInt(info->dims->h, y1); ++y) {
+    for (; y < minInt(dst->dims->h, y1); ++y) {
         ctx.acc->CacheScanline(&ctx, y);
         int x = x0;
         if (x < 0) {
             x = 0;
         }
-        for (; x < minInt(info->dims->w, x1); ++x) {
+        for (; x < minInt(dst->dims->w, x1); ++x) {
             uint32_t px;
             ctx.acc->GetPixelInScanline(&px, &ctx, x);
             uint32_t p = px;
@@ -3149,9 +3149,9 @@ public:
 	virtual void GetPixelInScanline(unsigned __int64, Object*, unsigned int);
 };
 
-unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int x)
 {
-	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, auiArg2);
+	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, x);
 	return auiArg1;
 }
 

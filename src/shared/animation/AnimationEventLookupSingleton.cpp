@@ -164,14 +164,14 @@ bool ImportantEventData::operator==(const ImportantEventData& arOther) const
 
 // @f4 0x14002ae50  shared/animation/AnimationEventLookupSingleton.cpp:119
 namespace ns_BehaviorDataUtils_SetEventDataFindEventFunctorFunction {
-class NiObject {
+class BehaviorDataUtils {
 public:
-    bool BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const NiObject* other);
+    bool BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const BehaviorDataUtils* other);
 
     void* vtable;
 };
 
-bool NiObject::BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const NiObject* arEventName)
+bool BehaviorDataUtils::BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const BehaviorDataUtils* arEventName)
 {
     return vtable == arEventName->vtable;
 }
@@ -511,13 +511,11 @@ enum BSEventNotifyControl {
 
 struct AnimationDataCleanupEvent {};
 
-
 class BSFixedString {
 public:
     ~BSFixedString();
     const char* data;
 };
-
 
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
 extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
@@ -713,13 +711,10 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-
 namespace BSContainer
 {
     enum ForEachResult { kContinue = 0, kStop = 1 };
 }
-
-
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
@@ -1224,7 +1219,6 @@ namespace ns_BSTArray_ConstructItems_ImportantEventData {
 const char* BSFixedString_QString(const void* str) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 
-
 enum { SMALL_ARRAY_INLINE = 0x80000000 };
 
 struct ImportantEventData
@@ -1259,53 +1253,6 @@ void BSTArray_ImportantEventData::BSTArray_ConstructItems_ImportantEventData(uin
         new (ploc) ImportantEventData(BSFixedString_QString(aP0));
 }
 }   // namespace ns_BSTArray_ConstructItems_ImportantEventData
-
-// @f4 0x14002c030  bscore/BSTArray.inl:1352
-namespace ns_BSTArray_ConstructItems_BSFixedString_8 {
-void BSFixedString_ctor_2(void* element, void* argument);
-
-struct ElementArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    void* elements;
-};
-
-void BSTArray_ConstructItems_BSFixedString_8(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
-{
-    void** elements;
-    if (object->flags & 0x80000000)
-        elements = &object->elements;
-    else
-        elements = (void**)object->elements;
-    void** current = elements + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        if (current != NULL)
-            BSFixedString_ctor_2(current, aP0);
-        ++current;
-    }
-}
-}   // namespace ns_BSTArray_ConstructItems_BSFixedString_8
-
-// @f4 0x14002c090  bscore/BSTArray.inl:1352
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ConstructItems_char {
-struct Outer_c090 { uint32_t flags; char pad[0xc]; };
-extern "C" void BSFixedString_ctor_char(void*, void*);
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ConstructItems_char(Outer_c090* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
-{
-    uint64_t* data = (self->flags & 0x80000000u)
-        ? (uint64_t*)((char*)self + 8)
-        : *(uint64_t**)((char*)self + 8);
-    uint64_t* dst = data + aiStartIndex;
-    if (!aiCount) return;
-    uint64_t n = aiCount;
-    do {
-        if (dst) BSFixedString_ctor_char(dst, aP0);
-        dst++;
-    } while (--n);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ConstructItems_char
 
 // @f4 0x14002c110  bsresource/BSResourceEntryDB.h:1029
 namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94 {
@@ -1550,7 +1497,6 @@ uint32_t Find_BSTEventSink_BSTGlobalEvent_KillSDMEvent(BSTEventSinkBSTGlobalEven
 // @f4 0x14002c3f0  bscore/bstarrayalg.h:197
 namespace ns_Find_ImportantEventData {
 
-
 template<class T, unsigned Count>
 class BSTSmallArray {
     unsigned capacity;
@@ -1585,38 +1531,6 @@ typedef bool EventPredicate(const ImportantEventData&, const BSFixedString&);
 template unsigned Find<ImportantEventData, EventPredicate, BSTArrayHeapAllocator, BSFixedString>(
     const BSTArray<ImportantEventData, BSTArrayHeapAllocator>&, const BSFixedString&, unsigned, EventPredicate&);
 }   // namespace ns_Find_ImportantEventData
-
-// @f4 0x14002c460  bscore/bstarrayalg.h:197
-namespace ns_Find_BSFixedString_8 {
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8
-{
-    uint32_t capacity;
-    union
-    {
-        uint64_t inlineItem;
-        const uint64_t* heapItems;
-    } storage;
-    uint32_t iSize;
-};
-
-uint32_t Find_BSFixedString_8(const BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
-    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor)
-{
-    const uint32_t isize = arArray->iSize;
-    uint32_t result = UINT32_MAX;
-
-    for (; aiStartIndex < isize && result == UINT32_MAX; ++aiStartIndex)
-    {
-        const uint64_t* items = (arArray->capacity & 0x80000000u)
-            ? &arArray->storage.inlineItem
-            : arArray->storage.heapItems;
-        if (items[aiStartIndex] == *arValue)
-            result = aiStartIndex;
-    }
-
-    return result;
-}
-}   // namespace ns_Find_BSFixedString_8
 
 // @f4 0x14002c4c0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_ImportantEventData {
@@ -1903,59 +1817,6 @@ bool IsInArray_BSTEventSink_BSTGlobalEvent_KillSDMEvent(BSTEventSinkBSTGlobalEve
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTGlobalEvent_KillSDMEvent
 
-// @f4 0x14002c8c0  bscore/bstarrayalg.h:305
-namespace ns_IsInArray_BSFixedString_8 {
-// Pointer array that keeps a few entries inline before moving to the heap.  src: RTTI (BSTSmallArray)
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
-    uint32_t capacityAndFlags; // high bit set while the entries are stored inline
-    uint32_t pad04;
-    union {
-        void** heapEntries;
-        void* localEntries[1];
-    };
-    uint32_t iSize;
-};
-
-// Returns whether the array holds the given pointer.  src: reasoned name
-bool IsInArray_BSFixedString_8(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, void* const& arValue,
-    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor)
-{
-    int index = -1;
-    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
-        void** entries = (arArray->capacityAndFlags & 0x80000000) ? arArray->localEntries : arArray->heapEntries;
-        if (entries[i] == arValue)
-            index = i;
-    }
-    return index != -1;
-}
-}   // namespace ns_IsInArray_BSFixedString_8
-
-// @f4 0x14002c930  bscore/bstarrayalg.h:310
-namespace ns_IsInArray_BSFixedString_BSTSmallArrayHeapAllocator_8_BSFixedString {
-// Pointer array that keeps a few entries inline before moving to the heap.  src: RTTI (BSTSmallArray)
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
-    uint32_t capacityAndFlags; // high bit set while the entries are stored inline
-    uint32_t pad04;
-    union {
-        void** heapEntries;
-        void* localEntries[1];
-    };
-    uint32_t iSize;
-};
-
-// Returns whether the array holds the given pointer.  src: reasoned name
-bool IsInArray_BSFixedString_BSTSmallArrayHeapAllocator_8_BSFixedString(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, void* const& arValue)
-{
-    int index = -1;
-    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
-        void** entries = (arArray->capacityAndFlags & 0x80000000) ? arArray->localEntries : arArray->heapEntries;
-        if (entries[i] == arValue)
-            index = i;
-    }
-    return index != -1;
-}
-}   // namespace ns_IsInArray_BSFixedString_BSTSmallArrayHeapAllocator_8_BSFixedString
-
 // @f4 0x14002c9a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpecificData {
 // Empties a scatter table: calls the given function on the key and value of every used entry, unlinks it and
@@ -2174,15 +2035,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_NoOpPreviousValueFunctor(ScatterEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_NoOpPreviousValueFunctor(ScatterEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		ScatterEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -2193,11 +2054,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecif
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					ScatterEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -2292,25 +2153,6 @@ Obj* BSTArray_ImportantEventData_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_ctor
-
-// @f4 0x14002cfe0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton_2 {
-void BSTArrayBase_ctor(uint8_t* object);
-
-struct Object
-{
-    uint32_t unknown000;
-    uint8_t unknown004[0xC];
-    uint8_t unknown010;
-};
-
-Object* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton_2(Object* object)
-{
-    object->unknown000 = 0x80000000;
-    BSTArrayBase_ctor(&object->unknown010);
-    return object;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton_2
 
 // @f4 0x14002d0b0  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -2683,7 +2525,6 @@ struct AnimationDataCleanupEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBa
     }
 };
 
-
 // BSTEventSource<AnimationDataCleanupEvent>
 struct BSTEventSource_AnimationDataCleanupEvent {
     BSSpinLock mLock;
@@ -2737,7 +2578,6 @@ struct AnimationDataSetupEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<AnimationDataSetupEvent>
 struct BSTEventSource_AnimationDataSetupEvent {
@@ -3186,41 +3026,6 @@ template unsigned int BSTArray<BSTEventSink<ns_BSTArray_AddUninitialized_BSTGlob
 // @f4 0x14002e540  bscore/BSTArray.inl:731
 template unsigned int BSTArray<ImportantEventData, BSTArrayHeapAllocator>::AddUninitialized();
 
-// @f4 0x14002e580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized {
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-	uint32_t capacity;
-	char pad04[4];
-	char local[N];
-};
-
-struct SmallArray
-{
-	BSTSmallArrayHeapAllocator<8> kAlloc;
-	BSTArrayBase kBase;
-};
-
-uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized(SmallArray* apThis)
-{
-	BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > kFunctor(&apThis->kAlloc);
-	return apThis->kBase.AddUninitialized(kFunctor, apThis->kAlloc.capacity & 0x7fffffff, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized
-
-// @f4 0x14002e5c0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 8); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Allocate
-
 // @f4 0x14002e5d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BehaviorGraphSpecificData {
 // BSTScatterTableEntry<BSFixedString, `anonymous_namespace'::BehaviorGraphSpecificData*>: one slot of the hash table.
@@ -3276,34 +3081,6 @@ void BSTArray_ImportantEventData_BSTArrayHeapAllocator_Clear(BSTArray_ImportantE
     }
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Clear
-
-// @f4 0x14002e700  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear {
-extern "C" void BSFixedString_dtor(void*);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 { uint32_t flags; char pad[4]; void* data; uint32_t iSize; };
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* self, bool abFreeMemory)
-{
-    uint32_t sign = self->flags >> 31;
-    void** f = (void**)((uint8_t*)self + 8);
-    void* data = sign ? f : *f;
-    if (!data)
-        return;
-    uint32_t n = self->iSize;
-    void* p = sign ? f : *f;
-    if (n) {
-        uint64_t cnt = n;
-        while (cnt) {
-            BSFixedString_dtor(p);
-            p = (uint8_t*)p + 8;
-            --cnt;
-        }
-    }
-    if (abFreeMemory)
-        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-    self->iSize = 0;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear
 
 // @f4 0x14002e780  bsresource/bsresourcestreambase.h:128
 namespace ns_BSResource_StreamBase_Close {
@@ -3363,61 +3140,24 @@ void BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData(ReferenceTas
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData
 
-// @f4 0x14002e810  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Deallocate
-
 // @f4 0x14002e820  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData(void*, void* apBlock)
 {
-    ourFree(apBlock);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData
-
-// @f4 0x14002e9c0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems {
-void BSFixedString_dtor(void* element);
-
-struct ElementArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    void* elements;
-};
-
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    void** elements;
-    if (object->flags & 0x80000000)
-        elements = &object->elements;
-    else
-        elements = (void**)object->elements;
-    void** current = elements + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        BSFixedString_dtor(current);
-        ++current;
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems
 
 // @f4 0x14002ea20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton_2 {
@@ -3584,18 +3324,6 @@ void BSTSingletonSDMBase_InitSDM_BehaviorGraphSpecificDataLookupSingleton()
         BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton = BehaviorGraphSpecificDataLookupSingleton_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BehaviorGraphSpecificDataLookupSingleton);
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BehaviorGraphSpecificDataLookupSingleton
-
-// @f4 0x14002ec60  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_InitialReserve {
-template<unsigned N> class BSTSmallArrayHeapAllocator {};
-extern "C" void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-struct S { char pad[0x10]; BSTArrayBase arr; };
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_InitialReserve(S* self, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    BSTArrayBase_InitialReserve(&self->arr, &f, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_InitialReserve
 
 // @f4 0x14002ecc0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationDataCleanupEvent {
@@ -3790,8 +3518,6 @@ enum BSEventNotifyControl {
     Stop = 1
 };
 
-
-
 struct AnimationDataSetupEvent;
 
 namespace BSTGlobalEvent {
@@ -3828,28 +3554,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AnimationDataSetupEvent >::Proc
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent
-
-// @f4 0x14002f100  bscore/BSTArray.h:844
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Reallocate {
-void BSTSmallArrayHeapAllocatorCore_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8 { char pad[8]; void* pAllocator; };
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8* self, uint32_t auiMinNewSizeInItems, uint32_t auiFrontCopyCount, uint32_t auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(self->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 8);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Reallocate
-
-// @f4 0x14002f130  bscore/BSTSmallArray.inl:50
-namespace ns_BSTSmallArrayHeapAllocator_8_Reallocate {
-void BSTSmallArrayHeapAllocatorCore_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-
-void BSTSmallArrayHeapAllocator_8_Reallocate(void* self, uint32_t auiMinNewSizeInItems, uint32_t auiFrontCopyCount, uint32_t auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(self, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 8);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_8_Reallocate
 
 // @f4 0x14002f160  bscore/bstevent.h:131
 template void BSTEventSource<AnimationDataCleanupEvent>::RegisterSink(BSTEventSink<AnimationDataCleanupEvent>*);
@@ -3969,20 +3673,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

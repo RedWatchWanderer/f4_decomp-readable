@@ -333,16 +333,16 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
 // @f4 0x140306340  shared/tesforms/objects/BGSTalkingActivator.cpp:196
 // src: PDB 1.10.155 name BGSTalkingActivator::SetTempRef; description (ours): — assigns an optional form of type 65 and updates its change
 // flag.
-void BGSTalkingActivator_SetTempRef(layout::BGSTalkingActivator* object, layout::TESObjectREFR* form) {
-  if (form) {
-    void *typedForm = form->cFormType == 65 ? form : 0;
+void BGSTalkingActivator_SetTempRef(layout::BGSTalkingActivator* object, layout::TESObjectREFR* pref) {
+  if (pref) {
+    void *typedForm = pref->cFormType == 65 ? pref : 0;
     if (!typedForm)
       return;
   }
-  object->pTempRef = reinterpret_cast<TESObjectREFR*>(form);
+  object->pTempRef = reinterpret_cast<TESObjectREFR*>(pref);
   typedef void (*ChangeFlags)(void *, uint32_t);
   ChangeFlags *methods = *reinterpret_cast<ChangeFlags **>(object);
-  if (form)
+  if (pref)
     methods[13](object, 0x800000);
   else
     methods[14](object, 0x800000);
@@ -501,10 +501,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTalkingActivator_lambda_7f3217cc_operator_call(const uint32_t& key, void* const& item)
+bool BGSTalkingActivator_lambda_7f3217cc_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1044,11 +1044,11 @@ struct MenuTopicManager {
 void MenuTopicManager_SetReady3rdPersonCamera(MenuTopicManager* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
 
 // @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
-extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
+extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t abFlag)
 {
     uint8_t* target = (uint8_t*)rcx + 0xe00;
 
-    uint8_t bit_check = static_cast<uint8_t>(edx & 1);
+    uint8_t bit_check = static_cast<uint8_t>(abFlag & 1);
     uint8_t shifted_bit = static_cast<uint8_t>(bit_check << 6);
 
     *target = (*target & 0xbf) | shifted_bit;
@@ -1276,12 +1276,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator
 
 // @f4 0x142b63730
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

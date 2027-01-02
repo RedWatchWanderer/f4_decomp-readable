@@ -1641,12 +1641,12 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent* apArg1, unsigned int apArg2, Object3* argv)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent* apArg1, unsigned int argc, Object3* argv)
 {
     unsigned long v;
     StackObj48 tmp2;
-    Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(apArg1, apArg2, argv);
-    if (apArg2 >= 4)
+    Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(apArg1, argc, argv);
+    if (argc >= 4)
     {
         if (apArg1->RelatedObj != 0)
         {
@@ -1677,11 +1677,11 @@ void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent*
             value8 = value5;
         }
     }
-    if (apArg2 >= 5)
+    if (argc >= 5)
     {
         apArg1->ShiftKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m80);
     }
-    if (apArg2 >= 6)
+    if (argc >= 6)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->ma0, &tmp2, &v);
         apArg1->KeyCode = v;
@@ -1730,11 +1730,11 @@ struct TargetObject
 void Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(IOErrorEvent* source, uint32_t count, TargetObject* target);
 void Scaleform_GFx_AS3_Value_Convert2String_ASString(void* targetData, uint32_t* result, void* sourceData);
 
-void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_AS3Constructor(IOErrorEvent* source, uint32_t count, TargetObject* argv)
+void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_AS3Constructor(IOErrorEvent* source, uint32_t argc, TargetObject* argv)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(source, count, argv);
+    Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(source, argc, argv);
 
-    if (count >= 4)
+    if (argc >= 4)
     {
         uint32_t result;
         Scaleform_GFx_AS3_Value_Convert2String_ASString(&argv->unk60, &result, &source->unk70);
@@ -2330,48 +2330,48 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent* apArg1, unsigned int apArg2, Object2* argv)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent* apArg1, unsigned int argc, Object2* argv)
 {
     StackObj58 tmp;
     double v;
-    Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(apArg1, apArg2, argv);
-    if (apArg2 >= 4)
+    Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(apArg1, argc, argv);
+    if (argc >= 4)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m60, &tmp, &apArg1->ma8);
     }
-    if (apArg2 >= 5)
+    if (argc >= 5)
     {
         apArg1->PrimaryPoint = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m80);
     }
-    if (apArg2 >= 6)
+    if (argc >= 6)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->ma0, &tmp, &v);
         apArg1->LocalInitialized = 1;
         apArg1->LocalX = v * 2e+01;
     }
-    if (apArg2 >= 7)
+    if (argc >= 7)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->mc0, &tmp, &v);
         apArg1->LocalInitialized = 1;
         apArg1->LocalY = v * 2e+01;
     }
-    if (apArg2 >= 8)
+    if (argc >= 8)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->me0, &tmp, &v);
         apArg1->LocalInitialized = 1;
         apArg1->SizeX = v * 2e+01;
     }
-    if (apArg2 >= 9)
+    if (argc >= 9)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m100, &tmp, &v);
         apArg1->LocalInitialized = 1;
         apArg1->SizeY = v * 2e+01;
     }
-    if (apArg2 >= 0xa)
+    if (argc >= 0xa)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m120, &tmp, &apArg1->Pressure);
     }
-    if (apArg2 >= 0xb)
+    if (argc >= 0xb)
     {
         if (apArg1->RelatedObj != 0)
         {
@@ -2402,23 +2402,23 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent*
             value15 = value12;
         }
     }
-    if (apArg2 >= 0xc)
+    if (argc >= 0xc)
     {
         apArg1->CtrlKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m160);
     }
-    if (apArg2 >= 0xd)
+    if (argc >= 0xd)
     {
         apArg1->AltKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m180);
     }
-    if (apArg2 >= 0xe)
+    if (argc >= 0xe)
     {
         apArg1->ShiftKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1a0);
     }
-    if (apArg2 >= 0xf)
+    if (argc >= 0xf)
     {
         apArg1->CommandKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1c0);
     }
-    if (apArg2 >= 0x10)
+    if (argc >= 0x10)
     {
         apArg1->ControlKey = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->m1e0);
     }
@@ -4193,10 +4193,10 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateMouseCursor
 extern uint64_t Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(uint64_t);
 extern void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEvent(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEvent(int64_t argument1,uint64_t argument2,uint64_t code,uint64_t level)
 {
   uint64_t all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(*(uint64_t *)(argument1 + 0x28));
-  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent(all, argument2, argument3, argument4);
+  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent(all, argument2, code, level);
   return argument2;
 }
 
@@ -8463,12 +8463,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_GestureEvent_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_GestureEvent_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x142223f70  Scaleform/gfx/as3/obj/events/as3_obj_events_imeevent.cpp:96
@@ -8552,12 +8552,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x1422240d0  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:169
@@ -8624,12 +8624,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x142224210  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:188
@@ -16666,12 +16666,12 @@ struct ASStringNode { int pad[6]; int RefCount; void ReleaseNode(); };
 struct ASString { ASStringNode* pNode; };
 namespace AS3 { namespace Instances { namespace fl_events {
 struct Event { char b[96]; };
-struct TextEvent : Event {
+struct IOErrorEvent : Event {
     char pad2[16];
     ASString Text;
     void textGet(ASString& result);
 };
-void TextEvent::textGet(ASString& result) {
+void IOErrorEvent::textGet(ASString& result) {
     ASStringNode* n = Text.pNode;
     n->RefCount++;
     ASStringNode* old = result.pNode;

@@ -14,6 +14,7 @@ class IAIWorldLocation;
 class BGSProcedureHoverExecState : public BGSTypedItem<BGSProcedureHoverExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureHoverExecState();
     virtual ~BGSProcedureHoverExecState();
     virtual void CleanUp(BGSProcedureCleanUpContext &);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

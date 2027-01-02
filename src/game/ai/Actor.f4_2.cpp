@@ -2974,14 +2974,14 @@ public:
     bool UnequipObject(
         Actor* apActor,
         const BGSObjectInstance& arObject,
-        unsigned int auiCount,
+        unsigned int auiNumber,
         const BGSEquipSlot* apSlot,
-        unsigned int auiQueueEquip,
+        unsigned int auiStackID,
+        bool abQueueEquip,
         bool abForceEquip,
         bool abPlaySounds,
         bool abApplyNow,
-        bool abLocked,
-        const BGSEquipSlot* apSlotToReplace);
+        const BGSEquipSlot* apSlotBeingReplaced);
 };
 
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;

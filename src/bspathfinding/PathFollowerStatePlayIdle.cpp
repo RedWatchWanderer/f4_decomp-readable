@@ -214,7 +214,7 @@ struct PathFollowerStateUpdateData {
 
 // src: RTTI (slot 1 of PathFollowerStatePlayIdle's vtable). Steps the idle
 // state: 5 moves to 3; 3 waits while the context's idle still plays, then moves to 2; 2 reports 1.
-int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* context)
+int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* arData)
 {
     switch (follower->eState) {
     case PathFollowerStatePlayIdle::STATE_IDLE:
@@ -224,8 +224,8 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
     case PathFollowerStatePlayIdle::STATE_DONE:
         return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_DONE;
     case PathFollowerStatePlayIdle::STATE_PLAYED:
-        if (context->pRegisterInterface) {
-            PlayIdleInterface* pselectIdle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
+        if (arData->pRegisterInterface) {
+            PlayIdleInterface* pselectIdle = arData->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
             if (pselectIdle && pselectIdle->IsPlaying()) {
                 return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
             }
@@ -301,10 +301,10 @@ struct BSPathingStreamRead
     virtual void DoReadNumericID(void* data);
 };
 
-void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* source)
+void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* arStream)
 {
     bool needed = false;
-    source->DoRead(&needed);
+    arStream->DoRead(&needed);
     if (needed) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -318,10 +318,10 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
             target->spIdleData = fresh;
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
         }
-        source->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
+        arStream->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
     }
     uint32_t value;
-    source->DoRead(&value);
+    arStream->DoRead(&value);
     target->eState = value;
 }
 }   // namespace ns_PathFollowerStatePlayIdle_LoadGame

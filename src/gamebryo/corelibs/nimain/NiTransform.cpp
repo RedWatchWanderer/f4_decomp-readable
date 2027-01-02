@@ -63,7 +63,7 @@ void NiTransform::MakeIdentity()
 // @f4 0x141b8ff80  gamebryo/corelibs/nimain/NiTransform.cpp:70
 class NiTransform {
 public:
-    void TransformPoints(unsigned short count, const float* input, float* output) const;
+    void TransformPoints(unsigned short auiVerts, const float* apModel, float* apWorld) const;
 
 private:
     float m_Rotate[3][4];
@@ -72,15 +72,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x141b8ff80
-void NiTransform::TransformPoints(unsigned short count, const float* input, float* output) const
+void NiTransform::TransformPoints(unsigned short auiVerts, const float* apModel, float* apWorld) const
 {
-    for (unsigned short i = 0; i < count; ++i, input += 3, output += 3) {
-        output[0] = (input[0] * m_Rotate[0][0] + input[1] * m_Rotate[1][0] +
-                     m_Rotate[2][0] * input[2]) * m_fScale + m_Translate.x;
-        output[1] = (input[1] * m_Rotate[1][1] + m_Rotate[0][1] * input[0] +
-                     m_Rotate[2][1] * input[2]) * m_fScale + m_Translate.y;
-        output[2] = (input[1] * m_Rotate[1][2] + input[0] * m_Rotate[0][2] +
-                     input[2] * m_Rotate[2][2]) * m_fScale + m_Translate.z;
+    for (unsigned short i = 0; i < auiVerts; ++i, apModel += 3, apWorld += 3) {
+        apWorld[0] = (apModel[0] * m_Rotate[0][0] + apModel[1] * m_Rotate[1][0] +
+                     m_Rotate[2][0] * apModel[2]) * m_fScale + m_Translate.x;
+        apWorld[1] = (apModel[1] * m_Rotate[1][1] + m_Rotate[0][1] * apModel[0] +
+                     m_Rotate[2][1] * apModel[2]) * m_fScale + m_Translate.y;
+        apWorld[2] = (apModel[1] * m_Rotate[1][2] + apModel[0] * m_Rotate[0][2] +
+                     apModel[2] * m_Rotate[2][2]) * m_fScale + m_Translate.z;
     }
 }
 

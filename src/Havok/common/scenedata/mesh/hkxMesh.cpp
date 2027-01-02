@@ -38,10 +38,10 @@ struct hkxMesh {
 
 void hkxMeshSection_collectVertexPositions(void* item, void* arg);
 
-void hkxMesh_collectVertexPositions(hkxMesh* list, void* arg)
+void hkxMesh_collectVertexPositions(hkxMesh* list, void* verticesInOut)
 {
     for (int i = 0; i < list->m_sections_m_size; ++i) {
-        hkxMeshSection_collectVertexPositions(list->m_sections_m_data[i], arg);
+        hkxMeshSection_collectVertexPositions(list->m_sections_m_data[i], verticesInOut);
     }
 }
 
@@ -381,14 +381,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkxMesh_operator_delete(GameObject* object, uint64_t index)
+void hkxMesh_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a88a80

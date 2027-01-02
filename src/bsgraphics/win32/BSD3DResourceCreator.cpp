@@ -210,7 +210,7 @@ private:
 
 class BSD3DResourceCreator {
 public:
-    enum EscalationResourceId { kBuffer, kStructuredBuffer };
+    enum EscalationResourceId { Buffer, StructuredBuffer };
 
     struct ResourceToEscalatePriority {
         EscalationResourceId ResourceId;
@@ -236,10 +236,10 @@ void BSD3DResourceCreator::EscalatePriorityForResource(const void* apResourcePtr
     if (pResourceToEscalate) {
         pResourceToEscalate->ResourceId = aResourceId;
         switch (aResourceId) {
-        case kBuffer:
+        case Buffer:
             pResourceToEscalate->buffer = static_cast<const BSGraphics::Buffer*>(apResourcePtr);
             break;
-        case kStructuredBuffer:
+        case StructuredBuffer:
             pResourceToEscalate->structuredBuffer = static_cast<const BSGraphics::StructuredBuffer*>(apResourcePtr);
             break;
         }
@@ -4113,14 +4113,14 @@ struct Buffer
 };
 }
 
-void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* object, BSGraphics::Buffer* output)
+void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* object, BSGraphics::Buffer* apBuffer)
 {
     uint64_t index = _InterlockedIncrement64(&object->CurrentEventFlagIndex);
     index &= 0xfff;
     HANDLE* slot = &object->pEventFlagsA[index];
     ResetEvent(*slot);
-    output->pRequestEventToWait = slot;
-    _InterlockedIncrement(&output->PendingRequests);
+    apBuffer->pRequestEventToWait = slot;
+    _InterlockedIncrement(&apBuffer->PendingRequests);
 }
 
 // @f4 0x141d4bb30  bsgraphics/win32/BSD3DResourceCreator.cpp:795
@@ -4168,13 +4168,13 @@ struct Result {
     long PendingRequests;
 };
 
-void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture(BSD3DResourceCreator* engine, Result* result)
+void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture(BSD3DResourceCreator* engine, Result* apBuffer)
 {
     unsigned __int64 eventIndexToUse = InterlockedIncrement64(&engine->CurrentEventFlagIndex);
     HANDLE* slot = &engine->pEventFlagsA[eventIndexToUse & 0xfff];
     ResetEvent(*slot);
-    result->pRequestEventToWait = slot;
-    InterlockedIncrement(&result->PendingRequests);
+    apBuffer->pRequestEventToWait = slot;
+    InterlockedIncrement(&apBuffer->PendingRequests);
 }
 
 // @f4 0x141d4bc90  bscore/bstintrusiverbtree.h:45
@@ -5012,23 +5012,23 @@ struct RBTNode   // the members used here
 struct StoreBlock { RBTNode Addr; };   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeLeftWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pnewRotationRoot = node->Addr.pRight;
-    const uintptr_t oldParentAndColor = node->Addr.uiParentAndBlack;
+void RotateTreeLeftWithParentTagAt18(uintptr_t* arpTreeRoot, StoreBlock* apNode) {
+    StoreBlock* pnewRotationRoot = apNode->Addr.pRight;
+    const uintptr_t oldParentAndColor = apNode->Addr.uiParentAndBlack;
     StoreBlock* moved = pnewRotationRoot->Addr.pLeft;
-    pnewRotationRoot->Addr.pLeft = node;
-    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->Addr.pLeft = apNode;
+    apNode->Addr.uiParentAndBlack = (apNode->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->Addr.pRight = moved;
+    apNode->Addr.pRight = moved;
     if (moved) {
         StoreBlock* child = moved;
-        child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     StoreBlock* replacement = pnewRotationRoot;
-    StoreBlock* original = node;
+    StoreBlock* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[0] == reinterpret_cast<uintptr_t>(original)) {
         parent[0] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -5051,23 +5051,23 @@ struct RBTNode   // the members used here
 struct StoreBlock { char pad00[0x20]; RBTNode Free; };   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeLeftWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pnewRotationRoot = node->Free.pRight;
-    const uintptr_t oldParentAndColor = node->Free.uiParentAndBlack;
+void RotateTreeLeftWithParentTagAt38(uintptr_t* arpTreeRoot, StoreBlock* apNode) {
+    StoreBlock* pnewRotationRoot = apNode->Free.pRight;
+    const uintptr_t oldParentAndColor = apNode->Free.uiParentAndBlack;
     StoreBlock* moved = pnewRotationRoot->Free.pLeft;
-    pnewRotationRoot->Free.pLeft = node;
-    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->Free.pLeft = apNode;
+    apNode->Free.uiParentAndBlack = (apNode->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->Free.pRight = moved;
+    apNode->Free.pRight = moved;
     if (moved) {
         StoreBlock* child = moved;
-        child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     StoreBlock* replacement = pnewRotationRoot;
-    StoreBlock* original = node;
+    StoreBlock* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[4] == reinterpret_cast<uintptr_t>(original)) {
         parent[4] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -5090,23 +5090,23 @@ struct RBTNode   // the members used here
 struct StoreBlock { RBTNode Addr; };   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pnewRotationRoot = node->Addr.pLeft;
-    const uintptr_t oldParentAndColor = node->Addr.uiParentAndBlack;
+void RotateTreeRightWithParentTagAt18(uintptr_t* arpTreeRoot, StoreBlock* apNode) {
+    StoreBlock* pnewRotationRoot = apNode->Addr.pLeft;
+    const uintptr_t oldParentAndColor = apNode->Addr.uiParentAndBlack;
     StoreBlock* moved = pnewRotationRoot->Addr.pRight;
-    pnewRotationRoot->Addr.pRight = node;
-    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->Addr.pRight = apNode;
+    apNode->Addr.uiParentAndBlack = (apNode->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->Addr.pLeft = moved;
+    apNode->Addr.pLeft = moved;
     if (moved) {
         StoreBlock* child = moved;
-        child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     StoreBlock* replacement = pnewRotationRoot;
-    StoreBlock* original = node;
+    StoreBlock* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[1] == reinterpret_cast<uintptr_t>(original)) {
         parent[1] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -5129,23 +5129,23 @@ struct RBTNode   // the members used here
 struct StoreBlock { char pad00[0x20]; RBTNode Free; };   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pnewRotationRoot = node->Free.pLeft;
-    const uintptr_t oldParentAndColor = node->Free.uiParentAndBlack;
+void RotateTreeRightWithParentTagAt38(uintptr_t* arpTreeRoot, StoreBlock* apNode) {
+    StoreBlock* pnewRotationRoot = apNode->Free.pLeft;
+    const uintptr_t oldParentAndColor = apNode->Free.uiParentAndBlack;
     StoreBlock* moved = pnewRotationRoot->Free.pRight;
-    pnewRotationRoot->Free.pRight = node;
-    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->Free.pRight = apNode;
+    apNode->Free.uiParentAndBlack = (apNode->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->Free.pLeft = moved;
+    apNode->Free.pLeft = moved;
     if (moved) {
         StoreBlock* child = moved;
-        child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     StoreBlock* replacement = pnewRotationRoot;
-    StoreBlock* original = node;
+    StoreBlock* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[5] == reinterpret_cast<uintptr_t>(original)) {
         parent[5] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -7364,8 +7364,8 @@ static __forceinline Node* findTreeCand(Node* tree, unsigned int sizeAndBucket) 
     return cand;
 }
 
-Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(BSD3DResourceCreator_BufferAllocator_D3DBufferHeap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
-    unsigned int bucketIdx = (sizeAndBucket >> 8) - 1;
+Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(BSD3DResourceCreator_BufferAllocator_D3DBufferHeap* self, unsigned int alignMask, unsigned int aAlignMask, unsigned int aAlignPadMask) {
+    unsigned int bucketIdx = (aAlignPadMask >> 8) - 1;
     Node* best = 0;
     if (bucketIdx < 16) {
         Node** bucket = &self->pSmallBlockA[bucketIdx];
@@ -7378,10 +7378,10 @@ Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(BSD3DReso
                 Node* pcurr = head;
                 do {
                     unsigned int addr = pcurr->Address;
-                    unsigned int off = ((addr + alignAdd) & alignMask) - addr;
+                    unsigned int off = ((addr + aAlignMask) & alignMask) - addr;
                     if ((off & 0xff) == 0) {
                         unsigned int currSize = pcurr->Size & 0x1fffffff;
-                        if (currSize >= off + sizeAndBucket) {
+                        if (currSize >= off + aAlignPadMask) {
                             best = pcurr;
                         }
                     }
@@ -7396,17 +7396,17 @@ Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(BSD3DReso
         }
     }
 
-    Node* cand = findTreeCand(self->pFreeList, sizeAndBucket);
+    Node* cand = findTreeCand(self->pFreeList, aAlignPadMask);
 
     while (cand != 0 && best == 0) {
         Node* cur = cand;
         unsigned int bestScore = 0xffffffffu;
         do {
             unsigned int addr = cur->Address;
-            unsigned int off = ((addr + alignAdd) & alignMask) - addr;
+            unsigned int off = ((addr + aAlignMask) & alignMask) - addr;
             if ((off & 0xff) == 0) {
                 unsigned int cap = cur->Size & 0x1fffffff;
-                if (cap >= off + sizeAndBucket) {
+                if (cap >= off + aAlignPadMask) {
                     unsigned int score;
                     if (cand->Size & 0x20000000) {
                         score = 0xfffffffeu;
@@ -7980,7 +7980,7 @@ class __declspec(novtable) BSSmallBlockAllocatorUtil_UserPoolBase_ctor_
 {
 public:
     BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(void* manager, uint32_t size, uint32_t count);
-    virtual void Dummy() = 0;
+    virtual ~BSSmallBlockAllocatorUtil_UserPoolBase_ctor_();
     char pad[0x30];
     uint32_t extra;
 };
@@ -7993,10 +7993,8 @@ namespace BSSmallBlockAllocatorUtil
     public:
         TLockingUserPool(void* manager, uint32_t count)
             : BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(manager, N, count) { extra = 0; }
-        virtual void Dummy();
+        virtual ~TLockingUserPool() {}
     };
-    template <int N, class A, class L>
-    void TLockingUserPool<N, A, L>::Dummy() {}
 }
 
 template class BSSmallBlockAllocatorUtil::TLockingUserPool<0x40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>;
@@ -8330,7 +8328,7 @@ struct D3DBufferHeap {
     uint32_t SmallBlockFreeeCountA[16];       // +0x080
     char padC0[0x48];
     ScatterTree pFreeList;          // +0x108
-    void InsertFreeBlock(StoreBlock* node);
+    void InsertFreeBlock(StoreBlock* apBlock);
 };
 
 // Inserts the entry into the overflow tree and reports the entry it found.
@@ -8339,46 +8337,46 @@ extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAcces
 
 // Adds an entry to its bucket, or to the overflow tree when its key has no
 // direct bucket.  src: PDB 1.10.155 (name)
-void D3DBufferHeap::InsertFreeBlock(StoreBlock* node)
+void D3DBufferHeap::InsertFreeBlock(StoreBlock* apBlock)
 {
-    uint32_t list = ((node->Size >> 8) & 0x1FFFFF) - 1;
+    uint32_t list = ((apBlock->Size >> 8) & 0x1FFFFF) - 1;
 
     if (list < 16)
     {
         if (pSmallBlockA[list] == 0)
         {
-            node->pRight = node;
-            node->pLeft = node;
-            pSmallBlockA[list] = node;
+            apBlock->pRight = apBlock;
+            apBlock->pLeft = apBlock;
+            pSmallBlockA[list] = apBlock;
         }
         else
         {
-            node->pRight = pSmallBlockA[list];
-            node->pLeft = pSmallBlockA[list]->pLeft;
-            pSmallBlockA[list]->pLeft->pRight = node;
-            pSmallBlockA[list]->pLeft = node;
-            pSmallBlockA[list] = node;
+            apBlock->pRight = pSmallBlockA[list];
+            apBlock->pLeft = pSmallBlockA[list]->pLeft;
+            pSmallBlockA[list]->pLeft->pRight = apBlock;
+            pSmallBlockA[list]->pLeft = apBlock;
+            pSmallBlockA[list] = apBlock;
         }
         SmallBlockFreeeCountA[list]++;
     }
     else
     {
         StoreBlock* pcurrent = 0;
-        BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&pFreeList, node, &pcurrent);
+        BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&pFreeList, apBlock, &pcurrent);
 
         StoreBlock* link = pcurrent;
-        if (link == node)
+        if (link == apBlock)
         {
-            node->Size |= 0x40000000;
-            node->pRight = node;
-            node->pLeft = node;
+            apBlock->Size |= 0x40000000;
+            apBlock->pRight = apBlock;
+            apBlock->pLeft = apBlock;
         }
         else
         {
-            node->pRight = link;
-            node->pLeft = link->pLeft;
-            link->pLeft->pRight = node;
-            link->pLeft = node;
+            apBlock->pRight = link;
+            apBlock->pLeft = link->pLeft;
+            link->pLeft->pRight = apBlock;
+            link->pLeft = apBlock;
         }
     }
 }

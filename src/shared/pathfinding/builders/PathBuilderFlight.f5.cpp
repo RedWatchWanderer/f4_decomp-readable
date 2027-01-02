@@ -7,6 +7,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NDEBUG    // the game was built without the checks of DirectXMath.h
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSScrapArray.h"
@@ -30,6 +31,14 @@
 #include <DirectXMath.h>
 #include "enums/DEFAULT_OBJECT.h"
 #include "TESObjectREFR.h"
+#include <new>
+#include "shared/NiQuaternion.h"
+#include "shared/SubgraphIdentifier.h"
+#include "SEX.h"
+#include "IKeywordFormBase.h"
+#include "types/TESRace.h"
+#include "types/EVENT_COLLECT_FILTER.h"
+#include "BSFixedString.h"
 
 // @f4 0x14079b500  shared/pathfinding/builders/PathBuilderFlight.cpp:328
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -798,7 +807,7 @@ namespace ns_PathBuilderFlight_BuildFlightTakeOffPath {
 class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingDoor;
-class BGSAction;
+class TESIdleForm;
 class HandleManager;
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
@@ -931,6 +940,9 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     {
         if (QBuffer())
         {
+            T* pItem = static_cast<T*>(QBuffer());
+            for (unsigned int i = 0; i < size; ++i, ++pItem)
+                pItem->~T();
             if (abFreeMemory)
                 Deallocate();
             size = 0;
@@ -939,6 +951,14 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     void InitialReserve(unsigned int auiCount)
     {
         BSTArrayBase::InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), auiCount, sizeof(T));
+    }
+    unsigned int Add(const T& arItem)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        unsigned int uiIndex = AddUninitialized(functor, capacity, sizeof(T));
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(QBuffer()) + uiIndex) T(arItem);
+        return uiIndex;
     }
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(QBuffer())[auiIndex]; }
@@ -1039,7 +1059,7 @@ class PathingRequestFly : public BSPathingRequest
     uint64_t unk130;
     uint64_t unk138;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    const BGSAction* pTakeOffAction;
+    const TESIdleForm* pIdle;
 };
 
 // src: PC_PDB_2019 PathingRequestFlyTakeOff
@@ -1058,12 +1078,13 @@ namespace PathBuilderFlight
     class ActionInfo
     {
       public:
-        const BGSAction* pAction;
-        NiPoint3 Offset;
-        NiPoint3 unk14;
-        float unk20;
-        float unk24;
-        uint64_t unk28;
+        ActionInfo() : pIdle(0), Translation(NiPoint3::ZERO), fDuration(0), fAverageSpeed(0) {}
+
+        const TESIdleForm* pIdle;   // 0x00
+        NiPoint3 Translation;       // 0x08
+        NiQuaternion Rotation;      // 0x14
+        float fDuration;            // 0x24
+        float fAverageSpeed;        // 0x28
     };
 
     void CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TESObjectREFR>& arspRef,
@@ -1113,38 +1134,67 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     return spSmartPointerOut != 0;
 }
 
-namespace InteractionUtils
+class BGSAnimationSubGraphDataSingleton
 {
-    unsigned int CollectInteractionData(const TESObjectREFR* apRef, DEFAULT_OBJECT aeAction, const TESObjectREFR* apTarget,
-                                        PathBuilderFlight::ActionInfo* apInfo, unsigned int auiIndex);
-    float GetScale(const TESObjectREFR* apRef);
+  public:
+    enum Role { SGR_MT = 0 };
+};
+
+namespace AnimationSystemUtils
+{
+    struct UtilsClipData
+    {
+        ~UtilsClipData();
+
+        const void* pClipData;          // 0x00, a ClipGeneratorData
+        const void* pAnimData;          // 0x08, a BoundAnimationData
+        float fPlaybackSpeed;           // 0x10
+        float fMotionWeight;            // 0x14
+        float fCurrentTime;             // 0x18
+    };
+
+    bool GetAnimationEndpoint(float afScale, const BSScrapArray<UtilsClipData>& arClipData, NiPoint3& arTranslation, NiQuaternion& arRotation, float& arDuration);
 }
 
-// Q14: stand-in body for the unit's CollectActionInfo, defined ahead of its caller as in the original file; like the
-// game's, it only reads the reference it is given
+namespace InteractionUtils
+{
+    struct InteractionData
+    {
+        BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;   // 0x00
+        SubgraphIdentifier Identifier;              // 0x20
+        const BSFixedString DynamicAnimationFilename;   // 0x28
+        const TESIdleForm& rIdleToPlay;             // 0x30
+    };
+
+    bool CollectInteractionData(const TESRace& arRace, SEX aeSex, bool abFlag, BGSAnimationSubGraphDataSingleton::Role aeRole, unsigned int auiAction, const TESObjectREFR* apRef, const TESObjectREFR& arTarget, const EVENT_COLLECT_FILTER* apFilter, BSScrapArray<InteractionData>& arDataA);
+    bool CollectInteractionData(const TESRace& arRace, SEX aeSex, bool abFlag, BGSAnimationSubGraphDataSingleton::Role aeRole, unsigned int auiAction, const TESObjectREFR* apRef, const IKeywordFormBase* apKeywords, const EVENT_COLLECT_FILTER* apFilter, BSScrapArray<InteractionData>& arDataA);
+}
+
+// src: PC_PDB_2019 0x14079fe60
+// @f4-second-body 0x14079fe60
 void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TESObjectREFR>& arspRef,
                                           BSScrapArray<ActionInfo>& arActionInfo, TESObjectREFR* apTarget)
 {
-    if (arspRef)
+    if (!arspRef)
+        return;
+    BSScrapArray<InteractionUtils::InteractionData> actionIdlesA(8);
+    TESObjectREFR* pRef = arspRef;
+    Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
+    if (pActor)
     {
-        BSScrapArray<ActionInfo> kFound(8);
-        for (unsigned int i = 0; i < kFound.QSize(); ++i)
-        {
-            ActionInfo& rInfo = kFound[i];
-            float fScale = InteractionUtils::GetScale(arspRef);
-            if (fScale > 0.0f)
-                rInfo.unk20 = sqrtf(rInfo.Offset.x * rInfo.Offset.x + rInfo.Offset.y * rInfo.Offset.y) / fScale;
-            unsigned int uiIndex = InteractionUtils::CollectInteractionData(arspRef, aeAction, apTarget, &rInfo, i);
-            if (uiIndex != 0xffffffff)
-            {
-                ActionInfo& rOut = arActionInfo[uiIndex];
-                rOut.pAction = rInfo.pAction;
-                rOut.Offset = rInfo.Offset;
-                rOut.unk14 = rInfo.unk14;
-                rOut.unk20 = rInfo.unk20;
-                rOut.unk24 = rInfo.unk24;
-            }
-        }
+        if (apTarget)
+            InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, *apTarget, 0, actionIdlesA);
+        else
+            InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, (const IKeywordFormBase*)0, 0, actionIdlesA);
+    }
+    for (unsigned int i = 0; i < actionIdlesA.QSize(); ++i)
+    {
+        ActionInfo info;
+        info.pIdle = &actionIdlesA[i].rIdleToPlay;
+        AnimationSystemUtils::GetAnimationEndpoint(arspRef->GetScale(), actionIdlesA[i].ClipData, info.Translation, info.Rotation, info.fDuration);
+        if (info.fDuration > 0.0f)
+            info.fAverageSpeed = sqrtf(info.Translation.x * info.Translation.x + info.Translation.y * info.Translation.y) / info.fDuration;
+        arActionInfo.Add(info);
     }
 }
 
@@ -1235,7 +1285,7 @@ bool PathBuilderFlight::BuildFlightTakeOffPath(
 
         for (unsigned int i = 0; i < actionInfoA.QSize() && !bFound; ++i)
         {
-            NiPoint3 kOffset = rot * actionInfoA[i].Offset;
+            NiPoint3 kOffset = rot * actionInfoA[i].Translation;
             bool btenable = true;
             if (i < actionInfoA.QSize() - 1)
             {
@@ -1249,7 +1299,7 @@ bool PathBuilderFlight::BuildFlightTakeOffPath(
             }
             if (btenable)
             {
-                aspRequest->pTakeOffAction = actionInfoA[i].pAction;
+                aspRequest->pIdle = actionInfoA[i].pIdle;
                 bFound = true;
             }
         }

@@ -14132,7 +14132,7 @@ struct hknpManifoldCollisionCache
     char pad00[0x0b];
     uint8_t m_b;                    // 0x0b
     char pad0c[0x15 - 0x0c];
-    uint8_t m_flags;                // 0x15
+    uint8_t m_propertyKeysUsed;                // 0x15
     char pad16[2];
     uint32_t m_propertyOffsets;               // 0x18
     char pad1c[0x3b - 0x1c];
@@ -14157,9 +14157,9 @@ struct ConstraintState
 
 static inline float* getImpulsesApplied(hknpManifoldCollisionCache& cache)
 {
-    int jacSize = 1 - (cache.m_flags & 1);
-    int a = (((cache.m_propertyOffsets & 0xf) * 4 + 15) & ~15) * jacSize;
-    int b = (cache.m_b + (cache.m_flags & 1) * 4) * 16;
+    int key0Unused = 1 - (cache.m_propertyKeysUsed & 1);
+    int a = (((cache.m_propertyOffsets & 0xf) * 4 + 15) & ~15) * key0Unused;
+    int b = (cache.m_b + (cache.m_propertyKeysUsed & 1) * 4) * 16;
     return (float*)((char*)&cache + (a + b));
 }
 

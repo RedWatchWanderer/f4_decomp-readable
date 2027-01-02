@@ -71,8 +71,6 @@ public:
     int32_t iRefCount;
 };
 
-class TESBoundObject;
-
 class BGSInventoryItem {
 public:
     class Stack : public BSIntrusiveRefCounted {
@@ -172,7 +170,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     template <class A1, class A2>
-    unsigned int Add(A1 a1, A2 a2);
+    unsigned int Add(A1 aP0, A2 aP1);
 
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }

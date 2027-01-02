@@ -405,8 +405,6 @@ struct CoverVisitRef
     CoverVisit* arFunctor;
 };
 
-
-
 class ActionInput
 {
 public:
@@ -471,7 +469,6 @@ extern uint8_t* pLoadedReferenceCollection;
 extern float fAIUseMagicToleranceDegrees_uValue_str;
 extern float DEG_TO_RAD_BGSProcedureUseMagic;
 extern float fCombatAngleTolerance_uValue_str;
-
 
 void AIProcess_SetPickNewIdle(AIProcess* pProcess, bool reset);
 void AIProcess_SetDetectAlert(AIProcess* pProcess, bool reset);
@@ -1018,7 +1015,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-
 // Struct name is a guess: one slot of the handle table.
 struct HandleEntry
 {
@@ -1061,7 +1057,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; BGSProcedureUseMagic_lambda_3dd6173c_operator_call is its operator().
@@ -1076,7 +1072,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? BGSProcedureUseMagic_lambda_3dd6173c_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? BGSProcedureUseMagic_lambda_3dd6173c_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -1144,8 +1140,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 };
@@ -1215,53 +1211,3 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor
-
-// @f4 0x14070eae0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureUseMagic : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureUseMagic();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create()
-{
-    return new BGSProcedureUseMagic();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create

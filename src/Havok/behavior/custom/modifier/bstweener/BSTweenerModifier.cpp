@@ -142,10 +142,10 @@ struct BSTweenerModifier_activate_Src {
     BSTweenerModifier_activate_Outer* m_character;
 };
 
-extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activate_Src* src)
+extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activate_Src* context)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSTweenerModifier_activate_Outer* outer = src->m_character;
+    BSTweenerModifier_activate_Outer* outer = context->m_character;
     BSTweenerModifier_activate_Mid* mid = outer->m_generatorOutput;
     BSTweenerModifier_activate_Inner* inner = mid->m_tracks;
     int16_t off = inner->offset;
@@ -161,8 +161,8 @@ extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activat
 
 // @f4 0x141f76450  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:88
 // Adds the delta to the float stored at offset 0xC0 of the modifier.
-void BSTweenerModifier_update(uint8_t* self, int unused, float delta) {
-    ((fields::BSTweenerModifier *)self)->m_time = delta + ((fields::BSTweenerModifier *)self)->m_time;
+void BSTweenerModifier_update(uint8_t* self, int context, float timestep) {
+    ((fields::BSTweenerModifier *)self)->m_time = timestep + ((fields::BSTweenerModifier *)self)->m_time;
 }
 
 // @f4 0x141f765f0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:152

@@ -200,10 +200,10 @@ void hkbPoseMatchingGenerator_getClassType(void)
 void hkbPoseMatchingGenerator_updateInternal(void* self);
 void hkbBlenderGenerator_update(void* self, void* arg, float value);
 
-void hkbPoseMatchingGenerator_update(void* self, void* arg, float value)
+void hkbPoseMatchingGenerator_update(void* self, void* context, float timestep)
 {
     hkbPoseMatchingGenerator_updateInternal(self);
-    hkbBlenderGenerator_update(self, arg, value);
+    hkbBlenderGenerator_update(self, context, timestep);
 }
 
 // @f4 0x1419bcaf0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:378

@@ -55,10 +55,10 @@
 #include "fields/CombatGroup.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
-TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -72,16 +72,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PlayerCharacter_Combat_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool PlayerCharacter_Combat_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::PlayerCharacter_Combat_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::PlayerCharacter_Combat_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -98,9 +98,9 @@ __m128 hkMath_quadReciprocal_PlayerCharacter_Combat(const __m128* values)
 // @f4 0x140efb070  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
-Pair* PlayerCharacter_Combat_lambda_3917b636_ctor(Pair* self, Pair* other)
+Pair* PlayerCharacter_Combat_lambda_3917b636_ctor(Pair* self, Pair* _AeNewPriority)
 {
-    self->value = other->value;
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -132,10 +132,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool PlayerCharacter_Combat_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool PlayerCharacter_Combat_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -602,7 +602,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
   char pad[0xd8];
-  ActorValueInfo *pInfo;
+  ActorValueInfo *pHEALTH;
 };
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 class AIProcess {
@@ -722,7 +722,7 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
   } else {
     if (bPositionReserved && currentProcess) {
       BSTSingletonSDMBase_pinstanceS_CombatPositionMap->UnreservePosition(hPlayer, CombatPositionMap::POSITION_2);
-      ResetRegenDelay(*BSTSingletonImplicit_ActorValue_QInstance().pInfo, *BSTSingletonImplicit_ActorValue_QInstance().pInfo);
+      ResetRegenDelay(*BSTSingletonImplicit_ActorValue_QInstance().pHEALTH, *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH);
     }
     bPositionReserved = false;
     if (currentProcess)
@@ -1669,10 +1669,10 @@ struct Opt { int uiIndex; };
 
 void Actor_AttachArrow(PlayerCharacter* self, void* p, Opt o);
 
-void PlayerCharacter_AttachArrow(PlayerCharacter* self, void* unused, Opt value)
+void PlayerCharacter_AttachArrow(PlayerCharacter* self, void* unused, Opt aEquipIndex)
 {
-    Actor_AttachArrow(self, self->GetBiped(0), value);
-    Actor_AttachArrow(self, self->GetBiped(1), value);
+    Actor_AttachArrow(self, self->GetBiped(0), aEquipIndex);
+    Actor_AttachArrow(self, self->GetBiped(1), aEquipIndex);
 }
 
 // @f4 0x140eff970  game/ai/PlayerCharacter_Combat.cpp:1911
@@ -1820,9 +1820,9 @@ struct PlayerCharacter_AddLastOneHandItem_Target
     uint32_t ParentSlotA_iSize;
 };
 
-extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
+extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* arEquippedItem)
 {
-    PlayerCharacter_AddLastOneHandItem_Target* rax = *(PlayerCharacter_AddLastOneHandItem_Target**)((uint8_t*)rdx + 0x10);
+    PlayerCharacter_AddLastOneHandItem_Target* rax = *(PlayerCharacter_AddLastOneHandItem_Target**)((uint8_t*)arEquippedItem + 0x10);
     if (rax->ParentSlotA_iSize < 2)
     {
         void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0xC98);
@@ -1832,12 +1832,12 @@ extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
 
 // @f4 0x140effa80  game/ai/PlayerCharacter_Combat.cpp:1934
 // src: PDB 1.10.155 name PlayerCharacter::GetLastOneHandItem; description (ours): returns the address of the indexed entry in the referenced array.
-const uint64_t* PlayerCharacter_GetLastOneHandItem(const uint64_t* const* fields, uint32_t index) {
-    return fields[403] + static_cast<size_t>(index) * 5;
+const uint64_t* PlayerCharacter_GetLastOneHandItem(const uint64_t* const* fields, uint32_t auiIndex) {
+    return fields[403] + static_cast<size_t>(auiIndex) * 5;
 }
 
 // @f4 0x140effaa0  game/ai/AIProcess.h:1380
-void* PlayerCharacter_Combat_lambda_b8c8fbad_ctor(void** self, void* value) { *self = value; return self; }
+void* PlayerCharacter_Combat_lambda_b8c8fbad_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140effab0  game/ai/AIProcess.h:1380
 namespace ns_PlayerCharacter_Combat_lambda_b8c8fbad_operator_call {
@@ -2157,7 +2157,7 @@ extern "C" uint8_t PlayerCoverSoundWeaponAOut;
 extern "C" uint8_t PlayerCoverSoundWeaponDefaultIn;
 extern "C" uint8_t PlayerCoverSoundWeaponDefaultOut;
 
-extern "C" void PlayCoverSound(uint8_t flag)
+extern "C" void PlayCoverSound(uint8_t abEnteringCover)
 {
     void* out[2];
     Actor_GetCurrentWeapon(pPlayer, out, BGSEquipIndex_DEFAULT);
@@ -2175,7 +2175,7 @@ extern "C" void PlayCoverSound(uint8_t flag)
             rax = &PlayerCoverSoundWeaponDefaultIn;
             rcx = &PlayerCoverSoundWeaponDefaultOut;
         }
-        if (flag != 0) {
+        if (abEnteringCover != 0) {
             rcx = rax;
         }
         void* target = *reinterpret_cast<void**>(rcx + 0x20);
@@ -2913,10 +2913,10 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_33a1f69a(const
 int BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_5cd76efe(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_5cd76efe(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -3037,16 +3037,16 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
-    void ForHighProcessArray(void* destination);
+    void ForHighProcessArray(void* aVisitor);
 };
 
 bool PlayerMagnetismUtil_ActorTargetFinder_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists::ForHighProcessArray(void* destination)
+void ProcessLists::ForHighProcessArray(void* aVisitor)
 {
     bool keepGoing = true;
     for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
-        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
+        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(aVisitor, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
 }
 
 // @f4 0x140f00b10
@@ -3427,12 +3427,12 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerCharacter_Combat()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerCharacter_Combat
 
 // @f4 0x142be3a40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

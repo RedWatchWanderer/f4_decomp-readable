@@ -9,6 +9,7 @@ class BSPathingRequest;
 class PathingRequestFlee : public PathingRequest
 {
 public:
+    PathingRequestFlee();
     virtual ~PathingRequestFlee();
     virtual void CopyTo(BSPathingRequest *) const;
 

@@ -913,9 +913,9 @@ bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call(void*, void** handle)
+bool BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -1449,17 +1449,17 @@ struct InstanceBlock {
 template void BSTArray<ns_BSTArray_MoveItems_BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142831590  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BSDistantObjectInstanceRenderer(void* self, uint32_t index, uint32_t count)
+void BSTArray_Remove_BSDistantObjectInstanceRenderer(void* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
-    if (count == base->size) {
+    if (aiHowMany == base->size) {
         if (*reinterpret_cast<void**>(raw + 0x0) != nullptr) {
             base->size = 0;
         }
     } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x0), index, index + count, base->size - index - count, 0x30);
-        base->size -= count;
+        base->MoveItems(*reinterpret_cast<void**>(raw + 0x0), aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x30);
+        base->size -= aiHowMany;
     }
 }
 

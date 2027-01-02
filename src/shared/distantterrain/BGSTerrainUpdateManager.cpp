@@ -211,7 +211,7 @@ typedef BSResource::RHandleType<TerrainEntry, TerrainDB> TerrainHandle;
 
 class BGSTerrainNode {
 public:
-    enum CONTENT_TYPE { kTerrain = 1 };
+    enum CONTENT_TYPE { LAND = 1 };
     void UnloadData(CONTENT_TYPE);
     char pManager[8];
     TerrainHandle ChunkHandle;
@@ -245,7 +245,7 @@ void BGSQueuedTerrainUpgrade::Perform()
         pchild->uiNodeState &= ~0x1Au;
         pchild->uiNodeState |= 4;
     }
-    node->UnloadData(BGSTerrainNode::kTerrain);
+    node->UnloadData(BGSTerrainNode::LAND);
     BGSTerrainNode* parent = node;
     parent->uiNodeState &= ~0x16u;
     parent->uiNodeState |= 8;
@@ -376,7 +376,7 @@ struct BGSTerrainNode
     uint8_t data[0x50];
 };
 
-struct Terrain
+struct LAND
 {
     uint8_t pad[8];
     uint8_t part[0x38];     // 0x8
@@ -1093,16 +1093,16 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 bool BGSTerrainUpdateManager_RequestTerrainExistence(void* a, void* b, int* c);
 bool BGSTerrainUpdateManager_RequestObjectExistence(void* a, void* b, int* c);
 
-bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
+bool BGSTerrainUpdateManager_RequestExistence(void* a, void* apNode, int* aeContentType)
 {
-    int kind = *c;
+    int kind = *aeContentType;
     if (kind == 1)
     {
-        return BGSTerrainUpdateManager_RequestTerrainExistence(a, b, c);
+        return BGSTerrainUpdateManager_RequestTerrainExistence(a, apNode, aeContentType);
     }
     if (kind == 2)
     {
-        return BGSTerrainUpdateManager_RequestObjectExistence(a, b, c);
+        return BGSTerrainUpdateManager_RequestObjectExistence(a, apNode, aeContentType);
     }
     return false;
 }
@@ -1295,7 +1295,7 @@ public:
 };
 class BGSTerrainNode {
 public:
-  enum CONTENT_TYPE { Terrain = 1 };
+  enum CONTENT_TYPE { LAND = 1 };
   BGSTerrainManager *pManager;
   TerrainHandle ChunkHandle;
   void *BlockHandle, *TreeHandle, *MapChunkHandle, *MapBlockHandle;
@@ -1390,11 +1390,11 @@ bool BGSTerrainUpdateManager::RequestTerrainExistence(
     }
   }
   if (BGSTerrainManager_bLoadScreen) {
-    apNode->UnloadDataRecurse(BGSTerrainNode::Terrain);
+    apNode->UnloadDataRecurse(BGSTerrainNode::LAND);
     for (BGSTerrainNode *node = apNode->pParent;
          node && node->level() <= apNode->pManager->iMaxLevel;
          node = node->pParent)
-      node->UnloadData(BGSTerrainNode::Terrain);
+      node->UnloadData(BGSTerrainNode::LAND);
     BSTSingletonSDMBase_pinstanceS_BGSBtrDB->cache.Flush();
   }
   BGSTerrainNode *parent = apNode->pParent;

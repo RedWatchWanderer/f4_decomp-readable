@@ -170,16 +170,16 @@ public:
 // src: reasoned name. A visitor that queues each item it is given and stops after the first.
 class QueueItemVisitor {
 public:
-    uint32_t HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& item);
+    uint32_t HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& arEvent);
 
     char unk00[0x38];
     ItemQueue queue;  // 38
 };
 
 // Queues the item and stops the walk (0).
-uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& item)
+uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& arEvent)
 {
-    queue.HUDModes_OnHUDModesChanged(item);
+    queue.HUDModes_OnHUDModesChanged(arEvent);
     return Continue;
 }
 
@@ -313,7 +313,7 @@ struct Elem1_0
 	float f8;
 };
 
-unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int auiArg1, float afArg2, float afArg3)
+unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int aP0, float aP1, float aP2)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
@@ -323,9 +323,9 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->f4 = afArg2;
-	v1->f8 = afArg3;
-	v1->u0 = auiArg1;
+	v1->f4 = aP1;
+	v1->f8 = aP2;
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;
@@ -2758,12 +2758,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDExplosivesDataModel()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDExplosivesDataModel
 
 // @f4 0x142bc8ac0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

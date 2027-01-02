@@ -9,6 +9,8 @@
 #include <functional>
 #include <intrin.h>
 #include <new>
+#include "types/BSScript_IFunction.h"
+#include "types/BSScript_IStackCallbackFunctor.h"
 
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
@@ -121,21 +123,7 @@ namespace BSScript {
 
 inline VariableHeapArray::VariableHeapArray(const BSScrapArray<Variable> &arOther) { BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor(this, &arOther); }
 
-class IFunction : public BSIntrusiveRefCounted {
-public:
-    virtual ~IFunction();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual bool GetIsEmpty() const;
-};
-
+using ::BSScript::IFunction;
 class ObjectTypeInfo : public BSIntrusiveRefCounted {
 public:
     virtual ~ObjectTypeInfo();
@@ -163,17 +151,7 @@ public:
     static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 
-class IStackCallbackFunctor : public BSIntrusiveRefCounted {
-public:
-    virtual ~IStackCallbackFunctor();
-    // Slots 1 and 2 bracket failed calls. Slot 5 takes the result.
-    virtual void CallQueued();
-    virtual void CallCanceled();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void operator()(Variable aResult);
-};
-
+using ::BSScript::IStackCallbackFunctor;
 template <class T> struct TypeTraits;
 template <> struct TypeTraits<BSTSmartPointer<Object> > {
     static Variable CreateVarFromValue(const BSTSmartPointer<Object> &akValue, IVirtualMachine &arVM);
@@ -210,7 +188,7 @@ public:
 
 class __declspec(novtable) IFuncCallQuery : public BSIntrusiveRefCounted {
 public:
-    enum CallType { kMethod = 0, kStatic = 1 };
+    enum CallType { METHOD = 0, STATIC = 1 };
     virtual ~IFuncCallQuery();
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     IFuncCallQuery() { uiRefCount = 0; }
@@ -284,7 +262,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                 if (aArguments(functionArguments)) {
                     Variable spself = TypeTraits<BSTSmartPointer<Object> >::CreateVarFromValue(aspSelf, *this);
                     BSTSmartPointer<IFuncCallQuery> sprawFuncQuery(new RawFuncCallQuery(
-                        IFuncCallQuery::kMethod, spobjType, aFuncName, spself, functionArguments));
+                        IFuncCallQuery::METHOD, spobjType, aFuncName, spself, functionArguments));
                     BSTSmartPointer<Stack> spstack;
                     {
                         BSTSmartPointer<Stack> result;

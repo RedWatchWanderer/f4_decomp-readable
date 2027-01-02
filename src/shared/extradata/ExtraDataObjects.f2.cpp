@@ -605,10 +605,10 @@ struct Cmp6 {
     float kLinearVelocity_z;
 };
 
-bool ExtraWaterCurrentZoneData_CompareImpl(const Cmp6* a, const Cmp6* b)
+bool ExtraWaterCurrentZoneData_CompareImpl(const Cmp6* a, const Cmp6* arCompare)
 {
-    return a->kAngularVelocity_x != b->kAngularVelocity_x || a->kAngularVelocity_y != b->kAngularVelocity_y || a->kAngularVelocity_z != b->kAngularVelocity_z
-        || a->kLinearVelocity_x != b->kLinearVelocity_x || a->kLinearVelocity_y != b->kLinearVelocity_y || a->kLinearVelocity_z != b->kLinearVelocity_z;
+    return a->kAngularVelocity_x != arCompare->kAngularVelocity_x || a->kAngularVelocity_y != arCompare->kAngularVelocity_y || a->kAngularVelocity_z != arCompare->kAngularVelocity_z
+        || a->kLinearVelocity_x != arCompare->kLinearVelocity_x || a->kLinearVelocity_y != arCompare->kLinearVelocity_y || a->kLinearVelocity_z != arCompare->kLinearVelocity_z;
 }
 
 // @f4 0x1400c4c50  shared/extradata/ExtraDataObjects.cpp:5610

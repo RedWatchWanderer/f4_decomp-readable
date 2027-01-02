@@ -563,8 +563,8 @@ class PlayerControls {
 public:
     enum LERP_GRAPH {
         LG_MOVEMENT_THIRD = 0,
-        LERP_GRAPH_1 = 1,
-        LERP_GRAPH_2 = 2
+        LG_MOVEMENT_FIRST = 1,
+        LG_LOOKING = 2
     };
 
 #pragma pack(push, 4)
@@ -648,19 +648,19 @@ struct SampleTable {
     CurveSample samples[3][10];
 };
 
-float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, float input)
+float PlayerControls_GetLerpGraphValue(const SampleTable& table, int aeGraphID, float afInputVal)
 {
-    if (static_cast<unsigned>(channel) > 2)
-        channel = 0;
-    const CurveSample* samples = table.samples[channel];
-    unsigned count = table.segmentCount[channel];
+    if (static_cast<unsigned>(aeGraphID) > 2)
+        aeGraphID = 0;
+    const CurveSample* samples = table.samples[aeGraphID];
+    unsigned count = table.segmentCount[aeGraphID];
     float value = 0.0f;
     bool found = false;
     for (unsigned i = 0; i < count && !found; ++i) {
         float low = samples[i].input;
-        if (input >= low && !(input > samples[i + 1].input)) {
+        if (afInputVal >= low && !(afInputVal > samples[i + 1].input)) {
             float startValue = samples[i].output;
-            float fraction = (input - low) / (samples[i + 1].input - low);
+            float fraction = (afInputVal - low) / (samples[i + 1].input - low);
             value = fraction * (samples[i + 1].output - startValue) + startValue;
             found = true;
         }
@@ -1765,10 +1765,10 @@ bool PlayerControls_lambda_97775867_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PlayerControls_lambda_aa92a9eb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool PlayerControls_lambda_aa92a9eb_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -2398,13 +2398,13 @@ void Object::DeleteAndClear_ToggleRunHandler()
 // @f4 0x140f46ee0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<SpellAttack::Event>*,BSTEventSink<SpellAttack::Event>*>& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -2436,11 +2436,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_HeldStateHandler(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<HeldStateHandler*,PlayerInputHandler*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2457,11 +2457,11 @@ struct QwordArray {
 };
 
 // Returns the index of the first element equal to *value, or -1 if absent.
-int Find_HeldStateHandler_BSTArrayHeapAllocator_PlayerInputHandler(QwordArray* array, uint64_t* value) {
+int Find_HeldStateHandler_BSTArrayHeapAllocator_PlayerInputHandler(QwordArray* arArray, uint64_t* arValue) {
     int found = -1;
     uint32_t i = 0;
-    while (i < array->iSize && found == -1) {
-        if (array->pBuffer[i] == *value) {
+    while (i < arArray->iSize && found == -1) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = static_cast<int>(i);
         }
         ++i;
@@ -2477,13 +2477,13 @@ struct PointerSearchArray
 };
 
 // src: reasoned name; searches pointer entries from a supplied starting index.
-unsigned int FindPointerEntryFromIndex(PointerSearchArray* array, void* const* value,
-                                       unsigned int start, const ArrayEqualFunctor<PlayerInputHandler*,PlayerInputHandler*>& arFunctor)
+unsigned int FindPointerEntryFromIndex(PointerSearchArray* arArray, void* const* arValue,
+                                       unsigned int aiStartIndex, const ArrayEqualFunctor<PlayerInputHandler*,PlayerInputHandler*>& arFunctor)
 {
     unsigned int result = 0xffffffffu;
-    for (unsigned int index = start;
-         index < array->base.size && result == 0xffffffffu; ++index) {
-        if (static_cast<void**>(array->allocator.data)[index] == *value)
+    for (unsigned int index = aiStartIndex;
+         index < arArray->base.size && result == 0xffffffffu; ++index) {
+        if (static_cast<void**>(arArray->allocator.data)[index] == *arValue)
             result = index;
     }
     return result;
@@ -2647,8 +2647,8 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b
 
 // @f4 0x140f47210  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d7ee3447 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140f47210
+// src: public symbol name, PC_PDB_2019 0x140f47210
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -2817,9 +2817,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_77ee99e2 {
 int AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_77ee99e2(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_77ee99e2(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_d7ee3447(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_77ee99e2
@@ -3620,7 +3620,7 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f481f0
 namespace ns_HeldStateHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (HeldStateHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -5206,9 +5206,9 @@ void BSInputEventUser::SetInputEventHandlingEnabled(bool abEnabled)
 
 // @f4 0x140f4c5d0  game/ai/PlayerCharacter.h:875
 // src: reasoned - copy int from arg2 into 0xa5c
-void PlayerCharacter_SetLoopingActivateRef(void* self, void* other)
+void PlayerCharacter_SetLoopingActivateRef(void* self, void* ahRef)
 {
-    *(int *)&((fields::PlayerCharacter *)self)->hLoopingActivateRef_iBits = *(int*)other;
+    *(int *)&((fields::PlayerCharacter *)self)->hLoopingActivateRef_iBits = *(int*)ahRef;
 }
 
 // @f4 0x140f4c5e0  game/ai/movement/PlayerControls.h:140
@@ -6748,12 +6748,10 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerControls()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerControls
 
 // @f4 0x142be57f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

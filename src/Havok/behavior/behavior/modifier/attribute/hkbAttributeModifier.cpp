@@ -43,7 +43,7 @@ struct IndexList {
 
 void hkStringPtr_operator_assign_char(void* context, const char* message);
 
-bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
+bool hkbAttributeModifier_isValid(IndexList* list, void* character, void* errorString)
 {
     int64_t count = list->m_assignments_m_size;
     int64_t i = 0;
@@ -51,7 +51,7 @@ bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
         int64_t* index = list->m_assignments_m_data;
         do {
             if (*(int32_t*)index == -1) {
-                hkStringPtr_operator_assign_char(context, "One of the assignment index is unspecified.");
+                hkStringPtr_operator_assign_char(errorString, "One of the assignment index is unspecified.");
                 return false;
             }
             ++i;
@@ -79,9 +79,9 @@ struct hkbBehaviorGraph
 
 void hkbAttributeModifierUtils_modifyInternal(void*, void*);
 
-void hkbAttributeModifier_modify(void* apArg1, hkbContext* apArg2)
+void hkbAttributeModifier_modify(void* apArg1, hkbContext* context)
 {
-    hkbAttributeModifierUtils_modifyInternal(apArg1, apArg2->m_behavior->m_internalToRootAttributeIdMap_m_data);
+    hkbAttributeModifierUtils_modifyInternal(apArg1, context->m_behavior->m_internalToRootAttributeIdMap_m_data);
 }
 
 // @f4 0x141ecbef0  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:24
@@ -242,14 +242,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAttributeModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbAttributeModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ecc110  Havok/common/base/container/array/hkarray.inl:583
@@ -267,7 +267,7 @@ template hkArray<ns_hkArray_operator_assign_hkbAttributeModifier::hkbAttributeMo
 
 // @f4 0x141ecc2a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ecc2a0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -304,7 +304,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -312,7 +312,7 @@ HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, 
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 8);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 8);
     }
     else
     {

@@ -377,12 +377,12 @@ struct OptionalByte
 	unsigned char OptionalValue_AlignedBuffer;  // 00
 	volatile bool OptionalValue_hasValue;    // 01
 
-	OptionalByte* ControlsRemappedEvent_ctor(unsigned char a_value);
+	OptionalByte* ControlsRemappedEvent_ctor(unsigned char aValue);
 };
 
-OptionalByte* OptionalByte::ControlsRemappedEvent_ctor(unsigned char a_value)
+OptionalByte* OptionalByte::ControlsRemappedEvent_ctor(unsigned char aValue)
 {
-	OptionalValue_AlignedBuffer = a_value;
+	OptionalValue_AlignedBuffer = aValue;
 	OptionalValue_hasValue = true;
 	return this;
 }

@@ -463,7 +463,7 @@ public:
     uint32_t m_fixUpGain;
     uint32_t m_maxLinearDistance;
     uint32_t m_maxAngularDistance;
-    unsigned char m_keepMotionType;
+    unsigned char m_attachmentType;
 };
 
 class hkbContext {
@@ -527,7 +527,7 @@ void hkbAttachmentModifier::detach(const hkbContext& context)
 
         if (physics->isRigidBodyInWorld(m_attacheeRB)) {
             physics->markForWrite();
-            if (!m_attachmentSetup->m_keepMotionType && m_oldMotionType != 0xff
+            if (!m_attachmentSetup->m_attachmentType && m_oldMotionType != 0xff
                 && physics->getMotionType(m_attacheeRB) == 0)
                 physics->setRigidBodyTypeImpl(m_attacheeRB, m_oldMotionType, 0);
             physics->setCollisionFilterInfo(m_attacheeRB, m_oldFilterInfo);
@@ -555,7 +555,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -576,7 +576,7 @@ public:
 hkbAttachmentModifier::hkbAttachmentModifier(hkFinishLoadedObjectFlag flag)
   : hkbModifier(flag)
 {
-  if (flag.m_finishing) m_flagByte = 0x40;
+  if (flag.m_finishing) m_type = 0x40;
 }
 }   // namespace ns_hkbAttachmentModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -669,14 +669,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAttachmentModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbAttachmentModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ecbb00  Havok/common/base/types/hkrefptr.inl:109

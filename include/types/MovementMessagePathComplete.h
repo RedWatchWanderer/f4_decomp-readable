@@ -7,6 +7,7 @@
 class MovementMessagePathComplete : public MovementMessagePathEvent
 {
 public:
+    MovementMessagePathComplete();
     virtual ~MovementMessagePathComplete();
 
     __declspec(align(8)) uint8_t spPath[0x8];   // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>, 0x18

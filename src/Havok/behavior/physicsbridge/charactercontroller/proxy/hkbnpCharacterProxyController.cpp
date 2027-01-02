@@ -223,9 +223,9 @@ struct Owner
     Target* m_characterProxy;
 };
 
-void hkbnpCharacterProxyController_setPosition(Owner* owner, const __m128* src)
+void hkbnpCharacterProxyController_setPosition(Owner* owner, const __m128* position)
 {
-    owner->m_characterProxy->value = *src;
+    owner->m_characterProxy->value = *position;
 }
 
 // @f4 0x1419bfd10  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.cpp:96
@@ -531,14 +531,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpCharacterProxyController_operator_delete(GameObject* object, uint64_t index)
+void hkbnpCharacterProxyController_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419bffb0

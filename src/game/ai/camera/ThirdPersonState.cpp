@@ -47,10 +47,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ThirdPersonState_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* ThirdPersonState_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -73,9 +73,9 @@ bool ThirdPersonState_lambda_3763db3e_operator_call(char* self, layout::HandleLi
 
 // @f4 0x141250a00  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ThirdPersonState_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ThirdPersonState_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1016,7 +1016,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 void atexit_UserEvents_QZoomIn_ZoomInStr();
 
-bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* apArg2)
+bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* apEvent)
 {
     int tmp;
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
@@ -1025,7 +1025,7 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
         BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
-    Object2* result3 = apArg2->QUserEvent();
+    Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 != UserEvents_QTogglePOV_TogglePOVStr)
     {
         if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
@@ -1034,11 +1034,11 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
             BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
             atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
         }
-        Object2* result6 = apArg2->QUserEvent();
+        Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QZoomIn_ZoomInStr)
         {
             Object3* zoomOutString = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
-            Object2* result8 = apArg2->QUserEvent();
+            Object2* result8 = apEvent->QUserEvent();
             if (result8->m0 != zoomOutString->pData)
             {
                 goto tail_p2;
@@ -2144,12 +2144,12 @@ void init_bhkConvert_vHk2BSScaleSC_ThirdPersonState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ThirdPersonState
 
 // @f4 0x142bef810
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

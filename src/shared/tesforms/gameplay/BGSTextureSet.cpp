@@ -27,9 +27,9 @@
 
 // @f4 0x1404c2cc0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSTextureSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTextureSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -669,10 +669,10 @@ public:
     // src: PC_PDB_2019 (BSShaderProperty::TextureTypeEnum)
     enum TextureTypeEnum
     {
-        BSTT_DIFFUSE = 0,
-        BSTT_NORMAL = 1,
-        BSTT_SMOOTHSPEC = 2,
-        BSTT_GREYSCALE = 3,
+        TEXTYPE_DIFFUSE = 0,
+        TEXTYPE_NORMAL = 1,
+        TEXTYPE_GLOW = 2,
+        TEXTYPE_HEIGHT = 3,
         TEXTYPE_ENV = 4,
         TEXTYPE_WRINKLES = 5,
         TEXTYPE_MULTILAYER = 6,
@@ -726,16 +726,16 @@ void BGSTextureSet::SetTextureFilename(BSShaderProperty::TextureTypeEnum aiType,
     MemoryContextScope scope(0x62);
     switch (aiType)
     {
-    case BSShaderProperty::BSTT_DIFFUSE:
+    case BSShaderProperty::TEXTYPE_DIFFUSE:
         TexturesA[0].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_NORMAL:
+    case BSShaderProperty::TEXTYPE_NORMAL:
         TexturesA[1].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_SMOOTHSPEC:
+    case BSShaderProperty::TEXTYPE_GLOW:
         TexturesA[2].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_GREYSCALE:
+    case BSShaderProperty::TEXTYPE_HEIGHT:
         TexturesA[3].SetTextureName(const_cast<char*>(aFilename));
         break;
     case BSShaderProperty::TEXTYPE_ENV:
@@ -936,9 +936,9 @@ void* BGSTextureSet_GetNullTextureSet()
 
 // @f4 0x1404c4130  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -948,10 +948,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSTextureSet_lambda_247f27db_operator_call(const uint32_t& key, void* const& item)
+bool BGSTextureSet_lambda_247f27db_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }

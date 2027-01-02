@@ -670,20 +670,20 @@ struct Arg1
 
 void Scaleform_Render_MeshKey_CalcMatrixKey(void*, void*, unsigned int);
 
-void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
+void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* keyData)
 {
-	apArg1->u0 = apThis->S9Rect_x1;
-	apArg1->u4 = apThis->S9Rect_y1;
-	apArg1->u8 = apThis->S9Rect_x2;
-	apArg1->uc = apThis->S9Rect_y2;
-	apArg1->u10 = apThis->Bounds_x1;
-	apArg1->u14 = apThis->Bounds_y1;
-	apArg1->u18 = apThis->Bounds_x2;
-	apArg1->u1c = apThis->Bounds_y2;
-	Scaleform_Render_MeshKey_CalcMatrixKey(&apThis->k70, &apArg1->k20, 0);
-	apArg1->u2c = apThis->ShapeMtx_M[0][3];
+	keyData->u0 = apThis->S9Rect_x1;
+	keyData->u4 = apThis->S9Rect_y1;
+	keyData->u8 = apThis->S9Rect_x2;
+	keyData->uc = apThis->S9Rect_y2;
+	keyData->u10 = apThis->Bounds_x1;
+	keyData->u14 = apThis->Bounds_y1;
+	keyData->u18 = apThis->Bounds_x2;
+	keyData->u1c = apThis->Bounds_y2;
+	Scaleform_Render_MeshKey_CalcMatrixKey(&apThis->k70, &keyData->k20, 0);
+	keyData->u2c = apThis->ShapeMtx_M[0][3];
 	unsigned int u4c2 = apThis->ShapeMtx_M[1][3];
-	apArg1->u30 = u4c2;
+	keyData->u30 = u4c2;
 }
 
 // @f4 0x14236c6a0  Scaleform/kernel/sf_arraystaticbuff.h:51
@@ -1123,19 +1123,19 @@ struct Point
 extern "C" void Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess(Other* other, Point* point);
 
 // Appends the point to both lists.
-extern "C" void Scaleform_Render_Scale9GridTess_addVertex(Self* self, Other* other, float x, float y, float z, float w, int32_t id)
+extern "C" void Scaleform_Render_Scale9GridTess_addVertex(Self* self, Other* ver, float x, float y, float u, float v, int32_t areaCode)
 {
     Point point;
-    point.AreaCode = id;
+    point.AreaCode = areaCode;
     point.VerIdx = self->VerCount;
     point.Slope = 0.0f;
-    Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess(other, &point);
+    Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess(ver, &point);
 
     Entry* entry = &self->Vertices[self->VerCount];
     entry->x = x;
     entry->y = y;
-    entry->u = z;
-    entry->v = w;
+    entry->u = u;
+    entry->v = v;
     ++self->VerCount;
 }
 

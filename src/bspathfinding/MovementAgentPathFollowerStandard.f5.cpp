@@ -196,7 +196,7 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 {
   public:
     // FindClosestPointOnPathXY: the nearest point of the path to a location, seen from above
-    bool FindClosestPointOnPath(const NiPoint3& arLocation, float afStartParameter, float& arfParameter, NiPoint3A& arPoint) const;
+    bool FindClosestPointOnPath(const NiPoint3& arPoint, float afMinParameter, float& arfReturnParameter, NiPoint3A& arReturnPoint) const;
 
     BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes;
     int iFirstLoadedVirtualNodeIndex;
@@ -236,7 +236,7 @@ class BSPathingRequest : public BSIntrusiveRefCounted
     unsigned __int64 unkE8;
     unsigned __int64 unkF0;
     unsigned __int64 unkF8;
-    BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> spMovementParameters;
+    BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> spDefaultParameters;
 };
 
 class PathIdleData : public BSIntrusiveRefCounted
@@ -416,7 +416,7 @@ class MovementAgentPathFollowerStandard : public MovementAgent,
     {
         if (spPath && uiNextNodeWithAction < spPath->CurrentPathingNodes.QSize() - 1)
         {
-            fNextActionSpeed = spRequest->spMovementParameters->GetMaxSpeed();
+            fNextActionSpeed = spRequest->spDefaultParameters->GetMaxSpeed();
             bNextActionNormalized = true;
         }
         else
@@ -469,11 +469,11 @@ void MovementAgentPathFollowerStandard::SetNewPath(
         spRequest = aspRequest;
         spPath = aspSolution;
 
-        if (!spRequest->spMovementParameters)
+        if (!spRequest->spDefaultParameters)
         {
             BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> spmovementParameters;
             pMovementController->DoMakeDefaultMovementParameters(spmovementParameters);
-            spRequest->spMovementParameters = spmovementParameters;
+            spRequest->spDefaultParameters = spmovementParameters;
         }
 
         IMovementFormIDObject* prealMovementState = BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS->GetObjectFromFormID(MyID);

@@ -471,7 +471,6 @@ public:
 inline Actor *TESObjectREFR::AsActor() {
   return formType == 65 ? static_cast<Actor *>(this) : 0;
 }
-class PlayerCharacter;
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -517,7 +516,6 @@ public:
 template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-class TESTopic;
 extern bool BGSScene_QPlayerDialogueScene(BGSScene const *);
 class BGSScene {
 public:
@@ -588,7 +586,6 @@ public:
   virtual void EndAction(BGSScene *);
   TESTopicInfo *GetCurrentTopicInfo(BGSScene *apParentScene) const;
 };
-class TESTopicInfo;
 class DialogueResponse {
 public:
   char responseData[0x3a];

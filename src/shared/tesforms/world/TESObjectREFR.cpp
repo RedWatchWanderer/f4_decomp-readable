@@ -6592,20 +6592,20 @@ public:
 };
 
 // CheckRefMatchesAlias  // src: reasoned
-bool TESObjectREFR_CanBeEnableParent(TESObjectREFR* ref, BGSRefAlias* aiFilterData) {
+bool TESObjectREFR_CanBeEnableParent(TESObjectREFR* apRef, BGSRefAlias* aiFilterData) {
     ObjectRefHandle refHandle;
-    refHandle = ObjectRefHandle(ref);
+    refHandle = ObjectRefHandle(apRef);
 
-    if (!ref) {
+    if (!apRef) {
         return false;
     }
-    if (ref->IsDeleted()) {
+    if (apRef->IsDeleted()) {
         return false;
     }
-    if (ref->IsDisabled()) {
+    if (apRef->IsDisabled()) {
         return false;
     }
-    uint32_t baseType = ref->data_pObjectReference->cFormType;
+    uint32_t baseType = apRef->data_pObjectReference->cFormType;
     if (baseType == 0x28 || baseType == 0x29) {
         return false;
     }
@@ -8892,7 +8892,7 @@ struct TESObjectREFR {
     KeywordSource src50;
     uint8_t pad58[0xa8];
     ExtraList* spExtraList;
-    void RemoveKeyword(const BGSKeyword* kw);
+    void RemoveKeyword(const BGSKeyword* apKeyword);
 };
 
 void ExtraDataList_AddKeywordOverride(ExtraList* list, const BGSKeyword& kw, bool flag);
@@ -8900,17 +8900,17 @@ bool ExtraDataList_GetKeywordOverride(ExtraList* list, const BGSKeyword& kw, boo
 void ExtraDataList_RemoveKeywordOverride(ExtraList* list, const BGSKeyword& kw);
 void TESObjectREFR_PostKeywordsModified(TESObjectREFR* ref);
 
-void TESObjectREFR::RemoveKeyword(const BGSKeyword* kw)
+void TESObjectREFR::RemoveKeyword(const BGSKeyword* apKeyword)
 {
-    if (kw) {
-        if (src50.HasKeyword(kw, 0)) {
-            ExtraDataList_AddKeywordOverride(spExtraList, *kw, false);
+    if (apKeyword) {
+        if (src50.HasKeyword(apKeyword, 0)) {
+            ExtraDataList_AddKeywordOverride(spExtraList, *apKeyword, false);
             AddChange(0x80000000);
         } else {
             bool keywordAdded = false;
-            if (!ExtraDataList_GetKeywordOverride(spExtraList, *kw, keywordAdded) || !keywordAdded)
+            if (!ExtraDataList_GetKeywordOverride(spExtraList, *apKeyword, keywordAdded) || !keywordAdded)
                 return;
-            ExtraDataList_RemoveKeywordOverride(spExtraList, *kw);
+            ExtraDataList_RemoveKeywordOverride(spExtraList, *apKeyword);
         }
         TESObjectREFR_PostKeywordsModified(this);
     }
@@ -9032,18 +9032,18 @@ void ExtraDataList_AddIgnoredAttractionKeyword(TESObjectREFR_SetAttractionActive
 // Reasoned: one of two operations on the part at 0x100, chosen by the flag.
 struct TESObjectREFR_SetAttractionActive_Owner
 {
-    void TESObjectREFR_SetAttractionActive(void* value, bool flag);
+    void TESObjectREFR_SetAttractionActive(void* apKeyword, bool abActive);
 
     uint8_t             unk000[0x100];
     TESObjectREFR_SetAttractionActive_Part* spExtraList; // 0x100
 };
 
-void TESObjectREFR_SetAttractionActive_Owner::TESObjectREFR_SetAttractionActive(void* value, bool flag)
+void TESObjectREFR_SetAttractionActive_Owner::TESObjectREFR_SetAttractionActive(void* apKeyword, bool abActive)
 {
-    if (flag)
-        ExtraDataList_RemoveIgnoredAttractionKeyword(spExtraList, value);
+    if (abActive)
+        ExtraDataList_RemoveIgnoredAttractionKeyword(spExtraList, apKeyword);
     else
-        ExtraDataList_AddIgnoredAttractionKeyword(spExtraList, value);
+        ExtraDataList_AddIgnoredAttractionKeyword(spExtraList, apKeyword);
 }
 
 // @f4 0x1403f7380  shared/tesforms/world/TESObjectREFR.cpp:20584
@@ -10920,9 +10920,9 @@ void TESObjectREFR::SetLightState(NiAVObject* apObj, bool abStateOn)
 uint8_t ExtraDataList_GetSpellEffectLight(void* extraData, void* functor);
 
 // Forwards the functor to the extra-data list owned by this reference.
-uint8_t TESObjectREFR_GetSpellEffectLight(void* self, void* functor)
+uint8_t TESObjectREFR_GetSpellEffectLight(void* self, void* arLightData)
 {
-    return ExtraDataList_GetSpellEffectLight(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
+    return ExtraDataList_GetSpellEffectLight(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, arLightData);
 }
 
 // @f4 0x1403f8d10  shared/tesforms/world/TESObjectREFR.cpp:9875
@@ -11542,10 +11542,10 @@ uint8_t TESObjectREFR_GetActionFlag(TESObjectREFR* self)
 uint8_t ExtraDataList_GetAction(void* extraData, int mask);
 
 // Reads the extra-data list owned by this reference and forwards the mask to it.
-uint8_t TESObjectREFR_GetAction(void* self, int mask)
+uint8_t TESObjectREFR_GetAction(void* self, int type)
 {
     void* extraData = *&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
-    return ExtraDataList_GetAction(extraData, mask);
+    return ExtraDataList_GetAction(extraData, type);
 }
 
 // @f4 0x1403f9190  shared/tesforms/world/TESObjectREFR.cpp:10129
@@ -11669,9 +11669,9 @@ void TESObjectREFR::ClearAction(uint32_t type)
 void ExtraDataList_SetActionRef(void* extraData, void* functor);
 
 // Forwards the functor to the extra-data list owned by this reference.
-void TESObjectREFR_SetActionRef(void* self, void* functor)
+void TESObjectREFR_SetActionRef(void* self, void* apRefIn)
 {
-    ExtraDataList_SetActionRef(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
+    ExtraDataList_SetActionRef(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, apRefIn);
 }
 
 // @f4 0x1403f92d0  shared/tesforms/world/TESObjectREFR.cpp:10171
@@ -12179,21 +12179,21 @@ void ExtraDataList_SetUniqueID(void* data, uint16_t id, uint32_t extra);
 void TESForm_SetFormRetainsID(TESObjectREFR* entry, bool reset);
 
 void TESObjectREFR_Events_SendUniqueIDChange(uint16_t id, uint32_t extra, uint16_t mode, uint32_t formId, uint32_t referenceId);
-void TESObjectREFR_UniqueIDUpdate(Handler* handler, TESObjectREFR* entry, int aiNumberDropped) {
-    if (!entry)
+void TESObjectREFR_UniqueIDUpdate(Handler* handler, TESObjectREFR* apDroppedRef, int aiNumberDropped) {
+    if (!apDroppedRef)
         return;
 
-    const uint32_t uibaseObjFormID = entry->data_pObjectReference->iFormID;
-    const uint32_t uireferenceFormID = entry->iFormID;
+    const uint32_t uibaseObjFormID = apDroppedRef->data_pObjectReference->iFormID;
+    const uint32_t uireferenceFormID = apDroppedRef->iFormID;
     uint16_t uioldID = 0;
     uint32_t uioldbaseID = 0;
-    ExtraDataList_GetUniqueID(entry->spExtraList, &uioldID, &uioldbaseID);
+    ExtraDataList_GetUniqueID(apDroppedRef->spExtraList, &uioldID, &uioldbaseID);
     if (uioldID != 0) {
-        ExtraDataList_SetUniqueID(entry->spExtraList, 0, 0);
-        TESForm_SetFormRetainsID(entry, true);
+        ExtraDataList_SetUniqueID(apDroppedRef->spExtraList, 0, 0);
+        TESForm_SetFormRetainsID(apDroppedRef, true);
         TESObjectREFR_Events_SendUniqueIDChange(uioldID, uioldbaseID, 0, uireferenceFormID, uibaseObjFormID);
     }
-    handler->SendContainerChangedEvent(handler, false, entry->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
+    handler->SendContainerChangedEvent(handler, false, apDroppedRef->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
 }
 }   // namespace ns_TESObjectREFR_UniqueIDUpdate
 
@@ -12795,14 +12795,14 @@ struct TESObjectREFR {
     uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
-    BGSInventoryList* inner;  // F8
+    BGSInventoryList* pInventoryList;  // F8
 
     void TESObjectREFR_GetInventoryDisplayFullName(TESBoundObject* apObject, unsigned int auiStackID);
 };
 
 void TESObjectREFR::TESObjectREFR_GetInventoryDisplayFullName(TESBoundObject* apObject, unsigned int auiStackID)
 {
-    inner->BGSInventoryList_GetDisplayFullName(apObject, auiStackID);
+    pInventoryList->BGSInventoryList_GetDisplayFullName(apObject, auiStackID);
 }
 }   // namespace ns_TESObjectREFR_GetInventoryDisplayFullName
 
@@ -13113,7 +13113,7 @@ struct BigVTable {
 };
 
 // src: PC_PDB_2019 0x1403fb8b0
-void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* extra, void* apOldContainer, void* apNewContainer,
+void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* apExtra, void* apOldContainer, void* apNewContainer,
                    void* apBaseObject, int aiCount)
 {
     uint16_t usuniqueID = 0;
@@ -13122,10 +13122,10 @@ void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* ext
     BSPointerHandleSmartPointer poriginalRef;
     uint32_t formId = 0;
 
-    if (extra) {
+    if (apExtra) {
         extraCount = 0;
-        ExtraDataList_GetUniqueID(extra, &usuniqueID, &extraCount);
-        uint64_t handle = ExtraDataList_GetOriginalReferenceHandle(extra, &handleOut);
+        ExtraDataList_GetUniqueID(apExtra, &usuniqueID, &extraCount);
+        uint64_t handle = ExtraDataList_GetOriginalReferenceHandle(apExtra, &handleOut);
         poriginalRef.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &poriginalRef);
         void* originalRef = poriginalRef.get();
@@ -14280,9 +14280,9 @@ void TESObjectREFR::InitFromContainerExtra() throw() {
 extern void BGSInventoryList_SetItemOwnership(void*, void* key, uint32_t index, void* payload);
 
 // src: REASONED forwards the consumed call arguments only when the child reference is present.
-void TESObjectREFR_SetItemOwnership(const TESObjectREFR* fields, void* key, uint32_t index, void* payload) {
+void TESObjectREFR_SetItemOwnership(const TESObjectREFR* fields, void* apObject, uint32_t auiStackID, void* apOwner) {
     if (void* child = fields->pInventoryList) {
-        BGSInventoryList_SetItemOwnership(child, key, index, payload);
+        BGSInventoryList_SetItemOwnership(child, apObject, auiStackID, apOwner);
     }
 }
 
@@ -15775,7 +15775,7 @@ public:
         virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& item);
         BSContainer::ForEachResult operator()(const ExtraDataList& list);
 
-        OutfitArray items;
+        OutfitArray OutfitObjectCollectionA;
         uint32_t uiStackIndex;
         uint32_t uiOutfitID;
         TESBoundObject* pCurrentObject;
@@ -15792,7 +15792,7 @@ BSContainer::ForEachResult TESObjectREFR::HandleOutfitItemsFunctor::operator()(c
     if (poutfitExtra && poutfitExtra->iID == uiOutfitID) {
         SecondData second;
         SetSecondDataFn(const_cast<ExtraDataList&>(arExtra), uiStackIndex, second);
-        BSTArray_Add_HandleOutfitItemsFunctor(&items, pCurrentObject, second);
+        BSTArray_Add_HandleOutfitItemsFunctor(&OutfitObjectCollectionA, pCurrentObject, second);
         result = BSContainer::Stop;
     } else {
         ++uiStackIndex;
@@ -17868,7 +17868,7 @@ struct TESObjectREFR
     uint64_t data_pObjectReference;
     uint64_t unk0E8;
     LOADED_REF_DATA* pLoadedData;
-    void Set3DVerySimple(NiAVObject* replacement);
+    void Set3DVerySimple(NiAVObject* ap3D);
 };
 
 void BSPreCulledObjects_UpdateIDto3DMap(uint32_t id, NiAVObject* object);
@@ -17880,21 +17880,21 @@ void TESObjectREFR_Events_SendObjectLoaded(uint32_t id, bool flag);
 void NiObjectGarbage_Add(NiAVObject** object);
 void TESObjectREFR_FreeLoadedData(TESObjectREFR* owner);
 
-void TESObjectREFR::Set3DVerySimple(NiAVObject* replacement)
+void TESObjectREFR::Set3DVerySimple(NiAVObject* ap3D)
 {
     if (!(bool)((iFormFlags >> 14) & 1) && !IsWater())
-        BSPreCulledObjects_UpdateIDto3DMap(iFormID, replacement);
+        BSPreCulledObjects_UpdateIDto3DMap(iFormID, ap3D);
     if (pLoadedData && pLoadedData->m_spData3D)
         TESObjectREFR_UnregisterFromPrecomputedVisibility(this);
-    if (replacement)
+    if (ap3D)
     {
         TESObjectREFR_CreateLoadedData(this);
         LOADED_REF_DATA* slot = pLoadedData;
         NiAVObject* old = slot->m_spData3D;
-        if (old != replacement)
+        if (old != ap3D)
         {
-            _InterlockedIncrement((long*)&replacement->m_uiRefCount);
-            slot->m_spData3D = replacement;
+            _InterlockedIncrement((long*)&ap3D->m_uiRefCount);
+            slot->m_spData3D = ap3D;
             if (old)
             {
                 uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
@@ -21116,11 +21116,11 @@ void TESObjectREFR::SetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb, const BGSO
 extern "C" void* ExtraDataList_GetDismembermentExtra(const void* list);
 extern "C" void ExtraDismemberedLimbs_RemoveLimb(void* self, uint32_t a, uint8_t b);
 
-extern "C" void TESObjectREFR_SetLimbRemoved(layout::TESObjectREFR* self, uint32_t a, uint8_t b)
+extern "C" void TESObjectREFR_SetLimbRemoved(layout::TESObjectREFR* self, uint32_t aeLimb, uint8_t abRemoved)
 {
     void* pextraLimbs = ExtraDataList_GetDismembermentExtra(self->spExtraList.pPtr);
     if (pextraLimbs != nullptr) {
-        ExtraDismemberedLimbs_RemoveLimb(pextraLimbs, a, b);
+        ExtraDismemberedLimbs_RemoveLimb(pextraLimbs, aeLimb, abRemoved);
     }
 }
 
@@ -26528,20 +26528,20 @@ extern "C" void StopLoopingSoundOnRefr(void* self, uint16_t value);
 extern "C" void TESAudio_RegisterRepeaterRef(void* self);
 extern "C" void TESAudio_UnregisterRepeaterRef(void* self);
 
-extern "C" void RefrAudioUtils_ControlParentedMarkers(void* self, uint8_t flag, uint8_t useDefault)
+extern "C" void RefrAudioUtils_ControlParentedMarkers(void* arRef, uint8_t aActivate, uint8_t aImmediate)
 {
     uint16_t value;
-    if (useDefault) {
+    if (aImmediate) {
         value = 0;
     } else {
         value = uiParentedMarkerSoundFadeTimeMS_uValue_str;
     }
-    if (flag) {
-        StartLoopingSoundOnRefr(self, value);
-        TESAudio_RegisterRepeaterRef(self);
+    if (aActivate) {
+        StartLoopingSoundOnRefr(arRef, value);
+        TESAudio_RegisterRepeaterRef(arRef);
     } else {
-        StopLoopingSoundOnRefr(self, value);
-        TESAudio_UnregisterRepeaterRef(self);
+        StopLoopingSoundOnRefr(arRef, value);
+        TESAudio_UnregisterRepeaterRef(arRef);
     }
 }
 

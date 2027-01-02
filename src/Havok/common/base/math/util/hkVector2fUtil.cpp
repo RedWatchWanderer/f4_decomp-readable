@@ -227,12 +227,12 @@ template class hkLocalBuffer<Elem>;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayStub {
     void *m_data; int m_size; int m_capacityAndFlags;
-    hkResult hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &allocator, int numElem);
+    hkResult hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &alloc, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &allocator, int numElem)
+hkResult hkArrayStub::hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &alloc, int numElem)
 {
     if ((m_capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 8);
+        return hkArrayUtil::_reserve(alloc, this, numElem, 8);
     return hkResult(0);
 }
 

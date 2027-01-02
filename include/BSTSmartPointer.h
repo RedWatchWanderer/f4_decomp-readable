@@ -43,10 +43,29 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer(T0* apPtr) : pPtr(apPtr) { T1<T0>::Acquire(apPtr); }
     BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr) { T1<T0>::Acquire(arOther.pPtr); }
+    template<class T2> BSTSmartPointer(const BSTSmartPointer<T2, T1>& arOther) : pPtr(arOther.GetPtr()) { T1<T2>::Acquire(arOther.GetPtr()); }
+#if defined(BSTSMARTPOINTERCONVERT_SPECIAL_MEMBERS)
+    // opt-in: takes over a pointer to a derived class that is about to end
+    template<class T2> BSTSmartPointer(BSTSmartPointer<T2, T1>&& arOther) : pPtr(arOther.pPtr) { arOther.pPtr = nullptr; }
+    template<class T2, template<class> class T3> friend class BSTSmartPointer;
+#endif
     ~BSTSmartPointer() { T1<T0>::Release(pPtr); }
 
-    const BSTSmartPointer& operator=(const BSTSmartPointer& arOther) { SetPtr(arOther.pPtr); return *this; }
-    const BSTSmartPointer& operator=(T0* apPtr) { SetPtr(apPtr); return *this; }
+    const BSTSmartPointer& operator=(const BSTSmartPointer& aRhs) { SetPtr(aRhs.pPtr); return *this; }
+    const BSTSmartPointer& operator=(T0* apRhs) { SetPtr(apRhs); return *this; }
+#if defined(BSTSMARTPOINTERMOVE_SPECIAL_MEMBERS)
+    // opt-in: the assignment of a pointer that is about to end (kept copy 0x140863d20): the two change places
+    const BSTSmartPointer& operator=(BSTSmartPointer&& arOther)
+    {
+        T0* poldPtr = pPtr;
+        if (poldPtr != arOther.pPtr)
+        {
+            pPtr = arOther.pPtr;
+            arOther.pPtr = poldPtr;
+        }
+        return *this;
+    }
+#endif
     T0* GetPtr() const { return pPtr; }
     T0* operator->() const { return pPtr; }
     T0& operator*() const { return *pPtr; }

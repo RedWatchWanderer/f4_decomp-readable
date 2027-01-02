@@ -488,14 +488,14 @@ struct BSPathingLOSGridMap
     char pad00[0x10];
     BSTDefaultScatterTable_unsigned_int_BSPathingLOSGrid_ptr table;          // 0x10
 
-    bool BSPathingLOSGridMap_IsLocationSeen(BSPathingLocation* request);
+    bool BSPathingLOSGridMap_IsLocationSeen(BSPathingLocation* arLocation);
 };
 
-bool BSPathingLOSGridMap::BSPathingLOSGridMap_IsLocationSeen(BSPathingLocation* request)
+bool BSPathingLOSGridMap::BSPathingLOSGridMap_IsLocationSeen(BSPathingLocation* arLocation)
 {
-    if (!request->pNavMesh || request->usTriangle == 0xffff)
+    if (!arLocation->pNavMesh || arLocation->usTriangle == 0xffff)
         return false;
-    uint32_t pNavMesh = *request->pNavMesh;
+    uint32_t pNavMesh = *arLocation->pNavMesh;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, pNavMesh, 0);
     BSTScatterTableEntry_unsigned_int_BSPathingLOSGrid_ptr* found = Find(&table, table.pTable, hash, pNavMesh);
@@ -505,7 +505,7 @@ bool BSPathingLOSGridMap::BSPathingLOSGridMap_IsLocationSeen(BSPathingLocation* 
         handler = found->Value;
     if (!ok)
         return false;
-    return BSPathingLOSGrid_IsLocationSeen(handler, request);
+    return BSPathingLOSGrid_IsLocationSeen(handler, arLocation);
 }
 }   // namespace ns_BSPathingLOSGridMap_IsLocationSeen
 
@@ -705,8 +705,8 @@ struct BSPathingLOSGrid;
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct AddToCollectionFunctor
@@ -737,7 +737,7 @@ void BSPathingLOSGrid::CopyTo(BSPathingLOSGrid& arCopy)
 {
     AddToCollectionFunctor add = { &arCopy };
     for (Item** it = begin(), **last = end(); it != last; ++it) {
-        if (add.BSPathingLOSGridMap_lambda_cf1976af_operator_call(*it) != kContinue)
+        if (add.BSPathingLOSGridMap_lambda_cf1976af_operator_call(*it) != Continue)
             break;
     }
     arCopy.pNavMeshInfo = pNavMeshInfo;
@@ -1516,11 +1516,11 @@ public:
 // Writes the cell count, then every cell.
 // src: PC_PDB_2019 0x14251da40
 template <>
-bool BSPathingStreamWrite::Write<BSTArray<BSPathingLOSGridCell*> >(const BSTArray<BSPathingLOSGridCell*>& akValue) {
-    uint32_t uiCount = akValue.GetSize();
+bool BSPathingStreamWrite::Write<BSTArray<BSPathingLOSGridCell*> >(const BSTArray<BSPathingLOSGridCell*>& arVal) {
+    uint32_t uiCount = arVal.GetSize();
     DoWrite(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i) {
-        akValue[i]->Write(*this);
+        arVal[i]->Write(*this);
     }
     return true;
 }
@@ -1592,9 +1592,9 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-BSPathingLOSGrid::BSPathingLOSGrid(BSTSmartPointer& navmesh) : pNavMeshInfo(0)
+BSPathingLOSGrid::BSPathingLOSGrid(BSTSmartPointer& aspNavMesh) : pNavMeshInfo(0)
 {
-    Setup(navmesh);
+    Setup(aspNavMesh);
 }
 }   // namespace ns_BSPathingLOSGrid_ctor_BSTSmartPointer
 
@@ -2072,13 +2072,13 @@ struct BSTArray_char {
     void* pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, BSTArray_char* arRetVal)
+extern "C" bool BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Read(BSPathingStreamRead* arStream, BSTArray_char* arRetVal)
 {
     uint32_t isize;
-    self->vtable->func20(self, &isize);
+    arStream->vtable->func20(arStream, &isize);
     BSTArray_char_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
-        self->vtable->func48(self, (uint8_t*)arRetVal->pBuffer + i);
+        arStream->vtable->func48(arStream, (uint8_t*)arRetVal->pBuffer + i);
     }
     return true;
 }
@@ -2097,15 +2097,15 @@ struct BSTArray_BSPathingLOSGridCell_ptr {
     void** pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_BSPathingLOSGridCell(BSPathingStreamRead* self, BSTArray_BSPathingLOSGridCell_ptr* arRetVal)
+extern "C" bool BSPathingStream_Trait_Read_BSPathingLOSGridCell(BSPathingStreamRead* arStream, BSTArray_BSPathingLOSGridCell_ptr* arRetVal)
 {
     uint32_t isize;
-    void** vtbl = self->vtable;
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &isize);
+    void** vtbl = arStream->vtable;
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(arStream, &isize);
     BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         void** data = arRetVal->pBuffer;
-        BSPathingStream_Trait_BSPathingLOSGridCell_Read(self, &data[i]);
+        BSPathingStream_Trait_BSPathingLOSGridCell_Read(arStream, &data[i]);
     }
     return true;
 }

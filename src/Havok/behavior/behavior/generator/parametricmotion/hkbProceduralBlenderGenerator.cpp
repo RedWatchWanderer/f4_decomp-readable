@@ -437,12 +437,12 @@ void memCpy(void* destination, const void* value, int count);
 }
 
 struct hkbGeneratorSyncInfo {
-    char m_pad00[0x80];
+    char m_syncPoints[0x80];
     void* m_data80;
     unsigned int m_playbackSpeed;
     char m_numSyncPoints;
     char m_isCyclic;
-    char m_value8e;
+    char m_isMirrored;
     char m_isAdditive;
     char m_pad90[0x10];
     int m_activeInterval_m_fraction;
@@ -504,7 +504,7 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
         }
         hkbGeneratorSyncInfo* info = m_syncInfo;
         ((MemSetFn)&hkString::memCpy)(info, source, sizeof(hkbGeneratorSyncInfo));
-        info->m_value8e = 0;
+        info->m_isMirrored = 0;
     } else {
         if (m_syncInfo == 0) {
             void* memory = hkMemoryRouter::getInstance().heap().blockAlloc(0xa8);
@@ -688,14 +688,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a66e40  Havok/common/base/types/hkrefptr.inl:109

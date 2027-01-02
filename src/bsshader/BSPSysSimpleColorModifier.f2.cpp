@@ -134,7 +134,7 @@ unsigned int field120;
 unsigned int field124;
 AlphaTarget** data;};
 struct NiPSysData {virtual void slot0();virtual void DeleteThis();virtual const Type* GetRTTI()const;
- unsigned int field8,fieldc,field10;unsigned short m_usNumParticles,field16;
+ unsigned int field8,fieldc,field10;unsigned short m_usActive,field16;
 unsigned int field18;
 unsigned int field1c;
 unsigned int m_kBound_m_kCenter_x;
@@ -145,7 +145,7 @@ unsigned int field30;
 unsigned int field34;
 unsigned int field38;
 unsigned int field3c;
-MyColorA* m_pkParticleColors;
+MyColorA* pColors;
 unsigned int field48;
 unsigned int field4c;
 unsigned int field50;
@@ -202,14 +202,14 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
     float fFadeOutLerpA;
     float fFadeInLerp3;
     NiParticleInfo* pkParticleInfo3;
-    MyColorA* pparticleColors = pkData->m_pkParticleColors;
+    MyColorA* pparticleColors = pkData->pColors;
 
     if (!pparticleColors)
         return true;
     if(dirty){BSPSysSimpleColorModifier_EnsureUniqueMaterials();dirty=false;}
     float fcolor1FadeDuration = m_fColor2Start - m_fColor1End;
     float fcolor2FadeDuration = m_fColor3Start - m_fColor2End;
-    unsigned short usNumParticlesTmp = pkData->m_usNumParticles;
+    unsigned short usNumParticlesTmp = pkData->m_usActive;
     for (us = 0; us < usNumParticlesTmp; us++)
     {
         pkParticleInfo3 = pkData->m_pkParticleInfo;

@@ -3407,8 +3407,8 @@ struct MeshGenerator {
 };
 
 void TessellateQuadCurve(TessBase* tess, const ToleranceParams* tolerance, float cx, float cy, float ax, float ay);
-void TessellateCubicCurve(TessBase* tess, const ToleranceParams& tolerance,
-                          float cx1, float cy1, float cx2, float cy2, float ax, float ay);
+void TessellateCubicCurve(TessBase* con, const ToleranceParams& param,
+                          float x2, float y2, float x3, float y3, float x4, float y4);
 
 class ShapeMeshProvider {
     void addFill(MeshGenerator* gen, const ToleranceParams& tolerance, const TransformerBase* transformer,
@@ -3659,7 +3659,7 @@ class StrokeSorter : public TessBase {
 public:
     void AddVertexNV(float x, float y, unsigned segmentType);
     void AddQuad(float cx, float cy, float ax, float ay);
-    void AddCubic(float cx1, float cy1, float cx2, float cy2, float ax, float ay);
+    void AddCubic(float x2, float y2, float x3, float y3, float x4, float y4);
     void Sort();
     void GenerateDashes(const DashArray* dashes, const ToleranceParams& tolerance, float scale);
     void Transform(const TransformerBase* transformer);

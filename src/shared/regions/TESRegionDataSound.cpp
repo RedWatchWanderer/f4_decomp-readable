@@ -11,6 +11,7 @@
 #include "types/BGSMusicType.h"
 #include "enums/REGION_DATA_ID.h"
 #include "BSTArray.inl"
+#include "CHUNK_ID.h"
 
 // @f4 0x14028f6b0  shared/regions/TESRegionDataSound.cpp:33
 struct S {
@@ -80,16 +81,16 @@ static inline void ReadQuad(Quad* dst, BSStreamer::ScrapStreamer* stream)
     dst->b3 = *stream->pLoc++;
 }
 
-void TESRegionSound_LoadFrom(Record* out, BSStreamer::ScrapStreamer* stream)
+void TESRegionSound_LoadFrom(Record* out, BSStreamer::ScrapStreamer* arStreamer)
 {
     union {
         uint32_t value;
         Quad quad;
     } head;
     head.value = 0;
-    ReadQuad(&head.quad, stream);
-    ReadQuad(&out->uiFlags, stream);
-    ReadQuad(&out->fChance, stream);
+    ReadQuad(&head.quad, arStreamer);
+    ReadQuad(&out->uiFlags, arStreamer);
+    ReadQuad(&out->fChance, arStreamer);
     out->pSound = head.value;
 }
 
@@ -173,10 +174,10 @@ bool TESRegionDataSound::LoadRegionDataSound(TESFile* apFile)
     {
         switch (apFile->GetTESChunk())
         {
-        case kChunkRDSA:
+        case RDSA_ID:
             LoadRegionSoundArray(&this->regionSounds, apFile);
             break;
-        case kChunkRDMO:
+        case RDMO_ID:
             {
                 uint32_t tempint = 0;
                 apFile->GetChunkData(&tempint, 4);

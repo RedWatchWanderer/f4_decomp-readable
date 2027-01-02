@@ -75,7 +75,7 @@ public:
     bool operator!=(const ConstIterator& aOther) const { return pItem != aOther.pItem; }
     const T* pItem;
 };
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
@@ -108,7 +108,7 @@ public:
         iterator it = begin();
         const iterator last = end();
         for (; it != last; ++it)
-            if (aFunction(*it) != BSContainer::kContinue)
+            if (aFunction(*it) != BSContainer::Continue)
                 break;
     }
 };
@@ -850,7 +850,7 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
         const AddHeadPart addHeadPart(prace, esex, this, apVendor);
         const BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>& rparts = BSTSingletonSDMBase_pinstanceS_TESDataHandler->HeadPartsA;
         for (BSTArrayIterator<BGSHeadPart*> it = rparts.begin(), last = rparts.end(); it != last; ++it)
-            if (*it && addHeadPart.ChargenUtils_lambda_ba2194f8_operator_call(*it) == BSContainer::kStop)
+            if (*it && addHeadPart.ChargenUtils_lambda_ba2194f8_operator_call(*it) == BSContainer::Stop)
                 break;
         HeadPartsA[4].Add(nullptr);
         if (psortedOptionList)
@@ -1231,14 +1231,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const AxisRemappingData* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const AxisRemappingData* aValue);
 };
 
 // src: PC_PDB_2019 0x140cb5620
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const AxisRemappingData* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const AxisRemappingData* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -1254,11 +1254,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSChargenUtils(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSChargenUtils(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

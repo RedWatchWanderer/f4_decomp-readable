@@ -157,7 +157,6 @@ struct RaceIndexMap
     RaceIndexMapEntry* pEntries;    // 28
 };
 
-
 // src: PC_PDB_2019 (RaceSubGraphData, reduced)
 class RaceSubGraphData
 {
@@ -988,19 +987,19 @@ struct MatchInput {
     uint32_t iSize;
 };
 
-bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* self, const MatchInput* input)
+bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* arKeywordBaseFormA, const MatchInput* arKeywordToMatchA)
 {
     bool matched = true;
-    for (uint32_t uitargetKeywordIndex = 0; uitargetKeywordIndex < input->iSize && matched; ++uitargetKeywordIndex) {
-        const void* const* items = (input->flags & 0x80000000u)
-            ? input->inlineItems
-            : input->heapItems;
+    for (uint32_t uitargetKeywordIndex = 0; uitargetKeywordIndex < arKeywordToMatchA->iSize && matched; ++uitargetKeywordIndex) {
+        const void* const* items = (arKeywordToMatchA->flags & 0x80000000u)
+            ? arKeywordToMatchA->inlineItems
+            : arKeywordToMatchA->heapItems;
         const void* item = items[uitargetKeywordIndex];
 
         matched = false;
-        for (uint32_t uitargetIndex = 0; uitargetIndex < self->entries.size && !matched && item; ++uitargetIndex) {
+        for (uint32_t uitargetIndex = 0; uitargetIndex < arKeywordBaseFormA->entries.size && !matched && item; ++uitargetIndex) {
             MatchCandidate* candidate =
-                static_cast<MatchCandidate* const*>(self->allocator.data)[uitargetIndex];
+                static_cast<MatchCandidate* const*>(arKeywordBaseFormA->allocator.data)[uitargetIndex];
             matched = candidate && candidate->Matches(item, 0);
         }
     }
@@ -1027,7 +1026,6 @@ public:
             : static_cast<uint32_t*>(heap);
     }
 };
-
 
 // src: reasoned
 struct ArrayAlloc16 {
@@ -1268,11 +1266,9 @@ private:
 template <class T, size_t Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Count> > {};
 
-
 template <class T, class F, class Allocator1, class Allocator2>
 bool CompareArraysIgnoreOrder(const BSTArray<T, Allocator1>& arFirst,
                               const BSTArray<T, Allocator2>& arSecond, const F& arEqual);
-
 
 class BGSAnimationSubGraphDataSingleton {
 public:
@@ -2032,7 +2028,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<8> >
 {
 };
 
-
 struct SubGraphData
 {
     SubgraphIdentifier Identifier;
@@ -2212,11 +2207,11 @@ struct PackedList
     uint32_t count;     // 0x10
 };
 
-bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(ElementList* left, PackedList* right,
+bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(ElementList* arArray, PackedList* arOtherArray,
     const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
-    uint32_t rightCount = right->count;
-    uint32_t leftCount = left->count;
+    uint32_t rightCount = arOtherArray->count;
+    uint32_t leftCount = arArray->count;
     if (rightCount == leftCount)
     {
         bool allFound = true;
@@ -2229,10 +2224,10 @@ bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator
             {
                 if (allFound)
                     break;
-                void** rightItems = (right->flags & 0x80000000u)
-                    ? &right->items
-                    : *reinterpret_cast<void***>(&right->items);
-                allFound = (left->items[uiarrayIndex] == rightItems[uiotherArrayIndex]);
+                void** rightItems = (arOtherArray->flags & 0x80000000u)
+                    ? &arOtherArray->items
+                    : *reinterpret_cast<void***>(&arOtherArray->items);
+                allFound = (arArray->items[uiarrayIndex] == rightItems[uiotherArrayIndex]);
             }
         }
         return allFound;
@@ -2267,10 +2262,10 @@ struct SmallRecordSet
     }
 };
 
-bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet* left, const SmallRecordSet* right)
+bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet* arArray, const SmallRecordSet* arOtherArray)
 {
-    const uint32_t rightCount = right->iSize;
-    const uint32_t leftCount = left->iSize;
+    const uint32_t rightCount = arOtherArray->iSize;
+    const uint32_t leftCount = arArray->iSize;
     if (rightCount == leftCount)
     {
         bool matches = true;
@@ -2278,7 +2273,7 @@ bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet
         {
             matches = false;
             for (uint32_t candidateIndex = 0; candidateIndex < rightCount && !matches; ++candidateIndex)
-                matches = left->pBuffer[index] == right->At(candidateIndex);
+                matches = arArray->pBuffer[index] == arOtherArray->At(candidateIndex);
         }
         return matches;
     }
@@ -2423,74 +2418,6 @@ void BSTArray<BSFixedString, BSScrapArrayAllocator>::ConstructItems<const BSFixe
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFixedString_BSScrapArrayAllocator
 
-// @f4 0x140034060  bscore/bstarrayalg.h:197
-namespace ns_Find_BSTSmallArrayHeapAllocator_8 {
-struct SearchValue
-{
-    uint32_t value;
-};
-
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8
-{
-    uint32_t unknown000;
-    uint8_t unknown004[4];
-    void* data;
-    uint32_t iSize;
-};
-
-int Find_BSTSmallArrayHeapAllocator_8(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* arArray, SearchValue* arValue, uint32_t aiStartIndex,
-    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
-{
-    uint32_t isize = arArray->iSize;
-    int result = -1;
-    for (; aiStartIndex < isize; ++aiStartIndex)
-    {
-        if (result != -1)
-            break;
-        uint32_t* entries;
-        if (arArray->unknown000 & 0x80000000)
-            entries = (uint32_t*)&arArray->data;
-        else
-            entries = (uint32_t*)arArray->data;
-        if (entries[aiStartIndex] == arValue->value)
-            result = aiStartIndex;
-    }
-    return result;
-}
-}   // namespace ns_Find_BSTSmallArrayHeapAllocator_8
-
-// @f4 0x1400340c0  bscore/bstarrayalg.h:220
-namespace ns_Find_unsigned_int_BSTSmallArrayHeapAllocator_8_unsigned_int {
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t iSize;
-};
-
-int Find_unsigned_int_BSTSmallArrayHeapAllocator_8_unsigned_int(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* arArray, const uint32_t& arValue)
-{
-    uint32_t count = arArray->iSize;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (arArray->flags & 0x80000000u)
-            entries = arArray->localEntries;
-        else
-            entries = arArray->heapEntries;
-        if (entries[i] == arValue)
-            found = (int)i;
-    }
-    return found;
-}
-}   // namespace ns_Find_unsigned_int_BSTSmallArrayHeapAllocator_8_unsigned_int
-
 // @f4 0x140034120  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSAnimationSubGraphDataSingleton {
 struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator
@@ -2547,7 +2474,6 @@ enum ForEachResult {
     Continue = 1
 };
 }
-
 
 // src: RTTI (class key)
 class IRaceSubGraphDataFunctor {
@@ -2833,18 +2759,6 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BGSKeyword_ctor_uint(ArrayStor
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140034810  bscore/BSTArray.inl:43
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_ctor_BGSAnimationSubGraphDataSingleton {
-extern "C" void BSTArrayBase_ctor(void*);
-struct S { uint32_t size; char pad4[0xc]; char field10; };
-S* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_ctor(S* self)
-{
-    self->size = 0x80000000;
-    BSTArrayBase_ctor(&self->field10);
-    return self;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_ctor_BGSAnimationSubGraphDataSingleton
-
 // @f4 0x140034840  bscore/BSTArray.inl:43
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSAnimationSubGraphDataSingleton {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -2971,18 +2885,6 @@ BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8::BSTArray_BGSKeyword_ptr_BS
     }
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BGSAnimationSubGraphDataSingleton
-
-// @f4 0x140034980  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BGSAnimationSubGraphDataSingleton_2 {
-extern "C" void BSTArrayBase_ctor(void*);
-struct S { uint32_t size; char pad4[0xc]; char field10; };
-S* BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BGSAnimationSubGraphDataSingleton_2(S* self)
-{
-    self->size = 0x80000000;
-    BSTArrayBase_ctor(&self->field10);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BGSAnimationSubGraphDataSingleton_2
 
 // @f4 0x1400349b0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -3352,26 +3254,6 @@ void lambda_1472f570_operator_call_helper(ArrayPair* self)
 }
 }   // namespace ns_SubGraphDataArray_dtor
 
-// @f4 0x140035370  bscore/BSTArray.inl:471
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index {
-// A small array that keeps its items inline while the top bit of the header is set, on the heap otherwise.
-struct SmallArray {
-    uint32_t header;
-    uint32_t unk04;
-    union {
-        void** heapItems;
-        void* inlineItems[1];
-    };
-};
-
-// Address of the item at the index.
-void** BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(SmallArray* array, uint32_t aiIndex)
-{
-    void** items = (array->header & 0x80000000) ? array->inlineItems : array->heapItems;
-    return &items[aiIndex];
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index
-
 // @f4 0x140035390  bscore/BSTArray.inl:471
 struct ArrayContainer
 {
@@ -3379,15 +3261,15 @@ struct ArrayContainer
     uint64_t* pBuffer;
 };
 
-uint64_t* BSTArray_BGSKeyword_BSScrapArrayAllocator_operator_index(ArrayContainer* object, uint32_t index)
+uint64_t* BSTArray_BGSKeyword_BSScrapArrayAllocator_operator_index(ArrayContainer* object, uint32_t aiIndex)
 {
-    return object->pBuffer + index;
+    return object->pBuffer + aiIndex;
 }
 
 // @f4 0x1400353a0  bscore/BSTArray.inl:471
-void** BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index(void** apThis, unsigned int auiIndex)
+void** BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index(void** apThis, unsigned int aiIndex)
 {
-	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
+	return reinterpret_cast<void**>(apThis[1]) + aiIndex;
 }
 
 // @f4 0x1400353b0  bscore/BSTArray.inl:462
@@ -3558,7 +3440,6 @@ struct IRaceSubGraphDataFunctor {
     virtual void ForEachOperator();
 };
 
-
 void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)(a0)));
@@ -3617,84 +3498,6 @@ void* SubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 }
 }   // namespace ns_SubGraphData_scalar_deleting_dtor
 
-// @f4 0x140035620  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Add {
-extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-
-// BSTSmallArrayHeapAllocator<8> header: capacity/flag word plus the inline
-// buffer or the pointer to the external allocation.
-struct SmallArrayHeapCore {
-    uint32_t Core;       // bit 31: using the inline buffer; bits 0..30: capacity
-    uint32_t pad;
-    union {
-        void* pExternal;
-        uint32_t Buffer[2];
-    };
-};
-
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8 {
-    SmallArrayHeapCore ExtendedBuffer;  // offset 0
-    BSTArrayBase Base;                  // offset 0x10
-};
-
-// Allocation functor for the small-array heap allocator.
-struct SmallArrayFunctor {
-    const unsigned char* vftable;
-    BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* allocator;
-
-    SmallArrayFunctor(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* a)
-        : vftable(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable), allocator(a) {}
-};
-
-// BSTArray<unsigned int, BSTSmallArrayHeapAllocator<8> >::Add  // src: PDB 1.10.155
-uint32_t BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Add(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* aArray, const uint32_t* aValue)
-{
-    uint32_t core = aArray->ExtendedBuffer.Core;
-    SmallArrayFunctor functor(aArray);
-    uint32_t iindex = aArray->Base.AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
-        core & 0x7FFFFFFF, 4);
-
-    if (iindex != 0xFFFFFFFF) {
-        uint32_t* data;
-        if (aArray->ExtendedBuffer.Core & 0x80000000u)
-            data = aArray->ExtendedBuffer.Buffer;
-        else
-            data = static_cast<uint32_t*>(aArray->ExtendedBuffer.pExternal);
-        uint32_t* slot = data + iindex;
-        if (slot != nullptr)
-            *slot = *aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Add
-
-// @f4 0x1400356a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Add {
-template<int N> class BSTSmallArrayHeapAllocator {};
-
-struct Outer {
-    uint32_t flags;
-    char pad[0xc];
-    BSTArrayBase array;
-};
-
-uint32_t BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Add(Outer* self, uint64_t* aValue)
-{
-    uint32_t count = self->flags & 0x7fffffffu;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    uint32_t iindex = self->array.AddUninitialized(f, count, 8);
-    if (iindex != 0xFFFFFFFFu) {
-        uint64_t* data = (self->flags & 0x80000000u)
-            ? (uint64_t*)((char*)self + 8)
-            : *(uint64_t**)((char*)self + 8);
-        uint64_t* slot = &data[iindex];
-        if (slot) *slot = *aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Add
-
 // @f4 0x140035720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -3727,32 +3530,6 @@ uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDa
 // @f4 0x1400357a0  bscore/BSTObjectArena.h:176
 template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Add(const BSFixedString&);
 
-// @f4 0x140035890  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_AddUninitialized {
-extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-struct Functor { void* vtbl; void* owner; };
-extern "C" void BSTArrayBase_AddUninitialized(void* arr, Functor* f, uint32_t n, uint32_t m);
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_AddUninitialized(void* self) {
-    uint32_t n = *(uint32_t*)self;
-    n &= ~(1u << 31);
-    Functor f; f.owner = self; f.vtbl = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-    BSTArrayBase_AddUninitialized((char*)self + 0x10, &f, n, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_AddUninitialized
-
-// @f4 0x1400358d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_AddUninitialized {
-extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-struct Functor { void* vtbl; void* owner; };
-extern "C" void BSTArrayBase_AddUninitialized(void* arr, Functor* f, uint32_t n, uint32_t m);
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_AddUninitialized(void* self) {
-    uint32_t n = *(uint32_t*)self;
-    n &= ~(1u << 31);
-    Functor f; f.owner = self; f.vtbl = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-    BSTArrayBase_AddUninitialized((char*)self + 0x10, &f, n, 8);
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_AddUninitialized
-
 // @f4 0x140035910  bscore/BSTArray.inl:731
 template unsigned int BSTArray<SubGraphData, BSTArrayHeapAllocator>::AddUninitialized();
 
@@ -3773,61 +3550,8 @@ template BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefault
 // @f4 0x140035a20  bscore/BSTObjectArena.h:554
 template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
-// @f4 0x140035aa0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear {
-// Clears a small array: when it has storage (inline or on the heap) it optionally releases the heap storage, then
-// sets the size to zero.
-
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8
-{
-	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear(bool a_freeMemory);
-
-	uint32_t capacity;  // 00 (top bit: data is stored inline)
-	uint32_t unk04;     // 04
-	void* heapData;     // 08
-	uint32_t iSize;      // 10
-};
-
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear(bool abFreeMemory)
-{
-	void* data = (capacity & 0x80000000) ? (void*)&heapData : heapData;
-	if (data) {
-		if (abFreeMemory)
-			BSTSmallArrayHeapAllocatorCore_Deallocate();
-		iSize = 0;
-	}
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear
-
 // @f4 0x140035ae0  bscore/BSTArray.inl:1188
 template void BSTArray<unsigned int, BSTArrayHeapAllocator>::Clear(bool);
-
-// @f4 0x140035b10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Clear {
-struct BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* pointer;
-    uint32_t iSize;
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* object);
-
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Clear(BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* object, bool abFreeMemory)
-{
-    void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
-    if (target != NULL)
-    {
-        if (abFreeMemory)
-        {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(object);
-        }
-        object->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_Clear
 
 // @f4 0x140035b50  bscore/BSTArray.inl:1188
 template void BSTArray<BGSKeyword const*, BSScrapArrayAllocator>::Clear(bool);
@@ -3909,13 +3633,6 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, un
 // Empty stub: performs no work and returns to the caller.
 template void BSTArray<unsigned int, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
-// @f4 0x140035cc0  bscore/BSTArray.inl:1452
-// Empty function: does nothing and returns. No vtable or name is known for it.
-// Real name unknown: no vtable or string refers to it.
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_DestructItems()
-{
-}
-
 // @f4 0x140035cd0  bscore/BSTArray.inl:1452
 // Empty stub: performs no work and returns to the caller.
 template void BSTArray<BGSKeyword const*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
@@ -3958,7 +3675,7 @@ public:
 };
 
 // src: supplied Fallout 4 1.10.163 disassembly
-void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* visitor)
+void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* arFunctor)
 {
     int result = 1;
     for (uint32_t bucket = 0; bucket < 10 && result == 1; ++bucket) {
@@ -3966,7 +3683,7 @@ void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* visitor)
             if (result != 1)
                 break;
 
-            result = visitor->ForEachOperator(
+            result = arFunctor->ForEachOperator(
                 static_cast<BucketEntry*>(buckets[bucket].allocator.data) + index);
         }
     }
@@ -4051,27 +3768,6 @@ RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t aeRole, uint8_
 // @f4 0x140036130  bscore/BSTScatterTable.h:1634
 template unsigned int BSTScatterTableDefaultHashPolicy<unsigned int>::Hash(const unsigned int&) const;
 
-// @f4 0x1400361b0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_InitialReserve {
-template <uint32_t InlineBytes>
-class BSTSmallArrayHeapAllocator;
-
-extern "C" void BSTArrayBase_InitialReserve(
-    BSTArrayBase* array,
-    BSTArrayBase::IAllocatorFunctor& allocator,
-    uint32_t count,
-    uint32_t itemSize);
-
-// src: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> vtable.
-void UpdateSmallArray8(BSTSmallArrayHeapAllocator<8>* allocator, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> functor(allocator);
-    BSTArrayBase* array = reinterpret_cast<BSTArrayBase*>(
-        reinterpret_cast<unsigned char*>(allocator) + 0x10);
-    BSTArrayBase_InitialReserve(array, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_InitialReserve
-
 // @f4 0x1400361f0  bscore/BSTArray.inl:1486
 template bool BSTArray<BGSKeyword const*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
@@ -4089,20 +3785,6 @@ template const char* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>
 
 // @f4 0x1400362d0  bscore/BSTObjectArena.h:68
 template const BSFixedString* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Page*);
-
-// @f4 0x1400362e0  bscore/BSTArray.inl:367
-unsigned int BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_QAllocSize(const unsigned int* value)
-{
-    return *value & 0x7fffffff;
-}
-
-// @f4 0x1400362f0  bscore/BSTArray.inl:367
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_QAllocSize {
-unsigned int BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_QAllocSize(const unsigned int* value)
-{
-    return *value & 0x7fffffff;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_QAllocSize
 
 // @f4 0x140036300  bscore/BSTArray.inl:367
 // Object read by this accessor: the word it reports sits at 0x10.
@@ -4294,10 +3976,10 @@ struct EraseArray {
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(EraseArray* array, uint32_t index, uint32_t count);
 
 ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveAt(EraseArray* array, ArrayElement** result,
-                                           ArrayElement* const* position)
+                                           ArrayElement* const* aWhere)
 {
     const uint32_t index = static_cast<uint32_t>(
-        *position - static_cast<ArrayElement*>(array->allocator.data));
+        *aWhere - static_cast<ArrayElement*>(array->allocator.data));
 
     BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(array, index, 1);
     if (array->base.size == 0) {
@@ -4407,32 +4089,6 @@ template void* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Rese
 
 // @f4 0x140036a90  bscore/BSTArray.inl:451
 template bool BSTArray<unsigned int, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
-
-// @f4 0x140036ad0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_SetAllocSize {
-template<int N> class BSTSmallArrayHeapAllocator {};
-
-extern "C" void BSTArrayBase_SetAllocSize(void* a, void* b, uint32_t c, uint32_t d, uint32_t e);
-
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_SetAllocSize(char* self, uint32_t aiAllocSize)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    BSTArrayBase_SetAllocSize(self + 0x10, &f, *(uint32_t*)self & 0x7fffffff, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_SetAllocSize
-
-// @f4 0x140036b10  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetAllocSize {
-template<int N> class BSTSmallArrayHeapAllocator {};
-
-extern "C" void BSTArrayBase_SetAllocSize(void* a, void* b, uint32_t c, uint32_t d, uint32_t e);
-
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetAllocSize(char* self, uint32_t aiAllocSize)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > f((BSTSmallArrayHeapAllocator<8>*)self);
-    BSTArrayBase_SetAllocSize(self + 0x10, &f, *(uint32_t*)self & 0x7fffffff, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetAllocSize
 
 // @f4 0x140036b50  bscore/BSTArray.inl:451
 template bool BSTArray<BSFixedString, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

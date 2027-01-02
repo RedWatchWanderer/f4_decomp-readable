@@ -568,13 +568,13 @@ private:
     unsigned addVertex(CoordType x, CoordType y, unsigned style, unsigned alpha=1);
     void addTriangle(unsigned v1, unsigned v2, unsigned v3);
     void calcWidths(WidthsType& w) const;
-    void calcButtCap(const StrokeVertex& v1,
-                     const StrokeVertex& v2,
+    void calcButtCap(const StrokeVertex& v0,
+                     const StrokeVertex& v1,
                      CoordType len,
                      const WidthsType& w,
                      bool endFlag);
-    void calcRoundCap(const StrokeVertex& v1,
-                      const StrokeVertex& v2,
+    void calcRoundCap(const StrokeVertex& v0,
+                      const StrokeVertex& v1,
                       CoordType len,
                       const WidthsType& w,
                       bool endFlag);
@@ -614,8 +614,8 @@ private:
                   const StrokeVertex& v3,
                   const WidthsType& w,
                   JoinParamType& p);
-    void calcButtJoin(const StrokeVertex& v1,
-                      const StrokeVertex& v2,
+    void calcButtJoin(const StrokeVertex& v0,
+                      const StrokeVertex& v1,
                       CoordType len,
                       const WidthsType& w);
     LineJoinType                    LineJoin;
@@ -2046,9 +2046,9 @@ struct StrokerAA
 }
 }
 
-void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
-    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->Tolerance = src[1];
-    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->IntersectionEpsilon = src[3];
+void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* param) {
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->Tolerance = param[1];
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->IntersectionEpsilon = param[3];
 }
 
 // @f4 0x14238aba0  Scaleform/render/Render_StrokerAA.cpp:1444

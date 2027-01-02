@@ -37,14 +37,14 @@ struct VersionedBuffer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void OBJ_BOOK_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_OBJ_BOOK(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_OBJ_BOOK(SaveSource* a_source, void* aStruct)
 {
     VersionedBuffer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
     const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
-        OBJ_BOOK_LoadFrom(a_target, &buffer);
+        OBJ_BOOK_LoadFrom(aStruct, &buffer);
     }
     return bres;
 }

@@ -81,25 +81,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESFurniture_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESFurniture_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESFurniture_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESFurniture_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1403141a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESFurniture_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESFurniture_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -576,12 +576,12 @@ bool TESFurniture::GetMarkerEnabled(uint32_t aiMarkerIndex)
 
 // @f4 0x1403151a0  shared/tesforms/objects/TESFurniture.cpp:862
 // src: PDB 1.10.155 name TESFurniture::SetMarkerEnabled; description (ours): — updates one of the object's 22 category bits.
-void TESFurniture_SetMarkerEnabled(void *object, uint32_t category, bool enabled) {
-  if (category < 22) {
-    uint32_t iflag = 1u << category;
+void TESFurniture_SetMarkerEnabled(void *object, uint32_t aiMarkerIndex, bool abVal) {
+  if (aiMarkerIndex < 22) {
+    uint32_t iflag = 1u << aiMarkerIndex;
     uint32_t *flags =
         reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(object) + 0x17C);
-    if (enabled)
+    if (abVal)
       *flags |= iflag;
     else
       *flags &= ~iflag;
@@ -852,11 +852,11 @@ struct TargetStruct
     uint32_t MarkersArray_iSize;
 };
 
-extern "C" uintptr_t TESFurniture_GetMarker(TargetStruct* self, uint32_t index)
+extern "C" uintptr_t TESFurniture_GetMarker(TargetStruct* self, uint32_t aiMarkerIndex)
 {
-    if (index < self->MarkersArray_iSize)
+    if (aiMarkerIndex < self->MarkersArray_iSize)
     {
-        return self->MarkersArray_pBuffer + ((uintptr_t)index << 5);
+        return self->MarkersArray_pBuffer + ((uintptr_t)aiMarkerIndex << 5);
     }
 
     return 0;
@@ -1157,7 +1157,7 @@ inline Reference* ResolveCandidate(ReferenceHandle candidateHandle)
     return candidate.m_pObject;
 }
 
-bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, Reference* subject, ReferenceSource* source)
+bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, Reference* arActor, ReferenceSource* arRef)
 {
     bool bresult = false;
     const Candidates& candidates = group->MarkersArray;
@@ -1174,8 +1174,8 @@ bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, 
 
             Condition* pkeyword = candidates.entries[i].condition;
             ReferenceHandle handle;
-            Reference* candidateReference = ResolveCandidate(*TESObjectREFR_GetMarkerUser(source, &handle, i, false));
-            if (candidateReference && candidateReference != subject)
+            Reference* candidateReference = ResolveCandidate(*TESObjectREFR_GetMarkerUser(arRef, &handle, i, false));
+            if (candidateReference && candidateReference != arActor)
             {
                 if (pkeyword)
                 {
@@ -1185,7 +1185,7 @@ bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, 
             }
             else if (pkeyword)
             {
-                hasMatchingCandidate = subject->evaluator.HasKeyword(pkeyword, 0);
+                hasMatchingCandidate = arActor->evaluator.HasKeyword(pkeyword, 0);
                 bresult = hasMatchingCandidate;
             }
             else
@@ -1408,8 +1408,8 @@ void TESFurniture::ClearContainer()
 
 // @f4 0x140316cc0  shared/tesforms/objects/TESFurniture.cpp:767
 // src: PDB 1.10.155 name TESFurniture::SetCanSitOn; description (ours): sets or clears one field bit according to the requested state.
-void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void TESFurniture_SetCanSitOn(uint32_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x40000000;
     } else {
         reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x40000000;
@@ -1418,8 +1418,8 @@ void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
 
 // @f4 0x140316ce0  shared/tesforms/objects/TESFurniture.cpp:783
 // src: PDB 1.10.155 name TESFurniture::SetCanSleepOn; description (ours): sets or clears one field bit according to the requested state.
-void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void TESFurniture_SetCanSleepOn(uint32_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x80000000;
     } else {
         reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x80000000;
@@ -1657,10 +1657,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESFurniture_lambda_4081d660_operator_call(const uint32_t& key, void* const& item)
+bool TESFurniture_lambda_4081d660_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2073,7 +2073,7 @@ int TESFurniture_lambda_6df4dd12_operator_call(WorkerContext* context, BGSMod_At
 
 // @f4 0x1403177e0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESFurniture_lambda_218a9c1c_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1403177e0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -3459,14 +3459,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[iindex];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return iindex;
@@ -3953,8 +3953,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA_0_pName[];
 }
 
-void* BGSMod_Property_Bridge_TESFurniture_InstanceData_GetPropertyName(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_TESFurniture_InstanceData_GetPropertyName(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA_0_pName[offset];
 }
@@ -4118,8 +4118,6 @@ template void BSTArray<ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAlloc
 void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 {
 }
-class TESFurniture;
-template void BSTDefaultScatterTable<TESFurniture*, TESContainer*>::TableKernel::NoOpFunctor(TESFurniture* const&, TESContainer* const&);
 
 // @f4 0x14031a0f0  bsmain/BSFurnitureMarker.h:107
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {
@@ -4674,7 +4672,7 @@ class TESFurniture;
 template void BSTDefaultScatterTable<TESFurniture*, TESContainer*>::TableBase::Rehash();
 
 // @f4 0x14031a340  bscore/BSTArray.inl:1040
-void BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4682,13 +4680,13 @@ void BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Remove(void* sto
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -5259,12 +5257,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESFurniture()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFurniture
 
 // @f4 0x142b63de0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

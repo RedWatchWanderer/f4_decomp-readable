@@ -522,9 +522,9 @@ namespace FOIslandActivationListener
 void ReferenceDeactivated(TESObjectREFR* reference, const hknpBody& body);
 
 // src: PC_PDB_2019 0x140632450
-void onBodyRemovedSignal(hknpWorld* world, hknpBodyId aBodyId)
+void onBodyRemovedSignal(hknpWorld* apWorld, hknpBodyId aBodyId)
 {
-    const hknpBody& body = world->getBody(aBodyId);
+    const hknpBody& body = apWorld->getBody(aBodyId);
     if (body.isActive()) {
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(body);
         TESObjectREFR* prefr = pcolObj ? TESObjectREFR::FindReferenceFor3D(pcolObj->GetTarget()) : nullptr;

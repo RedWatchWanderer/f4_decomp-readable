@@ -2481,7 +2481,7 @@ enum FIGHT_REACTION : int;
 class AIProcess {
 public:
     bool ProcessGreet(Actor*, DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR*, BGSDialogueBranch*, bool, bool, bool, bool);
-    void SetPCapLineFired(bool);
+    void SetDoingCommand(bool);
     COMMAND_TYPE QCommandType();
 };
 class TESBoundObject {
@@ -2543,7 +2543,7 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
         if (reaction > 1) {
             apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer, 0, false, false, true, false);
             result = COMMAND_REFUSAL_ANY;
-            apActor->pCurrentProcess->SetPCapLineFired(false);
+            apActor->pCurrentProcess->SetDoingCommand(false);
             goto checkCarry;
         } else if (fmorality == 1.0f) {
             int elevel = BGSRelationship::GetRelationshipLevel(apActor->GetNPC(), pact->GetNPC());

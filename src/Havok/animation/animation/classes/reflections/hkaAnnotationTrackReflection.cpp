@@ -16,9 +16,9 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void cleanupLoadedObjecthkaAnnotationTrackAnnotation(Object* apArg1)
+void cleanupLoadedObjecthkaAnnotationTrackAnnotation(Object* p)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&p->m8);
 }
 
 // @f4 0x141a68da0  Havok/animation/animation/classes/reflections/hkaAnnotationTrackReflection.cpp:126

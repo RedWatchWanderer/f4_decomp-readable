@@ -485,19 +485,19 @@ struct RmTable {
 
     // Conditionally removes a 64-bit keyed entry from the scatter table if its value matches the functor target.
     // src: PC_PDB_2019 0x141c923f0
-    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, RemoveAtFunctor& matchFn);
+    bool ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint64_t& arKey, RemoveAtFunctor& arFunctor);
 };
 
-bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, RemoveAtFunctor& matchFn) {
+bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint64_t& arKey, RemoveAtFunctor& arFunctor) {
     bool removed = false;
-    if (entries) {
-        RmEntry* pentry = &entries[hash & (uiSize - 1)];
+    if (apTable) {
+        RmEntry* pentry = &apTable[auiHashValue & (uiSize - 1)];
         if (pentry->pNext) {
-            uint64_t k = key;
+            uint64_t k = arKey;
             RmEntry* prev = 0;
             do {
                 if (pentry->Key == k) {
-                    removed = (matchFn.pFn == pentry->Value);
+                    removed = (arFunctor.pFn == pentry->Value);
                     if (removed) {
                         RmEntry* pfree = pentry->pNext;
                         if (pfree == pTerminator) {

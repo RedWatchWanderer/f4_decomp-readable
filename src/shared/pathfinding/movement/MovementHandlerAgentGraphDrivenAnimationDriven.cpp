@@ -63,7 +63,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
 };
 
-
 class TESObjectREFR {
 public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> GetHandle();
@@ -326,8 +325,6 @@ public:
     virtual IMovementMotionDrivenControl* GetInterface(const Unknown_InterfaceID& arID);
 };
 
-
-
 // A part of a movement controller.  src: PC_PDB_2019 MovementAgent
 class MovementAgent : public BSIntrusiveRefCounted {
 public:
@@ -498,84 +495,6 @@ void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDrive
     *areRetValue = ivalue;
     return status;
 }
-
-// @f4 0x1402831a0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
-class MovementHandlerAgentGraphDrivenAnimationDriven;
-
-
-template <class Key, class Product, int Buckets>
-class BSTCreateFactoryManager
-{
-public:
-    class FactoryMap
-    {
-    public:
-        void BSTScatterTableBase_SetAtImpl_MovementAgent(const Key& key, void* const& factory);
-    };
-
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-    void* vtable;
-    FactoryMap factories;
-};
-
-template <class Creator, class Manager>
-class AutoRegisterFactory
-{
-public:
-    virtual ~AutoRegisterFactory() {}
-
-    AutoRegisterFactory(const BSFixedString& key)
-    {
-        void* factory = this;
-        Manager::BSTSingletonImplicit_QInstance_MovementAgent()->factories.BSTScatterTableBase_SetAtImpl_MovementAgent(key, factory);
-    }
-};
-
-template <class Product, class Manager>
-class AutoRegisterCreator : public AutoRegisterFactory<BSTDerivedCreator<Product, MovementAgent>, Manager>
-{
-public:
-    AutoRegisterCreator(const BSFixedString& key)
-        : AutoRegisterFactory<BSTDerivedCreator<Product, MovementAgent>, Manager>(key)
-    {
-    }
-
-    AutoRegisterCreator* AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven(const BSFixedString& key);
-};
-
-typedef AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven,
-    BSTCreateFactoryManager<BSFixedString, MovementAgent, 64> > GraphDrivenMovementCreator;
-
-template <>
-GraphDrivenMovementCreator* GraphDrivenMovementCreator::AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven(const BSFixedString& arIdentifier)
-{
-    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven
-
-// @f4 0x1402831f0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentGraphDrivenAnimationDriven;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-// (constructor): registers the creator under its key with the MovementAgent factory manager.
-const void** AutoRegisterFactory_MovementHandlerAgentGraphDrivenAnimationDriven(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentGraphDrivenAnimationDriven;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283240  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
@@ -774,26 +693,6 @@ MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphD
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentGraphDrivenAnimationDriven
 
-// @f4 0x140283560  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven {
-class MovementHandlerAgentGraphDrivenAnimationDriven
-{
-public:
-    virtual ~MovementHandlerAgentGraphDrivenAnimationDriven();
-};
-
-class MovementHandlerAgentGraphDrivenAnimationDrivenCreator
-{
-public:
-    void BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven(MovementHandlerAgentGraphDrivenAnimationDriven* agent);
-};
-
-void MovementHandlerAgentGraphDrivenAnimationDrivenCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven(MovementHandlerAgentGraphDrivenAnimationDriven* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven
-
 // @f4 0x140283580  bspathfinding/IMovementState.h:99
 namespace ns_IMovementState_GetMovementRotation {
 struct IMovementState {
@@ -808,7 +707,6 @@ struct IMovementState {
     virtual void s8();
     virtual void DoGetMovementRotation();
 };
-
 
 void IMovementState_GetMovementRotation(__int64 self)
 {
@@ -830,7 +728,6 @@ struct IMovementState {
     virtual void s7();
     virtual void DoGetRotationSpeed();
 };
-
 
 void IMovementState_GetRotationSpeed(__int64 self)
 {

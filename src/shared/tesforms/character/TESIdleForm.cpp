@@ -1,4 +1,13 @@
 // Functions of shared/tesforms/character/TESIdleForm in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -18,6 +27,9 @@
 #include "types/IDLE_DATA.h"
 #include "BSFixedString.h"
 #include "types/TESIdleForm.h"
+#include "types/IDLE_REPLAY_DELAY.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 
@@ -2041,24 +2053,24 @@ uint32_t TESIdleForm::TESIdleForm_GetSequence() const
 // Reasoned: sets or clears flag bits in the byte at 0x2a.
 struct TESIdleForm_SetFlag_Object
 {
-    void TESIdleForm_SetFlag(uint8_t mask, bool on);
+    void TESIdleForm_SetFlag(uint8_t aiFlag, bool abVal);
 
     uint8_t unk00[0x2a];
     uint8_t data_cFlags; // 0x2a
 };
 
-void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
+void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t aiFlag, bool abVal)
 {
-    if (on)
-        data_cFlags |= mask;
+    if (abVal)
+        data_cFlags |= aiFlag;
     else
-        data_cFlags &= ~mask;
+        data_cFlags &= ~aiFlag;
 }
 
 // @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
 // src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
-void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESIdleForm_SetLooseIdle(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags |= 0x1;
     } else {
         reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags &= ~0x1;
@@ -2105,56 +2117,10 @@ void TESIdleForm::SetPrevIdle(TESIdleForm* apIdle) {
 }   // namespace ns_TESIdleForm_SetPrevIdle
 
 // @f4 0x1405a9ea0  bscore/BSTArray.inl:286
-struct BSTSmallString {
-    uint32_t flags;
-    uint32_t unk04;
-    union {
-        const char* heapData;
-        char inlineData[0x10];
-    };
-    uint32_t iSize;
-};
-
-const char** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin(BSTSmallString* self, const char** out)
-{
-    if (self->iSize == 0) {
-        *out = nullptr;
-        return out;
-    }
-
-    if ((self->flags & 0x80000000u) != 0) {
-        *out = self->inlineData;
-    } else {
-        *out = self->heapData;
-    }
-    return out;
-}
+template BSTArrayIterator<IDLE_REPLAY_DELAY> BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::begin();
 
 // @f4 0x1405a9ed0  bscore/BSTArray.inl:308
-struct Cls {
-    uint32_t flags;
-    uint8_t unk04[4];
-    void* data;
-    uint8_t unk10[0x8];
-    uint32_t iSize;
-};
-
-extern "C" void** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end(Cls* self, void** result)
-{
-    uint32_t count = self->iSize;
-    if (count == 0) {
-        *result = nullptr;
-        return result;
-    }
-    void* base;
-    if (self->flags & 0x80000000U) {
-        base = reinterpret_cast<uint8_t*>(self) + 8;
-    } else {
-        base = self->data;
-    }
-    *result = static_cast<uint8_t*>(base) + (static_cast<uint64_t>(count) << 4);
-    return result;
-}
+template BSTArrayIterator<IDLE_REPLAY_DELAY> BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::end();
 
 // @f4 0x1429d5bf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {

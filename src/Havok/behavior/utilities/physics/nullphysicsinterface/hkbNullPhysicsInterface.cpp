@@ -10,26 +10,26 @@
 
 // @f4 0x141f518d0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:20
 namespace ns_hkbNullPhysicsInterface_createRagdollInterface {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkbNullPhysicsInterface virtual slot 2: returns zero.
+class hkbNullPhysicsInterface {
 public:
     virtual int hkbNullPhysicsInterface_createRagdollInterface();
 };
 
-int BGSActionData::hkbNullPhysicsInterface_createRagdollInterface() {
+int hkbNullPhysicsInterface::hkbNullPhysicsInterface_createRagdollInterface() {
     return 0;
 }
 }   // namespace ns_hkbNullPhysicsInterface_createRagdollInterface
 
 // @f4 0x141f518e0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:21
 namespace ns_hkbNullPhysicsInterface_createCharacterController {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkbNullPhysicsInterface virtual slot 2: returns zero.
+class hkbNullPhysicsInterface {
 public:
     virtual int hkbNullPhysicsInterface_createCharacterController();
 };
 
-int BGSActionData::hkbNullPhysicsInterface_createCharacterController() {
+int hkbNullPhysicsInterface::hkbNullPhysicsInterface_createCharacterController() {
     return 0;
 }
 }   // namespace ns_hkbNullPhysicsInterface_createCharacterController
@@ -107,11 +107,11 @@ void hkbNullPhysicsInterface_setRigidBodyTransformImpl() {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
-void hkbNullPhysicsInterface_getRigidBodyTransformImpl(void* unused, void* unused2, __m128* out)
+void hkbNullPhysicsInterface_getRigidBodyTransformImpl(void* unused, void* unused2, __m128* transformOut)
 {
-    out[0] = _mm_setzero_ps();
-    out[1] = g_vectorfConstants_32_m128_f32_0;
-    out[2] = g_vectorfConstants_3_m128_f32_0;
+    transformOut[0] = _mm_setzero_ps();
+    transformOut[1] = g_vectorfConstants_32_m128_f32_0;
+    transformOut[2] = g_vectorfConstants_3_m128_f32_0;
 }
 
 // @f4 0x141f519c0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:53
@@ -127,13 +127,13 @@ void hkbNullPhysicsInterface_getRigidBodyFutureTransformImpl(void* unused1, void
 
 // @f4 0x141f519f0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:54
 namespace ns_hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkbNullPhysicsInterface virtual slot 2: returns zero.
+class hkbNullPhysicsInterface {
 public:
     virtual int hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl();
 };
 
-int BGSActionData::hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl() {
+int hkbNullPhysicsInterface::hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl() {
     return 0;
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl
@@ -220,13 +220,13 @@ void hkbNullPhysicsInterface_setRigidBodyTypeImpl() {
 
 // @f4 0x141f51a60  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:63
 namespace ns_hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkbNullPhysicsInterface virtual slot 2: returns zero.
+class hkbNullPhysicsInterface {
 public:
     virtual int hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl();
 };
 
-int BGSActionData::hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl() {
+int hkbNullPhysicsInterface::hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl() {
     return 0;
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl
@@ -263,13 +263,13 @@ void hkbNullPhysicsInterface_setRigidBodyPropertyImpl() {
 
 // @f4 0x141f51ac0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:68
 namespace ns_hkbNullPhysicsInterface_createConstraintImpl {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkbNullPhysicsInterface virtual slot 2: returns zero.
+class hkbNullPhysicsInterface {
 public:
     virtual int hkbNullPhysicsInterface_createConstraintImpl();
 };
 
-int BGSActionData::hkbNullPhysicsInterface_createConstraintImpl() {
+int hkbNullPhysicsInterface::hkbNullPhysicsInterface_createConstraintImpl() {
     return 0;
 }
 }   // namespace ns_hkbNullPhysicsInterface_createConstraintImpl

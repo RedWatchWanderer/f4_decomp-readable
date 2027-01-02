@@ -27,15 +27,15 @@ public:
 class BSSystemFile {
 public:
     enum ErrorCode {
-        kErrorNone = 0,
+        EC_NONE = 0,
     };
 
     enum AccessMode {
-        kAccessReadWrite = 1,
+        AM_RDWR = 1,
     };
 
     enum OpenMode {
-        kOpenCreateAlways = 2,
+        OM_CREAT = 2,
     };
 
     struct Info {
@@ -100,7 +100,7 @@ void UnitTestBSSystemFile()
     void* buffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(0x800, 0x800);
     strcpy_s(static_cast<char*>(buffer), 0x800, "This is a test string!");
 
-    BSSystemFile testfile("testfile.txt", BSSystemFile::kAccessReadWrite, BSSystemFile::kOpenCreateAlways, true);
+    BSSystemFile testfile("testfile.txt", BSSystemFile::AM_RDWR, BSSystemFile::OM_CREAT, true);
     BSSystemFileAsyncFunctor functor;
 
     testfile.WriteAsync(buffer, 0x800, 0, functor);

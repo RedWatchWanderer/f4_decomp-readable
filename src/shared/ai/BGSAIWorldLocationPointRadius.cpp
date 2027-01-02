@@ -136,7 +136,7 @@ public:
     virtual void V2();
     virtual bool IsInSameSpaceAs();  // original: bool IsInSameSpaceAs(TESObjectREFR *) const
     virtual void V4();
-    bool BGSAIWorldLocationPointRadius_IsRefAt(Actor* ref);
+    bool BGSAIWorldLocationPointRadius_IsRefAt(Actor* apThatRef);
 
     float x;
     float y;
@@ -145,14 +145,14 @@ public:
     float fRadius;
 };
 
-bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(Actor* ref)
+bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(Actor* apThatRef)
 {
     bool batLocation = false;
     if (IsInSameSpaceAs()) {
-        float dz = ref->z - z;
+        float dz = apThatRef->z - z;
         if (!((dz < 0.0f ? -dz : dz) > fRadius)) {
-            float dx = ref->x - x;
-            float dy = ref->y - y;
+            float dx = apThatRef->x - x;
+            float dy = apThatRef->y - y;
             batLocation = dx * dx + dy * dy <= fRadius * fRadius;
         }
     }
@@ -286,14 +286,14 @@ struct PointRadiusLocation {
 
 // src: RTTI BGSAIWorldLocationPointRadius; reasoned position and space output.
 bool BGSAIWorldLocationPointRadius_GetWorldLocation(const PointRadiusLocation *location,
-                              WorldLocationOutput *output) {
+                              WorldLocationOutput *arWorldLocation) {
   void *space = location->cell;
   if (!space)
     space = location->world;
   WorldLocationPosition position(location->position.x, location->position.y,
                                   location->position.z);
-  output->pSpace = space;
-  output->Point = position;
+  arWorldLocation->pSpace = space;
+  arWorldLocation->Point = position;
   return space != 0;
 }
 
@@ -599,9 +599,9 @@ void BGSAIWorldLocationPointRadius_InitLoadGame() {
 
 // @f4 0x1400083f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies a 32-bit value from source to destination and returns the destination.
-uint32_t* BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor(uint32_t* destination, const uint32_t* source)
+uint32_t* BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor(uint32_t* destination, const uint32_t* _AeNewPriority)
 {
-    *destination = *source;
+    *destination = *_AeNewPriority;
     return destination;
 }
 

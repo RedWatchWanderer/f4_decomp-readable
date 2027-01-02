@@ -8,10 +8,10 @@
 
 void BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSInterpValueModifier(void* apThis)
+void finishLoadedObjectBSInterpValueModifier(void* p)
 {
-	if (apThis)
-		BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1660  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:144

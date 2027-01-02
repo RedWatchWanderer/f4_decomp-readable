@@ -1,4 +1,12 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlight in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -39,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_ActionPathData.h"
 #include "BSTArray.inl"
+#include "types/BSVirtualPathingNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x14079b400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
@@ -109,9 +119,9 @@ struct Cls {
     uint8_t unk00[0x10];
 };
 
-extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* arLocation, float afRadius, void* afOutHeight)
+extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* arRequest, void* arLocation, float afRadius, void* afOutHeight)
 {
-    void* r = BSPathingLocation_GetCell(&self->unk00[0x10]);
+    void* r = BSPathingLocation_GetCell(&arRequest->unk00[0x10]);
     RefCounted* rbx = *reinterpret_cast<RefCounted**>(r);
     if (rbx != nullptr) {
         _InterlockedIncrement(&rbx->refCount);
@@ -629,14 +639,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* visitor);
+    uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* functor);
 
     uint32_t* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = iSize == 0 ? 0 : pBuffer;
@@ -644,7 +654,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
+        result = functor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -1870,38 +1880,7 @@ struct BSPathingNode {
 template bool BSTArray<ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize::BSPathingNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407a4710  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode {
-struct BSVirtualPathingNode;  // BSVirtualPathingNode
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>
-struct BSVirtualPathingNodeArraySmall112 : BSTSmallArrayHeapAllocator<112>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BSVirtualPathingNodeArraySmall112::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 56  /* sizeof(BSVirtualPathingNode) */);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode
+template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::SetAllocSize(unsigned int);
 
 // @f4 0x142a66930  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight {
@@ -2250,12 +2229,12 @@ void init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight
 
 // @f4 0x142bbe660
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

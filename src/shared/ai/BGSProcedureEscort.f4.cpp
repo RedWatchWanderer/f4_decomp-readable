@@ -156,7 +156,6 @@ public:
   };
 };
 
-
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -211,7 +210,7 @@ extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
 
 class AIProcess {
 public:
-  void SetUpdateEditorDeadActorModel(bool abVal) throw();
+  void SetEscortingPlayer(bool abVal) throw();
   TESPackage *GetPackageThatIsRunning() throw() { return AIProcess_GetPackageThatIsRunning_2(this); }
   void ClearCurrentPackage(Actor &arActor) throw();
 };
@@ -226,7 +225,6 @@ public:
 namespace TESObjectREFR_Events {
 void SendEscortWaitStop(const NiPointer<TESObjectREFR> &ahActor) throw();
 }
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -260,8 +258,6 @@ struct BGSProcedureCleanUpContext {
   Actor *rActor;
 };
 
-
-
 class PathingRequest;
 
 class BGSProcedureEscortExecState
@@ -281,7 +277,7 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
   if (bWaitingForEscortedActors)
     TESObjectREFR_Events::SendEscortWaitStop(spactor);
   if (arContext.rActor->currentProcess)
-    arContext.rActor->currentProcess->SetUpdateEditorDeadActorModel(false);
+    arContext.rActor->currentProcess->SetEscortingPlayer(false);
   for (const BSPointerHandle<Actor> &hActor : EscortedActorsA) {
     NiPointer<Actor> spescortedActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spescortedActor);
@@ -297,53 +293,3 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
   EscortedActorsA.Clear();
 }
 }   // namespace ns_BGSProcedureEscortExecState_CleanUp
-
-// @f4 0x1406d1740  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureEscort : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureEscort();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureEscort_IProcedure_Create()
-{
-    return new BGSProcedureEscort();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Create

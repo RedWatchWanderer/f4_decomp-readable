@@ -1051,7 +1051,7 @@ struct EditorNavMeshBoundsVertex {
     BSScrapArray<EditorNavMeshBoundsTriangle*> Triangles;
     unsigned short iIndex;
     char m_pad0[0x34 - 0x32];
-    unsigned int m_iEdgeCounter;
+    unsigned int iEdgeCounter;
 };
 
 struct EditorNavMeshBoundsTriangle {
@@ -1070,23 +1070,23 @@ bool EditorNavMeshBounds::IsOutsideVert(EditorNavMeshBoundsVertex const* apVerte
 {
     for (unsigned int i = 0; i < apVertex->Triangles.GetSize(); ++i)
     {
-        apVertex->Triangles[i]->m_pVertices[0]->m_iEdgeCounter = 0;
-        apVertex->Triangles[i]->m_pVertices[1]->m_iEdgeCounter = 0;
-        apVertex->Triangles[i]->m_pVertices[2]->m_iEdgeCounter = 0;
+        apVertex->Triangles[i]->m_pVertices[0]->iEdgeCounter = 0;
+        apVertex->Triangles[i]->m_pVertices[1]->iEdgeCounter = 0;
+        apVertex->Triangles[i]->m_pVertices[2]->iEdgeCounter = 0;
     }
 
     for (unsigned int i = 0; i < apVertex->Triangles.GetSize(); ++i)
     {
-        apVertex->Triangles[i]->m_pVertices[0]->m_iEdgeCounter++;
-        apVertex->Triangles[i]->m_pVertices[1]->m_iEdgeCounter++;
-        apVertex->Triangles[i]->m_pVertices[2]->m_iEdgeCounter++;
+        apVertex->Triangles[i]->m_pVertices[0]->iEdgeCounter++;
+        apVertex->Triangles[i]->m_pVertices[1]->iEdgeCounter++;
+        apVertex->Triangles[i]->m_pVertices[2]->iEdgeCounter++;
     }
 
     for (unsigned int i = 0; i < apVertex->Triangles.GetSize(); ++i)
     {
         for (__int64 j = 0; j < 3; ++j)
         {
-            if (apVertex->Triangles[i]->m_pVertices[j]->m_iEdgeCounter == 1)
+            if (apVertex->Triangles[i]->m_pVertices[j]->iEdgeCounter == 1)
                 return true;
         }
     }
@@ -1323,7 +1323,7 @@ public:
     uint8_t unk20[8];
     BSTArray<EditorNavMeshBoundsTriangle*> triangles;
 
-    bool CanMakeTriangle(NavMeshVertex* apV1, NavMeshVertex* apV2, NavMeshVertex* apV3, EditorNavMeshBounds* apBounds);
+    bool CanMakeTriangle(NavMeshVertex* apEdgeVert0, NavMeshVertex* apEdgeVert1, NavMeshVertex* apEdgeVert2, EditorNavMeshBounds* aOtherBounds);
 };
 
 bool EditorNavMeshBounds::CanMakeTriangle(NavMeshVertex* apEdgeVert0, NavMeshVertex* apEdgeVert1, NavMeshVertex* apEdgeVert2, EditorNavMeshBounds* aOtherBounds) {

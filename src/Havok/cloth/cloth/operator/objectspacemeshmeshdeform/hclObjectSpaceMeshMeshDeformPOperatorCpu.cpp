@@ -139,11 +139,11 @@ void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
 void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
 void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBufferUsageTracker_flagTrianglesRead(tracker, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(tracker, apThis->m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
 }
 
 // @f4 0x141eb7ee0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:45

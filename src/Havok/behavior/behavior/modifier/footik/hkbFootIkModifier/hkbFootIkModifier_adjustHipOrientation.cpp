@@ -2,12 +2,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include "havok_base.h"
-
-class hkbCharacterData {
-public:
-  char m_pad[0x40];
-  hkVector4f m_modelUpMS;
-};
+#include "types/hkbCharacterData.h"
 
 class hkbCharacterSetup {
 public:

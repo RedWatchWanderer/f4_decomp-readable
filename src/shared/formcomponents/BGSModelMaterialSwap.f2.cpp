@@ -11,17 +11,17 @@ struct BGSModelMaterialSwap {
     char pad[0x30];
     BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
-    void SwapMaterials(NiAVObject* p);
+    void SwapMaterials(NiAVObject* ap3D);
 };
 
-void BGSModelMaterialSwap::SwapMaterials(NiAVObject* p)
+void BGSModelMaterialSwap::SwapMaterials(NiAVObject* ap3D)
 {
-    if (!p)
+    if (!ap3D)
         return;
     float f = FLT_MAX;
     if (!pSwapForm && f <= fColorRemappingIndex)
         return;
-    BGSModelMaterialSwap_Apply(p, pSwapForm, fColorRemappingIndex, f, 0);
+    BGSModelMaterialSwap_Apply(ap3D, pSwapForm, fColorRemappingIndex, f, 0);
 }
 
 // @f4 0x1400531b0  shared/formcomponents/BGSModelMaterialSwap.cpp:344

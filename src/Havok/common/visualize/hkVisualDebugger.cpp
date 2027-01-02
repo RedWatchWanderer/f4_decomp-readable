@@ -883,14 +883,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkVisualDebugger_operator_delete(GameObject* object, uint64_t index)
+void hkVisualDebugger_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419c72c0
@@ -924,7 +924,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419c7320  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkClass {
-// addr: 0x141505ed0
+// addr: 0x1419c7320
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -952,7 +952,7 @@ void hkArrayBase_clearAndDeallocate_hkClass(ValueBuffer* buffer, hkMemoryAllocat
 
 // @f4 0x1419c7380  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkProcess_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419c7380
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -980,7 +980,7 @@ void hkArrayBase_hkProcess_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
 
 // @f4 0x1419c73e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkProcessContext_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419c73e0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1139,7 +1139,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkProcess_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkProcess_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -1147,7 +1147,7 @@ LocalHashSlot* hkArrayBase_hkProcess_reserve(LocalHashTable* table, LocalHashSlo
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 8);
     }
     else
     {

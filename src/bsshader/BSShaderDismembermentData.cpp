@@ -198,9 +198,9 @@ void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t auiIndex, NiNode* ap
 
 // @f4 0x14283a5e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSShaderDismembermentData_lambda_add382bf_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderDismembermentData_lambda_add382bf_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

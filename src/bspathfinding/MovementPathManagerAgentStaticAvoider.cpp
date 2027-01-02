@@ -1,4 +1,12 @@
 // Functions of bspathfinding/MovementPathManagerAgentStaticAvoider in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -15,6 +23,8 @@
 #include "BSFixedString.h"
 #include "types/BSPathingAvoidNode.h"
 #include "types/IMovementSetStaticAvoider.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x14252e1a0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:82
 namespace ns_MovementPathManagerAgentStaticAvoider_ctor {
@@ -573,12 +583,12 @@ struct Cls {
     uint32_t unk98;
 };
 
-extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls* self, uint8_t flag)
+extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls* self, uint8_t abTriggerFailures)
 {
     uint8_t cur = (self->unk98 == 0) ? 1 : 0;
-    if (flag != cur) {
+    if (abTriggerFailures != cur) {
         reinterpret_cast<IMovementSetStaticAvoider*>(self)->ResetErrorTracker();
-        self->unk98 = (flag == 0) ? 1 : 0;
+        self->unk98 = (abTriggerFailures == 0) ? 1 : 0;
     }
 }
 
@@ -703,133 +713,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE
 
-// @f4 0x14252ee50  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentStaticAvoider {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementPathManagerAgentStaticAvoider;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentStaticAvoider
-
-// @f4 0x14252eea0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentStaticAvoider {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementPathManagerAgentStaticAvoider;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentStaticAvoider
-
 // @f4 0x14252eef0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider {
 // Vtables stored into the object during construction.
@@ -855,27 +738,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentSta
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider
 
 // @f4 0x14252ef60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    int32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint32_t unk_field_6;
-};
-
-TargetObject* BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor(TargetObject* self) {
-    self->unk_field_0 = static_cast<int32_t>(0x80000000);
-    BSTArrayBase_ctor((uint8_t*)self + 0x30);
-    return self;
-}
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor
+template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::BSTArray();
 
 // @f4 0x14252efa0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSPathingAvoidNode_1_ctor {
@@ -1008,6 +871,12 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentStaticAv
 
 // @f4 0x14252f160
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentStaticAvoider {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1023,7 +892,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1031,6 +902,12 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x14252f1b0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentStaticAvoider {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1046,7 +923,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1138,96 +1017,15 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor
 
 // @f4 0x14252f420  bscore/BSTArray.inl:731
-// src: PDB 1.10.155 name BSTArray::AddUninitialized.
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x30)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x24);
-}
+template unsigned int BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::AddUninitialized();
 
 // @f4 0x14252f460  bscore/BSTArray.inl:1188
-// BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_14252f460 {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-};
-
-struct SmallArray_14252f460 {
-    void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator_14252f460 ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 30
-};
-
-void SmallArray_14252f460::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (a_freeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-
-// @f4 0x14252f4b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentStaticAvoider {
-class MovementAgent;
-
-class MovementPathManagerAgentStaticAvoider;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-MovementAgent* MovementPathManagerAgentStaticAvoider_ctor(void* memory);  // MovementPathManagerAgentStaticAvoider's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementPathManagerAgentStaticAvoider on the
-// engine heap for this creator.
-MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>* creator)
-{
-    void* memory = operator new(0xc8);
-    if (memory) {
-        return MovementPathManagerAgentStaticAvoider_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentStaticAvoider
-
-// @f4 0x14252f500  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
+template void BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::Clear(bool);
 
 // @f4 0x14252f520  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems()
-{
-}
+template void BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14252f530  bspathfinding/MovementError.h:66
 struct Getter14252f530 {
@@ -1304,13 +1102,13 @@ struct SampleBuffer
 bool BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(SampleBuffer* samples, uint32_t count);
 void BSPathingAvoidNode_Read(Sample* sample, BSPathingStreamRead* reader);
 
-bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* arRetVal)
+bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* arStream, SampleBuffer* arRetVal)
 {
     uint32_t isize;
-    reader->DoRead(&isize);
+    arStream->DoRead(&isize);
     BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingAvoidNode_Read(&(*arRetVal)[i], reader);
+        BSPathingAvoidNode_Read(&(*arRetVal)[i], arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode
@@ -1324,72 +1122,7 @@ bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *arStream, void *arVal) 
 }
 
 // @f4 0x14252f620  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>
-struct BSPathingAvoidNodeArraySmall36 : BSTSmallArrayHeapAllocator<36>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSPathingAvoidNodeArraySmall36::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize
+template bool BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::SetSize(unsigned int);
 
 // @f4 0x14252f6d0  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSPathingAvoidNode {
@@ -1513,7 +1246,6 @@ void init_DEG_360_MovementPathManagerAgentStaticAvoider()
 // @f4 0x142b3bdd0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:43
 namespace ns_init_bStaticAvoidanceTriggerMovementBlockedSC {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bStaticAvoidanceTriggerMovementBlockedSC;   // INISetting "bStaticAvoidanceTriggerMovementBlocked:Pathfinding"
@@ -1634,7 +1366,6 @@ void atexit_autoRegisterMovementPathManagerAgentStaticAvoider()
 // @f4 0x142c02e70
 namespace ns_atexit_bStaticAvoidanceTriggerMovementBlockedSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bStaticAvoidanceTriggerMovementBlockedSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1654,7 +1385,6 @@ void DestroyINISetting_bStaticAvoidanceTriggerMovementBlocked_Pathfinding()
 // @f4 0x142c02eb0
 namespace ns_atexit_fAcceptableErrorRatioC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAcceptableErrorRatioC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1673,7 +1403,6 @@ void DestroyINISetting_fAcceptableErrorRatio_Pathfinding()
 
 // @f4 0x142c02ef0
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDefaultAvoidNodeCostC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1691,7 +1420,6 @@ void DestroyINISetting_fDefaultAvoidNodeCost_Pathfinding()
 
 // @f4 0x142c02f30
 namespace ns_atexit_fDefaultStaticAvoidNodeRadiusSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDefaultStaticAvoidNodeRadiusSC;
@@ -1712,7 +1440,6 @@ void DestroyINISetting_fDefaultStaticAvoidNodeRadius_Pathfinding()
 // @f4 0x142c02f70
 namespace ns_atexit_fTotalDisplacementThresholdRadiusMultC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fTotalDisplacementThresholdRadiusMultC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1732,7 +1459,6 @@ void DestroyINISetting_fTotalDisplacementThresholdRadiusMult_Pathfinding()
 // @f4 0x142c02fb0
 namespace ns_atexit_fTotalTimePaddingC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fTotalTimePaddingC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1750,7 +1476,6 @@ void DestroyINISetting_fTotalTimePadding_Pathfinding()
 }   // namespace ns_atexit_fTotalTimePaddingC
 
 // @f4 0x142c02ff0
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fTotalTimeThresholdC;

@@ -627,13 +627,13 @@ struct Outer
 {
     uint8_t pad0[0x10];
     Inner* spSystemData;
-    uint8_t* bhkPhysicsSystem_GetBodyCinfo(int32_t index);
+    uint8_t* bhkPhysicsSystem_GetBodyCinfo(int32_t auiBodyIdx);
 };
 
-uint8_t* Outer::bhkPhysicsSystem_GetBodyCinfo(int32_t index)
+uint8_t* Outer::bhkPhysicsSystem_GetBodyCinfo(int32_t auiBodyIdx)
 {
     Inner* inner = this->spSystemData;
-    return inner->m_bodyCinfos_m_data + (int64_t)index * 3 * 32;
+    return inner->m_bodyCinfos_m_data + (int64_t)auiBodyIdx * 3 * 32;
 }
 
 // @f4 0x141d83fd0  bshavok/bhkPhysicsSystem.cpp:437
@@ -642,10 +642,10 @@ struct hknpMotionCinfo {
 };
 
 // Returns the address of 0x70-byte item `index` of the table at +0x30 of the object's owner (+0x10).
-hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(const char* object, int index)
+hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(const char* object, int auiMotionIdx)
 {
     const char* owner = *reinterpret_cast<const char* const*>(object + 0x10);
-    return *reinterpret_cast<hknpMotionCinfo* const*>(owner + 0x30) + index;
+    return *reinterpret_cast<hknpMotionCinfo* const*>(owner + 0x30) + auiMotionIdx;
 }
 
 // @f4 0x141d83ff0  bshavok/bhkPhysicsSystem.cpp:446
@@ -674,10 +674,10 @@ hknpMaterial* bhkPhysicsSystem::bhkPhysicsSystem_GetMaterialCinfo(int auiMateria
 // @f4 0x141d84010  bshavok/bhkPhysicsSystem.cpp:615
 
 // Returns the address of 0x18-byte item `index` of the table at +0x50 of the object's owner (+0x10).
-hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(const char* object, int index)
+hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(const char* object, int auiConstraintIdx)
 {
     const char* owner = *reinterpret_cast<const char* const*>(object + 0x10);
-    return *reinterpret_cast<hknpConstraintCinfo* const*>(owner + 0x50) + index;
+    return *reinterpret_cast<hknpConstraintCinfo* const*>(owner + 0x50) + auiConstraintIdx;
 }
 
 // @f4 0x141d84030  bshavok/bhkPhysicsSystem.cpp:594
@@ -930,11 +930,11 @@ void hknpRagdoll_getPoseWorldSpace(void* target, void* value);
 
 // Hands the value hkaPose_accessUnsyncedPoseModelSpace finds for the source to the object's owner (+0x18) with hknpRagdoll_getPoseWorldSpace; answers whether
 // there was an owner.
-bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* source)
+bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* arPoseOut)
 {
     void* pragdoll = *reinterpret_cast<void* const*>(object + 0x18);
     if (pragdoll) {
-        hknpRagdoll_getPoseWorldSpace(pragdoll, *hkaPose_accessUnsyncedPoseModelSpace(source));
+        hknpRagdoll_getPoseWorldSpace(pragdoll, *hkaPose_accessUnsyncedPoseModelSpace(arPoseOut));
         return true;
     }
     return false;
@@ -1017,13 +1017,13 @@ extern "C" uint32_t Find_hknpMaterialId(BSTArray_hknpMaterialId_BSScrapArrayAllo
 }   // namespace ns_Find_hknpMaterialId
 
 // @f4 0x141d87360  bscore/bstarrayalg.h:220
-uint32_t Find_hknpMaterialId_BSScrapArrayAllocator_hknpMaterialId(uint8_t* arr, const uint16_t* key)
+uint32_t Find_hknpMaterialId_BSScrapArrayAllocator_hknpMaterialId(uint8_t* arArray, const uint16_t* arValue)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 24);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint16_t* buf = *reinterpret_cast<const uint16_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint16_t* buf = *reinterpret_cast<const uint16_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -1058,13 +1058,13 @@ int Find_hknpMotionId(const Arr* arArray, const uint32_t* arValue, uint32_t aiSt
 namespace ns_Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId {
 struct BSTArray_hknpMotionId_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
 
-uint32_t Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId(BSTArray_hknpMotionId_BSScrapArrayAllocator* arr, const layout::hknpMotionId* key)
+uint32_t Find_hknpMotionId_BSScrapArrayAllocator_hknpMotionId(BSTArray_hknpMotionId_BSScrapArrayAllocator* arArray, const layout::hknpMotionId* arValue)
 {
-    uint32_t size = arr->iSize;
+    uint32_t size = arArray->iSize;
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint32_t* buf = reinterpret_cast<uint32_t*>(arr->pBuffer);
-        if (buf[i] == key->m_value) {
+        const uint32_t* buf = reinterpret_cast<uint32_t*>(arArray->pBuffer);
+        if (buf[i] == arValue->m_value) {
             idx = i;
         }
     }
@@ -1103,13 +1103,13 @@ extern "C" uint32_t Find_hknpMotionPropertiesId(BSTArray_hknpMotionPropertiesId_
 }   // namespace ns_Find_hknpMotionPropertiesId
 
 // @f4 0x141d874a0  bscore/bstarrayalg.h:220
-uint32_t Find_hknpMotionPropertiesId_BSScrapArrayAllocator_hknpMotionPropertiesId(uint8_t* arr, const uint16_t* key)
+uint32_t Find_hknpMotionPropertiesId_BSScrapArrayAllocator_hknpMotionPropertiesId(uint8_t* arArray, const uint16_t* arValue)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 24);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint16_t* buf = *reinterpret_cast<const uint16_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint16_t* buf = *reinterpret_cast<const uint16_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }

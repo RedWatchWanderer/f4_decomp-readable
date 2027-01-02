@@ -862,33 +862,6 @@ template bool BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::CopyTo<
     BSTArray<BSPathingNode, BSTArrayHeapAllocator>& arDestArray) const;
 }   // namespace ns_BSTArray_CopyTo_BSPathingNode_576
 
-// @f4 0x142557480  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// A count, then a member at +0x248.  src: reasoned name
-struct Holder {
-    uint32_t count;
-    char unknown004[0x244];
-    Member member;
-
-    Holder* BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts the count at 2147483648 and constructs the member.
-Holder* Holder::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor()
-{
-    count = 2147483648;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor
-
 // @f4 0x1425574d0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSPathingNode_8_ctor {
 // src: reasoned name
@@ -969,13 +942,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void bhkPickData_operator_delete(void* p)
@@ -1025,8 +992,11 @@ struct BSPathingRequest
     int uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathingSearchRayCast_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 
 void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1, int apArg2)
@@ -1044,7 +1014,11 @@ void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1
     BSPathingLocation_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -1070,52 +1044,6 @@ void* bhkPickData_scalar_deleting_dtor(void* p, uint32_t flags) {
     return p;
 }
 }   // namespace ns_bhkPickData_scalar_deleting_dtor
-
-// @f4 0x142557750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x240>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x240> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 72);
-}
-}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized
-
-// @f4 0x142557790  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 576); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate
-
-// @f4 0x1425577a0  bscore/BSTSmallArray.inl:36
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x240);
-}
 
 // @f4 0x1425577b0  bspathfinding/BSPathingSearchRayCast.h:99
 namespace ns_BSPathingSearchRayCast_CheckUpdateTime {
@@ -1182,35 +1110,6 @@ void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear(SmallItemArray*
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear
 
-// @f4 0x142557880  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate
-
-// @f4 0x142557890  bscore/BSTSmallArray.inl:59
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_576_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-
 // @f4 0x1425578a0  bscore/BSTArray.inl:1452
 struct ArrayElement48
 {
@@ -1250,23 +1149,8 @@ struct BSNavmeshEdgeLocation {
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems
 template void BSTArray<ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems::BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
-// @f4 0x142557990  bscore/BSTArray.h:844
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate {
-void BSTSmallArrayHeapAllocatorCore_Reallocate(void* heap, void* a, void* b, void* c, uint32_t d, uint32_t e, uint32_t f) throw();
-
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576 {
-    char pad[8];
-    void* pAllocator;
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* a, void* b, void* c, uint32_t d, uint32_t e);
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize) {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x240);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
-
 // @f4 0x1425579f0  bscore/BSTArray.inl:1040
-void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1274,13 +1158,13 @@ void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, 
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 40);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 40);
+        array->elements.size -= aiHowMany;
     }
 }
 

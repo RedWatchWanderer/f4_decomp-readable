@@ -1603,7 +1603,7 @@ namespace BSScript
 			BOOL = 5,
 			VAR = 6,
 			STRUCT = 7,
-			kFunction = 8,
+			TYPE_MAX = 8,
 			kVar = 9,
 			ARRAY_OBJECT = 0x0B,
 			ARRAY_STRING = 0x0C,
@@ -1612,7 +1612,7 @@ namespace BSScript
 			ARRAY_BOOL = 0x0F,
 			ARRAY_VAR = 0x10,
 			ARRAY_STRUCT = 0x11,
-			kVarArray = 0x12
+			ARRAY_TYPE_MAX = 0x12
 		};
 
 		RawType GetRawType() const;
@@ -1636,7 +1636,7 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 		(type = aVar->GetType(),
 		 ((type >= BSScript::TypeInfo::ARRAY_OBJECT &&
 		   type <= BSScript::TypeInfo::ARRAY_STRUCT) ||
-		  (type >= BSScript::TypeInfo::kVarArray &&
+		  (type >= BSScript::TypeInfo::ARRAY_TYPE_MAX &&
 		   (aVar->GetType() & 1) != 0) ||
 		  raw == BSScript::TypeInfo::OBJECT ||
 		  (raw <= BSScript::TypeInfo::STRUCT && raw >= BSScript::TypeInfo::VAR)) &&
@@ -1752,21 +1752,21 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_StructTypeInfo(Visitor* visitor);
+    uint32_t BSTArray_ForEach_StructTypeInfo(Visitor* functor);
 
     Element* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_StructTypeInfo(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_StructTypeInfo(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = iSize == 0 ? 0 : pBuffer;
     Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(element);
+        result = functor->BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(element);
         if (result != 1)
             break;
     }
@@ -1858,8 +1858,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0 {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1868,7 +1868,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1913,7 +1913,7 @@ struct FindName {
         if (found) {
             name.BSFixedString_operator_assign(key);
         }
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& found;
@@ -1940,8 +1940,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0<FindNa
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Key, entry->Value);
         do {
             ++entry;

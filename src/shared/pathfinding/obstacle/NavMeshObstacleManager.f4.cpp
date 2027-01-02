@@ -2760,7 +2760,7 @@ public:
     uint64_t iLastUpdateTime;
     uint64_t unk118;
     uint64_t unk120;
-    BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> NavmeshInfoA;
+    BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> Navmeshes;
 };
 
 enum OBSTACLE_TASK_TYPE {
@@ -2851,8 +2851,8 @@ void NavMeshObstacleManager::ProcessRemovedDoors()
             BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::iterator& iter2 = it2;   // Q14: the walk goes through a reference
             for (; iter2 != itEnd2; ++iter2) {
                 NiPointer<BSNavmeshObstacleData> obst = *iter2;
-                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator it3 = obst->NavmeshInfoA.ibegin();
-                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator itEnd3 = obst->NavmeshInfoA.iend();
+                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator it3 = obst->Navmeshes.ibegin();
+                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator itEnd3 = obst->Navmeshes.iend();
                 BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator& iter3 = it3;   // Q14: the walk goes through a reference
                 for (; iter3 != itEnd3; ++iter3)
                     GetTaskForNavMesh(*iter3)->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_REMOVE_DOOR));

@@ -8,10 +8,10 @@
 
 void hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkMemoryMeshMaterial(void* apThis)
+void finishLoadedObjecthkMemoryMeshMaterial(void* p)
 {
-	if (apThis)
-		hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0250  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:84

@@ -682,19 +682,19 @@ public:
     class RuleData {
     public:
         BGSLocalizedString text;
-        BGSKeywordForm keywords;
+        BGSKeywordForm KeywordList;
         float compareVal;
         signed char propertyBridgeArrayIndex;
-        signed char operatorType;
+        signed char ucOperator;
         unsigned short index;
         bool revert;
 
         explicit RuleData(TESFile& file)
         {
             BGSLocalizedString_ctor(&text);
-            BGSKeywordForm_ctor(&keywords);
+            BGSKeywordForm_ctor(&KeywordList);
             propertyBridgeArrayIndex = -1;
-            operatorType = 0;
+            ucOperator = 0;
             index = 10000;
             revert = false;
             compareVal = 0.0f;
@@ -753,23 +753,23 @@ public:
     class RuleData {
     public:
         BGSLocalizedString text;
-        BGSKeywordForm keywords;
+        BGSKeywordForm KeywordList;
         float compareVal;
         signed char propertyBridgeArrayIndex;
-        signed char operatorType;
+        signed char ucOperator;
         unsigned short index;
         bool revert;
 
         RuleData(const RuleData& other)
         {
             BSFixedStringCS_ctor_2(&text, &other.text);
-            BGSKeywordForm_ctor(&keywords);
+            BGSKeywordForm_ctor(&KeywordList);
             compareVal = other.compareVal;
             propertyBridgeArrayIndex = other.propertyBridgeArrayIndex;
-            operatorType = other.operatorType;
+            ucOperator = other.ucOperator;
             index = other.index;
             revert = other.revert;
-            keywords.CopyComponent(&other.keywords);
+            KeywordList.CopyComponent(&other.KeywordList);
         }
     };
 };

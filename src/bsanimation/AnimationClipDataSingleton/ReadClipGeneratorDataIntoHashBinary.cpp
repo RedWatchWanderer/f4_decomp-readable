@@ -37,6 +37,7 @@ public:
     BSFixedString(const char* apString);
     BSFixedString(const BSFixedString& aRhs);
     ~BSFixedString();
+    BSFixedString& operator=(const BSFixedString& aRhs);   // 0x141b41ed0
 
     // Our own comparison, written from the game's copies (the PDB lists no such member): the pooled entries are compared.
     bool operator==(const BSFixedString& aOther) const { return pData == aOther.pData; }
@@ -104,8 +105,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
 
 
 // src: PDB 1.10.155 (class template BSTScatterTableScrapAllocator: pThreadScrapHeap)
-extern void* BSTScatterTableBase_ctor_BSTTuple_float_scrap(ScrapHeap*, unsigned __int64);
-extern void BSTScatterTableBase_dtor_BSTTuple_float_scrapfree(ScrapHeap*, void*);
 extern void* BSTScatterTableBase_Rehash_ClipGeneratorData_heap(unsigned __int64);
 extern void BSTScatterTableBase_Rehash_ClipGeneratorData_heapfree(void*);
 
@@ -113,8 +112,8 @@ template <class TEntry>
 class BSTScatterTableScrapAllocator
 {
 public:
-    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(BSTScatterTableBase_ctor_BSTTuple_float_scrap(pThreadScrapHeap, count * sizeof(TEntry))); }
-    void FreeEntries(TEntry* p) { BSTScatterTableBase_dtor_BSTTuple_float_scrapfree(pThreadScrapHeap, p); }
+    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(pThreadScrapHeap->Allocate(count * sizeof(TEntry), 0x10)); }
+    void FreeEntries(TEntry* p) { pThreadScrapHeap->Deallocate(p); }
     ScrapHeap* pThreadScrapHeap;    // 00
 };
 
@@ -298,6 +297,41 @@ public:
     typedef typename TTraits::ValueType ValueType;
     typedef typename TTraits::EntryType EntryType;
 
+    // Walks the used entries of the table.
+    class const_iterator
+    {
+    public:
+        const_iterator(const EntryType* apEntry, const EntryType* apEnd) : pEntry(apEntry), pEnd(apEnd) {}
+        const EntryType* operator->() const { return pEntry; }
+        bool operator!=(const const_iterator& arOther) const { return pEntry != arOther.pEntry; }
+        const_iterator& operator++()
+        {
+            do
+                ++pEntry;
+            while (pEntry < pEnd && !pEntry->pNext);
+            return *this;
+        }
+
+    private:
+        const EntryType* pEntry;
+        const EntryType* pEnd;
+    };
+
+    unsigned int QSize() const { return this->uiSize - this->uiFree; }
+    const_iterator begin() const
+    {
+        const EntryType* pFirst = pTable;
+        const EntryType* pLast = pTable ? pTable + this->uiSize : 0;
+        while (pFirst < pLast && !pFirst->pNext)
+            ++pFirst;
+        return const_iterator(pFirst, pLast);
+    }
+    const_iterator end() const
+    {
+        const EntryType* pLast = pTable ? pTable + this->uiSize : 0;
+        return const_iterator(pLast, pLast);
+    }
+
 protected:
     BSTScatterTableBase(unsigned int aSize);
     ~BSTScatterTableBase();
@@ -391,6 +425,11 @@ public:
 
     BSTHashMapBase(unsigned int aSize) : TableType(aSize) {}
 
+    using TableType::QSize;
+    using TableType::begin;
+    using TableType::end;
+    typedef typename TableType::const_iterator const_iterator;
+
     bool GetAt(const typename TTraits::KeyType& aKey, typename TTraits::ValueType& aValue) const
     {
         return this->GetAtImpl(aKey, aValue);
@@ -439,6 +478,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x1416101f0 (Create and its parameters); src: PDB 1.10.155 (class: the members; the size, 0x18)
+struct ClipEvent
+{
+    ClipEvent(const BSFixedString& arName, const BSTTuple<float, bool>& arInfo) : Name(arName), Time(arInfo.First), Flag(arInfo.Second) {}
+
+    BSFixedString Name;    // 00
+    float Time;            // 08
+    bool Flag;             // 0c
+};
+
+// The events follow the object in the same block of memory.
 class ClipGeneratorData
 {
 public:
@@ -455,48 +504,60 @@ public:
 };
 
 
-extern unsigned int BSTScatterTableBase_ctor_BSTTuple_float_pow2(unsigned int);
+// The empty function that the destructor below calls for every used entry.  src: PC_PDB_2019 0x141619650
+void BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(const BSFixedString& arKey, const BSTTuple<float, bool>& arValue);
 extern char DAT_sentinel[24];
 template <>
 BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage> >, 8>>::BSTScatterTableBase(unsigned int aSize)
 {
-    unsigned int sz = aSize ? BSTScatterTableBase_ctor_BSTTuple_float_pow2(aSize) : 8;
-    if (sz < 8) sz = 8;
-    uiSize = sz; uiFree = sz; uiLastFree = 0;
+    // a power of two that holds the wanted number of entries
+    unsigned int uiCapacity = 0;
+    if (aSize)
+    {
+        uiCapacity = 1;
+        for (unsigned int uiBits = 31; uiCapacity < aSize && uiBits; --uiBits)
+            uiCapacity += uiCapacity;
+    }
+    uiSize = uiCapacity;
+    uiFree = uiCapacity;
+    uiLastFree = uiCapacity;
     pTerminator = reinterpret_cast<EntryType*>(DAT_sentinel);
-    pTable = AllocEntries(sz);
-    if (pTable) for (unsigned int i = 0; i < sz; ++i) pTable[i].pNext = 0;
+    pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    pTable = aSize ? AllocEntries(uiSize) : 0;
+    if (aSize && pTable)
+    {
+        for (unsigned int i = 0; i < uiSize; ++i)
+            pTable[i].pNext = 0;
+    }
 }
 
 template <>
 BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage> >, 8>>::~BSTScatterTableBase()
 {
-    if (pTable)
+    EntryType* pEntry = pTable;
+    if (pEntry)
     {
-        EntryType* pTerm = pTerminator;
-        for (unsigned int i = 0; i < uiSize; ++i)
+        for (unsigned int uiRemaining = uiSize; uiRemaining-- != 0;)
         {
-            EntryType* pE = &pTable[i];
-            if (pE->pNext)
+            if (pEntry->pNext)
             {
-                EntryType* pCur = pE->pNext;
-                while (pCur && pCur != pTerm)
-                {
-                    EntryType* pNext = pCur->pNext;
-                    pCur->pNext = 0;
-                    pCur = pNext;
-                }
-                pE->~EntryType();
-                pE->pNext = 0;
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(pEntry->QKey(), pEntry->QValue());
+                pEntry->pNext = 0;
+                pEntry->~EntryType();
             }
+            ++pEntry;
         }
         FreeEntries(pTable);
+        uiSize = 0;
+        uiFree = 0;
         pTable = 0;
     }
-    uiSize = 0;
-    uiFree = 0;
+    else
+    {
+        uiSize = 0;
+        uiFree = 0;
+    }
     uiLastFree = 0;
-    pTerminator = 0;
 }
 
 template <>
@@ -553,25 +614,32 @@ bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTuple<float, 
 template <>
 void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage> >, 8>>::Rehash()
 {
-    unsigned int oldSz = uiSize; EntryType* oldTbl = pTable;
-    unsigned int newSz = oldSz ? oldSz * 2 : 8;
-    EntryType* newTbl = AllocEntries(newSz);
-    if (!newTbl) return;
-    for (unsigned int i = 0; i < newSz; ++i) newTbl[i].pNext = 0;
-    pTable = newTbl; uiSize = newSz; uiFree = newSz; uiLastFree = 0;
-    if (oldTbl) {
-        for (unsigned int i = 0; i < oldSz; ++i) {
-            if (oldTbl[i].pNext) {
-                EntryType* pEntry = HashToEntry(pTable, Hash(oldTbl[i].QKey()));
-                if (!pEntry->pNext) { ConstructEntry(pEntry, pTerminator, oldTbl[i].QKey(), oldTbl[i].QValue()); --uiFree; }
-                else {
-                    EntryType* pFree = GetNewEntry(pTable);
-                    if (pFree) { ConstructEntry(pFree, pEntry->pNext, oldTbl[i].QKey(), oldTbl[i].QValue()); pEntry->pNext = pFree; }
-                }
-                oldTbl[i].~EntryType();
+    const unsigned int uiOldSize = uiSize;
+    EntryType* pOldTable = pTable;
+    const unsigned int uiNewSize = uiOldSize ? uiOldSize * 2 : 8;
+    EntryType* pNewTable = AllocEntries(uiNewSize);
+    uiSize = uiNewSize;
+    uiFree = uiNewSize;
+    pTable = pNewTable;
+    uiLastFree = uiNewSize;
+    if (pNewTable)
+    {
+        for (unsigned int i = 0; i < uiNewSize; ++i)
+            pNewTable[i].pNext = 0;
+    }
+    if (pOldTable)
+    {
+        NoOpPreviousValueFunctor aPreviousValueHandler;
+        EntryType* pEntry = pOldTable;
+        for (unsigned int i = uiOldSize; i; --i, ++pEntry)
+        {
+            if (pEntry->pNext)
+            {
+                SetAt(pTable, Hash(pEntry->QKey()), pEntry->QKey(), pEntry->QValue(), aPreviousValueHandler);
+                pEntry->~EntryType();
             }
         }
-        FreeEntries(oldTbl);
+        FreeEntries(pOldTable);
     }
 }
 
@@ -580,45 +648,32 @@ ClipGeneratorData* ClipGeneratorData::Create(const BSFixedString& arBoundAnimati
     const BSTScrapHashMap<BSFixedString, BSTTuple<float, bool> >& arEvents, float aSpeed, float aCropStart,
     bool aMirrored, bool aDynamic)
 {
-    ClipGeneratorData* pData = static_cast<ClipGeneratorData*>(MemoryManager::Instance().Allocate(sizeof(ClipGeneratorData), 0, false));
-    if (!pData) return 0;
-    new (&pData->BoundAnimationName) BSFixedString(arBoundAnimationName);
-    pData->Speed = aSpeed;
-    pData->CropStartTime = aCropStart;
-    pData->EventCount = 0;
-    pData->Mirrored = aMirrored;
-    pData->Dynamic = aDynamic;
-    BSTTuple<float, bool> v1;
-    if (arEvents.GetAt(arBoundAnimationName, v1))
+    const unsigned int uiEventCount = arEvents.QSize();
+    void* pMemory = MemoryManager::Instance().Allocate(sizeof(ClipGeneratorData) + uiEventCount * sizeof(ClipEvent), 0, false);
+    ClipGeneratorData* pResult = 0;
+    if (pMemory)
     {
-        pData->Speed = v1.First;
-        pData->Mirrored = v1.Second;
-        ++pData->EventCount;
+        ClipGeneratorData* pData = static_cast<ClipGeneratorData*>(pMemory);
+        new (&pData->BoundAnimationName) BSFixedString();
+        pData->Speed = aSpeed;
+        pData->CropStartTime = aCropStart;
+        pData->BoundAnimationName = arBoundAnimationName;
+        pData->EventCount = static_cast<unsigned char>(uiEventCount);
+        pData->Mirrored = aMirrored;
+        pData->Dynamic = aDynamic;
+        ClipEvent* pEvent = reinterpret_cast<ClipEvent*>(pData + 1);
+        BSFixedString eventName;
+        BSTTuple<float, bool> eventInfo(3.402823466e+38f, false);
+        typedef BSTScrapHashMap<BSFixedString, BSTTuple<float, bool> > EventMap;
+        for (EventMap::const_iterator it = arEvents.begin(), last = arEvents.end(); it != last; ++it, ++pEvent)
+        {
+            eventName = it->QKey();
+            eventInfo = it->QValue();
+            new (pEvent) ClipEvent(eventName, eventInfo);
+        }
+        pResult = pData;
     }
-    BSFixedString k2("clip");
-    BSTTuple<float, bool> v2;
-    if (arEvents.GetAt(k2, v2))
-    {
-        pData->CropStartTime = v2.First;
-        pData->Dynamic = v2.Second;
-        ++pData->EventCount;
-    }
-    BSFixedString k3("loop");
-    BSTTuple<float, bool> v3;
-    if (arEvents.GetAt(k3, v3))
-    {
-        pData->Speed += v3.First;
-        ++pData->EventCount;
-    }
-    void* pBuf = MemoryManager::Instance().Allocate(sizeof(BSTTuple<float, bool>) * (pData->EventCount + 1), 0, false);
-    if (pBuf)
-    {
-        BSTTuple<float, bool>* pArr = static_cast<BSTTuple<float, bool>*>(pBuf);
-        for (unsigned int i = 0; i < pData->EventCount; ++i)
-            new (&pArr[i]) BSTTuple<float, bool>(aSpeed, aMirrored);
-        MemoryManager::Instance().Deallocate(pBuf, false);
-    }
-    return pData;
+    return pResult;
 }
 
 // src: PDB 1.10.155 (class NiBinaryStream: the bases, the members, the virtual functions in slot order and Read)

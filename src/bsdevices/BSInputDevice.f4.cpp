@@ -6,20 +6,11 @@
 #include <stdio.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x141b2fcf0  bsdevices/BSInputDevice.cpp:72
-enum INPUT_DEVICE {
-    INPUT_DEVICE_NONE = -1,
-    INPUT_DEVICE_KEYBOARD = 0,
-    INPUT_DEVICE_MOUSE = 1,
-    INPUT_DEVICE_GAMEPAD = 2,
-    INPUT_DEVICE_VKEYBOARD = 3
-};
 
-enum MEM_CONTEXT {
-    MC_DEFAULT = 0,
-    MC_INPUT = 0x56
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -172,7 +163,7 @@ protected:
 // src: PC_PDB_2019 0x141b2fcf0
 void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine) {
     (void)auiFileLine;
-    AutoMemContext context(MC_INPUT);
+    AutoMemContext context(MC_GAME_SYSTEM);
     if (!apLineA) {
         return;
     }

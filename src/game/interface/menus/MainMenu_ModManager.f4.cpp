@@ -590,7 +590,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     static BSGameDataSystemUtility& QInstance();
     uint8_t pad000[0x430];
-    unsigned int freeSpace;   // +430
+    unsigned int _TotalModSpaceKB;   // +430
 };
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
@@ -662,7 +662,7 @@ void ModManager::FinishInitModManager()
         ModManager_bLoginNeedsLink = false;
         DoStandardLogin(false);
     }
-    Scaleform::GFx::Value freeSpaceVal(BSGameDataSystemUtility::QInstance().freeSpace * 1024.0);
+    Scaleform::GFx::Value freeSpaceVal(BSGameDataSystemUtility::QInstance()._TotalModSpaceKB * 1024.0);
     ModManager_ManagerObj.Invoke("SetLibraryFreeSpace", 0, &freeSpaceVal, 1);
 }
 }   // namespace ns_ModManager_FinishInitModManager
@@ -1076,7 +1076,7 @@ namespace ModManager
 	enum ASYNC_REQUEST_TYPE
 	{
 		ART_DEV_LOGIN = 1,
-		ART_LOGIN = 4
+		ART_STANDARD_LOGIN = 4
 	};
 
 	struct AsyncModRequest;
@@ -1107,7 +1107,7 @@ bool ModManager::AttemptLogin(const char* astrUsername, const char* astrPassword
 		if (uiRequestID != (unsigned __int64)-1)
 		{
 			ShowSpinnerText("$Logging you in...");
-			AddAsyncRequest(aIsDevLogin ? ART_DEV_LOGIN : ART_LOGIN, uiRequestID, 0);
+			AddAsyncRequest(aIsDevLogin ? ART_DEV_LOGIN : ART_STANDARD_LOGIN, uiRequestID, 0);
 			bResult = true;
 		}
 		else if (ModManager_AuthResult)
@@ -1116,7 +1116,7 @@ bool ModManager::AttemptLogin(const char* astrUsername, const char* astrPassword
 		}
 		else
 		{
-			ReturnToLoginAfterFailure(BSPlatform::BNET_INTERNAL, aIsDevLogin ? ART_DEV_LOGIN : ART_LOGIN);
+			ReturnToLoginAfterFailure(BSPlatform::BNET_INTERNAL, aIsDevLogin ? ART_DEV_LOGIN : ART_STANDARD_LOGIN);
 		}
 	}
 	return bResult;

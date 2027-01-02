@@ -639,11 +639,11 @@ namespace MiscStatManager
 }
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace ActorKill { struct Event; }
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 extern BGSKeyword* ActorTypeHuman_DO_pForm;
 extern BGSKeyword* ActorTypeSynth_DO_pForm;
@@ -697,7 +697,7 @@ BSContainer::ForEachResult ActorKillToMiscStatHandler::operator()(const BGSKeywo
         MiscStatManager::Increment(TESTrackedEvents_strTurretsKilled, true);
         bStatIncremented = true;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }
 }   // namespace ns_ActorKillToMiscStatHandler_operator_call
@@ -1678,7 +1678,7 @@ void* MiscStatIncrementer_BobbleheadCollected_Event_scalar_deleting_dtor(void** 
 
 // @f4 0x140d67bd0
 namespace ns_MiscStatIncrementer_CorpseEaten_Event_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTEventSink_CorpseEaten_Event_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -1688,7 +1688,7 @@ struct EventSink {
     EventSink* MiscStatIncrementer_CorpseEaten_Event_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::MiscStatIncrementer_CorpseEaten_Event_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = BSTEventSink_CorpseEaten_Event_vftable;
@@ -3919,10 +3919,10 @@ extern void* WorldSpaceDLC03_DO_pForm;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* MiscStatManager_Increment(void*, unsigned char);
 
-int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
+int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* arEvent)
 {
     Object* tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arEvent, &tmp);
     Object2* value2;
     if (tmp != 0)
     {
@@ -3938,7 +3938,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
         pworld = value2->pWorldSpace;
     }
     Object4* value8 = (Object4*)tmp;
-    if (apArg2->Discovered != 0)
+    if (arEvent->Discovered != 0)
     {
         void* value6 = tmp;
         if (pworld != 0 && pworld == WorldSpaceDLC03_DO_pForm)
@@ -4935,12 +4935,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESTrackedEvents()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESTrackedEvents
 
 // @f4 0x142bdc7f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

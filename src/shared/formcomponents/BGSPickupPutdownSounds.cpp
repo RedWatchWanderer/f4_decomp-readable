@@ -114,7 +114,7 @@ inline void Resolve(FormReference& reference, TESForm* owner)
 
 // A form component that refers to two other forms.
 struct FormPairComponent {
-    void BGSPickupPutdownSounds_InitComponent(TESForm* owner);
+    void BGSPickupPutdownSounds_InitComponent(TESForm* apOwner);
 
     uint64_t unk00;
     FormReference pPickupSound;
@@ -122,10 +122,10 @@ struct FormPairComponent {
 };
 
 // Resolves both references after the owner was loaded.
-void FormPairComponent::BGSPickupPutdownSounds_InitComponent(TESForm* owner)
+void FormPairComponent::BGSPickupPutdownSounds_InitComponent(TESForm* apOwner)
 {
-    Resolve(pPickupSound, owner);
-    Resolve(pPutdownSound, owner);
+    Resolve(pPickupSound, apOwner);
+    Resolve(pPutdownSound, apOwner);
 }
 
 // @f4 0x140146f40  shared/formcomponents/BGSPickupPutdownSounds.cpp:123

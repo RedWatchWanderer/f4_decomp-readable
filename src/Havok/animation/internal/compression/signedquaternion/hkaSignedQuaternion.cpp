@@ -328,7 +328,7 @@ extern "C" void hkaCheckKeycode_hkaProcessFlyingColors();
 extern "C" void hkaProcessFlyingColors_2(void* self);
 extern "C" char HK_flyingcolors_animation_hkaSignedQuaternion;
 
-extern "C" void* hkaCompression_computePackedNurbsOffsets(void* base, uint32_t* offsets, uint32_t index, uint32_t extra)
+extern "C" void* hkaCompression_computePackedNurbsOffsets(void* base, uint32_t* m_blockOffsets, uint32_t block, uint32_t maskAndQuantizationSize)
 {
     if (HK_flyingcolors_animation_hkaSignedQuaternion == 0) {
         hkaCheckKeycode_hkaProcessFlyingColors();
@@ -337,8 +337,8 @@ extern "C" void* hkaCompression_computePackedNurbsOffsets(void* base, uint32_t* 
             return nullptr;
         }
     }
-    uint64_t off = offsets[index];
-    uint64_t e = extra;
+    uint64_t off = m_blockOffsets[block];
+    uint64_t e = maskAndQuantizationSize;
     e &= 0x7FFFFFFFULL;
     return reinterpret_cast<void*>(off + reinterpret_cast<uint64_t>(base) + e);
 }
@@ -442,9 +442,9 @@ void hkaSignedQuaternion::packSignedQuaternion32(const hkQuaternionf* in, unsign
 
 // @f4 0x141fbf4d0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:464
 // Copies a 16-byte value from an aligned source to a possibly unaligned destination.
-void hkaSignedQuaternion_packSignedQuaternion128(const float* src, float* dst)
+void hkaSignedQuaternion_packSignedQuaternion128(const float* src, float* out8)
 {
-    _mm_storeu_ps(dst, _mm_load_ps(src));
+    _mm_storeu_ps(out8, _mm_load_ps(src));
 }
 
 // @f4 0x141fbf4e0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:480
@@ -482,9 +482,9 @@ struct Float4
 };
 
 // Loads the unaligned values into an aligned vector.
-void hkaSignedQuaternion_unpackSignedQuaternion128(const Float4* source, __m128* destination)
+void hkaSignedQuaternion_unpackSignedQuaternion128(const Float4* source, __m128* out)
 {
-    *destination = _mm_loadu_ps(&source->x);
+    *out = _mm_loadu_ps(&source->x);
 }
 
 // @f4 0x141fbfdb0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1264
@@ -500,7 +500,7 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion16(unsigned char* dataInOut
 }
 
 // @f4 0x141fbfdd0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1281
-inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void hkaSignedQuaternion_handleEndianSignedQuaternion32(char* p){swapByte(p[0],p[3]);swapByte(p[1],p[2]);}
+inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void hkaSignedQuaternion_handleEndianSignedQuaternion32(char* dataInOut){swapByte(dataInOut[0],dataInOut[3]);swapByte(dataInOut[1],dataInOut[2]);}
 
 // @f4 0x141fbfe00  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1290
 // Does nothing (an empty override or callback).
@@ -513,8 +513,8 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion40(unsigned char* dataInOut
 
 struct Data;
 
-void hkaSignedQuaternion_handleEndianSignedQuaternion48(Data* p) {
-    uint8_t* q = (uint8_t*)p;
+void hkaSignedQuaternion_handleEndianSignedQuaternion48(Data* dataInOut) {
+    uint8_t* q = (uint8_t*)dataInOut;
     std::swap(q[0], q[1]);
     std::swap(q[2], q[3]);
     std::swap(q[4], q[5]);
@@ -522,15 +522,15 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion48(Data* p) {
 
 // @f4 0x141fbfe50  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1308
 // src: PDB 1.10.155 name hkaSignedQuaternion::handleEndianSignedQuaternion128; description (ours): reverses the byte order of each selected 32-bit word in place.
-void hkaSignedQuaternion_handleEndianSignedQuaternion128(uint8_t* bytes) {
-    std::swap(bytes[0], bytes[3]);
-    std::swap(bytes[1], bytes[2]);
-    std::swap(bytes[4], bytes[7]);
-    std::swap(bytes[5], bytes[6]);
-    std::swap(bytes[8], bytes[11]);
-    std::swap(bytes[9], bytes[10]);
-    std::swap(bytes[12], bytes[15]);
-    std::swap(bytes[13], bytes[14]);
+void hkaSignedQuaternion_handleEndianSignedQuaternion128(uint8_t* dataInOut) {
+    std::swap(dataInOut[0], dataInOut[3]);
+    std::swap(dataInOut[1], dataInOut[2]);
+    std::swap(dataInOut[4], dataInOut[7]);
+    std::swap(dataInOut[5], dataInOut[6]);
+    std::swap(dataInOut[8], dataInOut[11]);
+    std::swap(dataInOut[9], dataInOut[10]);
+    std::swap(dataInOut[12], dataInOut[15]);
+    std::swap(dataInOut[13], dataInOut[14]);
 }
 
 // @f4 0x141fbfee0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1325
@@ -598,13 +598,13 @@ __m128* hkSimdFloat32_getConstant_9(__m128* out)
 namespace ns_hkVector4f_getConstant_9 {
 extern char g_vectorfConstants_9_m128_f32_0;
 
-class BGSProcedureRangeExecState
+class hkVector4f
 {
 public:
     const void* hkVector4f_getConstant_9() const;
 };
 
-const void* BGSProcedureRangeExecState::hkVector4f_getConstant_9() const
+const void* hkVector4f::hkVector4f_getConstant_9() const
 {
     return &g_vectorfConstants_9_m128_f32_0;
 }
@@ -681,10 +681,10 @@ void hkIntVector_splatImmediate32_7(__m128i* out)
 }
 
 // @f4 0x141fc00c0  Havok/common/base/math/vector/sse/hksseintvector.inl:1009
-void hkIntVector_setPermuteU8(__m128i* out, const uint8_t* table, const uint8_t* in)
+void hkIntVector_setPermuteU8(__m128i* out, const uint8_t* aIn, const uint8_t* mask)
 {
     union { uint8_t b[16]; __m128i v; } tmp;
     for (int i = 0; i < 16; ++i)
-        tmp.b[i] = table[in[i]];
+        tmp.b[i] = aIn[mask[i]];
     *out = tmp.v;
 }

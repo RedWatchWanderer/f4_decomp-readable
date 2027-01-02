@@ -578,7 +578,7 @@ EffectSetting* ActiveEffect::ActiveEffect_QEffectSetting()
 namespace ns_ActiveEffect_GetMagnitude {
 class MagicFormulas {
 public:
-    static float CalcActiveEffectMagnitude(float afMagnitude, float afTimeRemaining, float afTaperCurve, float afTaperWeight, float afTaperDuration);
+    static float CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold, float afTaperWeight, float afTaperCurve);
 };class EffectSetting {
 public:
     uint8_t pad00[0x70];
@@ -1473,14 +1473,14 @@ struct RefCounted {
     RefCountBase base;
 };
 
-extern "C" bool ActiveEffect_IsCaster(layout::ActiveEffect* self, void* other)
+extern "C" bool ActiveEffect_IsCaster(layout::ActiveEffect* self, void* apActor)
 {
     uint32_t id = self->hCaster.iBits;
     void* result = nullptr;
     uint32_t key = id;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &result);
     RefCounted* obj = static_cast<RefCounted*>(result);
-    bool same = (obj == other);
+    bool same = (obj == apActor);
     if (obj != nullptr) {
         RefCountBase* base = &obj->base;
         reinterpret_cast<BSHandleRefObject*>(base)->DecRefCount();
@@ -2018,7 +2018,7 @@ struct NiRefObject {
     virtual void DeleteThis();
 };
 
-extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* r8, void* apCallback)
+extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* apCaster, void* apCallback)
 {
     float f = EffectItem_GetMagnitude(self->pEffect);
     self->fMagnitude = f;
@@ -2027,7 +2027,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
         reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(apCallback, self);
     }
     ActiveEffect_Adjust(self, afResistance, 0);
-    void* rdi = r8;
+    void* rdi = apCaster;
     if (rdi == nullptr) {
         uint32_t v = self->hCaster;
         void* out = nullptr;
@@ -2283,7 +2283,7 @@ public:
     uint32_t uiFlags;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindAppropriateDisplaceEffect
 {
@@ -2297,7 +2297,7 @@ struct FindAppropriateDisplaceEffect
                 (apEffect->pSpell == spell ||
                  (apEffect->pSpell->GetSpellType() == MagicSystem::kAlchemy &&
                   static_cast<AlchemyItem*>(apEffect->pSpell)->data.pAddictionItem == addiction));
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -2332,10 +2332,10 @@ public:
 // src: PC_PDB_2019 0x140c51200 (BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<FindAppropriateDisplaceEffect>; placeholder name)
 ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(FindAppropriateDisplaceEffect& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -2344,11 +2344,11 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(F
 
 // @f4 0x140c512d0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindAppropriateDisplaceEffect {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindAppropriateDisplaceEffect(TESObjectREFR* refr);
+void BSTArray_ForEach_FindAppropriateDisplaceEffect(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FindAppropriateDisplaceEffect();
 
@@ -2356,7 +2356,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FindAppropriateDisplaceEffect()
+void ActiveEffectList::ActiveEffectList_ForEach_FindAppropriateDisplaceEffect()
 {
     unk18++;
     BSTArray_ForEach_FindAppropriateDisplaceEffect(this);
@@ -2480,11 +2480,11 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(Colle
 
 // @f4 0x140c513c0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor();
 
@@ -2492,7 +2492,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor()
 {
     unk18++;
     BSTArray_ForEach_CollectUsedUniqueIDsFunctor(this);
@@ -3181,8 +3181,8 @@ template unsigned int BSTArray<unsigned short, BSScrapArrayAllocator>::Add(unsig
 // @f4 0x140c51fd0  bscore/BSSimpleList.inl:93
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* context),
-                   void* context)
+void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
     void* value = *item;
     if (value == 0) {
@@ -3194,7 +3194,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, Val
     }
     ValueChainNode* node;
     if (apAllocateFn != 0) {
-        node = apAllocateFn(head->value, context);
+        node = apAllocateFn(head->value, apArg);
     } else {
         void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
@@ -3582,12 +3582,12 @@ void init_bhkConvert_vHk2BSScaleSC_ActiveEffect()
 
 // @f4 0x142bd47a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

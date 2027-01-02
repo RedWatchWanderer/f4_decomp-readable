@@ -142,19 +142,19 @@ class Stack : public BSIntrusiveRefCounted {
     unsigned uiFrames;
     StackFrame *pTop;
     enum State {
-        Running,
-        Finished,
-        WaitingOnMemory,
-        WaitingOnLatentFunction,
-        WaitingForCall,
-        WaitingForReturn,
-        WaitingForReturnNoPop
+        STATE_RUNNING,
+        STATE_FINISHED,
+        STATE_WAITING_ON_MEMORY,
+        STATE_WAITING_ON_LATENT_FUNCTION,
+        STATE_WAITING_ON_OTHER_STACK_FOR_CALL,
+        STATE_WAITING_ON_OTHER_STACK_FOR_RETURN,
+        STATE_WAITING_ON_OTHER_STACK_FOR_RETURN_NO_POP
     };
     State eState;
     unsigned eFreezeState;
     Variable kReturnValue;
     unsigned uiStackID;
-    enum StackType { Normal, PropertyInit, Init } eStackType;
+    enum StackType { TYPE_NORMAL, TYPE_PROPERTY_INIT, TYPE_INIT_EVENT } eStackType;
     Internal::CodeTasklet *pOwningTasklet;
     void SetState(State, IVMObjectBindInterface &);
     StackFrame *GetTopFrame() const { return pTop; }
@@ -274,13 +274,13 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
         kprevSelf.Assign(pprevFrame->kSelf);
     const ObjectPtr &parentObject = kprevSelf.AsObjectReference();
     if (parentObject.pPtr && !parentObject.pPtr->IsInitialized() &&
-        apStack->eStackType != Stack::PropertyInit && apStack->eStackType != Stack::Init) {
+        apStack->eStackType != Stack::TYPE_PROPERTY_INIT && apStack->eStackType != Stack::TYPE_INIT_EVENT) {
         if (!abInScriptTasklet) {
             if (BSScript_Internal_VirtualMachine_SuspendStack(this, apStack, QueryPtr())) {
                 if (abPopFrame)
-                    apStack->SetState(Stack::WaitingForReturn, *this);
+                    apStack->SetState(Stack::STATE_WAITING_ON_OTHER_STACK_FOR_RETURN, *this);
                 else
-                    apStack->SetState(Stack::WaitingForReturnNoPop, *this);
+                    apStack->SetState(Stack::STATE_WAITING_ON_OTHER_STACK_FOR_RETURN_NO_POP, *this);
             } else {
                 // Both suspension failures clear the return value before queuing it.
                 goto failReturn;
@@ -298,9 +298,9 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
             if (!abInScriptTasklet) {
                 if (BSScript_Internal_VirtualMachine_SuspendStack(this, apStack, QueryPtr())) {
                     if (abPopFrame)
-                        apStack->SetState(Stack::WaitingForReturn, *this);
+                        apStack->SetState(Stack::STATE_WAITING_ON_OTHER_STACK_FOR_RETURN, *this);
                     else
-                        apStack->SetState(Stack::WaitingForReturnNoPop, *this);
+                        apStack->SetState(Stack::STATE_WAITING_ON_OTHER_STACK_FOR_RETURN_NO_POP, *this);
                 } else {
                     // Both suspension failures clear the return value before queuing it.
                     goto failReturn;
@@ -315,14 +315,14 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
     if (abPopFrame)
         apStack->PopFrame();
     if (!apStack->uiFrames) {
-        apStack->SetState(Stack::Finished, *this);
+        apStack->SetState(Stack::STATE_FINISHED, *this);
         Stack::StackType stackType = apStack->eStackType;
         CleanUpStack(apStack);
         if (oldObject.pPtr) {
-            if (stackType == Stack::PropertyInit && oldObject.pPtr->uiRemainingPropsToInit > 0) {
+            if (stackType == Stack::TYPE_PROPERTY_INIT && oldObject.pPtr->uiRemainingPropsToInit > 0) {
                 if (oldObject.pPtr->FinishPropertyInit())
                     CallOnInit(oldObject);
-            } else if (stackType == Stack::Init) {
+            } else if (stackType == Stack::TYPE_INIT_EVENT) {
                 oldObject.pPtr->bInitialized = true;
             }
         }

@@ -226,8 +226,8 @@ void* IngredientItem::GetDefaultKeyword()
 // @f4 0x1400753c0  shared/magic/IngredientItem.cpp:202
 typedef void (*Fn)(void*, int);
 
-void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
-    ((fields::IngredientItem *)self)->gamedata_usKnownEffectFlags |= (uint16_t)(1u << (shift & 0xff));
+void IngredientItem_SetIngredientEffectLearned(void* self, int aiEffectIndex) {
+    ((fields::IngredientItem *)self)->gamedata_usKnownEffectFlags |= (uint16_t)(1u << (aiEffectIndex & 0xff));
     Fn fn = ((Fn*)*(void***)self)[13];
     fn(self, (int)0x80000000);
 }
@@ -1236,18 +1236,18 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *apFile, int type) {
 }   // namespace ns_IngredientItem_LoadMagicItemChunk
 
 // @f4 0x140075fd0  shared/magic/IngredientItem.cpp:155
-void IngredientItem_CopyMagicItemData(void* self, void* other) {
-    if (!other) return;
-    if (((fields::MagicItem *)other)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
-    ((fields::IngredientItem *)self)->data_iCostOverride = *(int*)((char*)other + 0x178);
-    *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)other + 0x17c);
+void IngredientItem_CopyMagicItemData(void* self, void* apCopy) {
+    if (!apCopy) return;
+    if (((fields::MagicItem *)apCopy)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
+    ((fields::IngredientItem *)self)->data_iCostOverride = *(int*)((char*)apCopy + 0x178);
+    *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)apCopy + 0x17c);
 }
 
 // @f4 0x140076000  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1273,10 +1273,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* const& item)
+bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1387,8 +1387,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_ItemPairSaver {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1397,7 +1397,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1450,7 +1450,7 @@ struct SetForEachShimFunctor {
     BSContainer::ForEachResult operator()(const uint64_t& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -1475,8 +1475,8 @@ void ItemPairSet::BSTScatterTableBase_ForEachImpl_ItemPairSaver<SetForEachShimFu
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;

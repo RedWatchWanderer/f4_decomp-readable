@@ -95,7 +95,7 @@ class hknpMotion
 {
 public:
     void getInverseInertiaWorld(hkMatrix3f& inverseInertia) const;
-    void buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& effectiveMass) const;
+    void buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& effMassMatrixOut) const;
 
 private:
     hkVector4f m_centerOfMassAndMassFactor;
@@ -107,7 +107,7 @@ private:
 extern "C" void hkMatrix3f_sub(hkMatrix3f* destination, const hkMatrix3f& subtrahend);
 
 // src: decorated symbol in the local symbol table
-void hknpMotion::buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& effectiveMass) const
+void hknpMotion::buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& effMassMatrixOut) const
 {
     hkVector4f inverseInertiaAndMass;
     inverseInertiaAndMass.load<4>(m_inverseInertia);
@@ -123,17 +123,17 @@ void hknpMotion::buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& ef
     hkMatrix3f inverseInertiaWorld;
     getInverseInertiaWorld(inverseInertiaWorld);
 
-    effectiveMass.setZero();
-    effectiveMass(0, 0) = inverseMass;
-    effectiveMass(1, 1) = inverseMass;
-    effectiveMass(2, 2) = inverseMass;
+    effMassMatrixOut.setZero();
+    effMassMatrixOut(0, 0) = inverseMass;
+    effMassMatrixOut(1, 1) = inverseMass;
+    effMassMatrixOut(2, 2) = inverseMass;
 
     hkMatrix3f skewTimesInertia;
     skewTimesInertia._setMul(skew, inverseInertiaWorld);
     hkMatrix3f angularInverseMass;
     angularInverseMass._setMul(skewTimesInertia, skew);
-    hkMatrix3f_sub(&effectiveMass, angularInverseMass);
+    hkMatrix3f_sub(&effMassMatrixOut, angularInverseMass);
 
-    effectiveMass._invertSymmetric();
+    effMassMatrixOut._invertSymmetric();
 }
 #pragma pop_macro("hkSse_floatTwo")

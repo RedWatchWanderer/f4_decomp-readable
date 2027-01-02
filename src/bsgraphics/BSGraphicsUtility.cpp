@@ -178,7 +178,7 @@ public:
 static_assert(sizeof(NiColorA)==16 && sizeof(NiPoint2)==8 && sizeof(NiPoint3)==12,"vertex channels");
 
 namespace BSGraphics {
-    enum VertexDescEntry { Position, TexCoord0, TexCoord1, Normal, Binormal, Color, Skin, Landscape, Eye };
+    enum VertexDescEntry { VERTEX_DESC_ENTRY_POSITION, VERTEX_DESC_ENTRY_TEXCOORD0, VERTEX_DESC_ENTRY_TEXCOORD1, VERTEX_DESC_ENTRY_NORMAL, VERTEX_DESC_ENTRY_BINORMAL, VERTEX_DESC_ENTRY_COLOR, VERTEX_DESC_ENTRY_SKINNING_DATA, VERTEX_DESC_ENTRY_LANDSCAPE_DATA, VERTEX_DESC_ENTRY_EYE_DATA };
 }
 
 namespace DirectX
@@ -207,7 +207,7 @@ void PackVertexData_ProcessAttribute(void* apSourceData,unsigned& auiOffset,
     const unsigned stream=(auiDynamicFlags >> aeEntry)&1;
     if (apSourceData || stream) {
         auiOffset=apStride[stream];
-        if (aeEntry!=Position) {
+        if (aeEntry!=VERTEX_DESC_ENTRY_POSITION) {
             auiVertexDesc=(auiVertexDesc & ~(uint64_t(15)<<(4*aeEntry+4))) | (uint64_t(auiOffset)<<(4*aeEntry+2));
         }
         auiVertexDesc |= (uint64_t(1)<<44) << (10*stream+aeEntry);
@@ -236,15 +236,15 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     unsigned uieye_offset=0;
     uistride[0]=0;
     uistride[1]=0;
-    PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,Position,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,Normal,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apColors,uicolor_offset,uistride,uiDesc,Color,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apSkinBoneWeights,uiskin_offset,uistride,uiDesc,Skin,12,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apLandscapeData1,uiland_offset,uistride,uiDesc,Landscape,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apEyeData,uieye_offset,uistride,uiDesc,Eye,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,VERTEX_DESC_ENTRY_POSITION,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_TEXCOORD0,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_TEXCOORD1,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_NORMAL,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_BINORMAL,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apColors,uicolor_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_COLOR,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apSkinBoneWeights,uiskin_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_SKINNING_DATA,12,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apLandscapeData1,uiland_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_LANDSCAPE_DATA,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apEyeData,uieye_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_EYE_DATA,4,auiDynamicFlags);
     uiDesc=(uiDesc & ~uint64_t(15)) | (uint64_t(uistride[0])>>2);
     uiDesc=(uiDesc & ~uint64_t(0xf0)) | (uint64_t(uistride[1])<<2);
     const unsigned uirequiredBufSize=uistride[0]*auiNumVertices;
@@ -1312,13 +1312,13 @@ extern const BSFixedString BSEyeCenterExtraData_Key;
 
 namespace BSGraphics {
 namespace Utility {
-BSTriShape* ConvertBSDynamicTriShapeToBSTriShape(BSDynamicTriShape* shape);
+BSTriShape* ConvertBSDynamicTriShapeToBSTriShape(BSDynamicTriShape* apNode);
 
 // src: PC_PDB_2019 0x141d28660
-void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
+void ConvertBSDynamicTriShapeToBSTriShape(NiNode* apNode)
 {
-    for (unsigned int i = 0; i < node->GetArrayCount(); ++i) {
-        NiAVObject* pchild = node->GetAt(i);
+    for (unsigned int i = 0; i < apNode->GetArrayCount(); ++i) {
+        NiAVObject* pchild = apNode->GetAt(i);
         NiNode* pnode = pchild->AsNode();
         BSDynamicTriShape* ptrishape = pchild->IsDynamicTriShape();
         if (pnode) {
@@ -1328,7 +1328,7 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
             BSTriShape* pnewshape = ConvertBSDynamicTriShapeToBSTriShape(ptrishape);
             if (extraData)
                 pnewshape->AddExtraData(extraData);
-            node->SetAt(i, pnewshape);
+            apNode->SetAt(i, pnewshape);
         }
     }
 }
@@ -1627,11 +1627,11 @@ public:
 };
 namespace BSGraphics {
 namespace Utility {
-bool LoadSSFMetadata(const char *apSSFName, Json::Value &arOutJSONRoot);
+bool LoadSSFMetadata(const char *apObjectRoot, Json::Value &arOutJSONRoot);
 
 // src: PC_PDB_2019 0x141d2a0f0
-bool LoadSSFMetadata(NiAVObject *apRoot, const char *apSSFName) {
-  if (apRoot) {
+bool LoadSSFMetadata(NiAVObject *apObjectRoot, const char *apSSFName) {
+  if (apObjectRoot) {
     Json::Value root;
     bool bsuccess = LoadSSFMetadata(apSSFName, root);
     if (!bsuccess)
@@ -1642,7 +1642,7 @@ bool LoadSSFMetadata(NiAVObject *apRoot, const char *apSSFName) {
         const char *pmemberName = name.c_str();
         const Json::Value &rbranch = root[pmemberName];
         BSFixedString geomName(pmemberName);
-        NiAVObject *pobj = apRoot->GetObjectByName(geomName);
+        NiAVObject *pobj = apObjectRoot->GetObjectByName(geomName);
         if (!pobj)
           continue;
         BSGeometry *pgeom = pobj->IsGeometry();
@@ -1838,7 +1838,7 @@ namespace BSGraphics
 {
 namespace Utility
 {
-    bool CreateCustomizationRemapData(BSTriShape* source, BSTriShape* target, unsigned char* remapData);
+    bool CreateCustomizationRemapData(BSTriShape* apDestTriShape, BSTriShape* apSrcTriShape, unsigned char* apDataOut);
     void AttachCustomizationRemapExtraData(BSTriShape* source, BSTriShape* target);
 }
 }
@@ -3711,25 +3711,25 @@ unsigned int BSGraphicsUtility_lambda_35d00069_operator_call(SkinWriteContext *c
 // @f4 0x141d2d280  bsgraphics/BSGraphicsUtility.cpp:322
 // Records one 32-bit field into a bit-packed mask and advances the slot.
 // src: reasoned name
-void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint32_t* out, uint32_t* base,
-                   uint64_t* bits, uint32_t index, uint32_t value,
-                   uint32_t flagIndex)
+void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* apSourceData, uint32_t* auiOffset, uint32_t* apStride,
+                   uint64_t* auiVertexDesc, uint32_t aeEntry, uint32_t auiSourceDataSize,
+                   uint32_t auiDynamicFlags)
 {
-    uint32_t uistream = (flagIndex >> index) & 1u;
-    if (!owner && !uistream)
+    uint32_t uistream = (auiDynamicFlags >> aeEntry) & 1u;
+    if (!apSourceData && !uistream)
         return;
 
-    uint32_t* slot = base + uistream;
+    uint32_t* slot = apStride + uistream;
     uint32_t current = *slot;
-    *out = current;
+    *auiOffset = current;
 
-    if (index != 0) {
-        uint64_t keep = ~(0x0full << (index * 4 + 4));
-        *bits = (*bits & keep) | ((uint64_t)current << (index * 4 + 2));
+    if (aeEntry != 0) {
+        uint64_t keep = ~(0x0full << (aeEntry * 4 + 4));
+        *auiVertexDesc = (*auiVertexDesc & keep) | ((uint64_t)current << (aeEntry * 4 + 2));
     }
 
-    *bits |= 0x100000000000ull << (index + uistream * 10);
-    *slot += value;
+    *auiVertexDesc |= 0x100000000000ull << (aeEntry + uistream * 10);
+    *slot += auiSourceDataSize;
 }
 
 // @f4 0x141d2d310  bsgraphics/BSGraphicsUtility.cpp:590
@@ -4667,9 +4667,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* handle)
+bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
@@ -5615,7 +5615,7 @@ void* BSStaticStringT_128_operator_add_assign(void* apThis)
 
 // @f4 0x141d2f580  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_128_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_128_FixedLengthMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {
@@ -6197,8 +6197,8 @@ namespace DirectX
 
 __m128 DirectX_XMQuaternionRotationAxis(const __m128& Axis, float Angle)
 {
-    __m128 Normal = Axis;
-    __m128 squared = _mm_mul_ps(Normal, Normal);
+    __m128 VERTEX_DESC_ENTRY_NORMAL = Axis;
+    __m128 squared = _mm_mul_ps(VERTEX_DESC_ENTRY_NORMAL, VERTEX_DESC_ENTRY_NORMAL);
     __m128 shuffled = _mm_shuffle_ps(squared, squared, 0x99);
     squared = _mm_add_ss(squared, shuffled);
     shuffled = _mm_shuffle_ps(shuffled, shuffled, 0x55);
@@ -6206,11 +6206,11 @@ __m128 DirectX_XMQuaternionRotationAxis(const __m128& Axis, float Angle)
     squared = _mm_shuffle_ps(squared, squared, 0x00);
     __m128 length = _mm_sqrt_ps(squared);
     __m128 mask = _mm_cmpneq_ps(DirectX_g_XMInfinity, squared);
-    Normal = _mm_div_ps(Normal, length);
-    Normal = _mm_and_ps(Normal, _mm_cmpneq_ps(length, _mm_setzero_ps()));
-    Normal = _mm_and_ps(Normal, mask);
-    Normal = _mm_or_ps(Normal, _mm_andnot_ps(mask, DirectX_g_XMQNaN));
-    return DirectX::XMQuaternionRotationNormal(Normal, Angle);
+    VERTEX_DESC_ENTRY_NORMAL = _mm_div_ps(VERTEX_DESC_ENTRY_NORMAL, length);
+    VERTEX_DESC_ENTRY_NORMAL = _mm_and_ps(VERTEX_DESC_ENTRY_NORMAL, _mm_cmpneq_ps(length, _mm_setzero_ps()));
+    VERTEX_DESC_ENTRY_NORMAL = _mm_and_ps(VERTEX_DESC_ENTRY_NORMAL, mask);
+    VERTEX_DESC_ENTRY_NORMAL = _mm_or_ps(VERTEX_DESC_ENTRY_NORMAL, _mm_andnot_ps(mask, DirectX_g_XMQNaN));
+    return DirectX::XMQuaternionRotationNormal(VERTEX_DESC_ENTRY_NORMAL, Angle);
 }
 }   // namespace ns_DirectX_XMQuaternionRotationAxis
 

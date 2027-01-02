@@ -63,10 +63,10 @@ public:
     unsigned char m_byte21;
 };
 
-void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source, DestinationRecord* destination) {
-    destination->m_vector = source->m_gravity;
-    destination->m_byte20 = source->m_isInitialVelocityAdded;
-    destination->m_byte21 = source->m_isTouchingGround;
+void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source, DestinationRecord* internalStateOut) {
+    internalStateOut->m_vector = source->m_gravity;
+    internalStateOut->m_byte20 = source->m_isInitialVelocityAdded;
+    internalStateOut->m_byte21 = source->m_isTouchingGround;
 }
 
 // @f4 0x141fc9e80  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.cpp:30
@@ -94,7 +94,7 @@ struct SourceState
 class TargetState
 {
 public:
-    void setInternalState(SourceState const& src);
+    void setInternalState(SourceState const& internalStateIn);
 
 private:
     unsigned char unknown_00[0x85]; // 0x00
@@ -105,11 +105,11 @@ private:
 };
 
 // Copies the block and the two flags out of another state object.
-void TargetState::setInternalState(SourceState const& src)
+void TargetState::setInternalState(SourceState const& internalStateIn)
 {
-    _mm_store_ps(reinterpret_cast<float*>(&m_gravity), _mm_load_ps(reinterpret_cast<const float*>(&src.m_block)));
-    m_isInitialVelocityAdded = src.m_flagA;
-    m_isTouchingGround = src.m_flagB;
+    _mm_store_ps(reinterpret_cast<float*>(&m_gravity), _mm_load_ps(reinterpret_cast<const float*>(&internalStateIn.m_block)));
+    m_isInitialVelocityAdded = internalStateIn.m_flagA;
+    m_isTouchingGround = internalStateIn.m_flagB;
 }
 
 // @f4 0x141fc9ea0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.h:26

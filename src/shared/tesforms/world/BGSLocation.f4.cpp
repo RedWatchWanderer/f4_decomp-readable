@@ -2683,14 +2683,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* sentinel;
-    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* entries, uint32_t hash, const uint32_t* key, const EnableParentData* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* apTable, uint32_t auiHashValue, const uint32_t* aKey, const EnableParentData* aValue);
 };
 
 // src: PC_PDB_2019 0x140386890
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* entries, uint32_t auiHashValue, const uint32_t* aKey, const EnableParentData* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* apTable, uint32_t auiHashValue, const uint32_t* aKey, const EnableParentData* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2706,11 +2706,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnablePar
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* freeEntry = BSTScatterTableKernel_GetNewEntry_EnableParentData(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* freeEntry = BSTScatterTableKernel_GetNewEntry_EnableParentData(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;

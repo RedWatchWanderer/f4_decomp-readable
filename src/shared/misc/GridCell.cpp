@@ -139,9 +139,9 @@ void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint6
     if (!(static_cast<uint32_t>(aiX) >= idim)) {
         if (!(static_cast<uint32_t>(aiY) >= idim)) {
             if (apGridCell != 0) {
-                const uint64_t value2 = reinterpret_cast<uint64_t>(self->pGridCellA);
-                TESObjectCELL* value3 = apGridCell->pCell;
-                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = reinterpret_cast<uint64_t>(value3);
+                const uint64_t gridCellA = reinterpret_cast<uint64_t>(self->pGridCellA);
+                TESObjectCELL* cell = apGridCell->pCell;
+                *reinterpret_cast<uint64_t*>(gridCellA + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * idim) + static_cast<uint32_t>(aiY))) * 8)) = reinterpret_cast<uint64_t>(cell);
                 return;
             }
             reinterpret_cast<DispatchInterface1401d2d30_26*>(self)->ClearItem();
@@ -272,10 +272,10 @@ bool GridCellArray::HasPendingAttachDetach()
 void GridArray_Init();
 void TESObjectCELL_InitStatics();
 
-void GridCellArray_Init(void*, uint8_t value2)
+void GridCellArray_Init(void*, uint8_t abInitStatics)
 {
     GridArray_Init();
-    if (value2 != 0) {
+    if (abInitStatics != 0) {
         TESObjectCELL_InitStatics();
     }
 }
@@ -725,9 +725,9 @@ void GridCellArray::ShowLandBorders(bool abShow)
 
 void GridCellArray_PerformQueuedCellAttachDetach(GridCellArray*, unsigned char);
 
-void GridCellArray::EnableQueuedCellAttachDetach(bool auiArg1)
+void GridCellArray::EnableQueuedCellAttachDetach(bool abEnable)
 {
-	if ((unsigned char)auiArg1)
+	if ((unsigned char)abEnable)
 	{
 	--CellAttachDetachQueueDisabled;
 	return;
@@ -1121,12 +1121,12 @@ struct KeyArray
     uint32_t count;
 };
 
-uint32_t Find_GridCellArray_QueuedAttach_ArrayEqualFunctor(const KeyArray* array, ArrayKey* const* key, uint32_t first)
+uint32_t Find_GridCellArray_QueuedAttach_ArrayEqualFunctor(const KeyArray* arArray, ArrayKey* const* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t index = first; index < array->count && found == UINT32_MAX; ++index)
+    for (uint32_t index = aiStartIndex; index < arArray->count && found == UINT32_MAX; ++index)
     {
-        if (array->entries[index].key == *key)
+        if (arArray->entries[index].key == *arValue)
             found = index;
     }
 
@@ -1548,7 +1548,7 @@ struct QueuedAttach {
 template void BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove::QueuedAttach, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1401d4aa0  bscore/BSTArray.inl:1040
-void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1556,13 +1556,13 @@ void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Remove(void* stor
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 16);
+        array->elements.size -= aiHowMany;
     }
 }
 

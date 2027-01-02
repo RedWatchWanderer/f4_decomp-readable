@@ -185,13 +185,13 @@ struct TaskObject {
     long uiLock;      // +0x20
 };
 
-bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
+bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** apFile)
 {
-    bool closed = (*out == &self->task) && (_InterlockedCompareExchange(&self->uiLock, 0, 1) == 1);
+    bool closed = (*apFile == &self->task) && (_InterlockedCompareExchange(&self->uiLock, 0, 1) == 1);
     if (closed) {
         _mm_mfence();
-        (*out)->~Task();
-        *out = 0;
+        (*apFile)->~Task();
+        *apFile = 0;
     }
     return closed;
 }

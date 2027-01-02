@@ -27,10 +27,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* VATSEmotions_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* VATSEmotions_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -44,16 +44,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool VATSEmotions_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool VATSEmotions_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::VATSEmotions_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::VATSEmotions_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -61,15 +61,15 @@ bool HolderStub::VATSEmotions_lambda_3763db3e_operator_call(layout::HandleListHe
 // @f4 0x1409dd1d0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& VATSEmotions_lambda_3917b636_ctor(const Handle32& other);
+    Handle32& VATSEmotions_lambda_3917b636_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::VATSEmotions_lambda_3917b636_ctor(const Handle32& other)
+Handle32& Handle32::VATSEmotions_lambda_3917b636_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -201,9 +201,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool VATSEmotions_lambda_169c4059_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool VATSEmotions_lambda_169c4059_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -435,9 +435,9 @@ extern Object2* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* pPlayer;
 void* Actor_SetFaceToArchetypeExpression(void*);
 
-int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
+int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* arEvt)
 {
-    if (apArg2->eNewMode == 0)
+    if (arEvt->eNewMode == 0)
     {
         Object3* value3 = BSTSingletonSDMBase_pinstanceS_VATS->m98;
         if (BSTSingletonSDMBase_pinstanceS_VATS->m98 != 0)
@@ -695,12 +695,10 @@ void init_bhkConvert_vHk2BSScaleSC_VATSEmotions()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSEmotions
 
 // @f4 0x142bc6750
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -546,22 +546,22 @@ public:
     virtual void DeleteThis();
     virtual void GetBoundsObject();
     virtual void Generate();
-    virtual void CollectObjects(NiAVObject* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*));
+    virtual void CollectObjects(NiAVObject* apObject, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*));
 
     char pad08[0xed8];
     char list[8];       // 0xee0
 };
 
-void BSParticleShaderCollisionEmitter::CollectObjects(NiAVObject* source, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
+void BSParticleShaderCollisionEmitter::CollectObjects(NiAVObject* apObject, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
 {
-    if (!source)
+    if (!apObject)
         return;
     if (ausDepthLimit != 0 && ausCurrentDepth >= ausDepthLimit)
         return;
-    Node* pnode = source->IsNode();
+    Node* pnode = apObject->IsNode();
     if (!pnode)
         return;
-    if (source->m_spCollisionObject)
+    if (apObject->m_spCollisionObject)
     {
         NiPointer_NiNode held;
         held.m_pObject = pnode;
@@ -719,9 +719,9 @@ bool BSParticleShaderCubeEmitter_Generate(const BSParticleShaderCubeEmitter*)
 
 // @f4 0x14284b480  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSParticleShaderEmitter_lambda_632482ae_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSParticleShaderEmitter_lambda_632482ae_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1280,12 +1280,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

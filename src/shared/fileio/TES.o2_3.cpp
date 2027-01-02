@@ -69,7 +69,7 @@ extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
 }
 
-void TES_ClearCellsForWorld(layout::TES* owner, const void* source)
+void TES_ClearCellsForWorld(layout::TES* owner, const void* apWorld)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
     for (uint32_t i = 0; i < count; ++i) {
@@ -79,7 +79,7 @@ void TES_ClearCellsForWorld(layout::TES* owner, const void* source)
             const void* entrySource = (entry[0x40] & 1)
                 ? 0
                 : reinterpret_cast<TESObjectCELL*>(entry)->pWorldSpace;
-            if (entrySource == source) {
+            if (entrySource == apWorld) {
                 TES_RemoveCellFromExteriorBuffer(owner, entry, true);
                 count = iExteriorBufferSize_uValue_str;
                 --i;
@@ -213,20 +213,20 @@ struct Item
 
 struct Checker
 {
-    bool TES_IsCellLoaded(Item* item, bool flag);
+    bool TES_IsCellLoaded(Item* apCell, bool abIgnorebuffered);
 };
-bool Checker::TES_IsCellLoaded(Item* item, bool flag)
+bool Checker::TES_IsCellLoaded(Item* apCell, bool abIgnorebuffered)
 {
     bool bresult = false;
-    if (item)
+    if (apCell)
     {
-        int type = item->cCellState;
+        int type = apCell->cCellState;
         switch (type)
         {
         case 3:
         case 4:
         case 5:
-            bresult = !flag;
+            bresult = !abIgnorebuffered;
             break;
         case 6:
         case 7:

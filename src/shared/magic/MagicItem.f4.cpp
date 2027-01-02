@@ -13,6 +13,7 @@
 #include "types/NiNode.h"
 #include "types/EffectItem.h"
 #include "BSFixedString.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x140077740  shared/magic/MagicItem.cpp:106
 namespace ns_MagicItem_dtor {
@@ -197,7 +198,7 @@ public:
 // src: PC_PDB_2019 0x140077e20
 void MagicItem::LoadEffectItemList(TESFile *apFile, const char *apSpellName) {
   switch (apFile->GetTESChunk()) {
-  case CHUNK_EFID: {
+  case EFID_ID: {
     unsigned int ieffectID;
     apFile->GetChunkData(&ieffectID, 4);
     TESForm::AddCompileIndex(ieffectID, apFile);

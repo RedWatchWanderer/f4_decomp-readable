@@ -1077,7 +1077,6 @@ public:
     T* pPtr;
 };
 
-class TESFile;
 extern uint32_t MaskDwordAt334By1(const uint32_t* file);
 
 class TESForm {

@@ -189,7 +189,7 @@ namespace Scaleform
                 bool Result;
             };
 
-            // src: PDB 1.10.155 (class, ThrowUninitializedError, ConstructBuiltinObject, constructBuiltinObject); the members are gaps
+            // src: PDB 1.10.155 (class, ThrowTypeError, ConstructBuiltinObject, constructBuiltinObject); the members are gaps
             class VM
             {
             public:
@@ -209,7 +209,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
                 template <class ObjT>
                 CheckResult ConstructBuiltinObject(SPtr<ObjT>& pobj, const char* gname, unsigned argc = 0, const Value* argv = 0)
@@ -279,7 +279,7 @@ namespace Scaleform
                     {
                         if (!toIntersect)
                         {
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
                         if (toIntersect->isEmpty() || isEmpty())
                         {
@@ -306,7 +306,7 @@ namespace Scaleform
                         bool res1;
                         if (!toIntersect)
                         {
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
                         intersects(res1, toIntersect);
                         if (!res1)

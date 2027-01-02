@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSStandardSoundDef in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
@@ -17,6 +21,8 @@
 #include "NewOverloads.h"
 #include "fields/BGSStandardSoundDef.h"
 #include "enums/BSCRC32.h"
+#include "types/BGSSoundDescriptor.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1404c19a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
@@ -365,11 +371,11 @@ struct SoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apData)
+bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arResolutionA, void* apData)
 {
-    BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arg, 1);
+    BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
-    void* field8 = arg->pBuffer;
+    void* field8 = arResolutionA->pBuffer;
     return self->m_pVTable->DoResolve(self, field8, 0.0f, apData);
 }
 
@@ -422,10 +428,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSStandardSoundDef_lambda_a2b94432_operator_call(const uint32_t& key, void* const& item)
+bool BGSStandardSoundDef_lambda_a2b94432_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -547,11 +553,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAut
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>, BSTCreateFactoryManager<unsigned int, BGSSoundDescriptor, 8>>
 // (constructor): registers the creator under its key with the BGSSoundDescriptor factory manager.
-const void** AutoRegisterFactory_BGSStandardSoundDef(const void** creator, const unsigned int& key)
+const void** AutoRegisterFactory_BGSStandardSoundDef(const void** creator, const unsigned int& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSStandardSoundDef;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSSoundDescriptor()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSSoundDescriptor()) + 8, aIdentifier, &self);
     return creator;
 }
 
@@ -809,24 +815,9 @@ BGSStandardSoundDef* BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>:
 }   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Create
 
 // @f4 0x1404c2c00  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-};
-
-class BGSStandardSoundDefCreator
-{
-public:
-    void BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* item);
-};
-
-void BGSStandardSoundDefCreator::BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy
+class BGSStandardSoundDef;
+class BGSSoundDescriptor;
+template void BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>::Destroy(const BGSSoundDescriptor*) const;
 
 // @f4 0x1404c2c20  bsaudio/BSISoundOutputModel.h:66
 struct vc0 {
@@ -1155,12 +1146,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 }
 
 // @f4 0x142b6bff0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

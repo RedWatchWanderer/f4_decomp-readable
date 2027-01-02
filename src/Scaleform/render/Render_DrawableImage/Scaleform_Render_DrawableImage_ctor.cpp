@@ -531,7 +531,6 @@ struct EntryListAccessor
 {
 };
 typedef List2<Entry, EntryListAccessor> EntryList;
-class EntryData;
 class RenderNotify
 {
 public:

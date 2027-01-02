@@ -1284,17 +1284,17 @@ static inline void swapCoordinates(float &a, float &b) {
   a = tmp;
 }
 
-bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 &line,
-                   LineCircleHit &hit) {
+bool BSNavmeshMath_CircleLineIntersection(const Circle3 &arCircle, const Segment3 &arLineSegment,
+                   LineCircleHit &arResults) {
   bool found = false;
-  hit.eType = 0;
-  if (circle.fRadius >= 0.001f) {
-    PlanePoint start = line.Start;
-    PlanePoint end = line.End;
-    PlanePoint offset = -circle.Center;
+  arResults.eType = 0;
+  if (arCircle.fRadius >= 0.001f) {
+    PlanePoint start = arLineSegment.Start;
+    PlanePoint end = arLineSegment.End;
+    PlanePoint offset = -arCircle.Center;
     start += offset;
     end += offset;
-    const float scale = 1.0f / circle.fRadius;
+    const float scale = 1.0f / arCircle.fRadius;
     start *= scale;
     end *= scale;
     PlanePoint delta = end - start;
@@ -1313,11 +1313,11 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
       found = true;
       if (discriminant < 0.001f) {
         const float invNorm = 1.0f / fb;
-        hit.eType = 3;
+        arResults.eType = 3;
         PlanePoint point(-(fp * slope), fp);
         point *= invNorm;
-        hit.first.CircleParam = point;
-        hit.first.fSegmentParam = (hit.first.CircleParam.x - start.x) * finvDeltaX;
+        arResults.first.CircleParam = point;
+        arResults.first.fSegmentParam = (arResults.first.CircleParam.x - start.x) * finvDeltaX;
       } else {
         const float invNorm = 1.0f / fb;
         float root = sqrtf(discriminant);
@@ -1325,25 +1325,25 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
         float xMinus = (-(fp * slope) - root) * invNorm;
         float yPlus = (root * slope + fp) * invNorm;
         float yMinus = (fp - root * slope) * invNorm;
-        hit.eType = 4;
+        arResults.eType = 4;
         if (delta.x < 0.0f) {
-          hit.first.CircleParam.x = xPlus;
-          hit.first.CircleParam.y = yPlus;
-          hit.second.CircleParam.x = xMinus;
-          hit.second.CircleParam.y = yMinus;
+          arResults.first.CircleParam.x = xPlus;
+          arResults.first.CircleParam.y = yPlus;
+          arResults.second.CircleParam.x = xMinus;
+          arResults.second.CircleParam.y = yMinus;
         } else {
-          hit.first.CircleParam.x = xMinus;
-          hit.first.CircleParam.y = yMinus;
-          hit.second.CircleParam.x = xPlus;
-          hit.second.CircleParam.y = yPlus;
+          arResults.first.CircleParam.x = xMinus;
+          arResults.first.CircleParam.y = yMinus;
+          arResults.second.CircleParam.x = xPlus;
+          arResults.second.CircleParam.y = yPlus;
         }
-        hit.first.fSegmentParam = (xPlus - start.x) * finvDeltaX;
-        hit.second.fSegmentParam = (xMinus - start.x) * finvDeltaX;
+        arResults.first.fSegmentParam = (xPlus - start.x) * finvDeltaX;
+        arResults.second.fSegmentParam = (xMinus - start.x) * finvDeltaX;
       }
     }
     if (bflipXY) {
-      swapCoordinates(hit.first.CircleParam.x, hit.first.CircleParam.y);
-      swapCoordinates(hit.second.CircleParam.x, hit.second.CircleParam.y);
+      swapCoordinates(arResults.first.CircleParam.x, arResults.first.CircleParam.y);
+      swapCoordinates(arResults.second.CircleParam.x, arResults.second.CircleParam.y);
     }
   }
   return found;
@@ -1367,7 +1367,7 @@ class Sphere
 };
 enum ANGLE_DIRECTION
 {
-    CLOCKWISE,
+    AD_CCW,
     AD_CW
 };
 class CCTResult
@@ -1418,7 +1418,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         float inverse = FUN_004019b0(sqr_length - deltaRadius_sqr);
         if (aDirection == AD_CCW)
         {
-            aResults.Results[ivalidCount].Direction = CLOCKWISE;
+            aResults.Results[ivalidCount].Direction = AD_CCW;
             aResults.Results[ivalidCount].Circle1Param.fCos = (deltaRadius * v.x + v.y * inverse) * tangent;
             aResults.Results[ivalidCount].Circle1Param.fSin = (deltaRadius * v.y - v.x * inverse) * tangent;
         }
@@ -1446,7 +1446,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         }
         else
         {
-            aResults.Results[ivalidCount].Direction = CLOCKWISE;
+            aResults.Results[ivalidCount].Direction = AD_CCW;
             aResults.Results[ivalidCount].Circle1Param.fCos = (sumRadius * v.x - v.y * tangent2) * inverse2;
             aResults.Results[ivalidCount].Circle1Param.fSin = (sumRadius * v.y + v.x * tangent2) * inverse2;
         }

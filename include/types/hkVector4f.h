@@ -3,6 +3,7 @@
 #pragma once
 #include "f4_common.h"
 #include <xmmintrin.h>
+#ifndef HK_MASKTOCMP_F   // hkPlanarPrelude.h already provides the class
 
 class hkMatrix3f;
 class hkQTransformf;
@@ -112,3 +113,4 @@ public:
 
     __m128 m_quad;   // 0x0
 };   // 0x10
+#endif

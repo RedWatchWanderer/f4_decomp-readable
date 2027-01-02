@@ -1106,7 +1106,7 @@ struct void_t {};
 
 namespace bnet {
 
-enum BNetError : unsigned long long { BNET_OK = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 
 namespace _impl {
 
@@ -1312,7 +1312,7 @@ struct void_t {};
 
 namespace bnet {
 
-enum BNetError : unsigned long long { BNET_OK = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 
 namespace _impl {
 
@@ -1518,7 +1518,7 @@ struct void_t {};
 
 namespace bnet {
 
-enum BNetError : unsigned long long { BNET_OK = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 
 namespace _impl {
 
@@ -3120,7 +3120,7 @@ class User;
 // src: PC_PDB_2019 0x1425b6890
 enum BNetError : __int64
 {
-    kBNetErrorNone = 0
+    Success = 0
 };
 
 template <class T>
@@ -3223,7 +3223,7 @@ namespace ns_BSPlatform_BSBNetAccountManager_OnIsAccountLinkable {
 // src: PC_PDB_2019 0x1425b6990
 
 namespace bnet {
-enum BNetError : __int64 { kBNetErrorNone };
+enum BNetError : __int64 { Success };
 class HttpResponseInfo;
 }
 

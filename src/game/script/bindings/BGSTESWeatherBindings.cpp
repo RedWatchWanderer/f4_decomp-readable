@@ -90,9 +90,9 @@ struct Holder {
 };
 
 // Reports entry 57 as "Weather".  src: STRING "Weather"
-void GameScript_BindTESWeatherTypeToScript(Holder* holder)
+void GameScript_BindTESWeatherTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(57, "Weather");
+    apVM->pPtr->RegisterObjectType(57, "Weather");
 }
 
 // @f4 0x14144f9f0  game/script/bindings/BGSTESWeatherBindings.cpp:73
@@ -885,20 +885,20 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+void BSScript_Internal_BindCObject_TESWeather(PayloadLink** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
     int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
-    if ((*self)->payload) {
-        held = (*self)->payload;
+    if ((*apScriptObj)->payload) {
+        held = (*apScriptObj)->payload;
         _InterlockedIncrement(&held->references);
     }
 
     if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x39, akCObj);
         if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, handle);
         }
     }
 
@@ -1544,11 +1544,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // description (ours): (unpack Papyrus object variable to form pointer for form type 0x39)
-void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->HandleIsType(0x39u, BSScript_Object_GetHandle(obj));
         } else {
@@ -1556,7 +1556,7 @@ void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const void* var) {
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
@@ -1649,14 +1649,14 @@ bool BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub(BSScript_NativeF
 }   // namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub
 
 // @f4 0x141451270  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESWeather_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESWeather_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESWeather_IsValid()
 {
     return vtable != 0;
 }
@@ -2272,12 +2272,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings
 
 // @f4 0x142bfb1f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -196,7 +196,7 @@ public:
 
 class ActionInput {
 public:
-    enum ACTIONPRIORITY { Immediate = 0, Queued = 1, Normal = 2 };
+    enum ACTIONPRIORITY { AP_IMPERATIVE = 0, AP_QUEUE = 1, AP_TRY = 2 };
     struct Data {
         union {
             float f;
@@ -752,7 +752,7 @@ void PlayerCharacter::Update(float afDelta) {
         if (!(fDrawSheatheSafetyTimer > 0.0f)) {
             ::SetWeaponState(this, WEAPON_STATE(3));
             BGSDefaultObjectManager& rDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-            TESActionData actionData(ActionInput::Queued, this, rDefaults.pObjectArray[72], 0, 0.0f);
+            TESActionData actionData(ActionInput::AP_QUEUE, this, rDefaults.pObjectArray[72], 0, 0.0f);
             if (!actionData.DoIt())
                 ::SetWeaponMagicDrawn(this, false);
             fDrawSheatheSafetyTimer = -FLT_MAX;
@@ -771,7 +771,7 @@ void PlayerCharacter::Update(float afDelta) {
         fAutoReloadTimer += GetRealFrameDelta();
         if (fAutoReloadTimer >= fPlayerAutoReloadDelaySec.uValue.f) {
             fAutoReloadTimer = -1.0f;
-            TESActionData reloadAction(ActionInput::Normal, this, GetDefaultObjects().pObjectArray[108], 0, 0.0f);
+            TESActionData reloadAction(ActionInput::AP_TRY, this, GetDefaultObjects().pObjectArray[108], 0, 0.0f);
             reloadAction.DoIt();
         }
     }

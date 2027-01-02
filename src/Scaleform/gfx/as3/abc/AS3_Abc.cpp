@@ -35,11 +35,11 @@ int Read16<unsigned char>(const unsigned char*& cp)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Read16_unsigned_char
 
 // @f4 0x1421a8640  Scaleform/gfx/as3/abc/AS3_Abc.cpp:30
-uint32_t Scaleform_GFx_AS3_Abc_Read16_unsigned_char_uint64(uint64_t offset, uint8_t** cursor)
+uint32_t Scaleform_GFx_AS3_Abc_Read16_unsigned_char_uint64(uint64_t data, uint8_t** cursor)
 {
     uint8_t* base = *cursor;
-    uint32_t high = base[offset + 1];
-    uint32_t low = base[offset];
+    uint32_t high = base[data + 1];
+    uint32_t low = base[data];
     *cursor = base + 2;
     return (high << 8) | low;
 }
@@ -63,15 +63,15 @@ struct Pair
     unsigned int m_hi;
 };
 
-double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(Self* self)
+double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(Self* cp)
 {
-    unsigned char* p = self->m_ptr;
+    unsigned char* p = cp->m_ptr;
     Pair v;
     v.m_lo = ((unsigned int)p[3] << 24) | ((unsigned int)p[2] << 16) |
              ((unsigned int)p[1] << 8) | p[0];
     v.m_hi = ((unsigned int)p[7] << 24) | ((unsigned int)p[6] << 16) |
              ((unsigned int)p[5] << 8) | p[4];
-    self->m_ptr = p + 8;
+    cp->m_ptr = p + 8;
     return *(double*)&v;
 }
 
@@ -81,10 +81,10 @@ struct ByteStream
     uint8_t* data;
 };
 
-double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_uint64(uint64_t offset, ByteStream* stream)
+double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_uint64(uint64_t data, ByteStream* stream)
 {
     uint8_t* base = stream->data;
-    uint8_t* p = base + offset;
+    uint8_t* p = base + data;
 
     uint32_t lo = ((uint32_t)p[3] << 24) | ((uint32_t)p[2] << 16) | ((uint32_t)p[1] << 8) | p[0];
     uint32_t hi = ((uint32_t)p[7] << 24) | ((uint32_t)p[6] << 16) | ((uint32_t)p[5] << 8) | p[4];
@@ -100,13 +100,13 @@ double Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_uint64(uint64_t offset, By
 
 // @f4 0x1421a8750  Scaleform/gfx/as3/abc/AS3_Abc.cpp:132
 // Reads a signed 24-bit little-endian value and advances the pointer (Scaleform::GFx::AS3::Abc::ReadS24, pointer form).
-int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char(const unsigned char*& p)
+int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char(const unsigned char*& cp)
 {
-    const unsigned char* q = p;
+    const unsigned char* q = cp;
     const unsigned char b0 = *q++;
     const unsigned char b1 = *q++;
     const unsigned char b2 = *q++;
-    p = q;
+    cp = q;
     unsigned int v = (b2 << 16) | (b1 << 8) | b0;
     if ((signed char)b2 < 0)
         return -1 - (int)(v ^ 0xFFFFFF);
@@ -193,12 +193,12 @@ StringDataPtr ReadStringPtr(const unsigned char*& cp, uint64_t size)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char
 
 // @f4 0x1421a8870  Scaleform/gfx/as3/abc/AS3_Abc.cpp:111
-int64_t * Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2(int64_t *argument1,int64_t argument2,int64_t *argument3,int64_t argument4)
+int64_t * Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2(int64_t *argument1,int64_t data,int64_t *cp,int64_t size)
 {
-  int64_t value1 = *argument3;
-  argument1[1] = argument4;
-  *argument1 = value1 + argument2;
-  *argument3 = value1 + argument4;
+  int64_t value1 = *cp;
+  argument1[1] = size;
+  *argument1 = value1 + data;
+  *cp = value1 + size;
   return argument1;
 }
 

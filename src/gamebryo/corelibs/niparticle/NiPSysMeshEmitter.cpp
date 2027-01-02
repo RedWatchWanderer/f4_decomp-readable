@@ -319,20 +319,20 @@ struct NiPSysMeshEmitter
 {
     uint8_t unk00[0xc8];
     void* listener;
-    void AddNiGeometryEmitter(NiGeometry* object);
+    void AddNiGeometryEmitter(NiGeometry* pkGeomEmitter);
 };
 
 void NiTArray_AddFirstEmpty_NiGeometry(void* self, NiGeometry** object);
 
-void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* object)
+void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* pkGeomEmitter)
 {
-    if (object != 0)
+    if (pkGeomEmitter != 0)
     {
-        NiGeometry* current = object;
-        _InterlockedIncrement(&object->m_uiRefCount);
+        NiGeometry* current = pkGeomEmitter;
+        _InterlockedIncrement(&pkGeomEmitter->m_uiRefCount);
         NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)this + 0xc8, &current);
-        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->DeleteThis();
+        if (_InterlockedDecrement(&pkGeomEmitter->m_uiRefCount) == 0)
+            pkGeomEmitter->DeleteThis();
     }
 }
 }   // namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter
@@ -505,8 +505,8 @@ extern unsigned int WeightedRandom_BinarySearch(float const *apCDF, unsigned int
 
 class NiPSysMeshEmitter : public NiPSysEmitter {
 public:
-  enum InitialVelocityType { VELOCITY_USE_NORMALS = 0 };
-  enum MeshEmissionType { EMIT_FROM_FACE_SURFACE = 3 };
+  enum InitialVelocityType { NI_VELOCITY_USE_NORMALS = 0 };
+  enum MeshEmissionType { NI_EMIT_FROM_FACE_SURFACE = 3 };
   char geometryLists[0x70];
   InitialVelocityType m_eInitVelocityType;
   MeshEmissionType m_eEmissionType;
@@ -600,7 +600,7 @@ bool NiPSysMeshEmitter::EmitFromFace(
       position = _mm_mul_ps(_mm_add_ps(_mm_add_ps(vertex0, vertex1), vertex2),
                             _mm_set1_ps(1.0f / 3.0f));
 
-      if (m_eInitVelocityType == VELOCITY_USE_NORMALS) {
+      if (m_eInitVelocityType == NI_VELOCITY_USE_NORMALS) {
         MeshPoint normal0;
         GetHalf3(normal0, pnormals, uiindex0);
         MeshPoint normal1;
@@ -616,7 +616,7 @@ bool NiPSysMeshEmitter::EmitFromFace(
         velocity = _mm_mul_ps(normal0, magnitude);
       }
 
-      if (m_eEmissionType == EMIT_FROM_FACE_SURFACE) {
+      if (m_eEmissionType == NI_EMIT_FROM_FACE_SURFACE) {
         float r1sqrt = FastSqrt(BSRandom::Float0To1());
         float r2 = BSRandom::Float0To1();
         float weight0 = 1.0f - r1sqrt;
@@ -1467,12 +1467,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {
@@ -1500,12 +1500,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

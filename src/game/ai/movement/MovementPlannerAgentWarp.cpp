@@ -33,10 +33,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3c9d0  bsmain/BSModelDB.h:365
-TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -50,16 +50,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -68,8 +68,8 @@ bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::
 // MovementPlannerAgentWarp_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
-    self->value = other->value;
+Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* _AeNewPriority) {
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -234,7 +234,6 @@ namespace ns_MovementPlannerAgentWarp_Init {
 // object by form ID; when it exists, caches it as an actor (null if it is not one) and records
 // whether that actor fails the movement check.
 
-
 class TESForm
 {
 public:
@@ -354,7 +353,6 @@ extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
 
 // PathingRequestStopMoving::GetClassType  // src: PDB 1.10.155
 extern unsigned int PathingRequestStopMoving_GetClassType(void);
-
 
 // BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
 struct BSTSmartPointer_BSPathingRequest
@@ -596,22 +594,22 @@ struct MovementPlannerAgentWarp
     }
 };
 
-void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& buffer)
+void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& arStream)
 {
-    state->LoadBase(&buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &buffer);
-    buffer.ReadFloat(state->FieldAt<float>(0x88));
+    state->LoadBase(&arStream);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &arStream);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &arStream);
+    arStream.ReadFloat(state->FieldAt<float>(0x88));
 
     uint32_t myID;
-    buffer.ReadFormId(myID);
+    arStream.ReadFormId(myID);
     Form* pactorForm = TESForm_GetFormByNumericID(myID);
     state->FieldAt<Form*>(0x90) = pactorForm ? (pactorForm->cFormType == 0x41 ? pactorForm : 0) : 0;
 
     uint32_t mode;
-    buffer.ReadWord(mode);
+    arStream.ReadWord(mode);
     state->FieldAt<uint32_t>(0xb0) = mode;
-    buffer.ReadWord(state->FieldAt<uint32_t>(0xb4));
+    arStream.ReadWord(state->FieldAt<uint32_t>(0xb4));
 
     Form* owner = state->FieldAt<Form*>(0x90);
     if (owner)
@@ -655,7 +653,6 @@ public:
     T* pPtr;
 };
 
-
 template <class T, class Allocator>
 class BSTArrayRefCounted
 {
@@ -698,7 +695,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
-
 
 template <class T>
 class BSTSingletonImplicit
@@ -1010,133 +1006,6 @@ void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source
     return status;
 }
 
-// @f4 0x140f3e8e0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentWarp {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementPlannerAgentWarp;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentWarp
-
-// @f4 0x140f3e930  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentWarp {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementPlannerAgentWarp;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentWarp
-
 // @f4 0x140f3e980  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_ctor {
 // Vtables stored into the object during construction.
@@ -1423,52 +1292,6 @@ struct MovementPlannerAgentWarp {
 void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(MovementPlannerAgentWarp* self, bool aValue) { self->m_value = aValue; }
 }   // namespace ns_MovementPlannerAgentWarp_AllowPlayerDialogueWarping
 
-// @f4 0x140f3ecd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Create {
-class MovementPlannerAgentWarp;
-class MovementAgent;
-
-extern MovementPlannerAgentWarp* MovementPlannerAgentWarp_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual MovementPlannerAgentWarp* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0xc8;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return MovementPlannerAgentWarp_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Create
-
-// @f4 0x140f3ed20  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy {
-class MovementPlannerAgentWarp;
-
-
-
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>* creator, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy
-
 // @f4 0x140f3ed40  bspathfinding/BSPathingSolution.h:548
 // src: PDB 1.10.155 name BSPathingSolution::GetFirstLoadedVirtualNode.
 // src: PC_PDB_2019 BSVirtualPathingNode
@@ -1714,7 +1537,6 @@ void SettingT_INISettingCollection_InitCollection();                 // initiali
 __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bWarpOnConsecutiveFailuresSC();                 // atexit destructor for the setting
 
-
 void init_bWarpOnConsecutiveFailuresSC()
 {
     int savedGuard = etMemContextS;
@@ -1775,7 +1597,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentWarp()
 // @f4 0x142aafd30  game/ai/movement/MovementPlannerAgentWarp.cpp:51
 namespace ns_init_iWarpMaxPathFailureCountSC {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting iWarpMaxPathFailureCountSC;   // INISetting "iWarpMaxPathFailureCount:Pathfinding"
@@ -1827,12 +1648,12 @@ void init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp
 
 // @f4 0x142be54e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1893,7 +1714,6 @@ void atexit_autoRegisterMovementPathManagerAgentFailSafeWarp()
 // @f4 0x142be5590
 namespace ns_atexit_bWarpOnConsecutiveFailuresSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bWarpOnConsecutiveFailuresSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1912,7 +1732,6 @@ void DestroyINISetting_bWarpOnConsecutiveFailures_Pathfinding()
 
 // @f4 0x142be55d0
 namespace ns_atexit_fMinFailureDistanceSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinFailureDistanceSC;
@@ -1933,7 +1752,6 @@ void DestroyINISetting_fMinFailureDistance_Pathfinding()
 // @f4 0x142be5610
 namespace ns_atexit_fWarpMaxTimeSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWarpMaxTimeSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1952,7 +1770,6 @@ void DestroyINISetting_fWarpMaxTime_Pathfinding()
 
 // @f4 0x142be5650
 namespace ns_atexit_fWarpPathOffsetSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWarpPathOffsetSC;
@@ -1973,7 +1790,6 @@ void DestroyINISetting_fWarpPathOffset_Pathfinding()
 // @f4 0x142be5690
 namespace ns_atexit_fWarpRequestActorRadiusSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWarpRequestActorRadiusSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1991,7 +1807,6 @@ void DestroyINISetting_fWarpRequestActorRadius_Pathfinding()
 }   // namespace ns_atexit_fWarpRequestActorRadiusSC
 
 // @f4 0x142be56d0
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iWarpMaxPathFailureCountSC;

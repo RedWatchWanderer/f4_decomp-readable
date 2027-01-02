@@ -887,12 +887,12 @@ bool HitTestRoundJoinStroke<TransformerBase>(
 // @f4 0x1421d4ec0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -912,12 +912,12 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor(ObjectSlot* slot,
 // @f4 0x1421d4f60  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_2(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_2(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -3031,7 +3031,7 @@ Object* Scaleform_Render_MeshProvider_GetCorrectBounds(void* apArg1, Object* apA
 }   // namespace ns_Scaleform_Render_MeshProvider_GetCorrectBounds
 
 // @f4 0x1421d73d0  Scaleform/render/Render_Primitive.h:216
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_Render_MeshProvider_GetFillCount();
@@ -3098,7 +3098,7 @@ class FillData {
 public:
     PrimitiveFillType PrimFill;
     ImageFillMode FillMode;
-    const VertexFormat* pFormat;
+    const VertexFormat* pVFormat;
 
     explicit FillData(FillType type);
     explicit FillData(GradientData* gradient);
@@ -3112,7 +3112,7 @@ public:
         pGradient = fill.pGradient;
         PrimFill = fill.PrimFill;
         FillMode = fill.FillMode;
-        pFormat = fill.pFormat;
+        pVFormat = fill.pVFormat;
         return *this;
     }
 };
@@ -3193,7 +3193,7 @@ void ShapeMeshProvider::GetFillData(FillData* pdata, unsigned drawLayer, unsigne
 {
     if (meshGenFlags & MeshGen_Mask) {
         *pdata = FillData(Fill_Mask);
-        pdata->pFormat = &Scaleform_Render_VertexXY16iCF32_Format;
+        pdata->pVFormat = &Scaleform_Render_VertexXY16iCF32_Format;
     } else {
         ComplexFill* complex = getComplexFill(drawLayer, fillIndex, nullptr);
         if (complex) {
@@ -3204,7 +3204,7 @@ void ShapeMeshProvider::GetFillData(FillData* pdata, unsigned drawLayer, unsigne
                 *pdata = FillData(image->GetAsImage(), complex->FillMode);
                 if (DrawLayers[drawLayer].Image9GridType && (meshGenFlags & MeshGen_Scale9)) {
                     pdata->PrimFill = PrimFill_UVTexture;
-                    pdata->pFormat = &Scaleform_Render_Image9GridVertex_Format;
+                    pdata->pVFormat = &Scaleform_Render_Image9GridVertex_Format;
                 }
             }
         } else {
@@ -3619,9 +3619,9 @@ struct Table {
     uint32_t* DrawLayers_Data_Data;
 };
 
-uint32_t Scaleform_Render_ShapeMeshProvider_GetLayerStartPos(Table* table, uint32_t index)
+uint32_t Scaleform_Render_ShapeMeshProvider_GetLayerStartPos(Table* table, uint32_t drawLayer)
 {
-    uint64_t scaled = (uint64_t)index * 5;
+    uint64_t scaled = (uint64_t)drawLayer * 5;
     return table->DrawLayers_Data_Data[scaled];
 }
 
@@ -4598,7 +4598,7 @@ float Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4(Scaleform_Render_T
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4
 
 // @f4 0x1421d8230  Scaleform/render/Render_Primitive.h:203
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_MeshProvider_HitTestShape()
 {
     return false;
@@ -4946,13 +4946,13 @@ struct Log
     virtual void LogMessageVarg(LogInfo* info, const char* format, va_list args);
 };
 
-void Scaleform_Log_LogWarning(Log* object, const char* format, ...)
+void Scaleform_Log_LogWarning(Log* object, const char* fmt, ...)
 {
     LogInfo info;
     info.unknown000 = 0x21000;
     va_list args;
-    va_start(args, format);
-    object->LogMessageVarg(&info, format, args);
+    va_start(args, fmt);
+    object->LogMessageVarg(&info, fmt, args);
 }
 
 // @f4 0x1421d85c0  Scaleform/render/render_shapedatafloat.h:120
@@ -7068,13 +7068,13 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_uint(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_unsigned_int_AllocatorLH_POD_unsigned_int_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_unsigned_int_AllocatorLH_POD_unsigned_int_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_uint(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_uint(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_uint(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uint(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

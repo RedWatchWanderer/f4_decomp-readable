@@ -689,8 +689,8 @@ class hknpMaterialLibrary : public hkReferencedObject
   public:
     hknpMaterialLibrary(int);
     virtual ~hknpMaterialLibrary();
-    hkSignal1<hknpMaterialId> m_materialAdded, m_materialModified, m_materialRemoved;
-    hkFreeListArray<hknpMaterial, hknpMaterialId> m_materials;
+    hkSignal1<hknpMaterialId> m_materialAddedSignal, m_materialModifiedSignal, m_materialRemoved;
+    hkFreeListArray<hknpMaterial, hknpMaterialId> m_entries;
 };
 struct hknpBodyQualityLibraryCinfo
 {
@@ -1475,11 +1475,11 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
         m_materialLibrary.setAndDontIncrementRefCount(new hknpMaterialLibrary(16));
     else
         m_materialLibrary = cinfo.m_materialLibrary;
-    m_materialLibrary->m_materialAdded.subscribe(this,
+    m_materialLibrary->m_materialAddedSignal.subscribe(this,
                                                  &hknpWorldEx::onMaterialAddedSignal, "hknpWorldEx");
-    m_materialLibrary->m_materialModified.subscribe(this,
+    m_materialLibrary->m_materialModifiedSignal.subscribe(this,
                                                     &hknpWorldEx::onMaterialModifiedSignal, "hknpWorldEx");
-    m_dirtyMaterials.setSizeAndFill(0, m_materialLibrary->m_materials.m_elements.getSize(), 0);
+    m_dirtyMaterials.setSizeAndFill(0, m_materialLibrary->m_entries.m_elements.getSize(), 0);
 
     if (cinfo.m_motionPropertiesLibrary.val() == 0)
     {
@@ -2445,8 +2445,8 @@ class hknpMotionPropertiesLibrary : public hkReferencedObject
 class hknpMaterialLibrary : public hkReferencedObject
 {
   public:
-    hkSignal1<hknpMaterialId> m_materialAdded;
-    hkSignal1<hknpMaterialId> m_materialModified;
+    hkSignal1<hknpMaterialId> m_materialAddedSignal;
+    hkSignal1<hknpMaterialId> m_materialModifiedSignal;
 };
 class hknpBodyQualityLibrary : public hkReferencedObject
 {
@@ -2808,9 +2808,9 @@ hknpWorld::~hknpWorld()
     getEventDispatcher()
         ->getSignal(static_cast<hknpEventType::Enum>(::hknpEventType::BODY_EXITED_BROAD_PHASE))
         .hkSignal2_unsubscribe_hknpWorldEx(reinterpret_cast<hknpWorldEx *>(this), &hknpWorldEx::hknpWorldEx_removeBodiesWhichLeftTheBroadPhase);
-    m_materialLibrary->m_materialModified.unsubscribe(this,
+    m_materialLibrary->m_materialModifiedSignal.unsubscribe(this,
                                                       &hknpWorldEx::onMaterialModifiedSignal);
-    m_materialLibrary->m_materialAdded.unsubscribe(this,
+    m_materialLibrary->m_materialAddedSignal.unsubscribe(this,
                                                    &hknpWorldEx::onMaterialAddedSignal);
     m_qualityLibrary->m_qualityModified.hkSignal1_unsubscribe_hknpBodyQualityId(reinterpret_cast<hknpWorldEx *>(this),
                                                       &hknpWorldEx::onQualityModifiedSignal);
@@ -3043,8 +3043,8 @@ struct __declspec(align(16)) hknpWorldCinfo {
     unsigned int m_r6[2];
     int m_solverTau;
     float m_solverDamp;
-    int m_solverMicrosteps;
     int m_solverIterations;
+    int m_solverMicrosteps;
     int m_defaultSolverTimestep;
     unsigned int m_maxApproachSpeedForHighQualitySolver;
     unsigned char m_enableSolverDynamicScheduling;
@@ -3125,8 +3125,8 @@ void hknpWorld::getCinfo(hknpWorldCinfo& cinfo) const {
     cinfo.m_solverTau = m_solverInfo_m_tau;
     cinfo.m_solverDamp = _mm_cvtss_f32(m_solverInfo_m_damping.m_real);
     cinfo.m_defaultSolverTimestep = m_solverInfo_m_expectedDeltaTime;
-    cinfo.m_solverMicrosteps = m_solverInfo_m_numSteps;
-    cinfo.m_solverIterations = m_solverInfo_m_numMicroSteps;
+    cinfo.m_solverIterations = m_solverInfo_m_numSteps;
+    cinfo.m_solverMicrosteps = m_solverInfo_m_numMicroSteps;
     if (m_shapeTagCodec.m_pntr == m_nullShapeTagCodec.m_pntr) {
         cinfo.m_broadPhaseConfig = 0;
     } else {
@@ -5579,7 +5579,7 @@ class hknpBody
 {
 public:
     hkUint8 m_pad0[0x6c];
-    hkUint32 m_deactivatedIslandIndex;
+    hkUint32 m_broadPhaseId;
     hkUint8 m_pad1[0x90 - 0x70];
 };
 
@@ -5651,7 +5651,7 @@ void hknpWorld::activateBody(hknpBodyId bodyId)
     hknpWriteScope scope(m_threadSafetyCheck);
     isBodyValid(bodyId);
     const hknpBody& body = getBody(bodyId);
-    if (body.m_deactivatedIslandIndex + 1 != 0)
+    if (body.m_broadPhaseId + 1 != 0)
     {
         m_deactivationManager->markBodyForActivation(bodyId);
     }

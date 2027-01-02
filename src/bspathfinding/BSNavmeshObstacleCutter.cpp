@@ -1768,7 +1768,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1795,7 +1795,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x142560240
 template <>
-unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>, BSScrapArrayAllocator, ObstacleCoverEdgeSegment>(const BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>& arArray, const ObstacleCoverEdgeSegment& arKey, const ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>, BSScrapArrayAllocator, ObstacleCoverEdgeSegment>(const BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>& arArray, const ObstacleCoverEdgeSegment& arValue, const ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -1806,7 +1806,7 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSor
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else
@@ -1984,8 +1984,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4aaa8f7f {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1994,7 +1994,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2062,7 +2062,7 @@ struct RelinkEdges {
         uint32_t side = edge.iEdgeIndex;
         triangle.ClearEdge(side);
         triangle.triangles[side] = link;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSNavmesh* navmesh;
@@ -2087,8 +2087,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4aaa8f7f<Relink
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2104,8 +2104,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ad760492 {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2114,7 +2114,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2160,7 +2160,7 @@ struct UpdateEdgeCover {
         } else {
             navmesh->RemoveCoverFromEdge(edge.usTriangle, edge.iEdgeIndex);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSNavmesh* navmesh;
@@ -2185,8 +2185,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ad760492<Update
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -3350,13 +3350,13 @@ void BSCRC32_GenerateCRC_2(ScatterTableKey* out, uint16_t id, unsigned int flags
 bool BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(ScatterTable* table, void* entries, unsigned int hash, ScatterTableEntry* entry, void* removed);
 
 // Removes one entry from a scatter table; the key is built from the entry's id.
-bool BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData(ScatterTable* table, ScatterTableEntry* entry)
+bool BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData(ScatterTable* table, ScatterTableEntry* aKey)
 {
     ScatterTableKey key;
     uint8_t removed;
 
-    BSCRC32_GenerateCRC_2(&key, entry->id, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(table, table->entries, key.hash, entry, &removed);
+    BSCRC32_GenerateCRC_2(&key, aKey->id, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(table, table->entries, key.hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData
 

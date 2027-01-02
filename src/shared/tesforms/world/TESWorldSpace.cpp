@@ -1128,8 +1128,8 @@ struct TESWorldSpace
     unsigned char cWorldFlags; // +0x8C
 };
 
-void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x2;
     } else {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x2;
@@ -1188,8 +1188,8 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 
 // @f4 0x1404931e0  shared/tesforms/world/TESWorldSpace.cpp:2420
 // src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
-void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags |= 0x1;
     } else {
         reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags &= ~0x1;
@@ -1213,11 +1213,11 @@ bool TESWorldSpace::GetHasBorderRegion() const
 }   // namespace ns_TESWorldSpace_GetHasBorderRegion
 
 // @f4 0x140493220  shared/tesforms/world/TESWorldSpace.cpp:2459
-void TESWorldSpace_SetHasBorderRegion(layout::TESWorldSpace* worldSpace, bool enabled)
+void TESWorldSpace_SetHasBorderRegion(layout::TESWorldSpace* worldSpace, bool abVal)
 {
     layout::TESWorldSpace* record = worldSpace;
     uint8_t& flags = record->cFlags;
-    if (enabled)
+    if (abVal)
         flags |= 4;
     else
         flags &= ~4;
@@ -1354,8 +1354,8 @@ bool TESWorldSpace::GetNoLODWater() const
 
 // @f4 0x1404932d0  shared/tesforms/world/TESWorldSpace.cpp:2502
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
-void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x8;
     } else {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x8;
@@ -1381,8 +1381,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 
 // @f4 0x140493310  shared/tesforms/world/TESWorldSpace.cpp:2519
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
-void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWorldSpace_SetNoLand(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x10;
     } else {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x10;
@@ -1408,8 +1408,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 
 // @f4 0x140493350  shared/tesforms/world/TESWorldSpace.cpp:2536
 // src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
-void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWorldSpace_SetNoSky(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x20;
     } else {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x20;
@@ -1424,8 +1424,8 @@ uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
 
 // @f4 0x140493390  shared/tesforms/world/TESWorldSpace.cpp:2553
 // src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
-void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWorldSpace_SetNoGrass(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x80;
     } else {
         reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x80;
@@ -1488,9 +1488,9 @@ float TESWorldSpace::GetDefaultLandHeight()
 }   // namespace ns_TESWorldSpace_GetDefaultLandHeight
 
 // @f4 0x1404933f0  shared/tesforms/world/TESWorldSpace.cpp:2297
-void TESWorldSpace_SetDefaultLandHeight(layout::TESWorldSpace* self, float value)
+void TESWorldSpace_SetDefaultLandHeight(layout::TESWorldSpace* self, float afVal)
 {
-    self->fDefaultLandHeight = value;
+    self->fDefaultLandHeight = afVal;
 }
 
 // @f4 0x140493400  shared/tesforms/world/TESWorldSpace.cpp:2304
@@ -1549,9 +1549,9 @@ float TESWorldSpace::GetDefaultWaterHeight()
 }   // namespace ns_TESWorldSpace_GetDefaultWaterHeight
 
 // @f4 0x140493440  shared/tesforms/world/TESWorldSpace.cpp:2315
-void TESWorldSpace_SetDefaultWaterHeight(layout::TESWorldSpace* self, float value)
+void TESWorldSpace_SetDefaultWaterHeight(layout::TESWorldSpace* self, float afVal)
 {
-    self->fDefaultWaterHeight = value;
+    self->fDefaultWaterHeight = afVal;
 }
 
 // @f4 0x140493450  shared/tesforms/world/TESWorldSpace.cpp:2322
@@ -2290,7 +2290,7 @@ private:
 
 class TESWorldSpace {
 public:
-    void ReleaseCell(TESObjectCELL* cell);
+    void ReleaseCell(TESObjectCELL* apCell);
 
 private:
     struct CellTable {
@@ -2314,12 +2314,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x1404940f0
-void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
+void TESWorldSpace::ReleaseCell(TESObjectCELL* apCell) {
     const MemoryContextChange context(0x68);
-    if (cell && !cell->IsInterior()) {
+    if (apCell && !apCell->IsInterior()) {
         int x;
         int icelly;
-        cell->GetDataXandY(x, icelly);
+        apCell->GetDataXandY(x, icelly);
         const int key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
         CellMapLock.Lock();
         uint32_t hash;
@@ -2331,7 +2331,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
                 bool matches = false;
                 do {
                     if (entry->Key == key) {
-                        matches = entry->Value == cell;
+                        matches = entry->Value == apCell;
                         if (matches) {
                             break;
                         }
@@ -2355,7 +2355,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
                         next->pNext = nullptr;
                     }
                     ++exteriorCells.uiFree;
-                    cell->SetWorldSpace(nullptr);
+                    apCell->SetWorldSpace(nullptr);
                 }
             }
         }
@@ -3909,28 +3909,28 @@ struct NiPointer_TESObjectREFR
 
 void TESObjectREFR_Events_SendActorLocationChange(NiPointer_TESObjectREFR* ptr, void* from, void* to) throw();
 
-void TESWorldSpace_RemoveFromSky(TESWorldSpace* self, TESObjectREFR* form)
+void TESWorldSpace_RemoveFromSky(TESWorldSpace* self, TESObjectREFR* apRef)
 {
-    if (!form)
+    if (!apRef)
         return;
     TESObjectCELL* pcell = TESWorldSpace_GetSkyCell(self);
     if (!pcell)
         return;
     TESObjectREFR* typed = 0;
-    if (form->cFormType == ACHR_ID)
-        typed = form;
+    if (apRef->cFormType == ACHR_ID)
+        typed = apRef;
     void* poldloc = 0;
     if (typed)
         poldloc = TESObjectREFR_GetCurrentLocation(typed);
-    TESObjectCELL_RemoveReference(pcell, form);
-    TESObjectREFR_MoveRefToNewSpace(form, 0, self);
+    TESObjectCELL_RemoveReference(pcell, apRef);
+    TESObjectREFR_MoveRefToNewSpace(apRef, 0, self);
     if (typed)
     {
         Actor_RemoveFarSkinObject(typed);
         void* after = TESObjectREFR_GetCurrentLocation(typed);
         if (after != poldloc)
         {
-            NiPointer_TESObjectREFR ptr(form);
+            NiPointer_TESObjectREFR ptr(apRef);
             TESObjectREFR_Events_SendActorLocationChange(&ptr, poldloc, after);
         }
     }
@@ -4887,19 +4887,19 @@ struct RmTable {
 
     // Conditionally removes a 32-bit keyed entry from the scatter table if its value matches the functor target.
     // src: PC_PDB_2019 0x140498da0
-    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint32_t& key, MatchFunctor& matchFn);
+    bool ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint32_t& arKey, MatchFunctor& arFunctor);
 };
 
-bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint32_t& key, MatchFunctor& matchFn) {
+bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint32_t& arKey, MatchFunctor& arFunctor) {
     bool removed = false;
-    if (entries) {
-        RmEntry* pentry = &entries[hash & (uiSize - 1)];
+    if (apTable) {
+        RmEntry* pentry = &apTable[auiHashValue & (uiSize - 1)];
         if (pentry->pNext) {
-            uint32_t k = key;
+            uint32_t k = arKey;
             RmEntry* prev = 0;
             do {
                 if (pentry->Key == k) {
-                    removed = (pentry->Value == matchFn.apCell);
+                    removed = (pentry->Value == arFunctor.apCell);
                     if (removed) {
                         RmEntry* pfree = pentry->pNext;
                         if (pfree == pTerminator) {
@@ -8849,12 +8849,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESWorldSpace()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESWorldSpace
 
 // @f4 0x142b6adb0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

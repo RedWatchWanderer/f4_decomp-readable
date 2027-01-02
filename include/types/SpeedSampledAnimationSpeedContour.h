@@ -10,6 +10,7 @@ class NiBinaryStream;
 class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour
 {
 public:
+    SpeedSampledAnimationSpeedContour();
     virtual ~SpeedSampledAnimationSpeedContour();
     virtual void LoadBinaryImpl(NiBinaryStream &, const unsigned int);
 

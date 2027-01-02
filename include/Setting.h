@@ -49,6 +49,9 @@ public:
     static SETTING_TYPE DataType(const char* key);   // 0x141c92180
     unsigned int DataSize();                         // 0x141c920e0
     float Float() const { return uValue.f; }         // kept copy 0x140008840 (10 Dec 2026, RedWatchWanderer)
+    int Int() const { return uValue.i; }             // these: names and signatures of PDB 1.10.155
+    unsigned int UInt() const { return uValue.u; }
+    bool Bool() const { return uValue.b; }
 
     SETTING_VALUE uValue;   // +0x08
     const char* pKey;       // +0x10  "name" or "name:Section"
@@ -93,6 +96,7 @@ public:
     virtual ~SettingCollectionMap();                 // 0x1400201a0
     virtual void Add(T* setting);                    // 0x140021ea0
     virtual void Remove(T* setting);                 // 0x140025720
+    struct Entry;                                    // the settings are kept in a tree, sorted by their names: SettingCollectionMap.inl
 protected:
     virtual bool WriteSettings();                    // 0x140026da0
     virtual bool ReadSettings();                     // 0x140024fa0

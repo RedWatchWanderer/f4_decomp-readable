@@ -440,12 +440,12 @@ extern void* imp_gethostname;
 
 void hkStringBuf_operator_assign_char(void* object, const char* hostname);
 
-void hkBsdGetAddressString(void* object)
+void hkBsdGetAddressString(void* addrString)
 {
     char hostname[0x100];
     typedef int (*GethostnameFn)(char*, int);
     ((GethostnameFn)imp_gethostname)(hostname, 0x100);
-    hkStringBuf_operator_assign_char(object, hostname);
+    hkStringBuf_operator_assign_char(addrString, hostname);
 }
 
 // @f4 0x141a60f00  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:250
@@ -466,14 +466,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkBsdSocket_operator_delete(GameObject* object, uint64_t index)
+void hkBsdSocket_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a60f60

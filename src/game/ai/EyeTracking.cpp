@@ -824,12 +824,12 @@ extern uint32_t HandleMap[];
 extern float TimeToNextStateTransition[];
 extern uint16_t EyeTrackingState[];
 
-void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
+void EyeTrackingService_TrackTargetFor(uint32_t auiHandleC, float afSeconds) {
     EyeTrackingLock.Lock();
     uint32_t n = uiCurrentNumberTracking;
     for (uint32_t i = 0; i < n; ++i) {
-        if (HandleMap[i] == key) {
-            TimeToNextStateTransition[i] = val;
+        if (HandleMap[i] == auiHandleC) {
+            TimeToNextStateTransition[i] = afSeconds;
             EyeTrackingState[i] = 16;
             i = n;
         }

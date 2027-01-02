@@ -47,10 +47,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSLargeRefData_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSLargeRefData_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -64,25 +64,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSLargeRefData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSLargeRefData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSLargeRefData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSLargeRefData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140374490  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSLargeRefData_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSLargeRefData_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -255,8 +255,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -375,8 +375,8 @@ void BGSLargeRefData::RemoveOverlapDataForRef(unsigned int auiRefID)
 	OverlapRefDataRemoverFunc refremover(auiRefID);
 	OverlapMap::iterator it = CellOverlappingRefMap.begin();
 	OverlapMap::iterator itEnd = CellOverlappingRefMap.end();
-	BSContainer::ForEachResult eResult = BSContainer::kContinue;
-	while (it != itEnd && eResult == BSContainer::kContinue)
+	BSContainer::ForEachResult eResult = BSContainer::Continue;
+	while (it != itEnd && eResult == BSContainer::Continue)
 	{
 		eResult = refremover(it->pValue);
 		++it;
@@ -574,30 +574,30 @@ inline uint32_t PackCellCoordinates(int16_t cellX, int16_t cellY)
 void BGSLargeRefData_AddOverlapData(void* occupancyMap, uint32_t formID, uint32_t homeCell, uint32_t cell);
 
 // Records, for every cell the reference spans, that the reference from its home cell occupies it.
-void BGSLargeRefData_AddOverlapDataForRef(BGSLargeRefData* occupancyMap, TESObjectREFR* reference)
+void BGSLargeRefData_AddOverlapDataForRef(BGSLargeRefData* occupancyMap, TESObjectREFR* apRef)
 {
     AllocationContextScope scope;
     scope.Enter(0x68);
-    if (reference && reference->BGSLargeRefData_IsLargeRef() && !reference->IsDeleted())
+    if (apRef && apRef->BGSLargeRefData_IsLargeRef() && !apRef->IsDeleted())
     {
         CellArray overlaparray;
         overlaparray.Construct();
-        reference->TESObjectREFR_FindOverlappedCells(&overlaparray);
+        apRef->TESObjectREFR_FindOverlappedCells(&overlaparray);
         uint32_t count = overlaparray.base.size;
         if (count)
         {
-            uint32_t uirefID = reference->iFormID;
+            uint32_t uirefID = apRef->iFormID;
             uint32_t uiparentkey;
             int16_t cellX;
             int16_t icellY;
-            if (reference->pParentCell)
+            if (apRef->pParentCell)
             {
-                reference->pParentCell->GetDataXandY(&cellX, &icellY);
+                apRef->pParentCell->GetDataXandY(&cellX, &icellY);
                 uiparentkey = PackCellCoordinates(cellX, icellY);
             }
             else
             {
-                uiparentkey = TESWorldSpace_GetKeyForWorldCoord(&reference->data_Location);
+                uiparentkey = TESWorldSpace_GetKeyForWorldCoord(&apRef->data_Location);
             }
             for (uint32_t index = 0; index < count; ++index)
             {
@@ -859,10 +859,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSLargeRefData_lambda_f735bd7a_operator_call(const uint32_t& key, void* const& item)
+bool BGSLargeRefData_lambda_f735bd7a_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1141,8 +1141,8 @@ extern TES* tes;
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct OwnerCellChecker
@@ -1166,7 +1166,7 @@ struct OwnerCellChecker
                 }
             }
         }
-        return bFound ? kStop : kContinue;
+        return bFound ? Stop : Continue;
     }
 };
 
@@ -1194,11 +1194,11 @@ ForEachResult FormArray::BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_OwnerCel
 {
     iterator it = begin();
     TESForm** itEnd = end();
-    ForEachResult eResult = kContinue;
+    ForEachResult eResult = Continue;
     for (; it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != kContinue)
+        if (eResult != Continue)
             break;
     }
     return eResult;
@@ -1212,8 +1212,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_BGSLargeRefData {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1222,7 +1222,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1301,8 +1301,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BGSLargeRefData<BSCont
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -1370,8 +1370,8 @@ public:
 namespace BSContainer {
 // What a visitor returns: keep walking or stop.  src: reasoned name
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1444,8 +1444,8 @@ void ForEachValue(const BSTHashMap<Key, Value, Table>& arHashMap, Func& arFuncto
 {
     typename BSTHashMap<Key, Value, Table>::Iterator it = arHashMap.begin();
     typename BSTHashMap<Key, Value, Table>::Entry* last = arHashMap.end();
-    ForEachResult result = kContinue;
-    for (; it.current != last && result == kContinue; ++it) {
+    ForEachResult result = Continue;
+    for (; it.current != last && result == Continue; ++it) {
         result = arFunctor(it.current->value);
     }
 }
@@ -1708,11 +1708,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1723,11 +1723,11 @@ bool BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_NoOpPrev
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSLargeRefData(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSLargeRefData(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -1799,14 +1799,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const NiPointer_QueuedPromoteLargeReferencesTask* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_QueuedPromoteLargeReferencesTask* aValue);
 };
 
 // src: PC_PDB_2019 0x1403769a0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_QueuedPromoteLargeReferencesTask* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_QueuedPromoteLargeReferencesTask* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1822,11 +1822,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QueuedPromoteLargeReferencesTask(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QueuedPromoteLargeReferencesTask(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
                         entry->pNext = freeEntry;
@@ -1937,7 +1937,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_NORMAL = 2
+    IO_TASK_PRIORITY_HIGH = 2
 };
 
 class IOTask
@@ -1972,7 +1972,7 @@ class QueuedPromoteReferencesTask : public IOTask
 {
 public:
     QueuedPromoteReferencesTask(TESObjectCELL* apOwner)
-        : IOTask(IO_TASK_PRIORITY_NORMAL, true)
+        : IOTask(IO_TASK_PRIORITY_HIGH, true)
         , references()
         , largeReferences()
         , owner(apOwner)
@@ -2011,7 +2011,7 @@ void BSTArrayBase_ctor(void* apThis);
 
 enum IO_TASK_PRIORITY
 {
-    kIOTaskPriorityTwo = 2
+    IO_TASK_PRIORITY_HIGH = 2
 };
 
 class IOTask
@@ -2057,7 +2057,7 @@ private:
 };
 
 QueuedPromoteReferencesTask::QueuedPromoteReferencesTask(TESForm* apOwner)
-    : IOTask(kIOTaskPriorityTwo, true)
+    : IOTask(IO_TASK_PRIORITY_HIGH, true)
 {
     pOwner = apOwner;
 }
@@ -2168,9 +2168,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedPromoteLargeReferencesTask_operator_assign(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** NiPointer_QueuedPromoteLargeReferencesTask_operator_assign(RefCounted** apThis, RefCounted* const* arPtr)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *arPtr;
 	RefCounted* pOld = *apThis;
 	if (pOld != pNew)
 	{
@@ -2551,11 +2551,11 @@ struct Owner_QueuedPromoteLargeReferencesTask_GetDescription {
     Target_QueuedPromoteLargeReferencesTask_GetDescription* pOwner;  // +0x70
 };
 
-bool QueuedPromoteLargeReferencesTask_GetDescription(Owner_QueuedPromoteLargeReferencesTask_GetDescription* owner, char* buffer, uint32_t size)
+bool QueuedPromoteLargeReferencesTask_GetDescription(Owner_QueuedPromoteLargeReferencesTask_GetDescription* owner, char* apDescription, uint32_t aiSize)
 {
     Target_QueuedPromoteLargeReferencesTask_GetDescription* target = owner->pOwner;
     uint32_t value = target->iFormID;
-    FormatTextBuffer(buffer, size, "QueuedPromoteLargeReferencesTask for (%i, %i) '%s' (%08X)", TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetFormEditorID(), value);
+    FormatTextBuffer(apDescription, aiSize, "QueuedPromoteLargeReferencesTask for (%i, %i) '%s' (%08X)", TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetFormEditorID(), value);
     return true;
 }
 

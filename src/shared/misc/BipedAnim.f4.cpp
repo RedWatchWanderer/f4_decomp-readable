@@ -2824,7 +2824,7 @@ void BipedAnim::LoadBipedParts()
 
 // @f4 0x1401bfa40  shared/misc/BipedAnim.cpp:1359
 namespace ns_BipedAnim_QueueBipedParts {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL = 0 };
 
 class QueuedFile {
 public:
@@ -7405,7 +7405,7 @@ struct BGSInventoryItem {
     };
 
     template <class F>
-    BSContainer::ForEachResult ForEachStack(F& functor);
+    BSContainer::ForEachResult ForEachStack(F& arFunctor);
     template <class F>
     BSContainer::ForEachResult ForEachExtraList(F& functor);
 
@@ -7433,12 +7433,12 @@ struct FindEquippedExtraDataFunctor {
 
 // Calls the functor on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>(FindEquippedExtraDataFunctor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>(FindEquippedExtraDataFunctor& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
     while (result == BSContainer::Continue && pstack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
         pstack = pstack->spNextStack;
     }
     return result;

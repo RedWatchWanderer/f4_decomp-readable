@@ -225,8 +225,8 @@ template unsigned char min2<unsigned char, unsigned char>(unsigned char x, unsig
 
 // @f4 0x1417bf570  Havok/common/base/types/hkBaseTypes.h:44
 // hkAddByteOffset_hknpMotionProperties: adds a byte offset to a buffer pointer.
-char* hkAddByteOffset_hknpMotionProperties(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffset_hknpMotionProperties(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x1417bf580  Havok/common/base/types/hkBaseTypes.h:799

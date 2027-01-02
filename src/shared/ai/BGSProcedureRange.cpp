@@ -34,7 +34,6 @@
 #include "hkPlanarPrelude.h"
 #include "shared/ActorHandle.h"
 #include "shared/BGSProcedureRange.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/Collector.h"
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/FormEntry.h"
@@ -55,7 +54,6 @@
 #include "shared/HashTable.h"
 #include "Setting.h"
 #include "shared/IProcedure.h"
-#include "shared/BGSProcedureParamInfo.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/AlwaysMatchFunctor.h"
 #include "shared/RefObject.h"
@@ -284,93 +282,6 @@ int BGSProcedureRange_lambda_8070c6ed_operator_call(ValidationContext* context, 
     return 1;
 }
 
-// @f4 0x140014bf0  shared/ai/BGSProcedureRange.cpp:438
-namespace ns_BGSProcedureRange_ctor {
-struct HeapArrayStorage
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
-};
-
-void BSTArrayHeapAllocator_ctor(HeapArrayStorage* storage);
-void BSTArrayBase_ctor(uint32_t* count);
-
-struct ParameterArray
-{
-    HeapArrayStorage ParametersA;
-    uint32_t ParametersA_iSize;
-    uint32_t allocationFlags;
-    bool bPointerMode;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&ParametersA);
-        BSTArrayBase_ctor(&ParametersA_iSize);
-        bPointerMode = false;
-    }
-};
-
-struct ProcedureVTable;
-extern ProcedureVTable BGSProcedureBase_vftable;
-extern ProcedureVTable BGSProcedureRange_vftable;
-
-struct BGSProcedureBase
-{
-    ProcedureVTable* vtable;
-    ParameterArray conditions;
-
-    void Initialize()
-    {
-        vtable = &BGSProcedureBase_vftable;
-        conditions.Initialize();
-    }
-};
-
-struct BGSProcedureRange : BGSProcedureBase
-{
-    struct Target
-    {
-        uint32_t uiFlags;
-        void* pFlagOverrides;
-
-        void Clear()
-        {
-            uiFlags = 0;
-            pFlagOverrides = 0;
-        }
-    };
-
-    Target target;
-
-    BGSProcedureRange* BGSProcedureRange_ctor();
-};
-
-BGSProcedureRange* BGSProcedureRange::BGSProcedureRange_ctor()
-{
-    Initialize();
-    target.Clear();
-    vtable = &BGSProcedureRange_vftable;
-    return this;
-}
-}   // namespace ns_BGSProcedureRange_ctor
-
-// @f4 0x140014c70  shared/ai/BGSProcedureRange.cpp:457
-namespace ns_BGSProcedureRange_GetNumParamsExpected {
-class BGSProcedureRange;
-// BGSProcedureRange_GetNumParamsExpected: returns the constant 15.
-// src: reasoned â€” immediate-return shape.
-int BGSProcedureRange_GetNumParamsExpected(const BGSProcedureRange* self) { return 15; }
-}   // namespace ns_BGSProcedureRange_GetNumParamsExpected
-
-// @f4 0x140014c80  shared/ai/BGSProcedureRange.cpp:448
-namespace ns_BGSProcedureRange_GetCanSucceed {
-// Always true (a trivial override).
-bool BGSProcedureRange_GetCanSucceed()
-{
-    return true;
-}
-}   // namespace ns_BGSProcedureRange_GetCanSucceed
-
 // @f4 0x140014c90  shared/ai/BGSProcedureRange.cpp:476
 namespace ns_BGSProcedureRange_Process {
 void BGSProcedureRange_ProcessLow(void*, void*);
@@ -391,7 +302,6 @@ struct BGSProcedureRange {
     virtual void CreateExecState() {}
     virtual void InitExecState(void* arg) = 0;
 };
-
 
 struct BGSProcessContext {
     BGSProcessParams* rParams;
@@ -660,12 +570,12 @@ struct BGSProcessContext {
     A* rExecState;
 };
 
-void BGSProcedureRange_InitExecState(void*, BGSProcessContext* arg2)
+void BGSProcedureRange_InitExecState(void*, BGSProcessContext* arContext)
 {
-    A* rexecState = arg2->rExecState;
+    A* rexecState = arContext->rExecState;
     if (rexecState->field9c != BSUntypedPointerHandle_21_5_hNull)
         return;
-    void** p0 = (void**)arg2->rParams;
+    void** p0 = (void**)arContext->rParams;
     void* ractor = *p0;
     void* tmp;
     void* r = Actor_GetActorHandle(ractor, &tmp);
@@ -673,112 +583,6 @@ void BGSProcedureRange_InitExecState(void*, BGSProcessContext* arg2)
     BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink((char*)ractor + 0x170, (char*)rexecState + 8);
 }
 }   // namespace ns_BGSProcedureRange_InitExecState
-
-// @f4 0x140017a80  shared/ai/BGSProcedureRange.cpp:466
-namespace ns_BGSProcedureRange_InitSDM {
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureRange, IProcedure>        ProcedureRangeCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureRange;
-extern "C" uint32_t      S31_BGSProcedureRange;
-extern "C" void          atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureRangeFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes.Assign( "Range" );
-
-    if ( ( S31_BGSProcedureRange & 1 ) == 0 )
-    {
-        S31_BGSProcedureRange |= 1;
-        void* self = new ( &autoRegBGSProcedureRange )
-            AutoRegisterFactory<ProcedureRangeCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureRange ) AutoRegisterCreator<BGSProcedureRange, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange );
-    }
-}
-}   // namespace ns_BGSProcedureRange_InitSDM
 
 // @f4 0x140017e00  shared/ai/BGSProcedureRange.cpp:1609
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1080,7 +884,6 @@ public:
     unsigned int uiSize;
 };
 
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -1245,14 +1048,12 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
 {
     T* pPtr;
 };
-
 
 // src: RTTI (BSPathingStreamWrite)
 class BSPathingStreamWrite
@@ -1302,7 +1103,6 @@ struct AITimeStamp
 
     float fTimeStamp;
 };
-
 
 // src: PC_PDB_2019 (BSTEventSink<MovementMessageUpdateRequestImmediate>)
 class MovementMessageUpdateRequestImmediateSink
@@ -1461,7 +1261,6 @@ class BSUntypedPointerHandle {
     unsigned int value;
 };
 
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1469,16 +1268,14 @@ public:
                                 NiPointer<T>& result);
 };
 
-
 template <class Event>
 class BSTEventSource {
 public:
     void RegisterSink(BSTEventSink<Event>* sink);
 };
 
-
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
-    FindTriangleForLocationTraversableFilter(unsigned char traversal, float minHeight, float maxHeight);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     bool IsValidTri(const NiPoint3&, const BSNavmesh&, unsigned short, const NiPoint3&);
 
 private:
@@ -1520,7 +1317,7 @@ public:
     std::aligned_storage<0x6c, 4>::type searchParameters;
     unsigned char traversal;
     std::aligned_storage<0x20, 1>::type smoothingParameters;
-    BSTSmartPointer<MovementParameters> movementParameters;
+    BSTSmartPointer<MovementParameters> spDefaultParameters;
 };
 
 class BSPathingSolution {
@@ -1560,7 +1357,6 @@ extern void atexit_BSPathManager_QInstance_instance();
 
 unsigned char* InitializeFields8And10And19And0(unsigned char* manager);
 
-
 // src: reasoned from the actor handle and immediate movement event source
 class Actor {
 public:
@@ -1591,7 +1387,6 @@ class BSNavmeshWaypoint {
     unsigned int navMeshID;
     unsigned short triangle;
 };
-
 
 class BGSProcedureRangeExecState : public IProcedureTreeExecState,
                                    public BSTEventSink<MovementMessageUpdateRequestImmediate> {
@@ -1643,7 +1438,7 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
         spParameters.ptr->acceleration = 0.0f;
         spParameters.ptr->deceleration = 0.0f;
     } else {
-        BSTSmartPointer<MovementParameters> parameters(request->movementParameters);
+        BSTSmartPointer<MovementParameters> parameters(request->spDefaultParameters);
         spParameters = parameters;
     }
 
@@ -1679,7 +1474,6 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
 
 // @f4 0x140018b60  shared/ai/BGSProcedureRange.cpp:1644
 namespace ns_BGSProcedureRangeExecState_ShouldIdle {
-
 
 class Actor
 {
@@ -2024,7 +1818,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& a_handle, NiPointer<T>& a_ptr);
 };
 
-
 // A slot of the table: the key, the value and the chain pointer (null while the slot is empty)
 template <class K, class V, class S>
 struct BSTScatterTableEntry
@@ -2037,7 +1830,6 @@ struct BSTScatterTableEntry
 
 // The table's hash policy: a CRC of the key
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-
 
 template <class K, class V, class S, class H, class A, unsigned int GROW = 8>
 struct BSTScatterTableTraits
@@ -2174,7 +1966,6 @@ class RangeLeaderInfo
 public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
-
 
 template <class T, class Op>
 class BSTSingletonSDM
@@ -2405,9 +2196,9 @@ struct RangeFollowerInfo { char pad[4]; uint32_t iGroup; };
 extern "C" RangeFollowerInfo* BGSRangeFormationsSingleton_QFollowerInfo(void*, int*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
-int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* a, layout::BSPointerHandle_Actor* ahActorRight)
+int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* ahActorLeft, layout::BSPointerHandle_Actor* ahActorRight)
 {
-    int v = a->iBits;
+    int v = ahActorLeft->iBits;
     RangeFollowerInfo* pleft = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     v = ahActorRight->iBits;
     RangeFollowerInfo* pright = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
@@ -2552,9 +2343,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSProcedureRange_lambda_7036b973_operator_call(void* context, void* const& item)
+bool BGSProcedureRange_lambda_7036b973_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2706,7 +2497,6 @@ unsigned int ArrayPartitionRecursive_lambda_544a6126(BSTArray<ActorHandle, BSTAr
 namespace ns_ArrayQuickSortRecursive_lambda_544a6126 {
 // Sorts the items from first to last of an array with a comparison: partitions the range around a pivot and
 // sorts both sides.
-
 
 class Comparison;
 
@@ -3141,9 +2931,9 @@ struct ElementArray {
 };
 
 // Copy-constructs count elements from source starting at index.
-void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t index, uint32_t count, const BSPathingNode* source) {
-    BSPathingNode* element = &array->pBuffer[index];
-    for (uint32_t i = 0; i < count; ++i) {
+void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t aiStartIndex, uint32_t aiCount, const BSPathingNode* source) {
+    BSPathingNode* element = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         BSPathingNode* slot = &element[i];
         if (slot) {
             BSPathingNode_ctor_2(slot, source);
@@ -3407,14 +3197,14 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor(SearchArray* array, SearchValue* target,
+bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor(SearchArray* arArray, SearchValue* arValue,
     const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -3666,7 +3456,7 @@ struct Actor {
     uint32_t m_uiRefCount;
 };
 
-bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, layout::BSPointerHandle_Actor* out)
+bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, layout::BSPointerHandle_Actor* arhHandle)
 {
     uint32_t x = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
@@ -3680,7 +3470,7 @@ bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, 
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, pform);
         result = tmp;
     }
-    out->iBits = result;
+    arhHandle->iBits = result;
     return ok;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5
@@ -3766,7 +3556,6 @@ bool RemoveEntry(void* self, void** arpNode, void* arKey, void* arFunctor)
 namespace ns_BSTBTreePolicy_RemoveEntry_Setting_SettingCollectionMap_BSTObjectArenaHeapAlloc_uint {
 struct NameTree;
 
-
 struct SettingCollectionMap_Setting_Entry
 {
     BSFixedString K;
@@ -3836,7 +3625,7 @@ bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, BSTBTreePolicy_Node* apN
 
 // @f4 0x14001e1d0  game/savegame/buffers/BGSSaveGameBuffer.h:139
 namespace ns_BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5 {
-// addr: 0x140c5e2b0
+// addr: 0x14001e1d0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
 struct NiRefObject {
@@ -3984,52 +3773,6 @@ bool BSPathingStreamWrite_Write_BSPathingLocation(void* a, void* arVal)
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSPathingLocation
-
-// @f4 0x14001e880  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureRange {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSProcedureRange;
-// vtable of AutoRegisterCreator<BGSProcedureRange, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterCreator_vftable_BGSProcedureRange;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IProcedure();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSProcedureRange, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedure
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureRange(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSProcedureRange;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSProcedureRange;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureRange
-
-// @f4 0x14001e8d0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureRange {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSProcedureRange;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IProcedure();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): registers the creator under its key with the IProcedure factory manager.
-const void** AutoRegisterFactory_BGSProcedureRange(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSProcedureRange;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureRange
 
 // @f4 0x14001e990  bscore/bsautolock.h:99
 namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_BGSProcedureRange {
@@ -4786,7 +4529,6 @@ struct hknpClosestHitCollector
     hknpClosestHitCollector();
 };
 
-
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern unsigned char hknpCollisionQueryCollector_vftable[];
 extern unsigned char hknpClosestHitCollector_vftable[];
@@ -4944,7 +4686,6 @@ struct hknpQueryFilterData
 	unsigned int m_collisionFilterInfo;
 	unsigned __int64 m_userData;
 };
-
 
 hknpQueryFilterData* hknpQueryFilterData_ctor(hknpQueryFilterData* apThis)
 {
@@ -5999,52 +5740,6 @@ void* DestroyNiAVObjectPointers(NiPointer<NiAVObject>* self, unsigned int flags)
 }
 }   // namespace ns_NiPointer_NiAVObject_vector_deleting_dtor
 
-// @f4 0x140021180
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRange {
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRange(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRange
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
-// @f4 0x1400211d0
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureRange {
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureRange(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureRange
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
 // @f4 0x140021220
 #pragma push_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
 namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataInt {
@@ -6066,20 +5761,6 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDa
 }
 }   // namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataInt
 #pragma pop_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
-
-// @f4 0x140021270
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureRangeParamTypes {
-extern void BGSProcedureBase_dtor(void* object);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureRangeParamTypes(void* object, unsigned int flags)
-{
-    BGSProcedureBase_dtor(object);
-    if (flags & 1u) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureRangeParamTypes
 
 // @f4 0x1400212d0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -6142,29 +5823,6 @@ void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_scalar_deleting_dtor(Polymo
     return object;
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_scalar_deleting_dtor
-
-// @f4 0x1400213d0
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_scalar_deleting_dtor {
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureRange_IProcedure_scalar_deleting_dtor(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_scalar_deleting_dtor
-#pragma pop_macro("IBST_CREATOR_DECLARED")
 
 // @f4 0x140021420
 namespace ns_BSTEventSink_MovementMessageUpdateRequestImmediate_scalar_deleting_dtor {
@@ -6370,30 +6028,6 @@ void* SettingT_INISettingCollection_scalar_deleting_dtor(void* self, int flag)
     return self;
 }
 }   // namespace ns_SettingT_INISettingCollection_scalar_deleting_dtor
-
-// @f4 0x1400217b0
-namespace ns_BGSProcedureRange_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureRange, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureRange
-{
-public:
-	virtual ~BGSProcedureRange() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureRange_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureRange::BGSProcedureRange_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureRange::~BGSProcedureRange();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureRange_scalar_deleting_dtor
 
 // @f4 0x140021810
 namespace ns_BGSProcedureRangeExecState_scalar_deleting_dtor {
@@ -6760,10 +6394,10 @@ struct BlockDeque {
     uint32_t Size;             // 0x38
 
     void BSTObjectArenaScrapAlloc_Deallocate(Block* block) throw();
-    void BSTObjectArena_Clear_BSNavmesh(bool release);
+    void BSTObjectArena_Clear_BSNavmesh(bool abFreeMemory);
 };
 
-void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
+void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~DequeEntry();
         Block* first = pHead;
@@ -6778,7 +6412,7 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
             } else {
                 pCurrHeadPos = next->cBuffer;
             }
-            if (release) {
+            if (abFreeMemory) {
                 BSTObjectArenaScrapAlloc_Deallocate(first);
             } else {
                 first->pNext = pAvail;
@@ -6799,7 +6433,7 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
         } else {
             pCurrHeadPos = next->cBuffer;
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(pHead);
         } else {
             pHead->pNext = pAvail;
@@ -6812,7 +6446,7 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
     pCurrAddPos = 0;
     pCurrHeadPos = 0;
     ppTail = &pHead;
-    if (release) {
+    if (abFreeMemory) {
         while (pAvail != 0) {
             Block* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(pAvail);
@@ -7090,20 +6724,6 @@ void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* apNode, bool abFreeMemo
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_Setting
 
-// @f4 0x140022cb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy {
-class BGSProcedureRangeCreator
-{
-public:
-    void BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy(BGSProcedureRange* procedure);
-};
-
-void BGSProcedureRangeCreator::BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy(BGSProcedureRange* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy
-
 // @f4 0x140022cd0  bscore/BSTScatterTable.h:211
 class RangeFollowerInfo;
 template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::DestructEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*);
@@ -7225,22 +6845,13 @@ struct MovementParameters {
 float MovementParameters_GetAcceleration(const MovementParameters* self) { return self->fAcceleration; }
 }   // namespace ns_MovementParameters_GetAcceleration
 
-// @f4 0x140022f20  shared/ai/BGSProcedureRange.h:82
-// Always false (a trivial override).
-bool BGSProcedureRange_GetAllowPreferredSpeed()
-{
-    return false;
-}
-
 // @f4 0x140022f30  bspathfinding/MovementParameters.h:106
-
 
 float MovementParameters::GetAngleAcceleration() const
 {
     const char* fields = reinterpret_cast<const char*>(this);
     return *reinterpret_cast<const float*>(fields + 0x28);
 }
-
 
 // @f4 0x140022f40  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator {
@@ -7363,7 +6974,6 @@ public:
     BSNavmeshTriangle* Triangles;       // 0x28
 };
 
-
 // src: PC_PDB_2019 0x1400232b0
 NiPoint3 BSNavmesh::GetCenter(uint16_t ausTriangle) const
 {
@@ -7389,7 +6999,6 @@ uint32_t MovementParameters::GetClassType()
     }
     return MovementParameters_GetClassType_icrc;
 }
-
 
 // @f4 0x1400233e0  bsmain/bspointerhandlemanager.h:553
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle {
@@ -7492,7 +7101,6 @@ bool TESForm::GetDisabledOrDeleted() const
     return (disabled & 1) || (deleted & 1);
 }
 
-
 // @f4 0x140023490  bspathfinding/BSPathingSolution.h:573
 namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange {
 // BSPathingSolution::GetFirstNode: small accessor; the real name is unknown (Q9).
@@ -7523,9 +7131,9 @@ struct FlagHolder {
 };
 
 // Tells whether the given bit of the holder's field is set.
-bool Actor_GetFlag(FlagHolder* self, uint32_t bit)
+bool Actor_GetFlag(FlagHolder* self, uint32_t aeVal)
 {
-    if (self->uiFlags & (1u << bit))
+    if (self->uiFlags & (1u << aeVal))
         return true;
 
     return false;
@@ -7612,7 +7220,6 @@ struct IMovementState {
     virtual float DoGetMovementSpeed();
 };
 
-
 float IMovementState_GetMovementSpeed(__int64 self)
 {
     (*(__int64*)((char*)(self)));
@@ -7628,29 +7235,6 @@ template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21
 class RangeLeaderInfo;
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*);
 
-// @f4 0x1400236c0  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes {
-// One 24-byte entry of a static table; its first byte is a flag.
-struct TableEntry {
-    uint8_t flag;
-    uint8_t unk01[7];
-    void* unk08;
-    void* unk10;
-};
-
-extern TableEntry kProcedureRangeParamTypes_0_bRequired[];
-
-struct TableOwner {
-    uint8_t BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes(uint32_t index);
-};
-
-// Returns the flag of a table entry.
-uint8_t TableOwner::BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes(uint32_t iparamIndex)
-{
-    return kProcedureRangeParamTypes_0_bRequired[iparamIndex].flag;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes
-
 // @f4 0x1400236e0  bspathfinding/IMovementState.h:92
 namespace ns_IMovementState_GetPathingLocation {
 struct IMovementState {
@@ -7658,7 +7242,6 @@ struct IMovementState {
     virtual void s1();
     virtual void DoGetPathingLocation();
 };
-
 
 void IMovementState_GetPathingLocation(__int64 self)
 {
@@ -7750,7 +7333,6 @@ public:
 	volatile long m_uiRefCount;	// 0x08
 };
 
-
 // A reference keeps its handle-counted part at 0x20.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -7811,7 +7393,6 @@ class BSUntypedPointerHandle
 public:
 	uint32_t uiHandle;	// 0x00
 };
-
 
 struct HandleEntry
 {
@@ -8334,7 +7915,6 @@ void BSSpinLock::Lock(const char* formal)
     }
 }
 
-
 // @f4 0x140024550  bscore/BSTArray.inl:1478
 template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
@@ -8496,57 +8076,6 @@ void* SettingT_INISettingCollection_QCollection()
     return SettingT_INISettingCollection_pCollection;
 }
 }   // namespace ns_SettingT_INISettingCollection_QCollection
-
-// @f4 0x1400249a0  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes {
-
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];
-
-// src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
-// Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes(const void* object, uint32_t iparamIndex)
-{
-    return kProcedureRangeParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes
-
-// @f4 0x1400249c0  shared/ai/BGSProcedure.h:336
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes {
-extern void* kProcedureRangeParamTypes_0_pTypeCheck[1];
-
-void* BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes(void* self, uint32_t iparamIndex)
-{
-    return kProcedureRangeParamTypes_0_pTypeCheck[(uint64_t)iparamIndex * 3];
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes
-
-// @f4 0x1400249e0  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes {
-struct IPackageDataTypeCheck
-{
-    virtual ~IPackageDataTypeCheck();
-    virtual const void* GetTypeInfo() const;
-};
-
-struct ProcedureParameterInfo
-{
-    const IPackageDataTypeCheck* type;
-    const char* name;
-    const void* defaultValue;
-};
-
-extern const ProcedureParameterInfo kProcedureRangeParamTypes_0_pTypeCheck[];
-
-struct RangeProcedure
-{
-    const void* BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes(uint32_t parameterIndex) const;
-};
-
-const void* RangeProcedure::BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes(uint32_t iparamIndex) const
-{
-    return kProcedureRangeParamTypes_0_pTypeCheck[iparamIndex].type->GetTypeInfo();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes
 
 // @f4 0x140024a00  shared/tesforms/world/TESObjectREFR.h:674
 namespace ns_TESObjectREFR_QExtra_BGSProcedureRange {
@@ -8716,30 +8245,6 @@ void* BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_QInstanceS()
 }
 }   // namespace ns_BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_QInstanceS
 
-// @f4 0x140024ce0  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_QType
-
 // @f4 0x140024cf0  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_QType {
 extern char BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName;
@@ -8766,15 +8271,6 @@ void** BGSPackageDataBasicTemplate_QTypeS_int()
     return &kPackageDataIntTypeName;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_QTypeS_int
-
-// @f4 0x140024d10  shared/ai/BGSProcedure.h:314
-extern void* BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-
-// Returns the address of the global slot BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes.
-void** BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_QTypeS()
-{
-    return &BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-}
 
 // @f4 0x140024d20  shared/misc/handletypes.h:118
 namespace ns_HandleDetail_AsKeyStorage_QValue_RangeFollowerInfo {
@@ -8862,7 +8358,6 @@ struct BSPathingStreamRead {
     virtual void DoRead();
 };
 
-
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
     (*(__int64*)((char*)(arStream)));
@@ -8888,7 +8383,6 @@ struct BSPathingStreamRead {
     virtual void s12();
     virtual void DoReadPathingRequest();
 };
-
 
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
@@ -9125,7 +8619,7 @@ struct SettingCollectionMap {
     char pSettingFile[260];
     void* pHandle;
     SettingTree Settings;
-    void Remove(const Setting* setting);
+    void Remove(const Setting* apSetting);
 };
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -9133,11 +8627,11 @@ bool BSTBTreePolicy_RemoveImpl_Setting(SettingTreeState* state, const BSFixedStr
 void BSFixedString_dtor(BSFixedString* string);
 
 // RTTI: SettingCollectionMap<Setting>, slot 2 (Remove).
-void SettingCollectionMap::Remove(const Setting* setting)
+void SettingCollectionMap::Remove(const Setting* apSetting)
 {
-    if (setting && setting->pKey) {
+    if (apSetting && apSetting->pKey) {
         BSFixedString key;
-        BSTBTreePolicy_RemoveImpl_Setting(&Settings.state, BSFixedString_ctor_char(&key, setting->pKey));
+        BSTBTreePolicy_RemoveImpl_Setting(&Settings.state, BSFixedString_ctor_char(&key, apSetting->pKey));
         BSFixedString_dtor(&key);
     }
 }
@@ -9187,7 +8681,6 @@ class BSUntypedPointerHandle
 public:
     uint32_t handle;
 };
-
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -9653,18 +9146,18 @@ void BSTBTreePolicy_Node::BSTBTreePolicy_ShiftLeft_Setting(uint32_t auiEnd, uint
 // @f4 0x1400268e0  bscore/bstbtree.h:883
 // src: PDB 1.10.155 name BSTBTreePolicy::ShiftRight.
 // src: Fallout 4 executable; shifts two overlapping ranges one element forward.
-void BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(uint8_t* base, uint32_t index, uint32_t endIndex)
+void BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(uint8_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    const uint32_t count = endIndex - index;
+    const uint32_t count = auiEnd - auiStart;
     if (count != 0) {
         const size_t firstBytes = static_cast<size_t>(count) * 16;
-        const size_t start = index;
-        uint8_t* const first = base + start * 16;
+        const size_t start = auiStart;
+        uint8_t* const first = apNode + start * 16;
         memmove_s(first + 16, firstBytes, first, firstBytes);
 
         const size_t secondBytes = static_cast<size_t>(count) * 8;
-        const uint8_t* const second = (base + 0x48) + start * 8;
-        memmove_s(base + (start + 10) * 8, secondBytes, second, secondBytes);
+        const uint8_t* const second = (apNode + 0x48) + start * 8;
+        memmove_s(apNode + (start + 10) * 8, secondBytes, second, secondBytes);
     }
 }
 

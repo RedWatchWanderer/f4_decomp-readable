@@ -39,27 +39,27 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 // @f4 0x1423186d0  Scaleform/kernel/sf_hash.h:283
 void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(const void* object, const void* key, const uint8_t* source, uint64_t hash);
 
-void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* key, const uint8_t* source)
+void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* pmemAddr, const uint8_t* key)
 {
     uint64_t count = 4;
     uint64_t hash = 0x1505;
     do {
-        uint8_t value = source[--count];
+        uint8_t value = key[--count];
         hash = hash * 0x1003f + value;
     } while (count != 0);
-    Scaleform_HashSetBase_add_uint_HashsetCachedEntry(object, key, source, hash);
+    Scaleform_HashSetBase_add_uint_HashsetCachedEntry(object, pmemAddr, key, hash);
 }
 
 // @f4 0x142318700  Scaleform/render/render_boundbox.h:234
 uint64_t Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float(uint64_t arg1, uint64_t shape, uint64_t trans, uint64_t edgesToCheck)
 {
     *reinterpret_cast<uint32_t*>(arg1) = 0x7149f2ca;
     *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0x7149f2ca;
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0xf149f2cau;
     *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0xf149f2cau;
-    Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(arg2, arg3, arg1, arg4);
+    Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(shape, trans, arg1, edgesToCheck);
     return arg1;
 }
 
@@ -167,23 +167,23 @@ void Scaleform_HashSetBase::Add(void* pmemAddr, const uint32_t& key, uint64_t ha
 // @f4 0x142318a30  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x142318a80  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -347,7 +347,7 @@ ShapeSwfReader* Scaleform_GFx_ShapeSwfReader_ctor(ShapeSwfReader* apThis, unsign
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_ctor
 
 // @f4 0x1423192b0  Scaleform/gfx/GFx_ShapeSwf.cpp:296
-void* Scaleform_GFx_StrokeStyleSwfReader_ctor(void** self, void* value) { *self = value; return self; }
+void* Scaleform_GFx_StrokeStyleSwfReader_ctor(void** self, void* strokeStyle) { *self = strokeStyle; return self; }
 
 // @f4 0x1423192c0  Scaleform/gfx/GFx_ShapeSwf.cpp:1517
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_ctor {
@@ -984,13 +984,13 @@ struct HandleHolder {
     HandleTarget* pObject;
 };
 
-HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf(HandleHolder* holder, void* value)
+HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf(HandleHolder* holder, void* src)
 {
     HandleTarget* current = holder->pObject;
     if (current) {
-        current->inner.Release(value);
+        current->inner.Release(src);
     }
-    holder->pObject = (HandleTarget*)value;
+    holder->pObject = (HandleTarget*)src;
     return holder;
 }
 
@@ -1071,8 +1071,6 @@ struct ShapeMeshProvider {
     uint64_t                unk08;          // 0x08
     MeshProvider_RCImpl   provider;       // 0x10
 };
-
-struct ShapeDataInterface;
 
 struct MemoryHeap {
     virtual void Unk00() {}
@@ -1422,19 +1420,19 @@ void Scaleform_GFx_ConvertSwfLineStyles(void)
 // @f4 0x14231a370  Scaleform/gfx/GFx_ShapeSwf.cpp:302
 // src: PDB 1.10.155 name Scaleform::GFx::StrokeStyleSwfReader::ConvertSwfLineStyles; description (ours): — flag-mask normalizer. Copies the low ten flag bits into
 // the result, with a combined-flag case for the pair of bits 1 and 2.
-uint32_t Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles(uint32_t flags) {
+uint32_t Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles(uint32_t swfLineStyle) {
     uint32_t result = 0;
-    if (flags & 1u) result = 1u;
-    if (flags & 2u) result |= 2u;
-    if (flags & 4u) result |= 4u;
-    if ((flags & 6u) == 6u) result = 6u;
-    if (flags & 0x10u) result |= 0x10u;
-    if (flags & 0x20u) result |= 0x20u;
-    if (flags & 0x40u) result |= 0x40u;
-    if (flags & 0x80u) result |= 0x80u;
-    if (flags & 0x100u) result |= 0x100u;
-    if (flags & 0x200u) result |= 0x200u;
-    if (flags & 8u) result |= 8u;
+    if (swfLineStyle & 1u) result = 1u;
+    if (swfLineStyle & 2u) result |= 2u;
+    if (swfLineStyle & 4u) result |= 4u;
+    if ((swfLineStyle & 6u) == 6u) result = 6u;
+    if (swfLineStyle & 0x10u) result |= 0x10u;
+    if (swfLineStyle & 0x20u) result |= 0x20u;
+    if (swfLineStyle & 0x40u) result |= 0x40u;
+    if (swfLineStyle & 0x80u) result |= 0x80u;
+    if (swfLineStyle & 0x100u) result |= 0x100u;
+    if (swfLineStyle & 0x200u) result |= 0x200u;
+    if (swfLineStyle & 8u) result |= 8u;
     return result;
 }
 
@@ -1859,10 +1857,10 @@ void Scaleform_GFx_Stream_LogParseClass()
 }
 
 // @f4 0x14231aab0  Scaleform/gfx/GFx_Log.h:253
-void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParseShape(void* a, void* b, ...)
+void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParseShape(void* a, void* pfmt, ...)
 {
     va_list arguments;
-    va_start(arguments, b);
+    va_start(arguments, pfmt);
     va_end(arguments);
 }
 

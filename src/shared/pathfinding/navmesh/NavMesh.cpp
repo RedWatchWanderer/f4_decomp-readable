@@ -352,10 +352,10 @@ extern "C" void NavMesh_DeleteDoorPortalFromTriangle_ushort(NavMesh* self, uint1
 struct NavMesh {
     char m_pad_0x0[0x210];
     void* pNavmeshInfo;
-    void SetNavMeshInfo(NavMeshInfo* v);
+    void SetNavMeshInfo(NavMeshInfo* apNavMeshInfo);
 };
 
-void NavMesh::SetNavMeshInfo(NavMeshInfo* v) { pNavmeshInfo = v; }
+void NavMesh::SetNavMeshInfo(NavMeshInfo* apNavMeshInfo) { pNavmeshInfo = apNavMeshInfo; }
 
 // @f4 0x14073e8d0  shared/pathfinding/navmesh/NavMesh.cpp:636
 // addr: 0x14073e8d0
@@ -2483,14 +2483,14 @@ struct BSTSetBase {
 void BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(void* left, void* right);
 void BSTScatterTableBase_ForEachImpl_SetForEachConstShimFunctor_CopyValues(void* target, void* context);
 
-void BSTSetBase_CopyTo_uint(BSTSetBase* holder, BSTSetBase* other)
+void BSTSetBase_CopyTo_uint(BSTSetBase* holder, BSTSetBase* arRhs)
 {
-    if (holder == other)
+    if (holder == arRhs)
         return;
 
-    Entry* entry = other->pTable;
+    Entry* entry = arRhs->pTable;
     if (entry != 0) {
-        uint32_t remaining = other->uiSize;
+        uint32_t remaining = arRhs->uiSize;
         while (remaining != 0) {
             --remaining;
             if (entry->second != 0) {
@@ -2500,14 +2500,14 @@ void BSTSetBase_CopyTo_uint(BSTSetBase* holder, BSTSetBase* other)
             ++entry;
         }
     } else {
-        other->uiSize = 0;
+        arRhs->uiSize = 0;
     }
 
-    uint32_t total = other->uiSize;
-    other->uiFree = total;
-    other->uiLastFree = total;
+    uint32_t total = arRhs->uiSize;
+    arRhs->uiFree = total;
+    arRhs->uiLastFree = total;
 
-    BSTSetBase* source = other;
+    BSTSetBase* source = arRhs;
     BSTSetBase** slot = &source;
     BSTScatterTableBase_ForEachImpl_SetForEachConstShimFunctor_CopyValues(&holder->field08, &slot);
 }
@@ -3389,19 +3389,19 @@ struct SearchObject
     uint32_t count;
 };
 
-int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey* target, uint32_t startIndex,
+int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* arArray, SearchKey* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<unsigned short,unsigned int>& arFunctor)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    uint64_t index = startIndex;
-    while (startIndex < isize)
+    uint64_t index = aiStartIndex;
+    while (aiStartIndex < isize)
     {
         if (result != -1)
             break;
-        if (object->entries[index] == target->value)
-            result = startIndex;
-        ++startIndex;
+        if (arArray->entries[index] == arValue->value)
+            result = aiStartIndex;
+        ++aiStartIndex;
         ++index;
     }
     return result;
@@ -3409,12 +3409,12 @@ int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey*
 
 // @f4 0x140743e10  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindWordKeyAt0Stride2(const BSTArrayHeapAllocator* arArray, const uint16_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint16_t* data = static_cast<const uint16_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -4566,7 +4566,7 @@ struct ElementArray {
 
 // Appends a copy of an element and returns its index, or -1 when the array
 // cannot grow.  src: reasoned name
-uint32_t AddElement(ElementArray* self, const Element* value)
+uint32_t AddElement(ElementArray* self, const Element* aValue)
 {
     uint32_t capacity = self->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
@@ -4579,10 +4579,10 @@ uint32_t AddElement(ElementArray* self, const Element* value)
             // The copy may alias the array's block, so the slot is taken again
             // from the allocator before the remaining fields are stored.
             Element* slot = (Element*)self->allocator.data + iindex;
-            element->eType = value->eType;
-            slot->Portal_OtherMeshID = value->Portal_OtherMeshID;
-            slot->Portal_sTriangle = value->Portal_sTriangle;
-            slot->Portal_EdgeIndex = value->Portal_EdgeIndex;
+            element->eType = aValue->eType;
+            slot->Portal_OtherMeshID = aValue->Portal_OtherMeshID;
+            slot->Portal_sTriangle = aValue->Portal_sTriangle;
+            slot->Portal_EdgeIndex = aValue->Portal_EdgeIndex;
         }
     }
 
@@ -5172,11 +5172,11 @@ struct ScrapArr {
     uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear(bool freeMem);
+    void BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem8* p = pBuffer;
     if (p) {
         if (iSize) {
@@ -5189,7 +5189,7 @@ void ScrapArr::BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocato
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         iSize = 0;
@@ -5628,18 +5628,18 @@ struct IndexedTable
     uint16_t usAdjacentMeshCount;
 };
 
-uint32_t BSNavmeshInfo_QAdjacentMesh(IndexedTable* table, uint16_t index)
+uint32_t BSNavmeshInfo_QAdjacentMesh(IndexedTable* table, uint16_t aIndex)
 {
     uint16_t firstCount = table->usAdjacentMeshCount;
-    if (index < firstCount)
+    if (aIndex < firstCount)
     {
         uint32_t* first = table->pAdjacentMeshesA;
         if (first != 0)
-            return first[index];
+            return first[aIndex];
     }
     else
     {
-        uint16_t secondIndex = (uint16_t)(index - firstCount);
+        uint16_t secondIndex = (uint16_t)(aIndex - firstCount);
         if (secondIndex < table->AdjacentDynamicMeshesA_iSize)
             return table->AdjacentDynamicMeshesA_pBuffer[secondIndex];
     }
@@ -5931,48 +5931,48 @@ template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableKerne
 template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::RemoveAtImpl(const unsigned short&, unsigned short&);
 
 // @f4 0x140747fe0  bscore/BSTArray.inl:1146
-void BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 2);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140748040  bscore/BSTArray.inl:1146
-void BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 12);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x1407480a0  bscore/BSTArray.inl:1146
-void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 24);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140748100  bscore/BSTArray.inl:1146
@@ -6010,7 +6010,7 @@ struct CountedRecord
 
 struct CountedRecordArray
 {
-    void BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);
+    void BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany);
 
     CountedRecord* data() { return static_cast<CountedRecord*>(allocator.data); }
 
@@ -6018,15 +6018,15 @@ struct CountedRecordArray
     BSTArrayBase base;
 };
 
-void CountedRecordArray::BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count)
+void CountedRecordArray::BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t tail = base.size - index - count;
-    uint32_t iitemsToMove = tail < count ? tail : count;
-    CountedRecord* records = data() + index;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t tail = base.size - aiIndex - aiHowMany;
+    uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
+    CountedRecord* records = data() + aiIndex;
+    for (uint32_t i = 0; i < aiHowMany; ++i)
         records[i].~CountedRecord();
-    base.MoveItems(allocator.data, index, base.size - iitemsToMove, iitemsToMove, sizeof(CountedRecord));
-    base.size -= count;
+    base.MoveItems(allocator.data, aiIndex, base.size - iitemsToMove, iitemsToMove, sizeof(CountedRecord));
+    base.size -= aiHowMany;
 }
 
 // @f4 0x1407481c0  bscore/BSTObjectArena.h:72
@@ -6773,12 +6773,12 @@ void init_bhkConvert_vHk2BSScaleSC_NavMesh()
 
 // @f4 0x142bbd7d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

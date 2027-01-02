@@ -108,13 +108,13 @@ struct Container {
     int32_t count;
 };
 
-void hkbJigglerModifier_collectBindables(Container* container, Visitor* visitor)
+void hkbJigglerModifier_collectBindables(Container* container, Visitor* collector)
 {
-    visitor->collectBindable(container);
+    collector->collectBindable(container);
 
     int64_t count = container->count;
     for (int64_t i = 0; i < count; ++i) {
-        container->m_jigglerGroups_m_data[i]->collectBindables(visitor);
+        container->m_jigglerGroups_m_data[i]->collectBindables(collector);
     }
 }
 
@@ -890,14 +890,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbJigglerModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbJigglerModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ee8870
@@ -931,7 +931,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ee88d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbJigglerGroup_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ee88d0
 // src: reasoned name
 
 class hkMemoryAllocator {

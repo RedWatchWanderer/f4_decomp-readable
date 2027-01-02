@@ -85,7 +85,7 @@ void finishLoadedObjecthkcdStaticTreeDynamicStorage5()
 
 // @f4 0x141a83c30  Havok/geometry/internal/classes/reflections/InternalhkcdStaticTreeStoragesReflection.cpp:186
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage5 {
-// addr: 0x1415d7160
+// addr: 0x141a83c30
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -225,7 +225,7 @@ void finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5()
 
 // @f4 0x141a83db0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticTreeStoragesReflection.cpp:338
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5 {
-// addr: 0x1415d7160
+// addr: 0x141a83db0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {

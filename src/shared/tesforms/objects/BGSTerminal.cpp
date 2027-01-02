@@ -43,10 +43,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSTerminal_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSTerminal_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -60,25 +60,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSTerminal_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSTerminal_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSTerminal_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSTerminal_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140306d50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSTerminal_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTerminal_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -674,11 +674,11 @@ extern "C" void* InterfaceStrings_QTerminalMenu();
 extern "C" void SendUIRefHandleMessage(void* self, int flag, void* ptr);
 extern "C" void SendUITESFormMessage(void* self, int flag, void* ptr);
 
-extern "C" void BGSTerminal_Show(BGSTerminal* self, TESObjectREFR* arg)
+extern "C" void BGSTerminal_Show(BGSTerminal* self, TESObjectREFR* apTerminalRef)
 {
-    if (arg != nullptr) {
+    if (apTerminalRef != nullptr) {
         void* out;
-        void* result = TESObjectREFR_GetHandle(arg, &out);
+        void* result = TESObjectREFR_GetHandle(apTerminalRef, &out);
         void* mgr = InterfaceStrings_QTerminalMenu();
         SendUIRefHandleMessage(mgr, UIMT_SHOW, result);
         return;
@@ -1075,7 +1075,7 @@ void BGSTerminal_Revert(void)
 }
 
 // @f4 0x140308630  game/ai/AIProcess.h:1380
-void* BGSTerminal_lambda_73e30e54_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSTerminal_lambda_73e30e54_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140308640  game/ai/AIProcess.h:1380
 namespace ns_BGSTerminal_lambda_73e30e54_operator_call {
@@ -2788,12 +2788,10 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerminal()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTerminal
 
 // @f4 0x142b63800
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

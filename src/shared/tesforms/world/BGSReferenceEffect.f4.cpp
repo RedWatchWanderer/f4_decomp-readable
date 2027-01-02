@@ -136,7 +136,7 @@ struct RecordOwner
     uint32_t m_actualChunkSize;
 };
 
-bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_owner, BGSReferenceEffect::Data* a_out)
+bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_owner, BGSReferenceEffect::Data* aStruct)
 {
     ScrapBuffer buffer(a_owner->m_actualChunkSize);
     buffer.pLoc = static_cast<const uint8_t*>(buffer.BufferA);
@@ -147,9 +147,9 @@ bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_own
         uint32_t second = 0;
         buffer.Read(first);
         buffer.Read(second);
-        buffer.Read(a_out->uiFlags);
-        a_out->pArtObject = first;
-        a_out->pEffectShader = second;
+        buffer.Read(aStruct->uiFlags);
+        aStruct->pArtObject = first;
+        aStruct->pEffectShader = second;
     }
     return bres;
 }

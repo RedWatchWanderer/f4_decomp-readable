@@ -123,6 +123,7 @@
 #include "layout/bhkNPCollisionObject.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/FIGHT_REACTION.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ActorItemEquipped { struct Event; }
@@ -749,11 +750,11 @@ int UpdateFightReaction(unsigned int selector, void* object, void* data)
 {
     int etempReaction = TESReactionForm_GetFactionCombatRelation(&((unsigned char*)object)[0x30], data);
     switch (selector) {
-    case 0: return etempReaction;
-    case 1:
+    case FIGHT_REACTION_NEUTRAL: return etempReaction;
+    case FIGHT_REACTION_ENEMY:
         if (etempReaction != 0) return etempReaction;
         break;
-    case 3:
+    case FIGHT_REACTION_FRIEND:
         if (etempReaction == 2) return etempReaction;
         break;
     }
@@ -867,9 +868,9 @@ namespace ns_Actor_lambda_df9493e8_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_df9493e8_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*)>(value1))[20](value1);
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    if (graph != 0) {
+        (*reinterpret_cast<void (***)(char*)>(graph))[20](graph);
         char* value4 = *reinterpret_cast<char**>(aspGraph);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[5](value4, 0);
     }
@@ -881,9 +882,9 @@ uint32_t Actor_lambda_df9493e8_operator_call(char* self, char* aspGraph)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*)>(value1))[20](value1);
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    if (graph != 0) {
+        (*reinterpret_cast<void (***)(char*)>(graph))[20](graph);
         char* value4 = *reinterpret_cast<char**>(aspGraph);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[5](value4, 0);
     }
@@ -10571,7 +10572,7 @@ public:
 
 namespace { struct CalculateFactionFightReactionFunctor; }
 
-enum FIGHT_REACTION { FIGHT_REACTION_NONE };
+enum FIGHT_REACTION { FIGHT_REACTION_NEUTRAL };
 
 class ActorKnowledge
 {
@@ -10744,9 +10745,9 @@ namespace ns_AIProcess_ForEachAimModel_lambda_9f862c18 {
 void AIProcess_ForEachEquippedItem_lambda_6c638dbb(void* owner, uint8_t kind, void* argument);   // the general form
 
 // src: the function's name is not known. AIProcess_ForEachEquippedItem_lambda_6c638dbb with kind 0x2B and the address of a pointer to the second argument.
-void AIProcess_ForEachAimModel_lambda_9f862c18(void* owner, void* value)
+void AIProcess_ForEachAimModel_lambda_9f862c18(void* owner, void* arFunctor)
 {
-    void* copy = value;
+    void* copy = arFunctor;
     void* pointer = &copy;
     AIProcess_ForEachEquippedItem_lambda_6c638dbb(owner, 0x2b, &pointer);
 }
@@ -11346,11 +11347,11 @@ public:
 extern void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(RefCountedObject* object, void* target);
 
 // src: reasoned name (fetches the source's object and applies it to the target)
-void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_45bbf941(ObjectSource* source, void* target)
+void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_45bbf941(ObjectSource* source, void* arFunctor)
 {
     RefCountedObject* object = 0;
     if (source->GetAnimationGraphManagerImpl(&object)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(object, target);
+        BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(object, arFunctor);
     }
     RefCountedObject* released = object;
     if (released && _InterlockedDecrement(&released->refCount) == 0) {
@@ -12845,8 +12846,8 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char aeFormTy
 
 // @f4 0x140dd6f10  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_345806c1 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd6f10
+// src: public symbol name, PC_PDB_2019 0x140dd6f10
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -13013,8 +13014,8 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_407bc
 
 // @f4 0x140dd7280  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_55818fe8 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd7280
+// src: public symbol name, PC_PDB_2019 0x140dd7280
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -13576,8 +13577,8 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_916f0b18(void* object, FlagValue a
 
 // @f4 0x140dd7a10  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b8a506a9 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd7a10
+// src: public symbol name, PC_PDB_2019 0x140dd7a10
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -13723,8 +13724,8 @@ void TESObjectREFR::ForEachEquippedItem(InventoryEntry* arFunctor)
 
 // @f4 0x140dd7d30  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d7252f00 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd7d30
+// src: public symbol name, PC_PDB_2019 0x140dd7d30
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -14214,9 +14215,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_05b5fd17 {
 int AIProcess_ForEachEquippedItem_lambda_345806c1(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_05b5fd17(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_05b5fd17(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_345806c1(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_05b5fd17
@@ -14227,9 +14228,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_18c83139 {
 int AIProcess_ForEachEquippedItem_lambda_b991f485(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_18c83139(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_18c83139(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_b991f485(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_18c83139
@@ -14239,9 +14240,9 @@ int AIProcess_ForEachEquippedWeapon_lambda_18c83139(void* process, const void* c
 int AIProcess_ForEachEquippedItem_lambda_ea6aa37b(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_227351bf(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_227351bf(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_ea6aa37b(process, 0x2b, &slot);
 }
 
@@ -14322,9 +14323,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2bf67c7c {
 int AIProcess_ForEachEquippedItem_lambda_fd48fa0c(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_2bf67c7c(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_2bf67c7c(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_fd48fa0c(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2bf67c7c
@@ -14335,9 +14336,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_377511b3 {
 int AIProcess_ForEachEquippedItem_lambda_6c638dbb(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_377511b3(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_377511b3(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_6c638dbb(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_377511b3
@@ -14579,9 +14580,9 @@ EntryContainer* AIProcess_GetEquippedItemArray(AIProcess* owner) throw();
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d(EntryContainer* container, EntryMatcher* matcher) throw();
 
 // Under the owner's lock, visits its entries with type 0x2b and the given key; 1 when there are none.
-uint32_t AIProcess_ForEachEquippedWeapon_lambda_8c509d59(AIProcess* owner, EntryKey* key)
+uint32_t AIProcess_ForEachEquippedWeapon_lambda_8c509d59(AIProcess* owner, EntryKey* arFunctor)
 {
-    EntryKey* target = key;
+    EntryKey* target = arFunctor;
     uint8_t type = 0x2b;
     OptionalSpinLockGuard guard(AIProcess_GetEquippedItemArrayLock(owner));
     EntryContainer* container = AIProcess_GetEquippedItemArray(owner);
@@ -14605,9 +14606,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_8d7d4a04 {
 int AIProcess_ForEachEquippedItem_lambda_b8a506a9(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_8d7d4a04(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_8d7d4a04(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_b8a506a9(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_8d7d4a04
@@ -14618,9 +14619,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_8f1e6343 {
 int AIProcess_ForEachEquippedItem_lambda_55818fe8(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_8f1e6343(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_8f1e6343(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_55818fe8(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_8f1e6343
@@ -14642,9 +14643,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_a33f43eb {
 int AIProcess_ForEachEquippedItem_lambda_407bcde5(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_a33f43eb(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_a33f43eb(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_407bcde5(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_a33f43eb
@@ -14655,9 +14656,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_f19ded63 {
 int AIProcess_ForEachEquippedItem_lambda_3560a192(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_f19ded63(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_f19ded63(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_3560a192(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_f19ded63
@@ -14669,12 +14670,12 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_f6f6bef4 {
 struct AIProcess
 {
 	void* AIProcess_ForEachEquippedItem_lambda_d7252f00(uint8_t a_key, const void* a_value);
-	void* AIProcess_ForEachEquippedWeapon_lambda_f6f6bef4(void* a_value);
+	void* AIProcess_ForEachEquippedWeapon_lambda_f6f6bef4(void* arFunctor);
 };
 
-void* AIProcess::AIProcess_ForEachEquippedWeapon_lambda_f6f6bef4(void* a_value)
+void* AIProcess::AIProcess_ForEachEquippedWeapon_lambda_f6f6bef4(void* arFunctor)
 {
-	void* value = a_value;
+	void* value = arFunctor;
 	return AIProcess_ForEachEquippedItem_lambda_d7252f00(0x2B, &value);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_f6f6bef4
@@ -15833,7 +15834,7 @@ struct BGSInventoryItem {
 
     // BGSInventoryItem::ForEachStack<_lambda_c0ccfbcf04b1d915306451c507f63e47_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_c0ccfbcf(F& functor);
+    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_c0ccfbcf(F& arFunctor);
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -15859,12 +15860,12 @@ struct FindInstanceC0ccfbcf {
 
 // Calls the lambda on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_c0ccfbcf<FindInstanceC0ccfbcf>(FindInstanceC0ccfbcf& functor)
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_c0ccfbcf<FindInstanceC0ccfbcf>(FindInstanceC0ccfbcf& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
     while (result == BSContainer::Continue && pstack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
         pstack = pstack->spNextStack;
     }
     return result;
@@ -17290,18 +17291,18 @@ struct ExtendedMap {
 
 typedef void (*EntryCallback)(MapEntry* entry, void** value);
 
-void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
     MapEntry* pentry = map->pTable;
     if (pentry != 0) {
         for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
-                callback(pentry, &pentry->Value);
+                aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
             }
             ++pentry;
         }
-        if (freeBuckets) {
+        if (abFreeMemory) {
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -17326,7 +17327,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 Singleton* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_PlayerCommandTypeEvent_Notify(void* object, void* context);
 
-void BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
+void BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
     if (singleton == NULL)
@@ -17334,7 +17335,7 @@ void BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
         singleton = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = singleton;
     }
-    BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, context);
+    BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, arEvent);
 }
 
 // @f4 0x140ddc1f0  game/ai/combat/CombatController.h:297
@@ -17530,23 +17531,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_CombatPathMovementMessage(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_CombatPathMovementMessage(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_CombatPathMovementMessage(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_CombatPathMovementMessage(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_CombatPathMovementMessage;
@@ -17667,23 +17668,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActivateDoor(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActivateDoor(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActivateDoor(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActivateDoor(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageActivateDoor;
@@ -17799,23 +17800,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActorCollision(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActorCollision(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActorCollision(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActorCollision(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageActorCollision;
@@ -17931,23 +17932,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageApproachingDoor(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageApproachingDoor(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageApproachingDoor(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageApproachingDoor(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageApproachingDoor;
@@ -18063,23 +18064,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageBlocked(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageBlocked(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageBlocked(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageBlocked(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageBlocked;
@@ -18195,23 +18196,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageFreezeDirection(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageFreezeDirection(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageFreezeDirection(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageFreezeDirection(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageFreezeDirection;
@@ -18327,23 +18328,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageJump(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageJump(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_16_UnregisterMessageHandler_MovementMessageJump(apArg1, apArg2);
+          ActorMovementMessageMap_16_UnregisterMessageHandler_MovementMessageJump(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageJump;
@@ -18468,23 +18469,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageNewPath(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageNewPath(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageNewPath(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageNewPath(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageNewPath;
@@ -18611,23 +18612,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePathComplete(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePathComplete(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePathComplete;
@@ -18754,23 +18755,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePathFailed(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePathFailed(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathFailed(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathFailed(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePathFailed;
@@ -18888,23 +18889,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePlayIdle(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePlayIdle(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePlayIdle(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePlayIdle(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePlayIdle;
@@ -19020,23 +19021,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageSetStaticPath(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageSetStaticPath(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageSetStaticPath(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageSetStaticPath(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageSetStaticPath;
@@ -19161,23 +19162,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageUpdateRequestImmediate(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageUpdateRequestImmediate(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageUpdateRequestImmediate(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageUpdateRequestImmediate(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageUpdateRequestImmediate;
@@ -19295,23 +19296,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarpToLocation(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarpToLocation(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToLocation(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToLocation(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageWarpToLocation;
@@ -19427,23 +19428,23 @@ static __forceinline bool Cond_1(Object4* elem)
     return elem != 0;
 }
 
-unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarpToMultiple(ActorMovementMessageMap_16* apArg1, Object* apArg2)
+unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarpToMultiple(ActorMovementMessageMap_16* apArg1, Object* apHandler)
 {
     {
       Object4* pfreeElem;
 
       __declspec(align(16)) int tmp3;
-      if ((&apArg2->m0)[0] != 0)
+      if ((&apHandler->m0)[0] != 0)
       {
           NoOpFunctor functor;
-          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToMultiple(apArg1, apArg2);
+          ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToMultiple(apArg1, apHandler);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
           {
               Object4* elem = pfreeElem;
               if (elem != 0)
               {
-                  auto t2 = (float*)apArg2;
+                  auto t2 = (float*)apHandler;
                   __m128 xmm0;
                   xmm0 = _mm_loadu_ps(t2);
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageWarpToMultiple;
@@ -19515,11 +19516,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_Actor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_Actor(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -19530,11 +19531,11 @@ bool BSTScatterTableKernel_SetAt_Actor(BSTScatterTableKernel* table, BSTScatterT
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -19616,14 +19617,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const FixedStr* key, const BSTSmartPointer* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const BSTSmartPointer* aValue);
 };
 
 // src: PC_PDB_2019 0x140ddd7f0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const BSTSmartPointer* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -19639,11 +19640,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSResponse(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSResponse(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSResponse(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

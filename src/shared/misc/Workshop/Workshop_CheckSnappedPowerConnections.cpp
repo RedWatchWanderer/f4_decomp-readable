@@ -96,13 +96,13 @@ extern BSExtraData* BaseExtraList_GetExtraData(const BaseExtraList* self, unsign
 class ExtraDataList {
 public:
     void* refCount;
-    BaseExtraList list;
+    BaseExtraList ExtraData;
     mutable BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetByType(unsigned char type) const
     {
         BSAutoReadLock l(ExtraRWLock);
-        return BaseExtraList_GetExtraData(&list, type);
+        return BaseExtraList_GetExtraData(&ExtraData, type);
     }
 };
 

@@ -713,7 +713,7 @@ union SharedVal;
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class First, class Second>
@@ -832,7 +832,7 @@ void ForEachPair(const Visitor& visitor, const RequiredItems* items)
         return;
 
     for (const auto& item : *items) {
-        if (visitor(item.first, item.second.count) == BSContainer::kStop)
+        if (visitor(item.first, item.second.count) == BSContainer::Stop)
             break;
     }
 }
@@ -876,8 +876,8 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -921,11 +921,11 @@ public:
         T* last = end();
         for (; it != last; ++it) {
             BSContainer::ForEachResult result = functor(*it);
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 return result;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

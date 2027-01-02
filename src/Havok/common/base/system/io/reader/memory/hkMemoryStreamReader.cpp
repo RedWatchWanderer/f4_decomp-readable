@@ -77,13 +77,13 @@ struct Buffer
     unsigned char m_hitEof;
 };
 
-int hkMemoryStreamReader_skip(Buffer* b, int n)
+int hkMemoryStreamReader_skip(Buffer* b, int nbytes)
 {
     int pos = b->m_bufCurrent;
     int space = b->m_bufSize - pos;
-    int take = space < n ? space : n;
+    int take = space < nbytes ? space : nbytes;
     b->m_bufCurrent += take;
-    if (take == 0 && n != 0) b->m_hitEof = 1;
+    if (take == 0 && nbytes != 0) b->m_hitEof = 1;
     return take;
 }
 
@@ -121,14 +121,14 @@ struct Stream
 
 void hkMemUtil_memCpy(void* destination, const void* source, int32_t count);
 
-int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t requested)
+int32_t hkMemoryStreamReader_peek(Stream* stream, void* buf, int32_t nbytes)
 {
     int32_t position = stream->m_bufCurrent;
-    int32_t count = requested;
+    int32_t count = nbytes;
     int32_t remaining = stream->m_bufSize - position;
     if (remaining < count)
         count = remaining;
-    hkMemUtil_memCpy(destination, stream->m_buf + position, count);
+    hkMemUtil_memCpy(buf, stream->m_buf + position, count);
     return count;
 }
 
@@ -199,9 +199,9 @@ int hkMemoryStreamReader_tell::get() const
 }
 
 // @f4 0x141935a70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hkMemoryStreamReader(int apArg1, int apArg2)
+int hkMath_min2_int_int_hkMemoryStreamReader(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x141935a80  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.h:17
@@ -209,14 +209,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkMemoryStreamReader_operator_delete(GameObject* object, uint64_t index)
+void hkMemoryStreamReader_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141935ad0

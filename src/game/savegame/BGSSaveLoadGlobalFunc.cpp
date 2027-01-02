@@ -23,12 +23,12 @@ struct Src {
     uint16_t count;
 };
 
-extern "C" Cls* ListChildren(Cls* self, void* arg)
+extern "C" Cls* ListChildren(Cls* self, void* apObject)
 {
     self->pString = nullptr;
     self->size = 0;
     Src* proot = reinterpret_cast<Src*>(
-        reinterpret_cast<NiAVObject*>(arg)->IsNode());
+        reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if (proot != nullptr && 0 < proot->count) {
         uint32_t i = 0;
         do {
@@ -130,9 +130,9 @@ bool BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl(ManagedObject* cons
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSaveLoadGlobalFunc_lambda_f826b891_operator_call(void*, void** handle)
+bool BGSSaveLoadGlobalFunc_lambda_f826b891_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

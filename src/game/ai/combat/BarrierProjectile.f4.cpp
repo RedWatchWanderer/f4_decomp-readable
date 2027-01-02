@@ -387,18 +387,18 @@ struct Map
     uint32_t flags;             // 14
     BSReadWriteLock lock;       // 18
 
-    Entry* NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key);
+    Entry* NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* arKey);
 };
 
 int NiExtraDataContainer_FindIndex(Map* map, const void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
 void NiExtraDataContainer_CheckLargeSize(Map* map);
 
-Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key)
+Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* arKey)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
-    int index = NiExtraDataContainer_FindIndex(this, key);
+    int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0) {
         result = entries[(uint32_t)index];
     } else {

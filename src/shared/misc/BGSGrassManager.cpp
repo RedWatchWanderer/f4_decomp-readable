@@ -497,7 +497,7 @@ struct TESObjectCELL {
 
 class BGSGrassManager {
 public:
-    void BGSGrassManager_ShowCellGrass(TESObjectCELL& source, bool flag);
+    void BGSGrassManager_ShowCellGrass(TESObjectCELL& arCell, bool abShow);
     bool Lookup(const CellGrassData* item, uint32_t hash, SlotTable**& binding);
 
     uint64_t unk00;
@@ -534,9 +534,9 @@ bool BGSGrassManager::Lookup(const CellGrassData* item, uint32_t hash, SlotTable
     return ok;
 }
 
-void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL& source, bool abShow)
+void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL& arCell, bool abShow)
 {
-    BSTArray_CellGrassData_ptr* pcellDataA = ExtraDataList_GetGrassHandleArray(source.spExtraList, 0);
+    BSTArray_CellGrassData_ptr* pcellDataA = ExtraDataList_GetGrassHandleArray(arCell.spExtraList, 0);
     if (!pcellDataA)
         return;
     for (uint32_t i = 0; i < pcellDataA->iSize; ++i) {
@@ -581,7 +581,6 @@ extern "C" void BGSGrassManager_SetEnabled(BGSGrassManager* self, bool abEnabled
 }   // namespace ns_BGSGrassManager_SetEnabled
 
 // @f4 0x140191d60  shared/misc/BGSGrassManager.cpp:194
-
 
 extern float fGrassFadeRange_uValue_str;
 extern float fGrassStartFadeDistance_uValue_str;
@@ -1523,7 +1522,6 @@ BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DB
 namespace ns_CellGrassData_ctor {
 // src: PC_PDB_2019 0x140194d10
 
-
 // Constructor: it builds the shared member at +0x08, clears a pointer-sized member, then constructs
 // the array member (element count, then heap allocator).  Neither BSTArrayBase constructor is
 // declared in include/BSTArray.h yet, so both are called by placeholder, as that header asks.
@@ -2092,7 +2090,6 @@ Holder &Holder::operator=(Holder &aOther)
 namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2 {
 class NiNode;
 
-
 namespace BSModelDB {
     struct DBTraits {};
 }
@@ -2520,7 +2517,6 @@ template<class N, class T> class Entry { public: void* m[2]; };
 template<class E> class EntryQueue { public: void* m[3]; void Push(E*); };
 }
 
-
 typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
 typedef BSResource::EntryQueue<ModelEntry> ModelQueue;
 
@@ -2630,7 +2626,6 @@ public:
 };
 
 class NiNode;
-
 
 namespace BSModelDB {
 struct DBTraits {};
@@ -2911,26 +2906,11 @@ uint32_t Array::BSTArray_AddUninitialized_BSModelDB_2()
 // @f4 0x1401964d0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::AddUninitialized();
 
-// @f4 0x140196520  bscore/BSTArray.h:838
-struct Obj {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 48); }
-
 // @f4 0x140196530  bscore/BSTScatterTable.h:1665
 struct GrassType;
 template BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140196590  gamebryo/corelibs/nimain/BSGeometry.h:121
-
-
-
-
-
-
 
 // src: PC_PDB_2019 0x140196590 (function name)
 // src: PDB 1.10.155 (parameter name)
@@ -3144,25 +3124,6 @@ BSResource_Entry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(void*
     return 0;
 }
 }   // namespace ns_BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB
-
-// @f4 0x1401969d0  bscore/BSTArray.h:847
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
 
 // @f4 0x1401969e0  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>*) const;
@@ -3522,7 +3483,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_94f3b8e4(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -3539,7 +3500,7 @@ bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, voi
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB
@@ -4290,12 +4251,12 @@ void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassM
 int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
-int BSResource_EntryDBBase_RequestEntry_BSModelDB(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
+int BSResource_EntryDBBase_RequestEntry_BSModelDB(void* object, void* apNameText, uint64_t apEntry, void* arResult, int aPriority, void* arUserArgs) {
     int status = 0;
-    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(other, key);
+    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, apEntry, &status, aPriority);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult, apEntry);
     if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_BSModelDB(object, first, key, value, extra);
+        return BSResource_EntryDBBase_QueueToStreamer_BSModelDB(object, apNameText, apEntry, aPriority, arUserArgs);
     }
     return result;
 }
@@ -4518,18 +4479,18 @@ void BSMultiStreamInstanceTriShape_SetMaxFar(BSMultiStreamInstanceTriShape* self
 // Reasoned: four points stored by component (x at 0x00, y at 0x10, z at 0x20); sets point i.
 struct NiMatrix3_SetRow_Points
 {
-    void NiMatrix3_SetRow(uint32_t index, float x, float y, float z);
+    void NiMatrix3_SetRow(uint32_t uiRow, float f0, float f1, float f2);
 
     float x[4]; // 0x00
     float y[4]; // 0x10
     float z[4]; // 0x20
 };
 
-void NiMatrix3_SetRow_Points::NiMatrix3_SetRow(uint32_t index, float px, float py, float pz)
+void NiMatrix3_SetRow_Points::NiMatrix3_SetRow(uint32_t uiRow, float f0, float f1, float f2)
 {
-    z[index] = pz;
-    x[index] = px;
-    y[index] = py;
+    z[uiRow] = f2;
+    x[uiRow] = f0;
+    y[uiRow] = f1;
 }
 
 // @f4 0x140198a50  bscore/BSTScatterTable.h:221

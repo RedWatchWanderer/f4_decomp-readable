@@ -2083,9 +2083,9 @@ uint32_t TreeCacheNode::Scaleform_Render_TreeCacheNode_IsMaskNode() const
 
 // @f4 0x142325250  Scaleform/kernel/sf_list.h:154
 // Whether the two pointers are equal.
-bool Scaleform_List_IsNull_ComplexMesh(const void* a, const void* b)
+bool Scaleform_List_IsNull_ComplexMesh(const void* a, const void* p)
 {
-    return b == a;
+    return p == a;
 }
 
 // @f4 0x142325260  Scaleform/render/render_viewport.h:127

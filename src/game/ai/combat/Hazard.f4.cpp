@@ -934,11 +934,11 @@ struct FindTargetsHighProcessVisitor {
     float fRadiusSquared;
 };
 
-FindTargetsHighProcessVisitor::FindTargetsHighProcessVisitor(Hazard* owner) : pSourceActor(0), pHazard(owner), fRadiusSquared(0.0f) {
-    if (owner) {
-        fRadius = fBSUnitsPerFoot_uValue_str * owner->fRadius;
+FindTargetsHighProcessVisitor::FindTargetsHighProcessVisitor(Hazard* apHazard) : pSourceActor(0), pHazard(apHazard), fRadiusSquared(0.0f) {
+    if (apHazard) {
+        fRadius = fBSUnitsPerFoot_uValue_str * apHazard->fRadius;
         fRadiusSquared = fRadius * fRadius;
-        uint32_t handle = owner->hOwnerActor;
+        uint32_t handle = apHazard->hOwnerActor;
         NiPointer_Actor found;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &found);
         pSourceActor = found.m_pObject;

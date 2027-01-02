@@ -3867,8 +3867,8 @@ void RefreshDownloadedCreationsInfo()
 #pragma push_macro("LocalObjectInterface")
 #pragma push_macro("LocalValue")
 namespace ns_CreationClub_EnterEulaScreen {
-// addr: 0x140b6be60
-// src: RTTI, PC_PDB_2019 0x140b6be60
+// addr: 0x140b4f020
+// src: RTTI, PC_PDB_2019 0x140b4f020
 
 #define LocalValue Value
 #define LocalObjectInterface ObjectInterface
@@ -5718,15 +5718,15 @@ struct ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array 
 void BSTArray_ForEach_DownloadCreationData(ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array* array, void* scratch);
 
 // Destroys the elements, then clears the array, freeing its storage when requested.
-void ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator(ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array* array, bool release)
+void ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator(ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array* arArray, bool abFreeMemory)
 {
     void* scratch;
-    BSTArray_ForEach_DownloadCreationData(array, &scratch);
-    if (array->allocator.data) {
-        if (release) {
-            array->allocator.Deallocate();
+    BSTArray_ForEach_DownloadCreationData(arArray, &scratch);
+    if (arArray->allocator.data) {
+        if (abFreeMemory) {
+            arArray->allocator.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 
@@ -6172,11 +6172,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<CreationClub::DownloadImageRequest*,CreationClub::DownloadImageRequest*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -6812,7 +6812,7 @@ void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
 BSGFxShaderFXTarget* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(BSGFxShaderFXTarget* raw, void* a2, const char* a3);
 
-void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** out, void* arParam1, const char* arParam2)
+void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** arPointer, void* arParam1, const char* arParam2)
 {
     BSGFxShaderFXTarget* src;
     BSGFxShaderFXTarget** staging = &src;
@@ -6820,14 +6820,14 @@ void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** out, void* arPar
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     BSGFxShaderFXTarget* raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
     src = raw ? BSGFxShaderFXTarget_ctor_Value_char(raw, arParam1, arParam2) : NULL;
-    if (out != staging)
+    if (arPointer != staging)
     {
-        BSGFxShaderFXTarget* old = *out;
+        BSGFxShaderFXTarget* old = *arPointer;
         if (src != old)
         {
             if (old)
                 old->vt00(1);
-            *out = src;
+            *arPointer = src;
         }
     }
     else if (src)
@@ -7601,7 +7601,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ad10  VC/functional:516
@@ -7610,7 +7609,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ad40  VC/functional:516
@@ -7653,7 +7651,6 @@ namespace BSPlatform {
 template<class T0, class T1> class BSTArray;
 template<class T0, int N1, template<class> class T2> class BSStringT;
 template<class T0> class DynamicMemoryManagementPol;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x140b5af10  VC/functional:637
@@ -7662,7 +7659,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x140b5af60  VC/functional:637
@@ -7671,7 +7667,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x140b5afb0  VC/functional:637
@@ -8439,7 +8434,7 @@ void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_B
 
 // @f4 0x140b5bed0
 namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_6[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -8449,7 +8444,7 @@ struct EventSink {
     EventSink* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_6;
@@ -8539,7 +8534,7 @@ void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_CreationCl
 
 // @f4 0x140b5c060
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_3[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -8549,7 +8544,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_3;
@@ -9777,9 +9772,9 @@ int CreationClubMenu_GetColorType()
 }
 
 // @f4 0x140b5d5d0  bscore/BSTArray.inl:865
-int64_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -10738,7 +10733,6 @@ namespace BSPlatform {
 template<class T0, class T1> class BSTArray;
 template<class T0, int N1, template<class> class T2> class BSStringT;
 template<class T0> class DynamicMemoryManagementPol;
-class BSTArrayHeapAllocator;
 template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e6d0  VC/functional:516
@@ -10747,7 +10741,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e6e0  VC/functional:516
@@ -10756,7 +10749,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e6f0  VC/functional:516
@@ -11071,7 +11063,6 @@ namespace BSPlatform {
 template<class T0, class T1> class BSTArray;
 template<class T0, int N1, template<class> class T2> class BSStringT;
 template<class T0> class DynamicMemoryManagementPol;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5eb50  VC/functional:516
@@ -11080,7 +11071,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5eb80  VC/functional:516
@@ -11089,7 +11079,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5ebb0  VC/functional:516
@@ -11833,12 +11822,12 @@ void init_CreationClub_strLastUsername()
 }   // namespace ns_init_CreationClub_strLastUsername
 
 // @f4 0x142bcd0d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

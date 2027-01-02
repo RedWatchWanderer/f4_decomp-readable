@@ -13,6 +13,7 @@
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "NewOverloads.h"
+#include "types/UIShaderFXInfo.h"
 
 // @f4 0x140b324e0  game/interface/menus/GameMenuBase.cpp:23
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -82,7 +83,6 @@ public:
 };
 
 class ButtonHintBar;
-struct UIShaderFXInfo { uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18; };
 
 struct UIStrings
 {
@@ -404,10 +404,10 @@ public:
 
 // src: PC_PDB_2019 0x140b32c00
 template <>
-void BSGFxObject::make_unique_ptr<ButtonHintBar, BSGFxShaderFXTarget, char*>(std::unique_ptr<ButtonHintBar>& pointer,
-                                                                           BSGFxShaderFXTarget& first, char*& second)
+void BSGFxObject::make_unique_ptr<ButtonHintBar, BSGFxShaderFXTarget, char*>(std::unique_ptr<ButtonHintBar>& arPointer,
+                                                                           BSGFxShaderFXTarget& arParam1, char*& arParam2)
 {
-    pointer = std::unique_ptr<ButtonHintBar>(new ButtonHintBar(first, second));
+    arPointer = std::unique_ptr<ButtonHintBar>(new ButtonHintBar(arParam1, arParam2));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char
 

@@ -409,14 +409,14 @@ void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _Fi
 
 // @f4 0x140271f70  VC/algorithm:2461
 // Max-heap upward sift helper matching std::_Push_heap with strcmp comparator.
-void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, __int64 hole, __int64 top, const char*&& val)
+void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, __int64 _Hole, __int64 _Top, const char*&& _Val)
 {
-    for (__int64 _Idx = (hole - 1) / 2; top < hole && strcmp(first[_Idx], val) < 0; _Idx = (hole - 1) / 2)
+    for (__int64 _Idx = (_Hole - 1) / 2; _Top < _Hole && strcmp(_First[_Idx], _Val) < 0; _Idx = (_Hole - 1) / 2)
     {
-        first[hole] = first[_Idx];
-        hole = _Idx;
+        _First[_Hole] = _First[_Idx];
+        _Hole = _Idx;
     }
-    first[hole] = val;
+    _First[_Hole] = _Val;
 }
 
 // @f4 0x140272020  VC/algorithm:3833
@@ -475,10 +475,10 @@ void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _Firs
 // @f4 0x1402722d0  VC/vector:1557
 // src: PDB 1.10.155 name std::vector::_Umove.
 // src: moves a range of eight-byte entries and returns the end of the destination range.
-uint64_t* std_vector_char_ptr_allocator_char_ptr_Umove_char_ptr_ptr(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
+uint64_t* std_vector_char_ptr_allocator_char_ptr_Umove_char_ptr_ptr(void*, const uint64_t* _First, const uint64_t* _Last, uint64_t* _Ptr)
 {
-    size_t count = last - first;
-    uint64_t* copied = static_cast<uint64_t*>(memmove(destination, first, count * sizeof(*first)));
+    size_t count = _Last - _First;
+    uint64_t* copied = static_cast<uint64_t*>(memmove(_Ptr, _First, count * sizeof(*_First)));
     return copied + count;
 }
 

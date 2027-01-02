@@ -962,9 +962,9 @@ class CleanupQueue
 public:
     enum ProcessResult
     {
-        kSuccess = 0,
-        kFailure = 1,
-        kEmpty = 2
+        Success = 0,
+        Discard = 1,
+        EmptyQueue = 2
     };
 
     uint8_t pad00[0x80];
@@ -980,20 +980,20 @@ bool CleanupQueue::ProcessNextItem()
 {
     BSPointerHandle topItem;
     BSPointerHandle kInHandle;
-    ProcessResult eResult = kEmpty;
+    ProcessResult eResult = EmptyQueue;
     ReferenceHandleProcessPolicy& rProcess = kProcessPolicy;
     OverflowQueue64& rPost = kPostQueue;
 
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&kInputQueue, kInHandle))
     {
-        eResult = rProcess.ProcessItemImpl(kInHandle, topItem) ? kSuccess : kFailure;
-        if (eResult == kSuccess)
+        eResult = rProcess.ProcessItemImpl(kInHandle, topItem) ? Success : Discard;
+        if (eResult == Success)
         {
             QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(&rPost, topItem);
         }
     }
 
-    return eResult != kEmpty;
+    return eResult != EmptyQueue;
 }
 }   // namespace ns_CleanupQueue_ProcessNextItem_ReferenceQueuePolicy
 
@@ -1191,12 +1191,12 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
 uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
     char* oldProcessedItem = *reinterpret_cast<char**>(arProcessedItem);
-    char* value2 = *reinterpret_cast<char**>(aItem);
-    if (oldProcessedItem != value2) {
-        if (value2 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
+    char* queuedFile = *reinterpret_cast<char**>(aItem);
+    if (oldProcessedItem != queuedFile) {
+        if (queuedFile != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((queuedFile + 0x30)));
         }
-        *reinterpret_cast<char**>(arProcessedItem) = value2;
+        *reinterpret_cast<char**>(arProcessedItem) = queuedFile;
         if (oldProcessedItem != 0) {
             long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldProcessedItem + 0x30)));
             if (interlockedDecrement == 0) {
@@ -2498,12 +2498,12 @@ void init_bhkConvert_vHk2BSScaleSC_DeferredDeleter()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DeferredDeleter
 
 // @f4 0x142bd95b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

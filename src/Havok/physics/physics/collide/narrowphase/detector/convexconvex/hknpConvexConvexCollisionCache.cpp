@@ -513,8 +513,8 @@ void hknpContactPointSolverProperties::relocate(int shiftInBytes, int numContact
 
 // @f4 0x1418eb870  Havok/common/base/types/hkBaseTypes.h:44
 // hkAddByteOffset_hknpContactPointSolverProperties: adds a byte offset to a buffer pointer.
-char* hkAddByteOffset_hknpContactPointSolverProperties(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffset_hknpContactPointSolverProperties(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x1418eb880  Havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h:53
@@ -680,9 +680,9 @@ struct Field {
     uint32_t value;
 };
 
-void hknpManifoldCollisionCache_setPropertyOffset(Field* self, uint8_t index, uint32_t data)
+void hknpManifoldCollisionCache_setPropertyOffset(Field* self, uint8_t key, uint32_t offset)
 {
-    uint32_t shift = (uint32_t)index * 4;
+    uint32_t shift = (uint32_t)key * 4;
     uint32_t mask = ~(0xFu << shift);
-    self->value = (self->value & mask) | ((data >> 2) << shift);
+    self->value = (self->value & mask) | ((offset >> 2) << shift);
 }

@@ -942,7 +942,7 @@ public:
 
     MagicCaster* pMagicCaster;                                       // 00
     MagicItem* pMagic;                                               // 08
-    BSTSmartPointer<CombatMagicCaster> spCombatMagicCaster;          // 10
+    BSTSmartPointer<CombatMagicCaster> spCaster;          // 10
     BSTSmartPointer<CombatProjectileAimController> spAimController;  // 18
 };
 
@@ -951,7 +951,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 {
     bool bresult = false;
     if (pMagicCaster->eState == 0) {
-        CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetMagicTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
+        CombatHandlePtrProxy<Actor> targetProxy = spCaster->GetMagicTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
         CombatHandlePtr<Actor> sptarget(targetProxy);
         if (abDualCast) {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
@@ -963,7 +963,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
         } else {
             bresult = pMagicCaster->CastSpell(pMagic, sptarget, false);
             if (bresult && pMagic->GetCastingType() == 2) {
-                spCombatMagicCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
+                spCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
                 if (spAimController) {
                     spAimController->StartFiring();
                 }
@@ -1920,7 +1920,7 @@ template <class Key, class Value> class BSTHashMap;
 
 namespace MagicSystem
 {
-    enum CastingSource : int { kNoSource = 4 };     // value name is a guess
+    enum CastingSource : int { CASTING_SOURCE_COUNT = 4 };     // value name is a guess
 }
 
 class NiRefObject
@@ -2412,7 +2412,7 @@ void CombatBehaviorContextMagic::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     CombatBehaviorContext<CombatBehaviorContextMagic>::LoadGame(apLoadGameBuffer);
-    MagicSystem::CastingSource esource = MagicSystem::kNoSource;
+    MagicSystem::CastingSource esource = MagicSystem::CASTING_SOURCE_COUNT;
     apLoadGameBuffer->LoadDataEndian(&esource, sizeof(esource), sizeof(esource));
     pMagicCaster = static_cast<ActorMagicCaster*>(spattacker.pObject->GetMagicCaster(esource));
     unsigned formID = 0;
@@ -3678,7 +3678,7 @@ public:
 template <class Context>
 class CombatBehaviorTreeCreateContextNode {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 
     // Saves the thread's context and makes the newest stack object the context. The context starts; unless that
     // changed the thread's node, it updates once and the thread enters the first child.  src: modding community
@@ -3703,15 +3703,15 @@ public:
 // Makes the context object (and room for its blackboard) on top of the thread's stack, then enters the context.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(CombatBehaviorThread* apThread)
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = thread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextMagic) + 3) & ~3u);
-    thread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
-    CombatBehaviorStack::ObjectPtr object = { &thread->Stack, thread->Stack.size };
-    thread->Stack.size = newSize;
-    new (thread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextMagic();
-    EnterContext(thread, object);
+    uint32_t newSize = apThread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextMagic) + 3) & ~3u);
+    apThread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
+    CombatBehaviorStack::ObjectPtr object = { &apThread->Stack, apThread->Stack.size };
+    apThread->Stack.size = newSize;
+    new (apThread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextMagic();
+    EnterContext(apThread, object);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Enter
 

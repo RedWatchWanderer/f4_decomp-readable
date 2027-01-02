@@ -311,7 +311,6 @@ void CombatBehaviorContextMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGam
 // @f4 0x140882600  game/ai/combat/CombatBehaviorMovementRequest.cpp:103
 namespace ns_CombatBehaviorWaitForMovementRequest_ProcessEvent {
 
-
 // A BSTTuple<const CombatBehaviorTreeNode*, unsigned int>: a node and the stack position of its object.
 // src: PC_PDB_2019 BSTTuple
 struct Unknown_FrameTuple {
@@ -370,7 +369,6 @@ struct CombatFlagsT_int {
 };
 
 class CombatMovementRequest;
-
 
 // Sent when a movement request is made.  src: PC_PDB_2019 (CombatMovementRequestEvent)
 class CombatMovementRequestEvent {
@@ -712,7 +710,6 @@ namespace ns_CombatBehaviorMovementRequest_LoadGame {
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
 // src: PC_PDB_2019 (CombatSharedObject)
 class CombatSharedObject : public NiRefObject {
 };
@@ -1013,7 +1010,6 @@ public:
     uint32_t iHandle;
 };
 
-
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
 public:
@@ -1022,7 +1018,6 @@ public:
     template <class T, class Handle>
     bool LoadFormID(BSPointerHandle<T, Handle>& arHandle);
 };
-
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1249,7 +1244,6 @@ template<class T>
 inline T* AllocateNode() {
     return static_cast<T*>(MemoryManager::Instance().Allocate(sizeof(T), 0, false));
 }
-
 
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_vftable;
 extern const char CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireResource;
@@ -1738,7 +1732,6 @@ public:
 
     char pad08[0x28 - 0x8];
 };
-
 
 template <class Context, class Function, class Argument>
 class CombatBehaviorMemberFunc1
@@ -2247,98 +2240,6 @@ CombatFactoryRegistration* AutoRegisterCombatObject_CombatMovementRequestFollowA
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatMovementRequestFollowActor_ctor
 
-// @f4 0x140884370  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatMovementRequestFollowActor {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatMovementRequestFollowActor;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatMovementRequestFollowActor, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatMovementRequestFollowActor, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMovementRequestFollowActor
-
-// @f4 0x1408843c0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatMovementRequestFollowActor {
-// Registers the CombatMovementRequestFollowActor creator with the combat
-// object factory on construction.  src: RTTI (AutoRegisterFactory vftable)
-
-extern "C" char AutoRegisterFactory_vftable_CombatMovementRequestFollowActor[];
-
-extern "C" void* BSTSingletonImplicit_QInstance_CombatObjectBase(void* self);
-extern "C" void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* manager, void* key, void** creatorOut);
-
-void* CombatMovementRequestFollowActorFactoryAutoRegisterCtor(void* self, void* aIdentifier)
-{
-    *(void**)self = &AutoRegisterFactory_vftable_CombatMovementRequestFollowActor;
-    void* local = self;
-    void* manager = BSTSingletonImplicit_QInstance_CombatObjectBase(self);
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((void*)((uintptr_t)manager + 8), aIdentifier, &local);
-    return self;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMovementRequestFollowActor
-
 // @f4 0x140884430
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_ctor {
 void CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(void* apThis);
@@ -2382,7 +2283,6 @@ struct CombatBehaviorThread {
     char field_000[0x158];
     CombatBehaviorController* pController;
 };
-
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 struct CombatBehaviorAccessors
@@ -2777,7 +2677,6 @@ CombatBehaviorWaitForMovementRequest* CombatBehaviorWaitForMovementRequest::Comb
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_dtor {
 // Runs every registered field handler on this object: each handler gets the address of its field, found at the
 // handler's offset from the start of the object.
-
 
 class FieldHandler
 {
@@ -3264,6 +3163,11 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatMovementRequestFollowActor(
 
 // @f4 0x140884fe0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMovementRequestFollowActor {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* pool, int* initFlag);
+void MemoryManager_Deallocate(MemoryManager* pool, void* block, int flags);
+
 template <class T> class IBSTCreator
 {
 public:
@@ -3277,7 +3181,9 @@ IBSTCreator<CombatObjectBase>* IBSTCreator_CombatObjectBase_ScalarDelete(IBSTCre
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, 0);
     }
     return creator;
 }
@@ -3499,7 +3405,6 @@ extern unsigned int CombatEventT_CombatMovementRequestEvent_uiEventID;
 class CombatBehaviorThread;
 struct MovementRequestListener;
 
-
 class CombatEventSource
 {
 protected:
@@ -3664,15 +3569,15 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(CombatBeha
 
 // @f4 0x140885780  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextMovementRequest {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextMovementRequest) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextMovementRequest(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextMovementRequest(BehaviorThread* apThread)
 {
@@ -3682,15 +3587,15 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 
 // @f4 0x140885790  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Abort {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorAcquireResource) in the given frame.
 void CombatBehaviorAcquireResource_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Abort(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Abort(BehaviorThread* apThread)
 {
@@ -3849,7 +3754,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
 struct BSTDerivedCreator {
@@ -3927,17 +3831,6 @@ CombatObjectBase* BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObje
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatMovementRequestFollowActor
 
-// @f4 0x140885960  bssystem/bstcreatefactory.h:111
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* apCreatedObject) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
-}
-
 // @f4 0x140885980  game/ai/combat/CombatBehaviorContext.h:54
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Enter {
 // Does nothing (an empty override or callback).
@@ -3957,7 +3850,6 @@ public:
 
     char pad08[0x28 - 0x8];
 };
-
 
 struct CombatBehaviorThread
 {
@@ -4240,11 +4132,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest(CombatPtr* arObjectPtr, void* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
-    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, owner->pPointer);
-    CombatBehaviorWaitForMovementRequest_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, arObjectPtr->pPointer);
+    CombatBehaviorWaitForMovementRequest_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest
@@ -4266,7 +4158,6 @@ public:
     char pad00[0x18];
     uint32_t uiSize;            // 0x18
 };
-
 
 template <class A, class B>
 struct BSTTuple
@@ -4333,7 +4224,6 @@ public:
     ObjectPtr ContextPtr;                       // 0x128
 };
 
-
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
 {
@@ -4380,7 +4270,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Exit(void* o
 
 // @f4 0x140885dc0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Exit {
-
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -4560,13 +4449,12 @@ void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
 // src: PDB 1.10.155 (name) (one instance of a template). Runs both steps on this thread's state object, the first with
 // the flag.
-void CombatBehaviorAccessors::Finish(bool flag)
+void CombatBehaviorAccessors::Finish(bool abFailed)
 {
     ThreadState* pthread = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(pthread, flag);
+    CombatBehaviorThread_SetFailed(pthread, abFailed);
     CombatBehaviorThread_Ascend(pthread);
 }
-
 
 // @f4 0x140885fb0  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBlackboard {
@@ -5257,7 +5145,6 @@ namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContext
 // The game keeps the active behavior context holder in a thread-local pointer (its .tls offset is 0x8f0).
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread_global;
 
-
 // One entry of the context table: the low dword pair is unused here, the offset at +8 locates the context.
 struct ContextEntry {
     uint64_t unk00;
@@ -5305,7 +5192,6 @@ public:
     TMemberFunc m_MemberFunc;
 };
 
-
 template <class TExpression>
 class CombatBehaviorTreeNodeEvaluateFunction : public CombatBehaviorTreeNode {
 public:
@@ -5335,15 +5221,15 @@ template class CombatBehaviorTreeNodeEvaluateFunction<
 
 // @f4 0x140886cb0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorAcquireResource) in the given frame.
 void CombatBehaviorAcquireResource_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Update(BehaviorThread* apThread)
 {
@@ -5353,15 +5239,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireRes
 
 // @f4 0x140886cc0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorMovementRequest) in the given frame.
 void CombatBehaviorMovementRequest_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementRequest>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementRequest>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Update(BehaviorThread* apThread)
 {
@@ -5371,15 +5257,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRe
 
 // @f4 0x140886cd0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWaitForMovementRequest {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorWaitForMovementRequest) in the given frame.
 void CombatBehaviorWaitForEventBase_Update_CombatBehaviorWaitForMovementRequest(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForMovementRequest>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWaitForMovementRequest(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForMovementRequest>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWaitForMovementRequest(BehaviorThread* apThread)
 {
@@ -5754,12 +5640,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest()
 
 // @f4 0x142bc50d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

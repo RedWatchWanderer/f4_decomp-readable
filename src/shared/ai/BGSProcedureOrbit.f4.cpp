@@ -58,7 +58,6 @@ public:
 // Actor::GetCurrentPathingSolution; not bound in the symbol map.
 void Actor_GetCurrentPathingRequest(Actor* apActor, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest);
 
-
 class BGSLoadFormData
 {
 public:
@@ -89,8 +88,6 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) const;  // slot 26
 };
 
-
-
 class BGSProcedureOrbitExecState : public BGSTypedItem<BGSProcedureOrbitExecState, IProcedureTreeExecState>
 {
 public:
@@ -116,52 +113,3 @@ void BGSProcedureOrbitExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffe
         pTargetLocation->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureOrbitExecState_InitLoadGame
-
-// @f4 0x1406ebd00  bssystem/bstcreatefactory.h:110
-
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct UnkList
-{
-    UnkList() { unk18 = false; }
-
-    UnkArray unk00;
-    bool unk18;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    UnkList Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureOrbit : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureOrbit();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Create()
-{
-    return new BGSProcedureOrbit();
-}

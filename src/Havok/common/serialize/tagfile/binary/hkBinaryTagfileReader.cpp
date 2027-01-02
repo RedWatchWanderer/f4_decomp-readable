@@ -540,7 +540,7 @@ hkLocalArray<hkDataClass_MemberInfo>::hkLocalArray(int capacity) : m_initialCapa
 
 // @f4 0x1417e3a50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1417e3a50
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -1179,7 +1179,7 @@ template void hkArrayBase<char*>::_append(hkMemoryAllocator&, char* const*, int)
 
 // @f4 0x1417e4510  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417e4510
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1366,7 +1366,7 @@ void ForwardReferences::assign(hkDataObject* o)
 
 // @f4 0x1417e5630  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate {
-// addr: 0x1416dd8e0
+// addr: 0x1417e5630
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

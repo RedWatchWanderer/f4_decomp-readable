@@ -641,9 +641,9 @@ BaseFormComponent* __fastcall GetComponentsTESObjectSTAT(TESForm* apForm, unsign
 
 // @f4 0x1403469c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESObjectSTAT_lambda_4865bca1_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObjectSTAT_lambda_4865bca1_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -731,9 +731,9 @@ bool TESObjectSTAT_lambda_27d86ce5_helper_func_cdecl(ManagedObject* const& aHand
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectSTAT_lambda_cdbfddc7_operator_call(void*, void* entry)
+bool TESObjectSTAT_lambda_cdbfddc7_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

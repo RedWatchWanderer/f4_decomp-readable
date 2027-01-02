@@ -1055,26 +1055,26 @@ struct Instance {
 };
 
 // Writes the base data, the two linked objects, the child objects and the entries.
-void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
+void BSSkin_Instance_SaveBinary(Instance* node, NiStream& arStream)
 {
-    NiObject_SaveBinary(node, &saver);
-    saver.SaveLinkID(node->pRootParent);
-    saver.SaveLinkID(node->spBoneData);
+    NiObject_SaveBinary(node, &arStream);
+    arStream.SaveLinkID(node->pRootParent);
+    arStream.SaveLinkID(node->spBoneData);
 
     uint32_t uibones = node->BoneTransA_iSize;
-    NiBinaryStream* stream = saver.m_pkOstr;
+    NiBinaryStream* stream = arStream.m_pkOstr;
     stream->Write(&uibones, 4);
 
     for (SaveObject* object : node->BoneA)
-        saver.SaveLinkID(object);
+        arStream.SaveLinkID(object);
 
     Entry* pscales = node->pScaleA;
     uint32_t uiscales = pscales ? uibones : 0;
-    stream = saver.m_pkOstr;
+    stream = arStream.m_pkOstr;
     stream->Write(&uiscales, 4);
     if (uiscales) {
         for (uint32_t i = 0; i < uiscales; ++i)
-            NiPoint3_SaveBinary(&pscales[i], &saver);
+            NiPoint3_SaveBinary(&pscales[i], &arStream);
     }
 }
 }   // namespace ns_BSSkin_Instance_SaveBinary

@@ -355,10 +355,10 @@ struct UnkHeldValueOwner
 void MagicItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value);
 
 // Stores the value and lets the follow-up call refresh what depends on it.
-void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value)
+void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t aeCastingType)
 {
-    owner->data_eCastingType = value;
-    MagicItem_SetCastingType(owner, value);
+    owner->data_eCastingType = aeCastingType;
+    MagicItem_SetCastingType(owner, aeCastingType);
 }
 
 // @f4 0x140073880  shared/magic/EnchantmentItem.cpp:226
@@ -879,21 +879,21 @@ struct TaggedRecord {
 };
 
 // Copies the record block when the tags agree; a missing source is tolerated.
-void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* src)
+void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* apCopy)
 {
-    if (src == NULL) {
+    if (apCopy == NULL) {
         return;
     }
-    if (src->cFormType == dst->cFormType) {
-        dst->data_iCostOverride = src->data_iCostOverride;
-        dst->data_iFlags = src->data_iFlags;
-        dst->data_eSpellType = src->data_eSpellType;
-        dst->data_eCastingType = src->data_eCastingType;
-        dst->data_iChargeOverride = src->data_iChargeOverride;
-        dst->data_eDelivery = src->data_eDelivery;
-        dst->data_fChargeTime = src->data_fChargeTime;
-        dst->data_pBaseEnchantment = src->data_pBaseEnchantment;
-        dst->data_pWornRestrictions = src->data_pWornRestrictions;
+    if (apCopy->cFormType == dst->cFormType) {
+        dst->data_iCostOverride = apCopy->data_iCostOverride;
+        dst->data_iFlags = apCopy->data_iFlags;
+        dst->data_eSpellType = apCopy->data_eSpellType;
+        dst->data_eCastingType = apCopy->data_eCastingType;
+        dst->data_iChargeOverride = apCopy->data_iChargeOverride;
+        dst->data_eDelivery = apCopy->data_eDelivery;
+        dst->data_fChargeTime = apCopy->data_fChargeTime;
+        dst->data_pBaseEnchantment = apCopy->data_pBaseEnchantment;
+        dst->data_pWornRestrictions = apCopy->data_pWornRestrictions;
     }
 }
 
@@ -1162,8 +1162,8 @@ bool TESForm_InitItemTT_EnchantmentItem(FormReference<EnchantmentItem>& apData, 
 
 // @f4 0x1400744c0  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_EnchantmentItem {
-// addr: 0x1402d7870
-// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
+// addr: 0x1400744c0
+// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1400744c0
 
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
@@ -1623,9 +1623,9 @@ struct PointerIterator {
 };
 
 // description (ours): counts pointer elements between two iterators.
-int64_t BSTArray_EnchantmentItem_ptr_BSTArrayHeapAllocator_GetIndex(const PointerIterator* first, const PointerIterator* last)
+int64_t BSTArray_EnchantmentItem_ptr_BSTArrayHeapAllocator_GetIndex(const PointerIterator* first, const PointerIterator* aWhere)
 {
-    return last->position - first->position;
+    return aWhere->position - first->position;
 }
 
 // @f4 0x140074b80  shared/formcomponents/TESForm.h:235

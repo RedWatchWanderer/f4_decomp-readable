@@ -169,11 +169,11 @@ bool FilePathUtilities::SplitExt(const char* apFilePath, BSStaticStringT<260>& a
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const char* src, int flags);
 
-bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
+bool FilePathUtilities_NormPath(const char* apFilePath, void* arsNormPath, bool abUseBackslashes)
 {
     char normalizedPath[0x110];
     char* pnormalizedPath = normalizedPath;
-    const char* p = path;
+    const char* p = apFilePath;
     bool bvalid = true;
     char c = *p;
 
@@ -224,7 +224,7 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
             {
             normal:
                 *pnormalizedPath = c;
-                if (backslash)
+                if (abUseBackslashes)
                 {
                     if (c == '/')
                         *pnormalizedPath = '\\';
@@ -243,13 +243,13 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
 
         if (!bvalid)
         {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, "", 0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(arsNormPath, "", 0);
             return bvalid;
         }
     }
 
     *pnormalizedPath = 0;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, normalizedPath, 0);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(arsNormPath, normalizedPath, 0);
     return bvalid;
 }
 

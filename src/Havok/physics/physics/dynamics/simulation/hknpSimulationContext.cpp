@@ -196,7 +196,7 @@ public:
     int32_t m_numSpuThreads;                                    // +0x0c
     hknpSimulationThreadContext m_threadContexts[12];  // +0x10 (12 * 0x3e0 = 0x2e80 -> +0x2e90)
     uint8_t unk2E90[0x10];                             // +0x2e90
-    hkBlockStreamBase::Stream m_stream;                // +0x2ea0
+    hkBlockStreamBase::Stream m_deferredCommandStream;                // +0x2ea0
     uint8_t unk2EA1[0xff];                             // +0x2ea1
     hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;      // +0x2fa0
 
@@ -213,7 +213,7 @@ void hknpSimulationContext::clear() {
         }
     }
     if (m_deferredCommandStreamAllocator) {
-        m_stream.clear(m_deferredCommandStreamAllocator);
+        m_deferredCommandStream.clear(m_deferredCommandStreamAllocator);
         delete m_deferredCommandStreamAllocator;
         m_deferredCommandStreamAllocator = 0;
     }
@@ -544,8 +544,8 @@ public:
 class hknpSimulationThreadContext
 {
 public:
-    void resetCommandStreamAndWriter(hkThreadLocalBlockStreamAllocator* allocator,
-                                     hkThreadLocalBlockStreamAllocator* tempAllocator);
+    void resetCommandStreamAndWriter(hkThreadLocalBlockStreamAllocator* tempAllocator,
+                                     hkThreadLocalBlockStreamAllocator* heapAllocator);
 
     std::aligned_storage<0x270, 16>::type m_simulationState;
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;

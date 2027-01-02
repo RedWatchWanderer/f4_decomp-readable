@@ -1093,7 +1093,7 @@ struct ItemArray
 
 // Appends a copy of the item and returns its index, or -1 when the array could
 // not grow.  src: reasoned name
-uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray* self, const Item* item)
+uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray* self, const Item* aValue)
 {
     uint32_t capacity = self->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
@@ -1101,15 +1101,15 @@ uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray
     if (iindex != 0xffffffff) {
         Item* dst = (Item*)self->allocator.data + iindex;
         if (dst != 0) {
-            dst->cell = item->cell;
-            dst->weapName = item->weapName;
-            dst->position_x = item->position_x;
-            dst->position_y = item->position_y;
-            dst->position_z = item->position_z;
-            dst->radius = item->radius;
-            dst->strength = item->strength;
-            dst->bias = item->bias;
-            dst->lifetime = item->lifetime;
+            dst->cell = aValue->cell;
+            dst->weapName = aValue->weapName;
+            dst->position_x = aValue->position_x;
+            dst->position_y = aValue->position_y;
+            dst->position_z = aValue->position_z;
+            dst->radius = aValue->radius;
+            dst->strength = aValue->strength;
+            dst->bias = aValue->bias;
+            dst->lifetime = aValue->lifetime;
         }
     }
     return iindex;

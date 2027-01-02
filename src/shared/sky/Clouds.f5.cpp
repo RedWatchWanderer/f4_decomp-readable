@@ -11,6 +11,7 @@
 #include "shared/NiColor.h"
 #include "types/NiRTTI.h"
 #include "types/NiNode.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x140645e20  shared/sky/Clouds.cpp:103
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -152,10 +153,6 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0
-    };
 
     struct EntryBase
     {

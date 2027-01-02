@@ -82,7 +82,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree, const uint64_t& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree, const uint64_t& arKey, const uint64_t& arValue) {
     if (tree->pRoot == 0) {
         TreeNode* first = tree->AllocNode();
         first->uiUsedEntries = 0;
@@ -94,7 +94,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree,
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, key, value, position, true);
+    bool inserted = BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, arKey, arValue, position, true);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->uiUsedEntries = 1;
@@ -185,15 +185,15 @@ struct Thread
 {
 	char pad00[0x50];
 	unsigned __int64 pData;
-    void Start(unsigned __int64 auiArg1);
+    void Start(unsigned __int64 apData);
 };
 
 void BSThread_Initialize(Thread*, unsigned int, void*);
 void BSThread_SetThreadPriority(Thread*, unsigned int);
 
-void Thread::Start(unsigned __int64 auiArg1)
+void Thread::Start(unsigned __int64 apData)
 {
-	pData = auiArg1;
+	pData = apData;
 	BSThread_Initialize(this, BSThread::SS_64K, "UnpackTrishapeThread");
 	BSThread_SetThreadPriority(this, 0);
 }
@@ -1132,9 +1132,9 @@ struct BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct
     long CompletedTasks;
 };
 
-extern "C" void BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry(BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct* self, layout::NiPointer_NiNode* ptr)
+extern "C" void BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry(BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct* self, layout::NiPointer_NiNode* arspNode)
 {
-    void* value = ptr->m_pObject;
+    void* value = arspNode->m_pObject;
     BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct* local = self;
     BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578(value, reinterpret_cast<void**>(&local));
     _mm_mfence();

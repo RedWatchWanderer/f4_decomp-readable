@@ -50,10 +50,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* HavokStream_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* HavokStream_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -67,25 +67,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool HavokStream_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool HavokStream_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::HavokStream_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::HavokStream_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406331c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* HavokStream_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* HavokStream_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -754,7 +754,7 @@ uint8_t* HavokFileStreambufWriter_isOk(const HavokFileStreambufWriter* object, u
 }   // namespace ns_HavokFileStreambufWriter_isOk
 
 // @f4 0x140633b70  game/ai/AIProcess.h:1380
-void* HavokStream_lambda_ddc36cac_ctor(void** self, void* value) { *self = value; return self; }
+void* HavokStream_lambda_ddc36cac_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140633b80  game/ai/AIProcess.h:1380
 namespace ns_HavokStream_lambda_ddc36cac_operator_call {
@@ -2648,7 +2648,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635b50
-void HavokError::programFlowMessage(char const* tl, int, char const* contactImpulses, char const* frictionFactor, int aiLine) {}
+void HavokError::programFlowMessage(char const* apWhat, int, char const* apDescription, char const* apFile, int aiLine) {}
 }   // namespace ns_hknpModifier_postContactSolve
 
 // @f4 0x140635b60  shared/havok/HavokError.h:234
@@ -3036,12 +3036,12 @@ void init_bhkConvert_vHk2BSScaleSC_HavokStream()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HavokStream
 
 // @f4 0x142b70250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

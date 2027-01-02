@@ -4223,8 +4223,6 @@ public:
 
 class TBO_InstanceData;
 
-class TBO_InstanceData;
-
 // src: PDB 1.10.155 (class, base, virtual slots 0 to 73, members, GetFormType and its return, the size, 0x20)
 class TESForm
 {
@@ -4610,8 +4608,6 @@ public:
     TESRace* pRace;
 };
 
-class TESObjectCELL;
-
 // src: PDB 1.10.155 (members, the size, 0xc)
 struct PACKAGE_DATA
 {
@@ -4622,8 +4618,6 @@ struct PACKAGE_DATA
     unsigned short iFOBehaviorFlags;
     unsigned short iPackageSpecificFlags;
 };
-
-class TESPackage;
 
 
 class MiddleLowProcessData;
@@ -4960,7 +4954,7 @@ namespace PowerArmor
 namespace InteractionUtils
 {
     // src: PC_PDB_2019 0x14019bee0 (the shared map's name for the passenger seat keyword)
-    const BGSKeyword* GetPassengerSeatKeyword();
+    const BGSKeyword* GetPassengerMountKeyword();
     // src: PC_PDB_2019 0x140199140
     bool CollectInteractionData(const TESRace& arRaceC, const SEX aeSexC, const bool abFirstC,
                                 const BGSAnimationSubGraphDataSingleton::Role aeRoleC, const unsigned int auiActionC,
@@ -5016,7 +5010,7 @@ bool AIProcess::CalculateMountPosition(Actor& arRider, Actor& arMount, float fXO
     bool bResult = false;
     if (pMiddleHigh)
     {
-        const BGSKeyword* passengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+        const BGSKeyword* passengerKeyword = InteractionUtils::GetPassengerMountKeyword();
         if (arMount.HasKeyword(passengerKeyword, 0))
         {
             BGSKeyword* pseatKeyword = PassengerInteraction::DetermineSeatKeyword(arRider, arMount);
@@ -5652,7 +5646,7 @@ private:
 typedef BSTObjectArena<BSClothExtraData*, BSTObjectArenaScrapAlloc, 32> ClothArena;
 class AIProcess {
 public:
-    void RefreshClothExtraDataCache(const Actor& actor);
+    void RefreshClothExtraDataCache(const Actor& arActor);
 private:
     ClothCache* AccessClothExtraDataCache(const Actor& actor) const;
 };
@@ -5702,25 +5696,25 @@ private:
 class Actor : public TESObjectREFR {};
 
 // src: PC_PDB_2019 0x140e78fb0
-void AIProcess::RefreshClothExtraDataCache(const Actor& actor) {
-    if (ClothCache* cache = AccessClothExtraDataCache(actor))
+void AIProcess::RefreshClothExtraDataCache(const Actor& arActor) {
+    if (ClothCache* cache = AccessClothExtraDataCache(arActor))
         cache->Clear();
 
     ClothArena localClothCache;
-    NiAVObject* p3d = actor.Get3D(false);
+    NiAVObject* p3d = arActor.Get3D(false);
     if (p3d) {
         CollectRootCloth visitor = {*this, localClothCache};
         BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc(p3d, visitor);
     }
-    if (BipedAnim* biped = actor.GetBiped(false).get()) {
+    if (BipedAnim* biped = arActor.GetBiped(false).get()) {
         for (unsigned int slot = 0; slot < 44; ++slot) {
             CollectBipedCloth visitor = {localClothCache};
             BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(biped->objects[slot].partClone, visitor);
         }
     }
     if (!localClothCache.Empty()) {
-        ClothCache* cache = AccessClothExtraDataCache(actor);
-        if (!cache && actor.GetEditorDead() && p3d) {
+        ClothCache* cache = AccessClothExtraDataCache(arActor);
+        if (!cache && arActor.GetEditorDead() && p3d) {
             EditorDeadClothCacheExtraData* extra = 0;
             if (void* memory = AllocateDefaultAlignedBytes(sizeof(EditorDeadClothCacheExtraData)))
                 extra = EditorDeadClothCacheExtraData_ctor(static_cast<EditorDeadClothCacheExtraData*>(memory));
@@ -7774,8 +7768,6 @@ public:
     bool GetOffLimits();
 };
 
-class TESWorldSpace;
-
 // src: PDB 1.10.155 (class, SetPCAnEnemy)
 class TESFaction
 {
@@ -8130,7 +8122,7 @@ public:
 
 enum PACKAGE_OBJECT_TYPE
 {
-    PACKAGE_OBJECT_TYPE_NONE = 0,
+    POTYPE_NONE = 0,
 };
 
 enum PACK_TARG_TYPE
@@ -8205,7 +8197,7 @@ bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
     if (ptarg)
     {
         const PACK_TARG_TYPE etype = ptarg->GetTargType();
-        PACKAGE_OBJECT_TYPE aeUseItemIgnored = PACKAGE_OBJECT_TYPE_NONE;
+        PACKAGE_OBJECT_TYPE aeUseItemIgnored = POTYPE_NONE;
         PACKAGE_OBJECT_TYPE& reFoundType = pMiddleHigh ? pMiddleHigh->eUseItem : aeUseItemIgnored;
         switch (etype)
         {
@@ -8216,11 +8208,11 @@ bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
             NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
             if (spref)
-                bResult = apActor->HasObjects(spref->pObjectReference, PACKAGE_OBJECT_TYPE_NONE, 1, spref->iFormID, reFoundType);
+                bResult = apActor->HasObjects(spref->pObjectReference, POTYPE_NONE, 1, spref->iFormID, reFoundType);
             break;
         }
         case PACK_TARG_TYPE_OBJECT:
-            bResult = apActor->HasObjects(PackageTarget_GetTargObject(ptarg), PACKAGE_OBJECT_TYPE_NONE, ainumb, 0, reFoundType);
+            bResult = apActor->HasObjects(PackageTarget_GetTargObject(ptarg), POTYPE_NONE, ainumb, 0, reFoundType);
             break;
         case PTT_TYPE:
             bResult = apActor->HasObjects(0, ptarg->GetTargObjectType(), ainumb, 0, reFoundType);

@@ -84,9 +84,9 @@ struct Holder {
 };
 
 // Reports entry 11 as "GlobalVariable".  src: STRING "GlobalVariable"
-void GameScript_BindTESGlobalTypeToScript(Holder* holder)
+void GameScript_BindTESGlobalTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(11, "GlobalVariable");
+    apVM->pPtr->RegisterObjectType(11, "GlobalVariable");
 }
 
 // @f4 0x1413f0cf0  game/script/bindings/BGSTESGlobalBindings.cpp:45
@@ -409,14 +409,14 @@ bool NativeFunction1::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
 }
 
 // @f4 0x1413f1180  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESGlobal_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESGlobal_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESGlobal_IsValid()
 {
     return vtable != 0;
 }

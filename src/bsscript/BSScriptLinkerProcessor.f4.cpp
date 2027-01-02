@@ -1288,18 +1288,18 @@ struct IFunction
 
 extern "C" void BSFixedString_ctor(String*);
 
-bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* first, IFunction* second)
+bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* aFunc1, IFunction* aFunc2)
 {
     Slot slotFirst;
     Slot slotSecond;
-    Ident* identSecond = second->GetReturnType(&slotFirst);
-    Ident* identFirst = first->GetReturnType(&slotSecond);
+    Ident* identSecond = aFunc2->GetReturnType(&slotFirst);
+    Ident* identFirst = aFunc1->GetReturnType(&slotSecond);
 
     bool bsigsMatch = (identSecond->value == identFirst->value)
-             && (first->GetIsStatic() == second->GetIsStatic())
-             && (first->GetParamCount() == second->GetParamCount());
+             && (aFunc1->GetIsStatic() == aFunc2->GetIsStatic())
+             && (aFunc1->GetParamCount() == aFunc2->GetParamCount());
 
-    for (uint32_t uicurParam = 0; bsigsMatch && uicurParam < first->GetParamCount(); ++uicurParam)
+    for (uint32_t uicurParam = 0; bsigsMatch && uicurParam < aFunc1->GetParamCount(); ++uicurParam)
     {
         BSFixedString sname;
         BSFixedString_ctor(reinterpret_cast<String*>(&sname));
@@ -1309,8 +1309,8 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
         slotFirst.low = 0;
         slotSecond.low = 0;
 
-        first->GetParam(uicurParam, &sname, &slotFirst.low);
-        second->GetParam(uicurParam, &sname, &slotSecond.low);
+        aFunc1->GetParam(uicurParam, &sname, &slotFirst.low);
+        aFunc2->GetParam(uicurParam, &sname, &slotSecond.low);
 
         bsigsMatch = (slotSecond.all == slotFirst.all);
     }

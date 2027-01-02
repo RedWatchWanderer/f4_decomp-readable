@@ -620,7 +620,7 @@ void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Scalar_ptr_iterator_tag(
 
 // @f4 0x1425ef990
 namespace ns_std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag {
-// addr: 0x1425e85f0
+// addr: 0x1425ef990
 // src: Fallout copy helper
 
 void* std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(const uint64_t* begin, const uint64_t* end, uint64_t* output)
@@ -657,7 +657,7 @@ void std_Uninit_copy_uint64_Scalar_ptr_iterator_tag(void* apA, void* apB, void* 
 
 // @f4 0x1425ef9f0
 namespace ns_std_Uninit_move_OneToManyObserver_ConfigurationEntry_Nonscalar_ptr_iterator_tag {
-// addr: 0x1425e85f0
+// addr: 0x1425ef9f0
 // src: Fallout copy helper
 
 void* std_Uninit_move_OneToManyObserver(const uint64_t* begin, const uint64_t* end, uint64_t* output)
@@ -814,7 +814,7 @@ LocalElem* std_Uninit_move_BNetErrorResult(LocalElem* _First, LocalElem* _Last, 
 
 // @f4 0x1425efb50
 namespace ns_std_Uninit_move_uint64_Nonscalar_ptr_iterator_tag {
-// addr: 0x1425e85f0
+// addr: 0x1425efb50
 // src: Fallout copy helper
 
 void* std_Uninit_move_uint64_bnet(const uint64_t* begin, const uint64_t* end, uint64_t* output)

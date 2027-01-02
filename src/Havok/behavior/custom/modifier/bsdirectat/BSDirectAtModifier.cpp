@@ -24,7 +24,7 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
 
 enum hkbNodeType
 {
-    HKB_NODE_TYPE_DIRECT_AT_MODIFIER = 0x6a
+    HKB_NODE_TYPE_BS_DIRECT_AT = 0x6a
 };
 
 class hkbNode
@@ -52,12 +52,12 @@ class BSDirectAtModifier : public hkbModifier
 public:
     enum TARGET
     {
-        TARGET_NONE = 0
+        AppSupplied = 0
     };
 
     enum CONTEXT
     {
-        CONTEXT_NONE = 0
+        None = 0
     };
 
     BSDirectAtModifier();
@@ -119,10 +119,10 @@ static __forceinline hkQsTransformf IdentityTransform()
 }
 
 BSDirectAtModifier::BSDirectAtModifier()
-    : hkbModifier(HKB_NODE_TYPE_DIRECT_AT_MODIFIER)
+    : hkbModifier(HKB_NODE_TYPE_BS_DIRECT_AT)
     , m_directAtOn(true)
-    , m_target(TARGET_NONE)
-    , m_context(CONTEXT_NONE)
+    , m_target(AppSupplied)
+    , m_context(None)
     , m_sourceBoneIndex(-1)
     , m_offsetsCharacterRelative(true)
     , m_startBoneIndex(-1)
@@ -375,18 +375,18 @@ void BSDirectAtModifier_getActiveEvents(const BSDirectAtModifier* apThis, unsign
 // @f4 0x141f65c20  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:204
 extern "C" uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
-extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint32_t* id)
+extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* context, uint32_t* e)
 {
     BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(self);
     uint32_t a = pBSDirectAtModifier->m_useCurrentSourceBonePoseEventId;
-    if (a != 0xFFFFFFFF && a == *id) {
+    if (a != 0xFFFFFFFF && a == *e) {
         self[0xCC] = 0;
         pBSDirectAtModifier->m_sourceBonePoseGain = 0;
-        obj[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
+        context[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
         return;
     }
     uint32_t b = pBSDirectAtModifier->m_snapToTargetEventId;
-    if (b != 0xFFFFFFFF && b == *id) {
+    if (b != 0xFFFFFFFF && b == *e) {
         self[0x150] = 1;
     }
 }

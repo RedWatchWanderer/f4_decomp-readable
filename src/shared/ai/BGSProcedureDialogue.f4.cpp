@@ -49,8 +49,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
 };
 
-
-
 class HandleEntry {
 public:
     uint32_t m_bits;
@@ -155,52 +153,3 @@ void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext& arContext)
     }
 }
 }   // namespace ns_BGSProcedureDialogueExecState_ProcessLow
-
-// @f4 0x1406c9250  bssystem/bstcreatefactory.h:110
-
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct UnkList
-{
-    UnkList() { unk18 = false; }
-
-    UnkArray unk00;
-    bool unk18;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    UnkList Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureDialogue : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureDialogue();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Create()
-{
-    return new BGSProcedureDialogue();
-}

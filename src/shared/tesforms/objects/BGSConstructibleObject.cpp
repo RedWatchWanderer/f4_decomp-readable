@@ -59,10 +59,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSConstructibleObject_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSConstructibleObject_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -76,25 +76,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSConstructibleObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSConstructibleObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSConstructibleObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSConstructibleObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1402e7520  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSConstructibleObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSConstructibleObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1817,10 +1817,10 @@ int BGSConstructibleObject_lambda_aa5ef523_operator_call(lambda_aa5ef523* self,l
 {
     int *v2;
 
-    TESBoundObject* v1 = arPair->First;
-    if ((v1 != 0) && (static_cast<char>(v1->cFormType) == '#')) {
+    TESBoundObject* first = arPair->First;
+    if ((first != 0) && (static_cast<char>(first->cFormType) == '#')) {
         v2 = (int *)self->uihas;
-        *v2 += (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
+        *v2 += (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(first) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
         if (*self->uihas >= *self->uiscaledcount) {
             *(uint8_t *)self->bhasit = 1;
             if (*self->apiOutNeedsMore != nullptr) {
@@ -2038,15 +2038,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {
@@ -2162,20 +2162,20 @@ class TESDataHandler {public:
  template<class F>void ForEachFormOfType(ENUM_FORM_ID,F&);
 };
 // src: PC_PDB_2019 0x1402e9220
-template<>void TESDataHandler::ForEachFormOfType<RecipeFinder>(ENUM_FORM_ID type,RecipeFinder&functor){
- auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
+template<>void TESDataHandler::ForEachFormOfType<RecipeFinder>(ENUM_FORM_ID aeType,RecipeFinder&arFunc){
+ auto callback=[&arFunc](TESForm*form)->BSContainer::ForEachResult {
   BSContainer::ForEachResult result=BSContainer::Continue;
   if(form){
    if(form->FormType()==0x8f){
     BGSConstructibleObject*recipe=static_cast<BGSConstructibleObject*>(form);
     TESForm*created=recipe->CreatedItem();
-    if(created==functor.pSearch||(created&&created->FormType()==0x5e&&static_cast<BGSListForm*>(created)->GetItemIndex(functor.pSearch)>=0))functor.pFound=recipe;
+    if(created==arFunc.pSearch||(created&&created->FormType()==0x5e&&static_cast<BGSListForm*>(created)->GetItemIndex(arFunc.pSearch)>=0))arFunc.pFound=recipe;
    }
-   result=static_cast<BSContainer::ForEachResult>(functor.pFound==0);
+   result=static_cast<BSContainer::ForEachResult>(arFunc.pFound==0);
   }
   return result;
  };
- const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
+ const BSTArray<TESForm*>& forms=Forms(aeType);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
  for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_RecipeFinder
@@ -2386,20 +2386,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2416,11 +2416,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtO
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -3195,14 +3195,14 @@ uint16_t BGSKeyword_GetIndexForTypedKeyword(BGSKeyword* a_keyword, uint32_t a_ty
 
 struct BGSTypedKeywordValue_9
 {
-    void BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile* a_file);
+    void BGSTypedKeywordValue_9_Load(uint32_t auiID, TESFile* apOwner);
 
     uint16_t KeywordIndex;
 };
 
-void BGSTypedKeywordValue_9::BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile* apOwner)
+void BGSTypedKeywordValue_9::BGSTypedKeywordValue_9_Load(uint32_t auiID, TESFile* apOwner)
 {
-    BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(a_formID));
+    BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(auiID));
     uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uint64_t>(pkeyword));
     if (formID && apOwner) {
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(apOwner, -1));
@@ -3426,20 +3426,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BST
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSArtObject(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

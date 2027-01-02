@@ -7,10 +7,10 @@
 
 void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpStaticCompoundShape(void* apThis)
+void finishLoadedObjecthknpStaticCompoundShape(void* p)
 {
-	if (apThis)
-		hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df12e0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:83

@@ -8,10 +8,10 @@
 
 void BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSAlignBoneModifier(void* apThis)
+void finishLoadedObjectBSAlignBoneModifier(void* p)
 {
-	if (apThis)
-		BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df02c0  Havok/behavior/custom/classes/reflections/BSAlignBoneModifierReflection.cpp:266

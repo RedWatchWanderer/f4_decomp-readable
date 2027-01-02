@@ -669,9 +669,9 @@ bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, layout
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSInstanceGroup_lambda_acb57a91_operator_call(void*, void** handle)
+bool BSInstanceGroup_lambda_acb57a91_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

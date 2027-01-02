@@ -149,20 +149,20 @@ struct WeaponAnimationGraphManagerHolder {
 
 // src: reasoned name (one instance of a getter template). Copies the owner's member into the smart pointer (taking a
 // reference, dropping the old one) and says whether there is one.
-bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(WeaponAnimationGraphManagerHolder* owner, OutCountedDPointer* result)
+bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(WeaponAnimationGraphManagerHolder* owner, OutCountedDPointer* arspAnimGraphMgr)
 {
     OutCountedD* object = owner->spAnimationGraphManager;
-    OutCountedD* old = result->pPtr;
+    OutCountedD* old = arspAnimGraphMgr->pPtr;
     if (object != old) {
         if (object) {
             _InterlockedIncrement(&object->uiRefCount);
         }
-        result->pPtr = object;
+        arspAnimGraphMgr->pPtr = object;
         if (old) {
             old->DecRef();
         }
     }
-    return result->pPtr != 0;
+    return arspAnimGraphMgr->pPtr != 0;
 }
 
 // @f4 0x1408226c0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:108
@@ -328,11 +328,11 @@ struct WeaponAnimationGraphManagerHolder {
     virtual bool GetAnimationGraphManagerImpl(void**);
 };
 
-extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* self, Cls* other)
+extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* self, Cls* arParentHolder)
 {
     void* spparentManager = nullptr;
     void* local38 = nullptr;
-    if (reinterpret_cast<IAnimationGraphManagerHolder*>(other)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spparentManager))) {
+    if (reinterpret_cast<IAnimationGraphManagerHolder*>(arParentHolder)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spparentManager))) {
         if (reinterpret_cast<WeaponAnimationGraphManagerHolder*>(self)->GetAnimationGraphManagerImpl(&local38)) {
             BSAnimationGraphManager_RemoveDependentManager(spparentManager, &local38);
         }
@@ -534,12 +534,12 @@ void init_UncullBoneTagC()
 }   // namespace ns_init_UncullBoneTagC
 
 // @f4 0x142bc2b30
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

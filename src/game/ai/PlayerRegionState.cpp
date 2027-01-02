@@ -169,9 +169,9 @@ struct Source {
     uint32_t id;
 };
 
-bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* pending)
+bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* aHandle)
 {
-    void* item = pending->pEntry;
+    void* item = aHandle->pEntry;
     uint32_t id = self->id;
     if (!item) return false;
     BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)[0x200], item, id);
@@ -687,12 +687,10 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerRegionState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerRegionState
 
 // @f4 0x142be4400
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

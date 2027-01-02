@@ -149,8 +149,8 @@ public:
 
     long iRefCount;
     uint32_t uiPad04;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 class TESFileArray;
@@ -495,8 +495,8 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
             ExtraDataList* pList = spExtraList;
             BSExtraData* pdataA;
             {
-                BSAutoReadLock lock(&pList->kLock);
-                pdataA = pList->kExtraData.GetExtraData(EXTRA_HAVOKANIM);
+                BSAutoReadLock lock(&pList->ExtraRWLock);
+                pdataA = pList->ExtraData.GetExtraData(EXTRA_HAVOKANIM);
             }
             if (pdataA) {
                 pdataA->fValue = 1.0f;

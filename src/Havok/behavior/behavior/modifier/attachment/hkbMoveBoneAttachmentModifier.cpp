@@ -138,25 +138,25 @@ struct ActivateEvent
 int hkString_strLen(uint64_t handle);
 void hkStringPtr_operator_assign_char(void* errorSink, const char* message);
 
-bool hkbMoveBoneAttachmentModifier_isValid(ActivateEvent* event, void* unused, void* errorSink)
+bool hkbMoveBoneAttachmentModifier_isValid(ActivateEvent* event, void* character, void* errorString)
 {
     if (event->m_activateEventId == -1)
     {
-        hkStringPtr_operator_assign_char(errorSink, "An activate event must be specified.");
+        hkStringPtr_operator_assign_char(errorString, "An activate event must be specified.");
         return false;
     }
 
     uint64_t localFrame = event->m_localFrame & ~1ull;
     if (localFrame == 0 || hkString_strLen(localFrame) < 1)
     {
-        hkStringPtr_operator_assign_char(errorSink, "A local frame must be specified.");
+        hkStringPtr_operator_assign_char(errorString, "A local frame must be specified.");
         return false;
     }
 
     uint64_t attachment = event->m_attachment & ~1ull;
     if (attachment == 0 || hkString_strLen(attachment) < 1)
     {
-        hkStringPtr_operator_assign_char(errorSink, "An attachment must be specified.");
+        hkStringPtr_operator_assign_char(errorString, "An attachment must be specified.");
         return false;
     }
 
@@ -258,14 +258,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbMoveBoneAttachmentModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbMoveBoneAttachmentModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef1630
@@ -277,7 +277,7 @@ struct hkbMoveBoneAttachmentModifier
     uint16_t allocSize;
     uint8_t unk0c[0x54];
     void* m_attachment;
-    uint8_t unk68[0x08];
+    uint8_t m_localFrame[0x08];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -287,7 +287,7 @@ void hkbNode_dtor(hkbMoveBoneAttachmentModifier* object);
 
 hkbMoveBoneAttachmentModifier* hkbMoveBoneAttachmentModifier_scalar_deleting_dtor(hkbMoveBoneAttachmentModifier* object, unsigned int deleteFlags)
 {
-    hkStringPtr_dtor(&object->unk68[0]);
+    hkStringPtr_dtor(&object->m_localFrame[0]);
     hkStringPtr_dtor(&object->m_attachment);
     hkbNode_dtor(object);
     if (deleteFlags & 1)

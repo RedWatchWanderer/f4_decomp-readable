@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSTMessageQueue.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 struct BSTSmartPointerIntrusiveRefCount;   // src: PC_PDB_2019 class layout BSTSmartPointer
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -72,16 +73,12 @@ namespace BSScript {
     namespace Internal {
         // src: PC_PDB_2019 BSScript::Internal::FunctionMessage
         struct FunctionMessage {
-            enum Type { kNone = 0, kCall = 1 };   // src: reasoned (1 = a call still waiting to run)
+            enum Type { MSG_INVALID = 0, MSG_CALL = 1 };   // src: reasoned (1 = a call still waiting to run)
             Type eType;
             BSTSmartPointer<Stack> pStack;
             BSTSmartPointer<IFuncCallQuery> pFuncQuery;
         };
     }
-}
-
-namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned)
 }
 
 
@@ -132,11 +129,11 @@ namespace BSScript {
                 // src: PC_PDB_2019 0x14275e2d0 (inline here)
                 BSContainer::ForEachResult operator()(const FunctionMessage& akMessage)
                 {
-                    if (akMessage.eType == FunctionMessage::kCall && akMessage.pStack->uiFrames == 0) {
+                    if (akMessage.eType == FunctionMessage::MSG_CALL && akMessage.pStack->uiFrames == 0) {
                         rkStacksAlreadyDumped.Insert(akMessage.pStack->uiStackID);
                         akMessage.pStack->DumpDebugInfo(akMessage.pFuncQuery, rkErrorLogger);
                     }
-                    return BSContainer::kContinue;
+                    return BSContainer::Continue;
                 }
 
                 BSTScrapSet<unsigned int>& rkStacksAlreadyDumped;
@@ -157,7 +154,7 @@ void BSTCommonLLMessageQueue<T>::ForEach(F& akFunctor) const
         if (bLocked) {
             _mm_mfence();
             for (BSTFreeListElem<T>* pelem = pHead; pelem; pelem = pelem->pNext) {
-                if (akFunctor(*reinterpret_cast<const T*>(pelem->RawElem)) == BSContainer::kStop) {
+                if (akFunctor(*reinterpret_cast<const T*>(pelem->RawElem)) == BSContainer::Stop) {
                     break;
                 }
             }

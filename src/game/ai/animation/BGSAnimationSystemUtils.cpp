@@ -124,7 +124,6 @@ int BGSAnimationSystemUtils_lambda_60fd6728_operator_call(Target** slot)
 // @f4 0x140f90330  game/ai/AIProcess.h:1395
 namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call {
 
-
 void __fastcall BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* a1, const EquippedWeapon* a2);
 
 __int64 __fastcall BGSAnimationSystemUtils_lambda_ed62f482_operator_call(const EquippedWeapon* self, const EquippedWeapon* arEquippedWeapon)
@@ -320,7 +319,6 @@ public:
     ~BSFixedString() throw();
 };
 
-
 class Actor {
 public:
     void* vtable;
@@ -329,7 +327,6 @@ public:
     unsigned char padToExtraDataList[0xb0];
     ExtraDataList* spExtraList;
 };
-
 
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* arena) throw();
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* page) throw();
@@ -492,7 +489,6 @@ void ReleaseUnrecoverableSubgraphsForLoadedActor(Actor& arActor)  // src: PC_PDB
 // @f4 0x140f916b0  game/ai/animation/BGSAnimationSystemUtils.cpp:540
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role {
 
-
 struct BSTSmallArray_SubgraphHandle_2; // src: PDB 1.10.155
 
 enum class BGSAnimationSubGraphDataSingleton_Role : int8_t {};  // src: PDB 1.10.155
@@ -583,7 +579,7 @@ public:
     void Deallocate(void *) const throw();
 };
 // src: reasoned 0x140f91b80
-enum IO_TASK_PRIORITY { IO_DUMMY };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 template <class T> class BSScrapArray;
 template <int N, class T> class BSTSmallArrayX;
 template <class T, int N> class BSTSmallArray;
@@ -612,7 +608,6 @@ struct ChunkQueue {
     void* pScrapHeap;
     ~ChunkQueue() throw();
 };
-
 
 struct Pending {
     void* pHead;
@@ -720,7 +715,6 @@ struct Actor {
     uint8_t unk00[0x48];
     void* vtable;
 };
-
 
 extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Actor& self, void* arActionData, void* arDynamicAnimationFilenameC)
 {
@@ -1033,7 +1027,6 @@ struct __declspec(align(16)) XMVECTORI32 {
 extern const XMVECTORI32 g_XMMask3;
 } // namespace DirectX
 
-
 class NiTransform {
 public:
   NiMatrix3 m_Rotate;
@@ -1172,7 +1165,6 @@ class Actor;
 
 extern const hkQuadFloat32 DirectX_g_XMMask3; // XYZ lane mask
 
-
 class NiTransform
 {
 public:
@@ -1182,7 +1174,6 @@ public:
     float m_Translate[3];
     float m_fScale;
 };
-
 
 class TESObjectREFR
 {
@@ -1349,7 +1340,6 @@ class Actor;
 
 extern "C" const __m128 DirectX_g_XMMask3;  // Mask for the three translation components.
 
-
 class NiTransform
 {
 public:
@@ -1357,7 +1347,6 @@ public:
     float m_Translate[3];
     float m_fScale;
 };
-
 
 class TESObjectREFR
 {
@@ -1638,10 +1627,10 @@ void BSFixedString_operator_assign(void* target, ActionString* str);
 void BSFixedString_dtor(ActionString* str);
 void ActionInput_dtor(ActionData* action);
 
-bool GetAnimationEventForAction(void* apRef, int32_t* indexPtr, void* arEvent)
+bool GetAnimationEventForAction(void* apRef, int32_t* aeDefaultObject, void* arEvent)
 {
-    int32_t index = *indexPtr;
-    ActionTable* table = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(apRef, indexPtr, arEvent);
+    int32_t index = *aeDefaultObject;
+    ActionTable* table = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(apRef, aeDefaultObject, arEvent);
     void* element = (&table->firstItem)[index];
 
     DelayBits delay;
@@ -1697,7 +1686,6 @@ namespace BSContainer
         Continue
     };
 }
-
 
 // BSTSmallArray<ObjectHandle, 16>.
 struct HandleArray : BSTSmallArrayHeapAllocator<16>, BSTArrayBase
@@ -1773,9 +1761,7 @@ BSContainer::ForEachResult ResourceCollector::BGSAnimationSystemUtils_lambda_c2d
 namespace ns_StripPrefix {
 // src: PC_PDB_2019 0x140f93e30
 
-
 const char* BSstristr_BGSModelMaterialSwap(const char* string, const char* search);
-
 
 struct BSStaticStringT_260
 {
@@ -2116,7 +2102,6 @@ struct GetReferenceTransformFromContext_Source {
 
 void Actor_GetActorTransform(GetReferenceTransformFromContext_Reference* reference, GetReferenceTransformFromContext_Info* info);
 void NI2HKNS(void* output, GetReferenceTransformFromContext_Info* info);
-
 
 // Builds the info for the source's reference and copies it to the output; false when no reference is available.
 bool GetReferenceTransformFromContext_Source::GetReferenceTransformFromContext(void* output)
@@ -2593,7 +2578,6 @@ public:
     void* pData;   // 00
 };
 
-
 // src: PC_PDB_2019 (BSTObjectArena<T,Allocator,PAGE_SIZE>): a list of pages of PAGE_SIZE objects; emptied pages go
 // to the pAvail list for reuse.
 template <class T, class Allocator, unsigned int PAGE_SIZE>
@@ -2708,16 +2692,16 @@ struct SearchValue
     uint8_t key;
 };
 
-int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchObject* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchObject* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex].key == target->key)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex].key == arValue->key)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -3182,6 +3166,18 @@ public:
     const char* pData;  // 00
 };
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
 // Smart pointer that releases its object when the last reference goes away.
 struct BSTSmartPointer
 {
@@ -3239,7 +3235,7 @@ void BSTScatterTableBase_KillTable_BSResponse(BSTScatterTableBase* table, HashEn
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            GetMemoryManager().Deallocate(storage, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -3295,8 +3291,8 @@ class BSAnimationGraphManager;
 
 namespace BGSAnimationSystemUtils {
     template <class Handles>
-    bool RequestAnimationSubGraph(const Actor& actor, const BSAnimationGraphManager& manager,
-        const SubgraphDataArena& subgraphs, const IO_TASK_PRIORITY& priority, Handles& handles);
+    bool RequestAnimationSubGraph(const Actor& arActorC, const BSAnimationGraphManager& arAnimationGraphManagerC,
+        const SubgraphDataArena& arSubgraphAC, const IO_TASK_PRIORITY& arePriorityC, Handles& arSubGraphHandleA);
 }
 
 struct SubgraphRequest {
@@ -3316,16 +3312,16 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(con
 
 // src: PC_PDB_2019 0x140f96350
 template <>
-bool BGSAnimationSystemUtils::RequestAnimationSubGraph<SubgraphHandleArena>(const Actor& actor,
-    const BSAnimationGraphManager& manager, const SubgraphDataArena& subgraphs,
-    const IO_TASK_PRIORITY& priority, SubgraphHandleArena& handles)
+bool BGSAnimationSystemUtils::RequestAnimationSubGraph<SubgraphHandleArena>(const Actor& arActorC,
+    const BSAnimationGraphManager& arAnimationGraphManagerC, const SubgraphDataArena& arSubgraphAC,
+    const IO_TASK_PRIORITY& arePriorityC, SubgraphHandleArena& arSubGraphHandleA)
 {
-    if (!actor.GetRace() || subgraphs.empty())
+    if (!arActorC.GetRace() || arSubgraphAC.empty())
         return false;
 
-    SubgraphRequest request = { subgraphs, actor.GetCurrentProcess(), handles, priority, false, false };
+    SubgraphRequest request = { arSubgraphAC, arActorC.GetCurrentProcess(), arSubGraphHandleA, arePriorityC, false, false };
     const SubgraphGraphVisitor visitor = { request };
-    BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(&manager, visitor);
+    BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(&arAnimationGraphManagerC, visitor);
     return request.attachedSubgraph;
 }
 }   // namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSTObjectArenaScrapAlloc_SubGraphData
@@ -3627,8 +3623,8 @@ uint64_t BSFixedString_ctor_2();
 uint64_t BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2(uint64_t self, uint64_t arOtherPair)
 {
     BSFixedString_ctor_2();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    const uint8_t second = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(second));
     return self;
 }
 
@@ -3963,7 +3959,7 @@ public:
   bool AddSubGraphIdleManagerRoot(const BSFixedString &, bool,
                                   const SubgraphIdentifier &) throw();
 };
-enum IO_TASK_PRIORITY { priorityNormal };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 class BSBehaviorGraphSwapSingleton {
 public:
   bool InitializeSubGraph(BShkbAnimationGraph &, const BSFixedString &,
@@ -4372,11 +4368,10 @@ struct BSStaticStringT { char pad00[0x108]; char* pString; };   // the members u
 
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(uint64_t, uint64_t);
 
-
 uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, BSStaticStringT* arString)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arString->pString);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""));
+    const uint64_t string = reinterpret_cast<uint64_t>(arString->pString);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (string != 0) ? string : reinterpret_cast<uintptr_t>(""));
     return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils
@@ -4896,34 +4891,6 @@ void BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32::BSTObjectArena_S
 }
 }   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x140f98b70  bscore/BSTArray.inl:1313
-namespace ns_BSTArray_ConstructDefaultItems_BSFixedString_8 {
-void BSFixedString_ctor(void* element);
-
-struct ElementArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    void* elements;
-};
-
-void BSTArray_ConstructDefaultItems_BSFixedString_8(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    void** elements;
-    if (object->flags & 0x80000000)
-        elements = &object->elements;
-    else
-        elements = (void**)object->elements;
-    void** current = elements + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        if (current != NULL)
-            BSFixedString_ctor(current);
-        ++current;
-    }
-}
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSFixedString_8
-
 // @f4 0x140f98cc0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSRagdollDriverInterface_Create {
 extern "C" void BSIRagdollDriverSingleton_ctor(void* self);
@@ -4985,7 +4952,6 @@ template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
-
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -5601,7 +5567,6 @@ void AnimationFileManagerSingleton::InitSDM()
     IAnimationClipLoaderSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 }
 
-
 // @f4 0x140f994c0  game/ai/animation/BSAlignBoneModifierInterface.h:62
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
@@ -5618,7 +5583,6 @@ void BSAlignBoneModifierInterface::InitSDM()
     }
     BSIAlignBoneModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
 }
-
 
 // @f4 0x140f994f0  game/ai/animation/BSDirectAtModifierInterface.h:59
 
@@ -5639,7 +5603,6 @@ void BSDirectAtModifierInterface::InitSDM()
     BSIDirectAtModifierSingleton_pInstanceS = instance;
 }
 
-
 // @f4 0x140f99520  game/ai/animation/BSLookAtModifierInterface.h:72
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
@@ -5657,7 +5620,6 @@ void BSLookAtModifierInterface::InitSDM()
     BSILookAtModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
 }
 
-
 // @f4 0x140f99550  game/ai/animation/BSPassByTargetTriggerModifierInterface.h:60
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
@@ -5674,7 +5636,6 @@ void BSPassByTargetTriggerModifierInterface::InitSDM()
     }
     BSIPassByTargetTriggerModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
 }
-
 
 // @f4 0x140f99580  game/ai/animation/BSRagdollContactListenerModifierInterface.h:67
 namespace ns_BSRagdollContactListenerModifierInterface_InitSDM {
@@ -6096,7 +6057,6 @@ namespace ns_BSDirectAtModifierInterface_KillSDM {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface; // static buffer instance pointer
 extern unsigned __int64 BSIDirectAtModifierSingleton_pInstanceS; // singleton instance pointer
 
-
 void BSDirectAtModifierInterface_KillSDM()
 {
     BSIDirectAtModifierSingleton* instance = (BSIDirectAtModifierSingleton*)BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface;
@@ -6202,71 +6162,6 @@ template void* BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphId
 // @f4 0x140f99ff0  bscore/BSTObjectArena.h:72
 template void* BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
-// @f4 0x140f9a0f0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
-
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
-    uint32_t capacity;   // 00, top bit set: items stored inline
-    uint32_t unk04;
-    BSFixedString* data; // 08
-    uint32_t iSize;       // 10
-    uint32_t IsInline() const { return capacity >> 31; }
-    BSFixedString* Data() { return IsInline() ? (BSFixedString*)&data : data; }
-};
-
-bool BSTSmallArrayHeapAllocatorCore_Allocate(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* array, uint32_t newSize, uint32_t itemSize, uint32_t alignment);
-bool BSTSmallArrayHeapAllocatorCore_Reallocate(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* array, uint32_t newSize, uint32_t oldSize, uint32_t front, uint32_t shift, uint32_t back, uint32_t itemSize);
-void BSTArray_ConstructDefaultItems_BSFixedString_8(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* array, uint32_t first, uint32_t count);
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* array, uint32_t first, uint32_t count);
-
-bool BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->Data()) {
-            uint32_t count = array->iSize;
-            BSFixedString* p = array->Data();
-            if (count) {
-                size_t n = count;
-                do {
-                    p->~BSFixedString();
-                    ++p;
-                    --n;
-                } while (n);
-            }
-            array->iSize = 0;
-        }
-    } else {
-        uint32_t size = array->iSize;
-        if (aiNewSize == size) {
-            bres = true;
-        } else {
-            uint32_t capacity = array->capacity & 0x7fffffff;
-            if (aiNewSize > capacity) {
-                if (capacity == 0)
-                    bres = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 8, 8);
-                else
-                    bres = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, size, 0, 0, 8, 8);
-                if (bres)
-                    BSTArray_ConstructDefaultItems_BSFixedString_8(array, array->iSize, aiNewSize - array->iSize);
-            } else if (aiNewSize < size) {
-                BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(array, aiNewSize, size - aiNewSize);
-            } else {
-                BSTArray_ConstructDefaultItems_BSFixedString_8(array, array->iSize, aiNewSize - array->iSize);
-            }
-        }
-    }
-    if (bres)
-        array->iSize = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize
-
 // @f4 0x140f9a200  game/ai/animation/BGSAnimationSystemUtils.cpp:101
 void BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace(void* first, void* second, uint32_t third);
 
@@ -6283,31 +6178,6 @@ void BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl(v
 {
 	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(arContext, apPose, aNumBones);
 }
-
-// @f4 0x140f9a240  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_begin {
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* value;
-    uint32_t iSize;
-};
-
-uint64_t* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_begin(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* object, uint64_t* result)
-{
-    if (object->iSize == 0)
-    {
-        *result = 0;
-        return result;
-    }
-    if ((object->flags & 0x80000000u) != 0)
-        *result = (uint64_t)&object->value;
-    else
-        *result = (uint64_t)object->value;
-    return result;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_begin
 
 // @f4 0x140f9a270  bscore/BSTObjectArena.h:555
 template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::begin() const;
@@ -6469,7 +6339,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSystemUtils()
 
 // @f4 0x142ab3c90  game/ai/animation/BGSAnimationSystemUtils.cpp:150
 namespace ns_init_bUseContoursToControlSpeedS {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6678,7 +6547,6 @@ void atexit_AnimationVariableIDNames()
 
 // @f4 0x142be7f10
 namespace ns_atexit_bUseContoursToControlSpeedS {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseContoursToControlSpeedS;

@@ -1058,9 +1058,9 @@ struct NamedSettingArray {
 };
 
 // Copy-constructs count settings from the template, starting at index.
-void BSTArray_ConstructItems_ControlMap(NamedSettingArray* array, uint32_t index, uint32_t count, const NamedSetting& value) {
-    NamedSetting* ploc = array->data + index;
-    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+void BSTArray_ConstructItems_ControlMap(NamedSettingArray* array, uint32_t aiStartIndex, uint32_t aiCount, const NamedSetting& value) {
+    NamedSetting* ploc = array->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
         new (ploc) NamedSetting(value);
     }
 }

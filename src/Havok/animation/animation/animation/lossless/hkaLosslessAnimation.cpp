@@ -768,17 +768,17 @@ namespace ns_hkaLosslessCompressedAnimation_setOffset_unsigned_short {
 class hkaLosslessCompressedAnimation
 {
     template<class Offset>
-    void setOffset(Offset* offsets, int trackIndex, unsigned char component, unsigned short offset);
+    void setOffset(Offset* typeAndOffset, int track, unsigned char component, unsigned short offset);
 };
 
 // src: PC_PDB_2019 0x141fa3890
 template<>
-void hkaLosslessCompressedAnimation::setOffset<unsigned short>(unsigned short* offsets, int trackIndex,
+void hkaLosslessCompressedAnimation::setOffset<unsigned short>(unsigned short* typeAndOffset, int track,
                                                               unsigned char component, unsigned short offset)
 {
     const unsigned int bitsPerComponent = 16;
     const unsigned int typeBits = 2;
-    unsigned short& packed = offsets[trackIndex];
+    unsigned short& packed = typeAndOffset[track];
     const hkUlong shift = static_cast<hkUlong>(component) * bitsPerComponent;
     const unsigned short offsetMask = static_cast<unsigned short>(0xFFFCull << shift);
     const unsigned short shiftedOffset = static_cast<unsigned short>(static_cast<unsigned int>(offset) << (shift + typeBits));
@@ -875,14 +875,14 @@ struct Object
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* apArg2, __m128 aArg3)
+void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* alloc, __m128 t)
 {
     if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(apArg2, apArg1, 0x10);
+        hkArrayUtil_reserveMore(alloc, apArg1, 0x10);
     }
     void* value2 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 16);
-    _mm_store_ps((float*)value2, aArg3);
+    _mm_store_ps((float*)value2, t);
     ++apArg1->m_size;
 }
 

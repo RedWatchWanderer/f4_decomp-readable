@@ -56,7 +56,7 @@ struct Scaleform_HeapPT_HeapHeader {
     uint64_t RefCount;
 };
 
-void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t size);
+void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t size, uint32_t alignSize);
 
 bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable(Scaleform_HeapPT_HeapHeader* holder, void* starter)
 {
@@ -80,7 +80,7 @@ struct Scaleform_HeapPT_HeapHeader {
     uint64_t RefCount;
 };
 
-void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t size);
+void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t size, uint32_t alignSize);
 
 bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2(Scaleform_HeapPT_HeapHeader* holder, void* starter)
 {
@@ -293,7 +293,7 @@ struct Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256
     uint64_t RefCount;
 };
 
-void Scaleform_HeapPT_Starter_Free(void* destination, void* source, uint32_t flags, uint32_t size);
+void Scaleform_HeapPT_Starter_Free(void* destination, void* ptr, uint32_t size, uint32_t alignSize);
 
 void Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release(Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256* holder, void* starter)
 {

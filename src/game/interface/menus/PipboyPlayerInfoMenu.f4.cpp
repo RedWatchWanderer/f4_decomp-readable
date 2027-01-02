@@ -91,17 +91,17 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntry(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, char>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, char>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<char>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.BSFixedStringCS_QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
+    PipboyPrimitiveValue<char>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.BSFixedStringCS_QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_char
 
@@ -191,17 +191,17 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntry(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, int32_t>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, int32_t>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<int32_t>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.BSFixedStringCS_QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
+    PipboyPrimitiveValue<int32_t>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.BSFixedStringCS_QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_int
 

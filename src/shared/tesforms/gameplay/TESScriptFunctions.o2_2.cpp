@@ -1,4 +1,10 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -44,6 +50,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -190,7 +197,7 @@ struct RejectKeyVisitor {
 // src: reasoned name. A scrap-allocator array of wide entries (block at +8, count at +0x18).
 class WideEntryArray {
 public:
-    uint32_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& visitor);
+    uint32_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& functor);
 
     void* pScrapHeap;         // 00
     WideEntry* pBuffer;    // 08
@@ -200,13 +207,13 @@ public:
 };
 
 // Walks the entries while the target rejects their keys; returns 0 at the first key it accepts, 1 otherwise.
-uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& visitor)
+uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& functor)
 {
     WideEntry* it = iSize == 0 ? 0 : pBuffer;
     WideEntry* end = iSize == 0 ? 0 : pBuffer + iSize;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = !(*visitor.pactor)->ActorUtils_ShouldRedressForObject(it->pObject);
+        result = !(*functor.pactor)->ActorUtils_ShouldRedressForObject(it->pObject);
         if (result != 1) {
             break;
         }
@@ -1134,19 +1141,19 @@ public:
 // src: reasoned name. An object with 26 slot pointers at +0x58.
 class SlotOwner {
 public:
-    void BGSBodyPartData_ForEachPart_lambda_96553d88(void* owner, SlotHandler** const& handler);
+    void BGSBodyPartData_ForEachPart_lambda_96553d88(void* arCondition, SlotHandler** const& arVisitor);
 
     char unk00[0x58];
     SlotData* pPartArray[26];  // 58
 };
 
 // Hands each slot that belongs to owner and has flag 0x20 set to the handler.
-void SlotOwner::BGSBodyPartData_ForEachPart_lambda_96553d88(void* owner, SlotHandler** const& handler)
+void SlotOwner::BGSBodyPartData_ForEachPart_lambda_96553d88(void* arCondition, SlotHandler** const& arVisitor)
 {
     for (int i = 0; i < 26; ++i) {
         SlotData* slot = pPartArray[i];
-        if (slot && slot->Data_pActorValue == owner && (slot->Data_cFlags & 0x20)) {
-            (*handler)->Actor_OnCrippleLimb(slot);
+        if (slot && slot->Data_pActorValue == arCondition && (slot->Data_cFlags & 0x20)) {
+            (*arVisitor)->Actor_OnCrippleLimb(slot);
         }
     }
 }
@@ -1411,16 +1418,8 @@ class BGSHeadPart;
 template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515300  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions
+class TESFaction;
+template BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::BSTArray();
 
 // @f4 0x140515330  bscore/BSTArray.inl:56
 template BSTArray<TESForm*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -2240,33 +2239,7 @@ class BGSHeadPart;
 template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear {
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
-
-struct BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024 {
-    uint32_t flags;
-    uint32_t unk04;
-    void* data;
-    uint8_t unk10[0x3F8];
-    uint32_t iSize;
-};
-
-extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024* self, uint8_t abFreeMemory)
-{
-    void* ptr;
-    if ((self->flags & 0x80000000U) != 0) {
-        ptr = (reinterpret_cast<uint8_t*>(self) + 8);
-    } else {
-        ptr = self->data;
-    }
-    if (ptr != nullptr) {
-        if (abFreeMemory != 0) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        }
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear
+template void BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::Clear(bool);
 
 // @f4 0x1405169b0  bscore/BSTArray.inl:1188
 template void BSTArray<TESNPC*, BSScrapArrayAllocator>::Clear(bool);
@@ -2378,9 +2351,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_EnableOtherEvent(uint64_t manager, uint32_t first, uint32_t second, uint8_t flag, uint32_t fourth);
 
-void BSInputEnableLayer_EnableOtherEvent(const uint32_t& source, uint32_t second, uint8_t flag, uint32_t fourth)
+void BSInputEnableLayer_EnableOtherEvent(const uint32_t& source, uint32_t auiOtherEventFlags, uint8_t abEnable, uint32_t aeSenderID)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, second, flag, fourth);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, auiOtherEventFlags, abEnable, aeSenderID);
 }
 
 // @f4 0x140516cc0  shared/tesforms/world/TESImageSpaceModifier.h:445
@@ -2676,9 +2649,9 @@ void Lambdafad6a62dFuncImpl::_Delete_this(bool _Deallocate)
 // @f4 0x1405174b0  VC/functional:239
 void BSFixedString_operator_shl(void*, const char*);
 
-void std_Func_impl_Do_call_lambda_fad6a62d(void* apArg1, void* apArg2)
+void std_Func_impl_Do_call_lambda_fad6a62d(void* apArg1, void* _V0)
 {
-    BSFixedString_operator_shl(apArg2, "console");
+    BSFixedString_operator_shl(_V0, "console");
 }
 
 // @f4 0x1405174c0  VC/xrefwrap:326
@@ -2700,7 +2673,6 @@ void* std_Func_impl_Get_lambda_fad6a62d(UnkObject* self) {
 }
 
 // @f4 0x1405174f0  VC/functional:515
-class BSFixedString;
 template bool std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140517500  VC/functional:239
@@ -2768,7 +2740,6 @@ void* std_Func_impl_Target_type_lambda_fad6a62d()
 }
 
 // @f4 0x140517590  VC/functional:515
-class BSFixedString;
 template void std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1405175c0  bscore/bstscrapstlallocator.h:105
@@ -2792,13 +2763,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: public modding-community name. The allocator behind scrap-heap arrays; this instance serves arrays
 // of 16-byte elements, and its deallocate twin follows it.
-class BSScrapArrayAllocator {
+class BSTThreadScrapSTLAllocator {
 public:
-    void* BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t count, const void*);  // BSScrapArrayAllocator::Allocate
+    void* BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t count, const void*);  // BSTThreadScrapSTLAllocator::Allocate
 };
 
 // Takes room for count 16-byte elements, 8-byte aligned, from the calling thread's scrap heap.
-void* BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t aiCount, const void*)
+void* BSTThreadScrapSTLAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t aiCount, const void*)
 {
     size_t uiallocSizeC = aiCount * 16;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2828,13 +2799,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: public modding-community name. The allocator behind scrap-heap arrays; its allocate twin sits just
 // before this function and requests count * 16 bytes from the same scrap heap.
-class BSScrapArrayAllocator {
+class BSTThreadScrapSTLAllocator {
 public:
-    void BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* block, unsigned __int64);  // BSScrapArrayAllocator::Deallocate
+    void BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* block, unsigned __int64);  // BSTThreadScrapSTLAllocator::Deallocate
 };
 
 // Returns an array buffer to the calling thread's scrap heap.
-void BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* apPointer, unsigned __int64)
+void BSTThreadScrapSTLAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

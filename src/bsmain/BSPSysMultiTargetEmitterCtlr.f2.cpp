@@ -220,7 +220,7 @@ public:
     uint16_t usMaxFullEmitters;
 
 protected:
-    void EmitParticles(float afCurTime, float afStopTime, float afStartTime, float afEmitStart, float afEmitStop, float afBirthRate);
+    void EmitParticles(float afTime, float afCurTime, float afLastTime, float afEmitStart, float afEmitStop, float afBirthRate);
 };
 
 void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& UpdateData) {

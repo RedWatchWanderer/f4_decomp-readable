@@ -1438,9 +1438,9 @@ void std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA(void* const* storage)
 
 // @f4 0x141d48960  VC/Memory:1169
 
-void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* block)
+void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* _Ptr)
 {
-    operator delete[](block);
+    operator delete[](_Ptr);
 }
 
 // @f4 0x141d489a0  bsgraphics/win32/directxtex/directxtex.inl:164

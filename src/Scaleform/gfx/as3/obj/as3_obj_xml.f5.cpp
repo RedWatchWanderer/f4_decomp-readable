@@ -1979,11 +1979,11 @@ namespace Scaleform
         virtual void v30() {}
         virtual void v38() {}
         virtual void v40() {}
-        virtual void v48() {}
-        virtual void* Alloc(UPInt size, const void* info = 0) { return 0; }
         virtual void* AllocAlign(UPInt size, UPInt align, const void* info = 0) { return 0; }
-        virtual void Free(void* ptr) {}
+        virtual void* Alloc(UPInt size, const void* info = 0) { return 0; }
         virtual void* Realloc(void* oldPtr, UPInt newSize) { return 0; }
+        virtual void Free(void* ptr) {}
+        virtual void* AllocAutoHeapAlign(const void* thisPtr, UPInt size, UPInt align, const void* info = 0) { return 0; }
         virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const void* info = 0) { return 0; }
 
         char _pad[200 - 8];
@@ -2055,6 +2055,11 @@ namespace Scaleform
     template <class T, int SID = 2>
     struct AllocatorDH_POD
     {
+        static void* Alloc(const void* pheapAddr, UPInt size)
+        {
+            unsigned int stat = SID;
+            return ((MemoryHeap*)pheapAddr)->Alloc(size, &stat);
+        }
         static void Free(void* p) { Memory::pGlobalHeap->Free(p); }
         static void Construct(void* p, const T& source) { *(T*)p = source; }
         static void ConstructArray(void* p, UPInt count) {}
@@ -2065,6 +2070,11 @@ namespace Scaleform
     template <class T, int SID = 2>
     struct AllocatorDH
     {
+        static void* Alloc(const void* pheapAddr, UPInt size)
+        {
+            unsigned int stat = SID;
+            return ((MemoryHeap*)pheapAddr)->Alloc(size, &stat);
+        }
         static void Free(void* p) { Memory::pGlobalHeap->Free(p); }
         static void Construct(void* p, const T& source) { ::new (p) T(source); }
         static void Destruct(T* p) { p->~T(); }
@@ -2079,6 +2089,11 @@ namespace Scaleform
     template <class T, int SID = 2>
     struct AllocatorLH
     {
+        static void* Alloc(const void* pheapAddr, UPInt size)
+        {
+            unsigned int stat = SID;
+            return Memory::pGlobalHeap->AllocAutoHeap(pheapAddr, size, &stat);
+        }
         static void Free(void* p) { Memory::pGlobalHeap->Free(p); }
         static void Construct(void* p, const T& source) { ::new (p) T(source); }
         static void Destruct(T* p) { p->~T(); }
@@ -2134,8 +2149,7 @@ namespace Scaleform
                 }
                 else
                 {
-                    unsigned int stat = 2;
-                    Data = (T*)Memory::pGlobalHeap->AllocAutoHeap(pheapAddr, cap * sizeof(T), &stat);
+                    Data = (T*)Allocator::Alloc(pheapAddr, cap * sizeof(T));
                 }
                 Policy.SetCapacity(cap);
             }
@@ -2560,7 +2574,7 @@ namespace Scaleform
                 Instances::fl::Namespace* GetDefXMLNamespace() const { return DefXMLNamespace; }
 
                 Pickable<Instances::fl::Namespace> MakeNamespace(Abc::NamespaceKind kind, const ASString& uri, const Value& prefix) const;
-                void ThrowUninitializedError(const Error& err);
+                void ThrowTypeError(const Error& err);
             };
 
             class Traits : public GASRefCountBase
@@ -2823,7 +2837,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
 
         if (len > 0 && attr[0] == pThis->NsSep)
         {
-            vm.ThrowUninitializedError(VM::Error(VM::eXMLBadQName, vm));
+            vm.ThrowTypeError(VM::Error(VM::eXMLBadQName, vm));
             XML_StopParser(pThis->Parser, 0);
             return;
         }
@@ -2857,7 +2871,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
     const char* dot = strchr(name, pThis->NsSep);
     if (dot == name)
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLBadQName, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLBadQName, vm));
         XML_StopParser(pThis->Parser, 0);
         return;
     }
@@ -2920,7 +2934,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
                 }
                 else
                 {
-                    vm.ThrowUninitializedError(VM::Error(VM::eXMLPrefixNotBound, vm));
+                    vm.ThrowTypeError(VM::Error(VM::eXMLPrefixNotBound, vm));
                     XML_StopParser(pThis->Parser, 0);
                     return;
                 }

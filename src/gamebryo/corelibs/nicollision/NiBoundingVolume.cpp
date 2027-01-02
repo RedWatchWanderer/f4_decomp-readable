@@ -143,20 +143,20 @@ typedef void (*Handler)(float value, NiBoundingVolume* first, void* mid, NiBound
 
 extern Handler* NiBoundingVolume_ms_pfnFindFuncTable;
 
-void NiBoundingVolume_FindIntersect(float value, NiBoundingVolume* first, void* mid, NiBoundingVolume* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5)
+void NiBoundingVolume_FindIntersect(float fTime, NiBoundingVolume* kBV0, void* kVel0, NiBoundingVolume* kBV1, void* kVel1, void* fIntrTime, void* kIntrPt, uint8_t bCalcNormals, void* kNormal0, void* kNormal1)
 {
-    intptr_t firstRow = (intptr_t)first->Type() * 6;
-    Handler pFunc = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + second->Type()];
+    intptr_t firstRow = (intptr_t)kBV0->Type() * 6;
+    Handler pFunc = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + kBV1->Type()];
 
     if (pFunc != 0)
     {
-        pFunc(value, first, mid, second, data1, data2, data3, flags, data4, data5);
+        pFunc(fTime, kBV0, kVel0, kBV1, kVel1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1);
     }
     else
     {
-        intptr_t secondRow = (intptr_t)second->Type() * 6;
-        pFunc = NiBoundingVolume_ms_pfnFindFuncTable[secondRow + first->Type()];
-        pFunc(value, second, data1, first, mid, data2, data3, flags, data5, data4);
+        intptr_t secondRow = (intptr_t)kBV1->Type() * 6;
+        pFunc = NiBoundingVolume_ms_pfnFindFuncTable[secondRow + kBV0->Type()];
+        pFunc(fTime, kBV1, kVel1, kBV0, kVel0, fIntrTime, kIntrPt, bCalcNormals, kNormal1, kNormal0);
     }
 }
 

@@ -71,7 +71,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 private:
     // src: PC_PDB_2019
     template <class A1>
-    void ConstructItems(uint32_t index, uint32_t count, A1 first);
+    void ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, A1 first);
 };
 
 // A counted Havok reference; this copy constructor is shared by several element types.  src: PC_PDB_2019
@@ -90,10 +90,10 @@ struct LoadedBehavior {
 // src: PC_PDB_2019 0x141717fd0
 template <>
 template <>
-void BSTArray<LoadedBehavior, BSScrapArrayAllocator>::ConstructItems<const LoadedBehavior&>(uint32_t index, uint32_t count, const LoadedBehavior& first)
+void BSTArray<LoadedBehavior, BSScrapArrayAllocator>::ConstructItems<const LoadedBehavior&>(uint32_t aiStartIndex, uint32_t aiCount, const LoadedBehavior& first)
 {
-    LoadedBehavior* ploc = static_cast<LoadedBehavior*>(data) + index;
-    for (uint32_t i = 0; i < count; ++i) {
+    LoadedBehavior* ploc = static_cast<LoadedBehavior*>(data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         new (ploc) LoadedBehavior(first);
         ++ploc;
     }

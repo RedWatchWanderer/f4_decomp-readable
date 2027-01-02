@@ -320,7 +320,7 @@ struct HandleStub
     HandleStub() {}
 };
 
-void BSCoreMessage_Command(const char* a1, unsigned __int64 a2, unsigned __int64 a3, unsigned __int64 a4);
+void BSCoreMessage_Command(const char* apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(const HandleStub& handle);
 extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_RemoveAll(void* list);
 
@@ -698,19 +698,19 @@ struct GroupedReferenceArray {
 };
 
 // src: reasoned first-match lookup within an indexed group of reference arrays.
-uint32_t TESDataHandler_GetIndexOfTypeForm(const void *owner, uint8_t group,
-                                  const void *value) {
+uint32_t TESDataHandler_GetIndexOfTypeForm(const void *owner, uint8_t aeType,
+                                  const void *apForm) {
   const GroupedReferenceArray *array =
       reinterpret_cast<const GroupedReferenceArray *>(
           static_cast<const uint8_t *>(owner) + 0x68) +
-      group;
+      aeType;
   uint32_t found = static_cast<uint32_t>(-1);
   uint32_t count = array->elements.size;
   for (uint32_t index = 0; index < count; ++index) {
     if (found != static_cast<uint32_t>(-1))
       break;
     void *const *entries = static_cast<void *const *>(array->allocator.data);
-    if (entries[index] == value)
+    if (entries[index] == apForm)
       found = index;
   }
   return found;
@@ -2383,10 +2383,10 @@ extern "C" void* pPlayer;
 extern "C" int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* self, void** out);
 
 
-extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, bool flag)
+extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, bool abEverModded)
 {
     uint8_t result = 0;
-    if (flag) {
+    if (abEverModded) {
         void* rax = pPlayer;
         if (rax != nullptr && (*(reinterpret_cast<uint8_t*>(rax) + 0xe02) & 0x40) != 0) {
             return 1;
@@ -4432,7 +4432,7 @@ bool BSTScatterTableKernel_SetAt_TESDataHandler_2(void* table, unsigned __int64 
     const FixedString* key, const PSGRegisteredEvent* entry, NoOpPreviousValueFunctor* previousValue);
 void BSTScatterTableBase_Rehash_Stream(void* table);
 
-uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, const PSGRegisteredEvent* entry, void* source)  // src: PDB 1.10.155 TESDataHandler::PSGRegistrationListener::ProcessEvent
+uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, const PSGRegisteredEvent* aEvent, void* source)  // src: PDB 1.10.155 TESDataHandler::PSGRegistrationListener::ProcessEvent
 {
     uint32_t retries = 0;
     while (_InterlockedCompareExchange(&RegisteredPluginArchiveLock, 1, 0) != 0)
@@ -4450,12 +4450,12 @@ uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, cons
     _mm_mfence();
 
     FixedString name;
-    BSFixedString_ctor_char(&name, entry->pNameText);
+    BSFixedString_ctor_char(&name, aEvent->pNameText);
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
     const uint32_t nameHash = hash;
     NoOpPreviousValueFunctor previousValue;
-    while (!BSTScatterTableKernel_SetAt_TESDataHandler_2(&RegisteredPluginArchiveStreams_at_8, RegisteredPluginArchiveStreams_pTable, nameHash, &name, entry, &previousValue))
+    while (!BSTScatterTableKernel_SetAt_TESDataHandler_2(&RegisteredPluginArchiveStreams_at_8, RegisteredPluginArchiveStreams_pTable, nameHash, &name, aEvent, &previousValue))
         BSTScatterTableBase_Rehash_Stream(&RegisteredPluginArchiveStreams_at_8);
 
     BSFixedString_dtor(&name);
@@ -6056,13 +6056,13 @@ int Find_ArrayEqualFunctor_BSScrapArrayAllocator(const Arr* arArray, const uint3
 }   // namespace ns_Find_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x14011fde0  bscore/bstarrayalg.h:220
-uint32_t Find_unsigned_int_BSScrapArrayAllocator_unsigned_int(uint8_t* arr, const uint32_t* key)
+uint32_t Find_unsigned_int_BSScrapArrayAllocator_unsigned_int(uint8_t* arArray, const uint32_t* arValue)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x18);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 0x18);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint32_t* buf = *reinterpret_cast<const uint32_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint32_t* buf = *reinterpret_cast<const uint32_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -6168,15 +6168,15 @@ uint32_t Find_BSTEventSink_TESDataHandlerPostBuildFileListEvent(BSTEventSinkTESD
 }   // namespace ns_Find_BSTEventSink_TESDataHandlerPostBuildFileListEvent
 
 // @f4 0x14011ff70  bscore/bstarrayalg.h:197
-int32_t Find_NavMesh_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_NavMesh_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NavMesh*,NavMesh*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -6193,23 +6193,23 @@ struct ArrQword {
     uint32_t iSize;
 };
 
-int Find_NavMesh_BSScrapArrayAllocator_NavMesh(const ArrQword* self, const uint64_t* key) {
+int Find_NavMesh_BSScrapArrayAllocator_NavMesh(const ArrQword* arArray, const uint64_t* arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < self->iSize && index == -1; ++i)
-        if (((const uint64_t*)self->pBuffer)[i] == *key) index = i;
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i)
+        if (((const uint64_t*)arArray->pBuffer)[i] == *arValue) index = i;
     return index;
 }
 
 // @f4 0x140120010  bscore/bstarrayalg.h:197
-int32_t Find_TESFile_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_TESFile_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESFile*,TESFile*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -6253,9 +6253,9 @@ struct PointerTable
     uint32_t count;
 };
 
-uint32_t Find_TESFile_BSScrapArrayAllocator_TESFile(const PointerTable* table, const void* const& key)
+uint32_t Find_TESFile_BSScrapArrayAllocator_TESFile(const PointerTable* arArray, const void* const& arValue)
 {
-    const uint32_t count = table->count;
+    const uint32_t count = arArray->count;
     uint32_t found = uint32_t(-1);
     for (uint32_t index = 0; index < count; ++index)
     {
@@ -6263,7 +6263,7 @@ uint32_t Find_TESFile_BSScrapArrayAllocator_TESFile(const PointerTable* table, c
         {
             break;
         }
-        if (table->entries[index] == key)
+        if (arArray->entries[index] == arValue)
         {
             found = index;
         }
@@ -6272,15 +6272,15 @@ uint32_t Find_TESFile_BSScrapArrayAllocator_TESFile(const PointerTable* table, c
 }
 
 // @f4 0x140120100  bscore/bstarrayalg.h:197
-int32_t Find_TESForm_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_TESForm_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -6293,10 +6293,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESWorldSpace(BSTPointerArray* array, void* const* key, uint32_t startIndex, const ArrayEqualFunctor<TESForm*,TESWorldSpace*>& arFunctor) {
+int32_t Find_TESWorldSpace(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<TESForm*,TESWorldSpace*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7324,12 +7324,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             TESForm_InitItem(pform);
@@ -7401,12 +7401,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             BGSScene_CopyInheritedPhasesAndActions(pform);
@@ -7470,7 +7470,7 @@ public:
     // TESDataHandler::ForEachFormOfType<_lambda_b0b98d4494840ff10f6dcd650f0df788_>  // src: modding community
     // (Buffout 4 PDB)
     template <class F>
-    void TESDataHandler_ForEachFormOfType_lambda_b0b98d44(ENUM_FORM_ID type, F& functor);
+    void TESDataHandler_ForEachFormOfType_lambda_b0b98d44(ENUM_FORM_ID aeType, F& arFunc);
 
     uint8_t pad00[0x68];
     BSTArray<TESForm*, BSTArrayHeapAllocator> pFormArrayA[0x9f];
@@ -7490,10 +7490,10 @@ struct InitRacesB0b98d44 {
 
 // Calls the lambda on each form of one type until it says to stop.
 template <>
-void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_b0b98d44<InitRacesB0b98d44>(ENUM_FORM_ID type, InitRacesB0b98d44& functor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_b0b98d44<InitRacesB0b98d44>(ENUM_FORM_ID aeType, InitRacesB0b98d44& arFunc)
 {
-    for (TESForm*& form : pFormArrayA[type]) {
-        if (functor(form) != BSContainer::Continue) {
+    for (TESForm*& form : pFormArrayA[aeType]) {
+        if (arFunc(form) != BSContainer::Continue) {
             break;
         }
     }
@@ -7523,12 +7523,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             TESQuest_InitSearchTables(pform);
@@ -7911,7 +7911,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
 
 // @f4 0x140121430  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_lambda_75764778 {
-// addr: 0x1401214e0
+// addr: 0x140121430
 
 namespace BSContainer
 {
@@ -8526,13 +8526,13 @@ struct SearchArray
     uint32_t count;
 };
 
-bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* array, SearchValue* target, const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor)
+bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arValue, const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -8988,14 +8988,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const FixedStr* key, const BSTSmartPointer_BSResource_Stream* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const BSTSmartPointer_BSResource_Stream* aValue);
 };
 
 // src: PC_PDB_2019 0x140122c00
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const BSTSmartPointer_BSResource_Stream* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const BSTSmartPointer_BSResource_Stream* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             BSTScatterTableKernel_ConstructEntry_BSResource(phead, sentinel, aKey, aValue);
             --freeCount;
@@ -9011,11 +9011,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Stream(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Stream(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSResource(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -11994,16 +11994,16 @@ struct CountedPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    uint32_t BSTArray_Add_BSTSmartPointer_NavMesh(const CountedPointer& a_item);
+    uint32_t BSTArray_Add_BSTSmartPointer_NavMesh(const CountedPointer& aValue);
 };
 
 // Appends a copy of a_item (taking a reference); returns its index, or -1 when the array could not grow.
-uint32_t CountedPointerArray::BSTArray_Add_BSTSmartPointer_NavMesh(const CountedPointer& a_item)
+uint32_t CountedPointerArray::BSTArray_Add_BSTSmartPointer_NavMesh(const CountedPointer& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer));
     if (iindex != 0xFFFFFFFF)
-        new (static_cast<CountedPointer*>(allocator.data) + iindex) CountedPointer(a_item);
+        new (static_cast<CountedPointer*>(allocator.data) + iindex) CountedPointer(aValue);
     return iindex;
 }
 
@@ -12049,7 +12049,7 @@ struct NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode {
     uint16_t m_usGrowBy;
 };
 
-void NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize(NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode* list, uint32_t minCapacity);
+void NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize(NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode* list, uint32_t uiMaxSize);
 
 // Stores *item in the first free slot, or appends it. Returns the slot index, or -1 for a null item.
 uint32_t NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_AddFirstEmpty(NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode* list, void* const* element) {

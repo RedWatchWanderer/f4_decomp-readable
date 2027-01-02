@@ -299,7 +299,7 @@ void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* arFunctor, int32_
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f958ac1b {
 // TESDataHandler::ForEachFormOfType<<lambda_f958ac1b9a50e8ca60b992ac0668e1d6> >
 // src: PC_PDB_2019 0x140c84b70
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class ActorValueInfo
 {
@@ -341,7 +341,7 @@ struct Lambda
             if ((iType == 10 || pInfo->eAVType == iType) && !pInfo->IsFlag1())
                 rOuter.pThis->ValueModifierEffect::ModifyActorValue(rOuter.rpTarget, rOuter.rfValue, pInfo);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -370,7 +370,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const Lambda& arFunc
     FormArray& kArray = formArrays[aeType];
     for (TESForm** it = kArray.begin(), **last = kArray.end(); it != last; ++it)
     {
-        if (arFunc(*it) == BSContainer::kStop)
+        if (arFunc(*it) == BSContainer::Stop)
             break;
     }
 }
@@ -565,7 +565,7 @@ public:
     char pad000[0xd8];
     const ActorValueInfo* pHealth;            // 0xd8
     char pad0e0[0x438 - 0xe0];
-    ActorValueInfoArray SecondaryValues;      // 0x438
+    ActorValueInfoArray ConditionActorValuesA;      // 0x438
 };
 
 class ActiveEffect
@@ -642,7 +642,7 @@ void StimpakEffect::StimpakEffect_ModifyActorValue(Actor* apActor, float afModif
     {
         ValueModifierEffect::ModifyActorValue(apActor, afModifier, 0);
         float fsecondaryMagnitude = GetSecondaryMagnitude() * afModifier;
-        ForEachValue(BSTSingletonImplicit<ActorValue>::QInstance().SecondaryValues, ApplySecondary(this, apActor, fsecondaryMagnitude));
+        ForEachValue(BSTSingletonImplicit<ActorValue>::QInstance().ConditionActorValuesA, ApplySecondary(this, apActor, fsecondaryMagnitude));
     }
     else
     {
@@ -853,12 +853,12 @@ void init_bhkConvert_vHk2BSScaleSC_StimpakEffect()
 }
 
 // @f4 0x142bd61a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

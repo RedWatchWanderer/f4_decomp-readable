@@ -78,14 +78,14 @@ struct Context {
 struct LocalHclMeshBoneDeformOperator {
     char unused0[0x20];
     int m_inputBufferIdx;
-    Bool hclMeshBoneDeformOperator_spuSupported(const Context* context) const;
+    Bool hclMeshBoneDeformOperator_spuSupported(const Context* clothInstance) const;
 };
 
 // src: RTTI (slot 4 of hclMeshBoneDeformOperator's vtable). Answers (as a one-byte
 // boolean by value) whether the operator's buffer has at most 0x400 vertices and 0x400 bones.
-Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(const Context* context) const
+Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(const Context* clothInstance) const
 {
-    const Buffer* buffer = context->m_buffers_m_data[m_inputBufferIdx];
+    const Buffer* buffer = clothInstance->m_buffers_m_data[m_inputBufferIdx];
     if (buffer->m_positions_m_numElements > 0x400) {
         return Bool(false);
     }

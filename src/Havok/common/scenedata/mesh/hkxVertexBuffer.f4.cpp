@@ -9,7 +9,7 @@
 namespace ns_hkxVertexBuffer_setNumVertices {
 class hkxVertexDescription {
 public:
-  enum DataType { HistoryLine, Uint8, Uint16, Uint32, Float };
+  enum DataType { HistoryLine, HKX_DT_UINT8, HKX_DT_INT16, HKX_DT_UINT32, HKX_DT_FLOAT };
   struct ElementDecl {
     unsigned m_byteOffset;
     unsigned short m_type, m_usage;
@@ -52,19 +52,19 @@ void hkxVertexBuffer::setNumVertices(int n,
     to.m_numElements = from.m_numElements;
     to.m_channelID = from.m_channelID;
     switch (from.m_type) {
-    case hkxVertexDescription::Uint8:
+    case hkxVertexDescription::HKX_DT_UINT8:
       to.m_byteOffset = m_data.m_uint8Stride;
       m_data.m_uint8Stride += from.m_numElements * 1;
       break;
-    case hkxVertexDescription::Uint16:
+    case hkxVertexDescription::HKX_DT_INT16:
       to.m_byteOffset = m_data.m_uint16Stride;
       m_data.m_uint16Stride += from.m_numElements * 2;
       break;
-    case hkxVertexDescription::Uint32:
+    case hkxVertexDescription::HKX_DT_UINT32:
       to.m_byteOffset = m_data.m_uint32Stride;
       m_data.m_uint32Stride += from.m_numElements * 4;
       break;
-    case hkxVertexDescription::Float:
+    case hkxVertexDescription::HKX_DT_FLOAT:
       if (from.m_numElements == 3 || from.m_numElements == 4) {
         to.m_byteOffset = m_data.m_vectorStride;
         m_data.m_vectorStride += 16;
@@ -79,16 +79,16 @@ void hkxVertexBuffer::setNumVertices(int n,
     hkxVertexDescription::ElementDecl &to = m_desc.m_decls[i];
     const hkxVertexDescription::ElementDecl &from = format.m_decls[i];
     switch (to.m_type) {
-    case hkxVertexDescription::Uint8:
+    case hkxVertexDescription::HKX_DT_UINT8:
       to.m_byteStride = m_data.m_uint8Stride;
       break;
-    case hkxVertexDescription::Uint16:
+    case hkxVertexDescription::HKX_DT_INT16:
       to.m_byteStride = m_data.m_uint16Stride;
       break;
-    case hkxVertexDescription::Uint32:
+    case hkxVertexDescription::HKX_DT_UINT32:
       to.m_byteStride = m_data.m_uint32Stride;
       break;
-    case hkxVertexDescription::Float:
+    case hkxVertexDescription::HKX_DT_FLOAT:
       if (from.m_numElements == 3 || from.m_numElements == 4)
         to.m_byteStride = m_data.m_vectorStride;
       else if (from.m_numElements < 3)
@@ -125,12 +125,12 @@ public:
 class hkxVertexDescription
 {
 public:
-    enum DataType { TYPE_NONE = 0 };
-    enum DataUsage { USAGE_NONE = 0 };
+    enum DataType { HKX_DT_NONE = 0 };
+    enum DataUsage { HKX_DU_NONE = 0 };
 
     struct ElementDecl
     {
-        ElementDecl() : m_byteOffset(0), m_type(TYPE_NONE), m_usage(USAGE_NONE),
+        ElementDecl() : m_byteOffset(0), m_type(HKX_DT_NONE), m_usage(HKX_DU_NONE),
                         m_byteStride(0), m_channelID("") {}
 
         unsigned int m_byteOffset;

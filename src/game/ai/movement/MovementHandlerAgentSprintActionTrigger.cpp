@@ -22,10 +22,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f39500  bsmain/BSModelDB.h:365
-TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -39,16 +39,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -56,9 +56,9 @@ bool HolderStub::MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operato
 // @f4 0x140f39560  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
-Pair* MovementHandlerAgentSprintActionTrigger_lambda_3917b636_ctor(Pair* self, Pair* other)
+Pair* MovementHandlerAgentSprintActionTrigger_lambda_3917b636_ctor(Pair* self, Pair* _AeNewPriority)
 {
-    self->value = other->value;
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -610,7 +610,6 @@ struct Actor
     NiRefObject shared;
 };
 
-
 struct TESActionData
 {
     void* vtable;
@@ -618,7 +617,7 @@ struct TESActionData
     uint64_t spTargetRef;
     uint64_t pAction;
     uint64_t unk20;
-    FixedString name1;
+    FixedString AnimEvent;
     FixedString TargetAnimEvent;
     uint32_t iResult;
     uint32_t unk3c;
@@ -661,7 +660,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             TESActionData actionData;
 
             ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, paction, 0, input);
-            BSFixedString_ctor(&actionData.name1);
+            BSFixedString_ctor(&actionData.AnimEvent);
             BSFixedString_ctor(&actionData.TargetAnimEvent);
 
             actionData.iResult = 0;
@@ -674,7 +673,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 
             actionData.vtable = &BGSActionData_vftable;
             BSFixedString_dtor(&actionData.TargetAnimEvent);
-            BSFixedString_dtor(&actionData.name1);
+            BSFixedString_dtor(&actionData.AnimEvent);
             ActionInput_dtor(&actionData);
         }
 
@@ -797,94 +796,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentSprintActionTrigger
-
-// @f4 0x140f3a280  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentSprintActionTrigger[];
-extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentSprintActionTrigger[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_MovementHandlerAgentSprintActionTrigger;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_MovementHandlerAgentSprintActionTrigger;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger
-
-// @f4 0x140f3a2d0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSprintActionTrigger {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementHandlerAgentSprintActionTrigger;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSprintActionTrigger
 
 // @f4 0x140f3a320  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSprintActionTrigger {
@@ -1184,26 +1095,6 @@ MovementHandlerAgentSprintActionTrigger* CreateMovementHandlerAgentSprintActionT
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentSprintActionTrigger
 
-// @f4 0x140f3a6e0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentSprintActionTrigger {
-class MovementHandlerAgentSprintActionTrigger;
-
-
-
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>* creator, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentSprintActionTrigger
-
 // @f4 0x140f3a700  bspathfinding/IMovementQueryPathFollowing.h:111
 // Target at 0x140f3a700: thin wrapper around a virtual call at vtable slot 0x80.
 struct TargetVtbl {
@@ -1446,12 +1337,12 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentSprintActionTrigger()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentSprintActionTrigger
 
 // @f4 0x142be5250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

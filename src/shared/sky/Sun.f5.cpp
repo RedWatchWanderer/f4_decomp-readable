@@ -239,10 +239,10 @@ NiGeometryData::TPtrAllocation<NiPoint3> NiGeometryData_AllocateVertices_bool(un
 
 namespace BSGraphics {
 namespace Utility {
-BSTriShape* CreateTriShape(unsigned int uiTriangles, unsigned short* pIndices, unsigned int uiVertices,
-    NiPoint3* pVertices, NiPoint2* pUVs, NiColorA* pColors0, NiPoint3* pNormals, NiPoint3* pTangents,
-    NiPoint3* pBitangents, NiColorA* pColors, NiColorA* pColors2, unsigned char* pBoneIndices, NiColorA* pBoneWeights,
-    NiColorA* pBoneWeights2, float* pLandBlend, bool bDynamic);
+BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndices, unsigned int auiNumVertices,
+    NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals,
+    NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices, NiColorA* apLandscapeData1,
+    NiColorA* apLandscapeData2, float* apEyeData, bool aGeneratePositionData);
 }
 }
 

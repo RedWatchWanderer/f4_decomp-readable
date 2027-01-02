@@ -66,14 +66,14 @@ struct Cls {
     void* pAltBlockMaterialType;
 };
 
-extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
+extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* apForm)
 {
-    if (form == nullptr) {
+    if (apForm == nullptr) {
         return;
     }
     if (self->pBlockBashImpactDataSet != nullptr) {
         uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pBlockBashImpactDataSet));
-        void* file = TESForm_GetFile(form, -1);
+        void* file = TESForm_GetFile(apForm, -1);
         TESForm_AddCompileIndex(&uitempint, file);
         void* pform = TESForm_GetFormByNumericID(uitempint);
         if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x68) {
@@ -84,7 +84,7 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
     }
     if (self->pAltBlockMaterialType != nullptr) {
         uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pAltBlockMaterialType));
-        void* file = TESForm_GetFile(form, -1);
+        void* file = TESForm_GetFile(apForm, -1);
         TESForm_AddCompileIndex(&uitempint, file);
         void* pform = TESForm_GetFormByNumericID(uitempint);
         if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x66) {
@@ -139,24 +139,24 @@ struct Form {
     Sub sub1f0;
 };
 
-Sub* BGSBlockBashData_GetBlockBashDataForForm(Form* form, Provider* prov)
+Sub* BGSBlockBashData_GetBlockBashDataForForm(Form* apForm, Provider* apData)
 {
     Sub* result;
-    if (prov) {
-        result = prov->GetBlockBashData();
+    if (apData) {
+        result = apData->GetBlockBashData();
         if (result)
             return result;
     } else {
         result = 0;
     }
     if (result == 0) {
-        if (form) {
-            int type = form->type;
+        if (apForm) {
+            int type = apForm->type;
             switch (type) {
             case 0x1d:
-                return &form->sub1f0;
+                return &apForm->sub1f0;
             case 0x2b:
-                return &form->sub138;
+                return &apForm->sub138;
             }
         }
     }

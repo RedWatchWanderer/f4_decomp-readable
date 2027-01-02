@@ -289,8 +289,8 @@ void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arConte
 
 // @f4 0x140712b20  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_BGSProcedureUseWeapon_lambda_4a9527d0_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140712b20
+// src: reasoned; PC_PDB_2019 0x140712b20 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();
@@ -356,7 +356,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-
 // Struct name is a guess: one slot of the handle table.
 struct HandleEntry
 {
@@ -399,7 +398,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; BGSProcedureUseWeapon_lambda_36a9ba64_operator_call is its operator().
@@ -414,7 +413,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -482,8 +481,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 };
@@ -495,52 +494,3 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a9527d0
-
-// @f4 0x140713ae0  bssystem/bstcreatefactory.h:110
-
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct UnkList
-{
-    UnkList() { unk18 = false; }
-
-    UnkArray unk00;
-    bool unk18;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    UnkList Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureUseWeapon : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureUseWeapon();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Create()
-{
-    return new BGSProcedureUseWeapon();
-}

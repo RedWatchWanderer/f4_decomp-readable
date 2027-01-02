@@ -417,29 +417,29 @@ struct ScrapAlloc {
     uint32_t capacity;
 };
 
-extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, uint8_t align, uint32_t minCap, uint32_t frontCount, uint32_t gapCount, uint32_t backCount, uint32_t elemSize) {
+extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, uint8_t aucAlignment, uint32_t aiMinNewSizeInItems, uint32_t aiFrontCopyCount, uint32_t aiShiftCount, uint32_t aiBackCopyCount, uint32_t aiElemSize) {
     uint32_t doubled = 2 * self->capacity;
-    uint32_t newCap = (doubled > minCap) ? doubled : minCap;
+    uint32_t newCap = (doubled > aiMinNewSizeInItems) ? doubled : aiMinNewSizeInItems;
     bool bres;
 
     if (!self->pBuffer) {
         uint32_t allocCap = (newCap > 4) ? newCap : 4;
-        self->pBuffer = ScrapHeap_Allocate(self->pScrapHeap, allocCap * elemSize, align);
+        self->pBuffer = ScrapHeap_Allocate(self->pScrapHeap, allocCap * aiElemSize, aucAlignment);
         if (self->pBuffer) {
             self->capacity = allocCap;
         }
         bres = (self->pBuffer != 0);
     } else {
-        void* pnewBuffer = ScrapHeap_Allocate(self->pScrapHeap, newCap * elemSize, align);
+        void* pnewBuffer = ScrapHeap_Allocate(self->pScrapHeap, newCap * aiElemSize, aucAlignment);
         bres = (pnewBuffer != 0);
         if (bres) {
-            if (frontCount) {
-                uint32_t bytes = frontCount * elemSize;
+            if (aiFrontCopyCount) {
+                uint32_t bytes = aiFrontCopyCount * aiElemSize;
                 memmove_s(pnewBuffer, bytes, self->pBuffer, bytes);
             }
-            if (backCount) {
-                uint32_t bytes = backCount * elemSize;
-                memmove_s((char*)pnewBuffer + (frontCount + gapCount) * elemSize, bytes, (char*)self->pBuffer + frontCount * elemSize, bytes);
+            if (aiBackCopyCount) {
+                uint32_t bytes = aiBackCopyCount * aiElemSize;
+                memmove_s((char*)pnewBuffer + (aiFrontCopyCount + aiShiftCount) * aiElemSize, bytes, (char*)self->pBuffer + aiFrontCopyCount * aiElemSize, bytes);
             }
             ScrapHeap_Deallocate(self->pScrapHeap, self->pBuffer);
             self->pBuffer = pnewBuffer;

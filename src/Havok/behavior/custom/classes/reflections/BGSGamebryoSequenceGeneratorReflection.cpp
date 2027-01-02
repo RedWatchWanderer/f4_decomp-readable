@@ -8,10 +8,10 @@
 
 void BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBGSGamebryoSequenceGenerator(void* apThis)
+void finishLoadedObjectBGSGamebryoSequenceGenerator(void* p)
 {
-	if (apThis)
-		BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df01e0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:190

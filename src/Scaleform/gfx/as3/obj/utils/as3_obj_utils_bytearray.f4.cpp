@@ -3057,7 +3057,7 @@ public:
 
     bool IsException() const { return HandleException; }
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
     Pickable<Instances::fl::Array> MakeArray() const;
 
 private:
@@ -3188,7 +3188,7 @@ Scaleform::GFx::AS3::Instances::fl_utils::Proxy::ExecutePropertyUnsafe(
         Value funct;
         if (si->GetSlotValueUnsafe(funct, this)) {
             if (funct.IsNullOrUndefined()) {
-                vm.ThrowUninitializedError(VM::Error(VM::eCallOfNonFunctionError, vm));
+                vm.ThrowTypeError(VM::Error(VM::eCallOfNonFunctionError, vm));
             } else {
                 vm.ExecuteInternalUnsafe(funct, _this, result, argc, argv, false);
             }
@@ -11434,7 +11434,7 @@ public:
   };
   void *base[2];
   StringManager &StringManagerRef;
-  void ThrowUninitializedError(const Error &);
+  void ThrowTypeError(const Error &);
 };
 struct Traits {
   char objectState[128];
@@ -11508,7 +11508,7 @@ void ByteArray::readMultiByte(ASString &result, unsigned long length,
   }
   {
     VM &vm = *pTraits->pVM;
-    vm.ThrowUninitializedError(VM::Error(VM::UnknownCharset, vm));
+    vm.ThrowTypeError(VM::Error(VM::UnknownCharset, vm));
   }
 }
 } // namespace fl_utils
@@ -11943,7 +11943,7 @@ public:
         Error(ErrorID id, VM& vm);
         ~Error() throw() { Message->Release(); }
     };
-    void ThrowSecurityError(Error const& error);
+    void ThrowRangeError(Error const& error);
 };
 
 class Value
@@ -11998,7 +11998,7 @@ void ByteArray::writeBytes(Value const& result, ByteArray* bytes,
     {
         void** holder = &pTraits;
         VM* vm = *(VM**)((char*)*holder + 0x80);
-        vm->ThrowSecurityError(VM::Error(VM::E_SecurityError, *vm));
+        vm->ThrowRangeError(VM::Error(VM::E_SecurityError, *vm));
         return;
     }
     if (count == 0)
@@ -12343,7 +12343,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
     StringManager& GetStringManager() const { return *StringManagerRef; }
     char pad[0x10];
     StringManager* StringManagerRef; // +0x10
@@ -12375,7 +12375,7 @@ void ByteArray::writeUTFBytes(const Value& result, const Value& value)
     if (value.IsNullOrUndefined())
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eNullArgumentError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eNullArgumentError, vm));
         return;
     }
     ASString str = GetVM().GetStringManager().CreateEmptyString();

@@ -107,7 +107,7 @@ struct OBBNode
 {
     virtual void Slot00();
     virtual bool IsLeaf();
-    virtual bool TestCollision(OBBNode* other, SceneData* a2, SceneData* a3, int depthA, int depthB, int idA, int idB);
+    virtual bool TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pkObj1, int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0, int uiChangeStamp1);
 
     OBBContext context;
     OBBNode* m_pLeft;

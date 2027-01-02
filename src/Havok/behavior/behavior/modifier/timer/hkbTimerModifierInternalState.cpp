@@ -39,8 +39,8 @@ struct TimerModifier {
     int m_secondsElapsed;
 };
 
-void hkbTimerModifier_getInternalState(TimerModifier* self, OutputEvent* out) {
-    out->value = self->m_secondsElapsed;
+void hkbTimerModifier_getInternalState(TimerModifier* self, OutputEvent* internalStateOut) {
+    internalStateOut->value = self->m_secondsElapsed;
 }
 
 // @f4 0x141fd4430  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.cpp:28

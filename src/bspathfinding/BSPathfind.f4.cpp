@@ -524,11 +524,11 @@ public:
 
 // src: PC_PDB_2019 0x14248e060
 bool BSPathing::CheckLineOfSight(BSPathingLocation& aStartLocation, const NiPoint3& aGoalLocation, BSNavmesh* apGoalNavMesh,
-    uint16_t ausGoalTriangle, BSPathingLocation* result, CheckLineOfSightFilter* apFilter)
+    uint16_t ausGoalTriangle, BSPathingLocation* apReturnIntersectionLocation, CheckLineOfSightFilter* apFilter)
 {
     AutoMemContext context(kPathingMemory);
     BSPathingLocation retLoc;
-    BSPathingLocation* pretLoc = result ? result : &retLoc;
+    BSPathingLocation* pretLoc = apReturnIntersectionLocation ? apReturnIntersectionLocation : &retLoc;
     bool bres = CheckLineOfSight(aStartLocation, aGoalLocation, pretLoc, apFilter);
     if (bres) {
         BSTSmartPointer<BSNavmesh> spmesh;

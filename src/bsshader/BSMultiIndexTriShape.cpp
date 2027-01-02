@@ -246,7 +246,7 @@ struct BSMultiIndexTriShape
     Object4* m138; // +0x138
     uint8_t pad140[0x80];
     Object9* spAdditionalShaderProperty; // +0x1c0
-    void CloneAdditionalShaderProperty(BSShaderProperty* apArg2);
+    void CloneAdditionalShaderProperty(BSShaderProperty* apSourceProperty);
 };
 
 struct Object4
@@ -298,21 +298,21 @@ BSLightingShaderProperty* NiObject_Clone(BSShaderProperty*);
 void* BSShaderProperty_SetFlag(BSLightingShaderProperty*, int, bool);
 void* BSShaderProperty_SetMaterial(BSLightingShaderProperty*, void*, unsigned char);
 
-void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg2)
+void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apSourceProperty)
 {
-    if (apArg2 != 0)
+    if (apSourceProperty != 0)
     {
-        void* result = apArg2->GetRTTI(apArg2);
-        void* value16 = apArg2;
+        void* result = apSourceProperty->GetRTTI(apSourceProperty);
+        void* value16 = apSourceProperty;
         if (result == BSLightingShaderProperty_ms_RTTI)
         {
-            BSLightingShaderProperty* pcloneprop = NiObject_Clone(apArg2);
+            BSLightingShaderProperty* pcloneprop = NiObject_Clone(apSourceProperty);
             BSShaderProperty_SetMaterial(pcloneprop, pcloneprop->m58, 1);
-            void* value12 = apArg2;
+            void* value12 = apSourceProperty;
             if (m138 != 0)
             {
                 void* rtti = m138->GetRTTI();
-                void* value11 = apArg2;
+                void* value11 = apSourceProperty;
                 if (rtti == BSLightingShaderProperty_ms_RTTI)
                 {
                     Object4* poriginalprop = m138;
@@ -413,9 +413,9 @@ void BSMultiIndexTriShape::BSMultiIndexTriShape_SetFadeNode(BSFadeNode* apFadeNo
 
 // @f4 0x1428be350  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSMultiIndexTriShape_lambda_5712a090_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSMultiIndexTriShape_lambda_5712a090_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -423,10 +423,10 @@ unsigned int* BSMultiIndexTriShape_lambda_5712a090_ctor(unsigned int* self, cons
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSMultiIndexTriShape_lambda_5712a090_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool BSMultiIndexTriShape_lambda_5712a090_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

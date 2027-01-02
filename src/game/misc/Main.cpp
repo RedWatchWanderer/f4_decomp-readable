@@ -453,90 +453,6 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSInputEnableLayer
 
-// @f4 0x140d4b6b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Clear {
-extern "C" {
-void BSFixedString_dtor(void* elem);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
-}
-
-struct Elem {
-    uint8_t pData[0x8];
-    ~Elem() { BSFixedString_dtor(this); }
-};
-
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256 {
-    uint32_t cap : 31;
-    uint32_t local : 1;
-    uint32_t pad04;
-    union {
-        void* heapPtr;
-        uint8_t inlineBuf[0x100];
-    };
-    uint32_t iSize;
-
-    Elem* Data() {
-        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
-    }
-
-    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
-        for (size_t i = count; i > 0; --i) {
-            p->~Elem();
-            ++p;
-        }
-    }
-
-    void ClearElements(bool freeMem);
-};
-
-// Destroys elements in inline-or-heap small array storage and optionally frees buffer.
-// src: reasoned name
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256::ClearElements(bool abFreeMemory) {
-    if (Data()) {
-        uint32_t n = iSize;
-        Elem* p = Data();
-        if (n) {
-            DestroyItems(p, n);
-        }
-        if (abFreeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Clear
-
-// @f4 0x140d4b740  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear {
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64
-{
-    uint32_t flags;                 // 0x00: bit 31 = elements are stored inline
-    uint32_t pad04;
-    BSFixedString_dtor_* storage;   // 0x08: pointer, or the inline elements
-    char pad10[0x48 - 0x10];
-    uint32_t iSize;                  // 0x48
-
-    void BSTSmallArrayHeapAllocatorCore_Deallocate() throw();
-    void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool freeMemory) throw();
-};
-
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool abFreeMemory) throw()
-{
-    uint32_t local = flags >> 31;
-    BSFixedString_dtor_* first = local ? (BSFixedString_dtor_*)&storage : storage;
-    if (first)
-    {
-        uint32_t count = iSize;
-        BSFixedString_dtor_* it = local ? (BSFixedString_dtor_*)&storage : storage;
-        for (uint32_t i = 0; i < count; ++i)
-            it[i].~BSFixedString_dtor_();
-        if (abFreeMemory)
-            BSTSmallArrayHeapAllocatorCore_Deallocate();
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear
-
 // @f4 0x140d4b7c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear {
 struct BSTArray_HelpMessageManager_Data { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
@@ -663,8 +579,6 @@ namespace ns_SettingCollectionMap_Setting_Clear {
 struct Object;
 struct BSTBTreePolicy;
 struct Object3;
-
-struct Object;
 
 struct BSTBTreePolicy
 {
@@ -847,7 +761,6 @@ void FileFinder::Close()
     }
 }
 
-
 // @f4 0x140d4bfb0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create {
 // src: PC_PDB_2019 0x140d4bfb0
@@ -896,7 +809,6 @@ struct BSTSingletonSDM
 
 extern const uint32_t BSTScatterTableKernel_deadbeef_RangeFollowerInfo;  // deadbeef sentinel
 extern const uint32_t BSTScatterTableKernel_deadbeef_RangeLeaderInfo;  // deadbeef sentinel
-
 
 class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer>
 {
@@ -1427,72 +1339,6 @@ template void BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrus
                        BSTArrayHeapAllocator>::DestructItems(unsigned, unsigned);
 }   // namespace ns_BSTArray_DestructItems_BSInputEnableLayer
 
-// @f4 0x140d4cd60  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems {
-void BSFixedString_dtor(BSFixedString* item);
-
-class BSFixedStringArray {
-public:
-    void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems(uint32_t first, uint32_t count);
-
-    uint32_t capacity;
-    uint32_t size;
-    void* heapBlock;
-};
-
-void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-{
-    BSFixedString* base = (capacity & 0x80000000u) != 0
-        ? (BSFixedString*)((char*)this + 8)
-        : (BSFixedString*)heapBlock;
-
-    uint64_t index = aiStartIndex;
-    BSFixedString* ploc = &base[index];
-    if (aiCount != 0)
-    {
-        uint64_t remaining = aiCount;
-        do
-        {
-            BSFixedString_dtor(ploc);
-            ploc++;
-        } while (--remaining != 0);
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems
-
-// @f4 0x140d4cdb0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems {
-void BSFixedString_dtor(BSFixedString* item);
-
-class BSFixedStringArray {
-public:
-    void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems(uint32_t first, uint32_t count);
-
-    uint32_t capacity;
-    uint32_t size;
-    void* heapBlock;
-};
-
-void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-{
-    BSFixedString* base = (capacity & 0x80000000u) != 0
-        ? (BSFixedString*)((char*)this + 8)
-        : (BSFixedString*)heapBlock;
-
-    uint64_t index = aiStartIndex;
-    BSFixedString* ploc = &base[index];
-    if (aiCount != 0)
-    {
-        uint64_t remaining = aiCount;
-        do
-        {
-            BSFixedString_dtor(ploc);
-            ploc++;
-        } while (--remaining != 0);
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems
-
 // @f4 0x140d4ce00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_DestructItems {
 class BSFixedString;
@@ -1540,7 +1386,6 @@ void BSAudioCallbacks::DoNothingPostProcessFunc()
 {
 }
 
-
 // @f4 0x140d4ce80  bssystem/BSTMessageQueue.h:85
 namespace ns_BSTCommonMessageQueue_BSPackedTask_DoTryPop {
 struct BSPackedTask;
@@ -1557,13 +1402,11 @@ bool BSTCommonMessageQueue_BSPackedTask_DoTryPop(BSTCommonMessageQueue<BSPackedT
 // @f4 0x140d4ce90  bssystem/BSTMessageQueue.h:655
 namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPop {
 
-
 struct BSScrapHeapQueueElem_BSPackedTask
 {
     BSScrapHeapQueueElem_BSPackedTask* pNext;  // 00
     BSPackedTask Elem;      // 08
 };
-
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>
@@ -1793,7 +1636,6 @@ struct IAnimationGraphManagerHolder
     void GetGraphVariable();
 };
 
-
 void IAnimationGraphManagerHolder::GetGraphVariable()
 {
     vf17();
@@ -1852,7 +1694,6 @@ void BSFadeNode::IncFadeCounter()
 {
     ++BSFadeNode_iFadeCounter;
 }
-
 
 // @f4 0x140d4d280  bssystem/BSSearchPath.h:62
 namespace ns_BSSearchPath_InitCallback {
@@ -7364,7 +7205,6 @@ enum BSEventNotifyControl {
     Stop = 1
 };
 
-
 // Sent when the player is moved.  src: PC_PDB_2019 (PositionPlayerEvent)
 struct PositionPlayerEvent {
     // The real value names are not known; 0 is sent before the move and 3 after it.
@@ -7452,11 +7292,9 @@ enum BSEventNotifyControl
     Continue = 0
 };
 
-
 class TESSleepStopEvent;
 class TESWaitStartEvent;
 class TESWaitStopEvent;
-
 
 class BSPathManager
 {
@@ -7613,14 +7451,12 @@ enum BSEventNotifyControl
     Continue = 0
 };
 
-
 class TESSleepStopEvent;
 class TESWaitStartEvent;
 struct TESWaitStopEvent
 {
     bool bInterrupted;
 };
-
 
 class BSPathManager
 {
@@ -7702,12 +7538,12 @@ public:
     };
 
     virtual void v0();
-    virtual int ProcessEvent(Message* msg);
+    virtual int ProcessEvent(Message* arEvent);
 };
 
-int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* msg)
+int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* arEvent)
 {
-    int type = msg->type;
+    int type = arEvent->type;
     if (type == 1)
     {
         SwitchToUnloadedSetControllerFunctor functor;
@@ -7839,7 +7675,6 @@ enum BSEventNotifyControl {
     Stop = 1
 };
 
-
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
@@ -7947,9 +7782,7 @@ namespace ns_BSTCommonMessageQueue_BSPackedTask_Push {
 #ifndef ENGINE_LOCKS_H
 #define ENGINE_LOCKS_H
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
-
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
 typedef BSAutoLock<BSNonReentrantSpinLock> BSNonReentrantSpinLockGuard;
@@ -7975,7 +7808,6 @@ inline void UnlockWord(uint32_t& word) {
 #endif
 
 struct BSPackedTask;
-
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {
@@ -8336,7 +8168,6 @@ void PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet()
 
 // @f4 0x140d53540  game/misc/Main.cpp:2078
 
-
 extern const void* const PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -8355,7 +8186,6 @@ void PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSet()
     functor.vtable = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
     IMovementControllerNPCFunctor_dtor(&functor);
 }
-
 
 // @f4 0x140d53580  game/misc/Main.cpp:1235
 namespace ns_InitGameDataThread_ThreadProc {
@@ -8449,7 +8279,6 @@ uint32_t VMInitThread::VMInitThread_ThreadProc()
 
 // @f4 0x140d536c0  bssystem/BSTMessageQueue.h:160
 namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPop {
-
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>

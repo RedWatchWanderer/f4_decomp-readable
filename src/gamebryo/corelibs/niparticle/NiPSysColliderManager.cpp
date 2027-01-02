@@ -158,14 +158,14 @@ struct NiPSysColliderManager {
 extern "C" bool NiPSysModifier_RegisterStreamables(NiPSysColliderManager* self);
 
 // Validates the owner and forwards the argument to the inner object.  src: reasoned name
-bool NiPSysColliderManager_RegisterStreamables(NiPSysColliderManager* self, void* arg)
+bool NiPSysColliderManager_RegisterStreamables(NiPSysColliderManager* self, void* kStream)
 {
     if (!NiPSysModifier_RegisterStreamables(self))
         return false;
     InnerObject* inner = self->m_spColliders;
     if (inner) {
         typedef void (__fastcall* Method)(InnerObject*, void*);
-        ((Method)inner->vtbl[0x1d])(inner, arg);
+        ((Method)inner->vtbl[0x1d])(inner, kStream);
     }
     return true;
 }

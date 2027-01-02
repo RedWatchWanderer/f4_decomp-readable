@@ -509,10 +509,10 @@ public:
 class BGSSaveLoadGame
 {
 public:
-    bool GetLoading() const { return (uiGlobalFlags >> 1) & 1; }
+    bool GetLoading() const { return (iGlobalFlags >> 1) & 1; }
 
     char pad00[0x360];
-    uint32_t uiGlobalFlags;
+    uint32_t iGlobalFlags;
 };
 
 class BSTEventSinkStub
@@ -953,10 +953,10 @@ public:
 class BGSSaveLoadGame
 {
 public:
-    bool GetLoading() const { return (uiGlobalFlags >> 1) & 1; }
+    bool GetLoading() const { return (iGlobalFlags >> 1) & 1; }
 
     char pad00[0x360];
-    uint32_t uiGlobalFlags;
+    uint32_t iGlobalFlags;
 };
 
 class BSTEventSinkStub

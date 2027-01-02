@@ -32,8 +32,8 @@ public:
     void SetEffectCount(unsigned int auiCount);
     void SetEffect(int aiIndex, ImageSpaceEffect* apEffect, ImageSpaceEffectParam* apParam, int aiTarget);
     void SetEffectInputs(int aiIndex, int aiInputs, BSGraphics::TextureFilterMode aeFilter);
-    void SetEffectInputs(int aiIndex, int aiInput0, int aiInput1, BSGraphics::TextureFilterMode aeFilter0,
-                         BSGraphics::TextureFilterMode aeFilter1);
+    void SetEffectInputs(int aiEffectIndex, int aiInput1, int aiInput2, BSGraphics::TextureFilterMode aiFilterMode1,
+                         BSGraphics::TextureFilterMode aiFilterMode2);
 
     uint8_t unk08[0x28 - 0x08];
     NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;

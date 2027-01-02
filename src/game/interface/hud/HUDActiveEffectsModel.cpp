@@ -326,7 +326,6 @@ namespace ns_HUDActiveEffectsModel_ctor {
 struct EndLoadGameEvent;
 namespace PlayerActiveEffectChanged { struct Event; }
 
-
 template <class Event>
 class BSTEventSource {
 public:
@@ -1205,11 +1204,11 @@ int BSTArray_ForEach_lambda_7136aa7d(ElementList* list, void* functor)
 
 // @f4 0x140a0b490  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_lambda_7136aa7d {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_7136aa7d(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_7136aa7d(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_7136aa7d();
 
@@ -1217,7 +1216,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_7136aa7d()
 {
     unk18++;
     BSTArray_ForEach_lambda_7136aa7d(this);
@@ -1377,18 +1376,6 @@ Obj* BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_ctor(Obj* self
     return self;
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140a0b780  bscore/BSTArray.inl:43
-namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_ctor
 
 // @f4 0x140a0b840  bscore/bstevent.h:126
 namespace ns_BSTEventSource_EndLoadGameEvent_ctor {
@@ -2055,36 +2042,6 @@ struct ActiveEffectIcon {
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized
 template unsigned int BSTArray<ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized::ActiveEffectIcon, BSScrapArrayAllocator>::AddUninitialized();
 
-// @f4 0x140a0c410  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PlayerActiveEffectData {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x400 bytes inline (count after the inline space).
-struct SmallArray400 : public BSTSmallArrayHeapAllocator<0x400>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_PlayerActiveEffectData(SmallArray400* array)
-{
-    uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x400>> allocator(array);
-    return array->AddUninitialized(allocator, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_PlayerActiveEffectData
-
 // @f4 0x140a0c450  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent {
 struct Payload {
@@ -2340,10 +2297,10 @@ static inline SlotEntry* GetSlotEntries(SlotArrayHeader* header)
     return header->heapEntries;
 }
 
-void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SlotEntry* ploc = GetSlotEntries(header) + index;
-    for (uint32_t i = 0; i < count; ++i)
+    SlotEntry* ploc = GetSlotEntries(header) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCounted* object = ploc->object;
         if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
@@ -2453,35 +2410,6 @@ void BSTGlobalEvent_EventSourceEndLoadGameEventSDMBase::KillSDM()
 
 // @f4 0x140a0c7f0  bscore/BSTArray.inl:1478
 template void BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-
-// @f4 0x140a0c820  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PlayerActiveEffectData {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x400 bytes inline (count after the inline space).
-struct SmallArray400 : public BSTSmallArrayHeapAllocator<0x400>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0x10-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_MoveItems_PlayerActiveEffectData(SmallArray400* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    array->MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_PlayerActiveEffectData
 
 // @f4 0x140a0c860  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_Notify {
@@ -2639,8 +2567,6 @@ enum BSEventNotifyControl {
     Continue = 0,
     Stop = 1
 };
-
-
 
 struct EndLoadGameEvent;
 
@@ -3373,7 +3299,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsModel()
 
 // @f4 0x142a781f0  game/interface/hud/HUDActiveEffectsModel.cpp:49
 namespace ns_init_nsHUDActiveEffects_uHUDActiveEffectWidget {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton

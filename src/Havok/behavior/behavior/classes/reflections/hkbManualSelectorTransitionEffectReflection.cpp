@@ -9,10 +9,10 @@
 
 void hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbManualSelectorTransitionEffect(void* apThis)
+void finishLoadedObjecthkbManualSelectorTransitionEffect(void* p)
 {
-	if (apThis)
-		hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5550  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:143

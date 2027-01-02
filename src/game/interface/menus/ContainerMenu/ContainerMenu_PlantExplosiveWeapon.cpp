@@ -63,7 +63,7 @@ public:
 };
 class BGSEntryPoint {
 public:
-  enum ENTRY_POINT { CanPlantExplosive = 0x92 };
+  enum ENTRY_POINT { SET_CAN_EXPLODE_PANTS = 0x92 };
   static bool HandleEntryPoint(ENTRY_POINT, Actor *, ...) throw();
 };
 class Projectile {
@@ -183,7 +183,7 @@ bool ContainerMenu::PlantExplosiveWeapon(
     BGSObjectInstance contRefInst(
         spcontainer.m_pObject,
         spcontainer.m_pObject->spExtraList.pPtr->GetInstanceData());
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CanPlantExplosive,
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_CAN_EXPLODE_PANTS,
                                     pPlayer, &contRefInst, &fhasPerk);
     if (fhasPerk != 0.0f) {
       Actor *pactor = spcontainer.m_pObject->cFormType == 0x41

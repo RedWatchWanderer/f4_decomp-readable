@@ -124,21 +124,21 @@ struct Object
 unsigned int Actor_GetProcessLevel();
 void AIProcess_SetSitSleepState(unsigned __int64, Object*, unsigned int);
 
-void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
+void ActorStateManger_SetSitSleepState(Object* apActor, unsigned int aeState)
 {
-	if (apThis)
+	if (apActor)
 	{
-	unsigned __int64 u3002 = apThis->pCurrentProcess;
+	unsigned __int64 u3002 = apActor->pCurrentProcess;
 	if (u3002)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel();
 	if ((int)(processLevel) <= 1)
 	{
-	AIProcess_SetSitSleepState(u3002, apThis, auiArg1);
+	AIProcess_SetSitSleepState(u3002, apActor, aeState);
 	return;
 	}
 	}
-	apThis->k128.DoSetSitSleepState(auiArg1);
+	apActor->k128.DoSetSitSleepState(aeState);
 	}
 }
 
@@ -253,7 +253,7 @@ public:
     TESObjectREFR* spTargetRef;
     BGSAction* action;
     unsigned ePriority;
-    BGSEquipIndex equipIndex;
+    BGSEquipIndex ActionData;
     char outputData[0x38 - 0x28];
     int iResult;
     char tailData[96 - 0x3c];
@@ -325,7 +325,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(37)) {
-                BGSEquipIndex equipIndex = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.ActionData;
                 BGSObjectInstanceT_TESObjectWEAP selection;
                 TESObjectWEAP* pweap = Actor_GetCurrentWeapon(pactor, &selection, equipIndex)->pObject;
                 selection.Release();
@@ -336,7 +336,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(41)) {
-                BGSEquipIndex equipIndex = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.ActionData;
                 BGSObjectInstanceT_TESObjectWEAP selection;
                 TESObjectWEAP* pweap = Actor_GetCurrentWeapon(pactor, &selection, equipIndex)->pObject;
                 selection.Release();
@@ -348,7 +348,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     }
                 }
             } else if (arData.IsDefaultAction(117) || arData.IsDefaultAction(120) || arData.IsDefaultAction(118) || arData.IsDefaultAction(119)) {
-                BGSEquipIndex equipIndex = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.ActionData;
                 BGSObjectInstanceT_TESObjectWEAP selection;
                 Actor_GetCurrentWeapon(pactor, &selection, equipIndex);
                 TESAmmo* pammo = Actor_GetCurrentAmmo(pactor, equipIndex);
@@ -407,7 +407,6 @@ struct TESForm
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
-
 
 // src: RTTI and the reference event sink interfaces.
 struct TESObjectREFR : TESForm
@@ -747,7 +746,6 @@ struct BGSInventoryItem_Stack {
     ExtraDataList* spExtra;
 };
 
-
 // Raises the tracked maximum health percentage.  src: PC_PDB_2019 0x140e24da0
 struct HealthMaxFunctor {
     float* fmaxHealth;
@@ -977,9 +975,9 @@ bool ActorStateManager_lambda_824ecf8d_helper_func_cdecl(ManagedObject* const& a
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorStateManager_lambda_1c552f97_operator_call(void*, void** handle)
+bool ActorStateManager_lambda_1c552f97_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1140,7 +1138,6 @@ struct BSTArray_EquippedItem
     uint32_t iSize;                  // 0x10
 };
 
-
 int ActorStateManager_lambda_90ece5ea_operator_call(Visitor* visitor, Entry* entry) throw();
 
 struct AIProcess
@@ -1179,9 +1176,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea {
 int AIProcess_ForEachEquippedItem_lambda_febc7d42(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_90ece5ea(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_90ece5ea(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_febc7d42(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea
@@ -1208,7 +1205,6 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A form.  src: RTTI
 
 // A base object that can be placed in the world.  src: RTTI
@@ -1216,13 +1212,11 @@ class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
 
-
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
     // src: modding community (Buffout 4 PDB)
     bool HaveEquivalentStackData(const InventoryStackState* other) const;
 };
-
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -1272,70 +1266,6 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
     }
     return result;
 }
-
-// @f4 0x140e256f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add {
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    __forceinline void* GetData() { return (capacityAndFlags & 0x80000000) ? local : heap; }
-    __forceinline uint32_t GetCapacity() const { return capacityAndFlags & 0x7fffffff; }
-
-    uint32_t capacityAndFlags;
-    uint32_t unk04;
-    union {
-        void* heap;
-        uint8_t local[N];
-    };
-};
-
-inline void* operator new(size_t, void* where) { return where; }
-
-
-struct HandlePairList {
-    uint32_t BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* pair);
-
-    BSTSmallArrayHeapAllocator<16> allocator;
-    BSTArrayBase base;
-};
-
-// Appends a copy of pair; returns its index.
-uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* aValue) {
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(IDLE_REPLAY_DELAY));
-    if (iindex != 0xffffffff) {
-        new (&static_cast<IDLE_REPLAY_DELAY*>(allocator.GetData())[iindex]) IDLE_REPLAY_DELAY(*aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add
-
-// @f4 0x140e25770  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_IDLE_REPLAY_DELAY {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_IDLE_REPLAY_DELAY();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_IDLE_REPLAY_DELAY()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 16);
-}
-}   // namespace ns_BSTArray_AddUninitialized_IDLE_REPLAY_DELAY
 
 // @f4 0x142aa7900  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorStateManager {

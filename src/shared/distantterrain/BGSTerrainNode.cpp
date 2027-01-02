@@ -102,7 +102,7 @@ public:
 };
 class BGSTerrainNode {
 public:
-  enum CONTENT_TYPE { CT_ALL = 0x7f };
+  enum CONTENT_TYPE { ALL = 0x7f };
   BGSTerrainManager *pManager;
   BSResource::RHandleType<BSResource::BtrEntry, BSResource::BtrDB> ChunkHandle;
   BSResource::RHandleType<BSResource::BtoEntry, BSResource::BtoDB> BlockHandle;
@@ -120,7 +120,7 @@ public:
 BGSTerrainNode::~BGSTerrainNode() {
   MemoryContext context(0x51);
   pManager->RemoveFadeNode(this);
-  UnloadData(CT_ALL);
+  UnloadData(ALL);
 }
 }   // namespace ns_BGSTerrainNode_dtor
 
@@ -703,22 +703,22 @@ struct TerrainNode
         return pChildren ? pChildren + index : 0;
     }
 
-    TerrainNode* BGSTerrainNode_GetNodeForPoint(const Point2& point, uint32_t size);
+    TerrainNode* BGSTerrainNode_GetNodeForPoint(const Point2& aPoint, uint32_t auiLevel);
 };
 
-TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, uint32_t size)
+TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& aPoint, uint32_t auiLevel)
 {
     TerrainNode* pnode = 0;
-    if (BGSTerrainNode_GetPointIsInNode(this, point))
+    if (BGSTerrainNode_GetPointIsInNode(this, aPoint))
     {
-        if (size == ((uiNodeState >> 21) & 0x3fc))
+        if (auiLevel == ((uiNodeState >> 21) & 0x3fc))
             return this;
 
         if (pChildren)
         {
             for (int32_t i = 0; i < 4; ++i)
             {
-                pnode = Child(i)->BGSTerrainNode_GetNodeForPoint(point, size);
+                pnode = Child(i)->BGSTerrainNode_GetNodeForPoint(aPoint, auiLevel);
                 if (pnode)
                     break;
             }
@@ -1485,11 +1485,11 @@ struct Grid {
 Cell* BGSTerrainManager_AllotChildNodes(void* arg);
 void* BGSTerrainNode_ctor(Cell* cell, void* owner, Grid* grid, uint32_t a, uint16_t b, uint32_t c);
 
-void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
+void BGSTerrainNode_CreateChildren(Grid* self, uint32_t aiLevel)
 {
     uint16_t low = self->sBaseCellX;
     uint16_t high = self->sBaseCellY;
-    uint32_t inewLevel = size >> 1;
+    uint32_t inewLevel = aiLevel >> 1;
     uint16_t lowEnd = low + (uint16_t)inewLevel;
     uint16_t highEnd = high + (uint16_t)inewLevel;
 
@@ -1882,7 +1882,7 @@ inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* owner)
+void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
@@ -1911,7 +1911,7 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(aFunctor->context, node, index);
     }
 }
 

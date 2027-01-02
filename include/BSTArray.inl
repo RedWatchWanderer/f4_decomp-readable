@@ -144,6 +144,23 @@ template<class T0, class T1> unsigned int BSTArray<T0, T1>::Add()
     return uiIndex;
 }
 
+#if defined(BSTARRAYTEMPLATES_SPECIAL_MEMBERS)
+template<class T0, class T1> template<class P0, class P1> void BSTArray<T0, T1>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0, P1 aP1)
+{
+    T0* ploc = static_cast<T0*>(this->QBuffer()) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T0(aP0, aP1);
+}
+
+template<class T0, class T1> template<class P0, class P1> unsigned int BSTArray<T0, T1>::Add(P0 aP0, P1 aP1)
+{
+    unsigned int uiindex = AddUninitialized();
+    if (uiindex != static_cast<unsigned int>(-1))
+        ConstructItems<P0, P1>(uiindex, 1, aP0, aP1);
+    return uiindex;
+}
+#endif
+
 template<class T0, class T1> unsigned int BSTArray<T0, T1>::Add(const T0& arItem)
 {
     unsigned int uiIndex = AddUninitialized();
@@ -197,6 +214,36 @@ template<class T0, class T1> void BSTArray<T0, T1>::RemoveFast(unsigned int auiI
     MoveItems(auiIndex, size - uiMoved, uiMoved);
     size -= auiCount;
 }
+
+#if defined(BSTARRAYMEMBERS_SPECIAL_MEMBERS)
+template<class T0, class T1> unsigned int BSTArray<T0, T1>::QAllocSize() const { return T1::QAllocSize(); }
+
+template<class T0, class T1> unsigned int BSTArray<T0, T1>::GetIndex(BSTArrayIterator<T0> aWhere)
+{
+    return static_cast<unsigned int>(aWhere.item - static_cast<T0*>(this->QBuffer()));
+}
+
+template<class T0, class T1> BSTArrayIterator<T0> BSTArray<T0, T1>::RemoveAt(BSTArrayIterator<T0> aWhere)
+{
+    unsigned int iindex = GetIndex(aWhere);
+    Remove(iindex, 1);
+    return BSTArrayIterator<T0>(size == 0 ? 0 : static_cast<T0*>(this->QBuffer()) + iindex);
+}
+
+template<class T0, class T1> BSTArrayIterator<T0> BSTArray<T0, T1>::RemoveFast(BSTArrayIterator<T0> aWhere)
+{
+    unsigned int iindex = GetIndex(aWhere);
+    RemoveFast(iindex, 1);
+    return BSTArrayIterator<T0>(size == 0 ? 0 : static_cast<T0*>(this->QBuffer()) + iindex);
+}
+
+template<class T0, class T1> template<class P0> void BSTArray<T0, T1>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0)
+{
+    T0* pitems = static_cast<T0*>(this->QBuffer()) + aiStartIndex;
+    for (unsigned int uiindex = 0; uiindex < aiCount; ++uiindex)
+        new (pitems + uiindex) T0(aP0);
+}
+#endif
 
 template<class T0, class T1> void BSTArray<T0, T1>::Clear(bool abFreeMemory)
 {

@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "enums/BSResource_ErrorCode.h"
+#include "enums/BSResource_SeekMode.h"
 
 namespace BSResource
 {
@@ -18,18 +20,7 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode : unsigned int
-    {
-        kErrorNone = 0,
-        kErrorUnsupported = 8
-    };
 
-    enum SeekMode
-    {
-        kSeekBegin = 0,
-        kSeekCurrent = 1,
-        kSeekEnd = 2
-    };
 
     class Stream
     {
@@ -87,7 +78,7 @@ namespace BSResource
     }
 }
 
-// Platform-specific compressed seek (PC stub returning kErrorUnsupported).
+// Platform-specific compressed seek (PC stub returning EC_UNSUPPORTED).
 BSResource::ErrorCode BSResource_Archive2_ReaderStream_PlatformSeek(const BSResource::Archive2::ReaderStream* apThis, unsigned __int64 auiOffset, unsigned __int64& arPos);
 
 namespace BSResource
@@ -97,20 +88,20 @@ namespace BSResource
         // src: PC_PDB_2019 0x141b70840
         ErrorCode ReaderStream::DoSeek(__int64 aOffset, SeekMode aeWhence, unsigned __int64& arPos) const
         {
-            ErrorCode err = kErrorNone;
+            ErrorCode err = EC_NONE;
             if (Flags & kCompressed)
             {
-                if (aeWhence == kSeekCurrent && aOffset >= 0)
+                if (aeWhence == SM_CUR && aOffset >= 0)
                     err = StandardSeek(static_cast<unsigned __int64>(aOffset), arPos);
                 else
-                    err = kErrorUnsupported;
+                    err = EC_UNSUPPORTED;
             }
             else if (Flags & kPlatformCompressed)
             {
-                if (aeWhence == kSeekCurrent && aOffset >= 0)
+                if (aeWhence == SM_CUR && aOffset >= 0)
                     err = BSResource_Archive2_ReaderStream_PlatformSeek(this, static_cast<unsigned __int64>(aOffset), arPos);
                 else
-                    err = kErrorUnsupported;
+                    err = EC_UNSUPPORTED;
             }
             else
             {
@@ -118,13 +109,13 @@ namespace BSResource
                 __int64 size = UncompressedSize;
                 switch (aeWhence)
                 {
-                case kSeekBegin:
+                case SM_SET:
                     newOffset = aOffset;
                     break;
-                case kSeekCurrent:
+                case SM_CUR:
                     newOffset = CurrentRelativeOffset + aOffset;
                     break;
-                case kSeekEnd:
+                case SM_END:
                     newOffset = CurrentRelativeOffset + size + aOffset;
                     break;
                 }

@@ -294,7 +294,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeight_NiPoint3
 
 // @f4 0x142518d60
 namespace ns_MovementArbitrationScheme_float_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const MovementArbitrationScheme_float_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -304,7 +304,7 @@ struct EventSink {
     EventSink* MovementArbitrationScheme_float_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::MovementArbitrationScheme_float_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = MovementArbitrationScheme_float_vftable;

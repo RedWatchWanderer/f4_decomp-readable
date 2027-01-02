@@ -6408,11 +6408,11 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void AIProcess_GetUpFromKnock(AIProcess* self, uint8_t* obj)
+extern "C" void AIProcess_GetUpFromKnock(AIProcess* self, uint8_t* arActor)
 {
     uint8_t flag = 0;
     void* result = nullptr;
-    bool ok = reinterpret_cast<IAnimationGraphManagerHolder*>(obj + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&result));
+    bool ok = reinterpret_cast<IAnimationGraphManagerHolder*>(arActor + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&result));
     if (ok) {
         BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(result, &flag);
     }
@@ -6424,7 +6424,7 @@ extern "C" void AIProcess_GetUpFromKnock(AIProcess* self, uint8_t* obj)
             reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
         }
     }
-    DoGetUp(obj, flag);
+    DoGetUp(arActor, flag);
 }
 }   // namespace ns_AIProcess_GetUpFromKnock
 
@@ -9855,9 +9855,9 @@ void* MuzzleFlash_ctor(void*, void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObjectREFR* apParentRef)
+void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apProjectile, TESObjectREFR* apParentRef)
 {
-    int value = apArg2->EquipIndex;
+    int value = apProjectile->EquipIndex;
     Object2* spequippedWeaponData = 0;
     AIProcess_GetEquippedWeaponData(apArg1, value, &spequippedWeaponData);
     void* value13 = 0;
@@ -9879,7 +9879,7 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
             void* value8 = 0;
             if (memory != 0)
             {
-                value8 = MuzzleFlash_ctor(memory, apArg2, apParentRef);
+                value8 = MuzzleFlash_ctor(memory, apProjectile, apParentRef);
             }
             value5->pMuzzleFlash = value8;
             value9 = value8;
@@ -10357,7 +10357,7 @@ extern Singleton* BSTSingletonImplicit_ActorValue_QInstance();
 extern bool ExtraDataList_GetGhost(void* arg);
 
 // AIProcess_CheckCachedValueFlags
-void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
+void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* apActor) {
     if (self->pMiddleHigh == 0) {
         return;
     }
@@ -10365,8 +10365,8 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
     void* rbx = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
     void* rdi = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
 
-    float first = param->obj58.vtbl->GetActorValue(&param->obj58, rbx);
-    float second = param->obj58.vtbl->GetPermanentActorValue(&param->obj58, rdi);
+    float first = apActor->obj58.vtbl->GetActorValue(&apActor->obj58, rbx);
+    float second = apActor->obj58.vtbl->GetPermanentActorValue(&apActor->obj58, rdi);
 
     bool bhealthDamaged = second > first;
 
@@ -10379,7 +10379,7 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
         }
     }
 
-    bool result = ExtraDataList_GetGhost(param->spExtraList);
+    bool result = ExtraDataList_GetGhost(apActor->spExtraList);
 
     FlagObject* flagObj2 = self->pCachedValues;
     if (flagObj2 != 0) {
@@ -16354,9 +16354,9 @@ struct NiNode
     int m_uiRefCount;
 };
 
-void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
+void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& arData)
 {
-    Object2* pcurr = (Object2*)apArg1.pHeadDeferredHideLimb;
+    Object2* pcurr = (Object2*)arData.pHeadDeferredHideLimb;
     if (pcurr != 0)
     {
         do
@@ -16382,10 +16382,10 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
             }
             operator delete(ptemp);
         } while (pcurr != 0);
-        apArg1.pHeadDeferredHideLimb = pcurr;
+        arData.pHeadDeferredHideLimb = pcurr;
         return;
     }
-    apArg1.pHeadDeferredHideLimb = 0;
+    arData.pHeadDeferredHideLimb = 0;
 }
 }   // namespace ns_MiddleHighUtil_ClearDeferredHideLimbs
 
@@ -17121,9 +17121,9 @@ struct TargetStruct
     uint8_t cActiveCount;
 };
 
-extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, TargetStruct* rdx)
+extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, TargetStruct* arSubgraphData)
 {
-    if (rdx->cCount != 0 && rdx->cActiveCount != 0)
+    if (arSubgraphData->cCount != 0 && arSubgraphData->cActiveCount != 0)
     {
         return true;
     }
@@ -17168,9 +17168,9 @@ struct UnkObject {
 };
 
 // Stores a pointer in the object and returns the object.
-UnkObject* AIProcess_MiddleHigh_lambda_13756b5e_ctor(UnkObject* obj, void* value)
+UnkObject* AIProcess_MiddleHigh_lambda_13756b5e_ctor(UnkObject* obj, void* _IdentifiersToSaveDataFor)
 {
-    obj->identifiersToSaveDataFor = value;
+    obj->identifiersToSaveDataFor = _IdentifiersToSaveDataFor;
     return obj;
 }
 
@@ -17401,9 +17401,9 @@ extern "C" void ActionInput_dtor(void* action);
 extern "C" void BSFixedString_dtor(void* str);
 
 // src: PC_PDB_2019 0x140e86550
-void DoKnockAction(void* arg)
+void DoKnockAction(void* arActor)
 {
-    if (arg == TESObjectREFR_pPlayerRefr)
+    if (arActor == TESObjectREFR_pPlayerRefr)
         PlayerCamera_StartBleedoutMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
 
     GameState* state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -17412,7 +17412,7 @@ void DoKnockAction(void* arg)
     FloatBits zeroBits;
     zeroBits.f = 0.0f;
 
-    ActionInput_ctor(&knockdownAction, 2, arg, state->pObjectArray_103, 0, zeroBits.u);
+    ActionInput_ctor(&knockdownAction, 2, arActor, state->pObjectArray_103, 0, zeroBits.u);
 
     BSFixedString_ctor(&knockdownAction.string28);
     BSFixedString_ctor(&knockdownAction.TargetAnimEvent);
@@ -18101,9 +18101,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AIProcess_MiddleHigh_lambda_254947d6_operator_call(HandleOwner* owner, void** handle)
+bool AIProcess_MiddleHigh_lambda_254947d6_operator_call(HandleOwner* owner, void** aHandle)
 {
-    void* entry = *handle;
+    void* entry = *aHandle;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -18768,13 +18768,13 @@ bool BSTObjectArena_BSClothExtraData_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectA
 // @f4 0x140e88d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<ActorInventoryEvent>*,BSTEventSink<ActorInventoryEvent>*>& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -18787,11 +18787,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ActorInventoryEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ActorInventoryEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
-        if (array->pBuffer[i] == item) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -18841,16 +18841,16 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_BSClothExtraData_ptr_ArrayEqualFunctor_BSClothExtraData_ptr(SegmentedPointerArray* array, void* const* value,
+int Find_BSClothExtraData_ptr_ArrayEqualFunctor_BSClothExtraData_ptr(SegmentedPointerArray* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<BSClothExtraData*,BSClothExtraData*>& arFunctor)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -18865,13 +18865,13 @@ int Find_BSClothExtraData_ptr_ArrayEqualFunctor_BSClothExtraData_ptr(SegmentedPo
 
 // @f4 0x140e88ec0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<CommandedActorData,CommandedActorData>& arFunctor) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 4 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 4 + 0] == *arValue) {
             result = i;
         }
     }
@@ -18880,12 +18880,12 @@ uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, 
 
 // @f4 0x140e88f10  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride10(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride10(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 4 + 0] == *key) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 4 + 0] == *arValue) {
             result = i;
         }
     }
@@ -20945,15 +20945,15 @@ struct MiddleHighProcessData {
 struct AIProcess {
     uint64_t pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
-    int ForEachEquippedWeapon(void* arg);
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
 extern "C" int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(Callable* callable, void** args);
 
-int AIProcess::ForEachEquippedWeapon(void* arg)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
-    void* value = arg;
+    void* value = arFunctor;
     uint8_t code = 0x2b;
 
     BSSpinLock* lock = pMiddleHigh ? &pMiddleHigh->EquippedItemsLock : 0;
@@ -20999,9 +20999,9 @@ int AIProcess_ForEachEquippedWeapon_lambda_72b2000f(void* process, const void* a
 int AIProcess_ForEachEquippedItem_lambda_88b1d2a3(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_c5ad06f0(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_c5ad06f0(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_88b1d2a3(process, 0x2b, &slot);
 }
 
@@ -21011,9 +21011,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de09f20b {
 int AIProcess_ForEachEquippedItem_lambda_813b97e1(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_de09f20b(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_de09f20b(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_813b97e1(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de09f20b
@@ -21023,9 +21023,9 @@ int AIProcess_ForEachEquippedWeapon_lambda_de09f20b(void* process, const void* c
 int AIProcess_ForEachEquippedItem_lambda_39f31f38(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_98c64b43(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_98c64b43(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_39f31f38(process, 0x2b, &slot);
 }
 
@@ -21035,9 +21035,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38 {
 int AIProcess_ForEachEquippedItem_lambda_0d0b60ed(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_0d0b60ed(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38

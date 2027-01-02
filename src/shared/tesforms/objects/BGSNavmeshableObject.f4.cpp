@@ -339,21 +339,21 @@ public:
 // An object that can carry its own navigation mesh.  src: PC_PDB_2019
 class BGSNavmeshableObject {
 public:
-    void LoadEmbeddedNavmesh(TESFile* file);
+    void LoadEmbeddedNavmesh(TESFile* apFile);
 
     BSTSmartPointer<NavMesh> embeddedNavmesh;
 };
 
 // src: PC_PDB_2019 0x1402f7940
-void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
+void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* apFile)
 {
-    if (file && file->GetTESChunk() == NVNM_ID) {
+    if (apFile && apFile->GetTESChunk() == NVNM_ID) {
         BSTSmartPointer<NavMesh> navmesh(new NavMesh);
-        uint32_t uisize = file->m_actualChunkSize;
+        uint32_t uisize = apFile->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer autoBuffer(uisize, 8);
         void* pbuffer = autoBuffer.GetPtr();
-        file->GetChunkData(pbuffer, uisize);
-        PathingStreamMasterFileRead readHelper(pbuffer, file);
+        apFile->GetChunkData(pbuffer, uisize);
+        PathingStreamMasterFileRead readHelper(pbuffer, apFile);
         navmesh->Read(readHelper);
         embeddedNavmesh = navmesh;
     }

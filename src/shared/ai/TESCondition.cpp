@@ -380,9 +380,9 @@ struct ConditionCheckParams_AddExtraForm_Struct {
     uint32_t uiExtraFormCount;
 };
 
-extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraForm_Struct* self, void* value)
+extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraForm_Struct* self, void* apForm)
 {
-    if (value == nullptr) {
+    if (apForm == nullptr) {
         return;
     }
     uint32_t count = self->uiExtraFormCount;
@@ -396,14 +396,14 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
             if (bfound) {
                 return;
             }
-            bfound = (self->pExtraForms[i] == value) ? true : false;
+            bfound = (self->pExtraForms[i] == apForm) ? true : false;
             ++i;
         } while (i < count);
         if (bfound) {
             return;
         }
     }
-    self->pExtraForms[count] = value;
+    self->pExtraForms[count] = apForm;
     ++self->uiExtraFormCount;
 }
 
@@ -832,128 +832,98 @@ bool TESCondition::IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef
 
 // @f4 0x14072afe0  shared/ai/TESCondition.cpp:386
 namespace ns_TESCondition_IsTrue_ConditionCheckParams {
-// src: PC_PDB_2019 0x14072afe0
+class TESQuest;
 
-// The parameters a single condition check runs against.
-struct ConditionCheckParams
-{
-    int32_t  compareValue;   // value the condition compares its item against
-    uint32_t flagIndex;      // index of the flag a flag test reads
-    int32_t  subjectForm;    // form of the reference the condition is attached to
-    int32_t  targetForm;     // form of the reference the condition targets
-    int32_t  runOnType;      // who runs the check (subject or target)
-    int32_t  dataIndex;      // index into the condition's data arrays
-    int32_t  functionIndex;  // function the condition calls for its value
-    int32_t  cachedResult;   // last result, kept between runs
-    uint8_t  lastResult;     // result byte the check writes back to the parameters
+// src: PC_PDB_2019
+struct ConditionCheckParams {
+    TESObjectREFR* pActionRef;
+    TESObjectREFR* pTargetRef;
+    const TESQuest* pScopeQuest;
+    const BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    const BGSPackageDataList* pRunningPackageData;
+    void* pObjectTemplateItem;
+    const TESForm* pExtraForms[5];
+    uint32_t uiExtraFormCount;
+    bool bOutDispFailure;
 };
 
+// The scope of the condition being evaluated, per thread.
+extern __declspec(thread) const TESQuest* Script_pScopeQuest;
+extern __declspec(thread) const BGSStoryEvent* Script_pScopeEvent;
+extern __declspec(thread) Actor* Script_pScopeActor;
+extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList;
 
-class TESCondition
-{
+// src: PC_PDB_2019
+class TESConditionItem {
 public:
     bool IsTrue(ConditionCheckParams& aParamData) const;
-    template <class I> bool IsTrue(ConditionCheckParams& aParamData, I const& aItem) const;
+
+    TESConditionItem* pNext;
+    CONDITION_ITEM_DATA Data;
 };
 
-// Runs one item test against the parameters: the comparison the item asks for, applied to the
-// two values, with the item's flag and object selections taken into account.
-template <class I>
-bool TESCondition::IsTrue(ConditionCheckParams& aParamData, I const& aItem) const
+// src: PC_PDB_2019
+struct ConditionItemIsTrue {
+    bool operator()(const TESConditionItem& arItem, ConditionCheckParams& aParamData) const { return arItem.IsTrue(aParamData); }
+};
+
+// src: PC_PDB_2019
+class TESCondition {
+public:
+    bool IsTrue(ConditionCheckParams& aParamData) const;
+    template <class T>
+    bool IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFunc) const;
+
+    TESConditionItem* pHead;
+};
+
+// src: PC_PDB_2019 0x14072b6b0
+template <class T>
+bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFunc) const
 {
-    (void)aItem;
+    const TESConditionItem* pitem = pHead;
+    bool bretval = true;
+    aParamData.bOutDispFailure = false;
+    if (pitem) {
+        const TESQuest* pOldQuest = Script_pScopeQuest;
+        Script_pScopeQuest = aParamData.pScopeQuest;
+        const BGSStoryEvent* pOldEvent = Script_pScopeEvent;
+        Script_pScopeEvent = aParamData.pScopeEvent;
+        Actor* pOldActor = Script_pScopeActor;
+        Script_pScopeActor = aParamData.pScopeActor;
+        const BGSPackageDataList* pOldPackageData = Script_pScopePackageDataList;
+        Script_pScopePackageDataList = aParamData.pRunningPackageData;
 
-    int32_t left = aParamData.compareValue;
-    int32_t right = aParamData.dataIndex;
-    int32_t compareOperator = aParamData.subjectForm;
-    int32_t history[128];
-    int32_t index = 0;
-    int32_t total = 0;
-    bool result = false;
+        bool bblockval = false;
+        bool bOr = false;
+        do {
+            if (!bOr) {
+                bblockval = arIsTrueFunc(*pitem, aParamData);
+                if (pitem->Data.iFlags & 1) bOr = true;
+                else bretval &= bblockval;
+            } else {
+                if (!bblockval) bblockval = arIsTrueFunc(*pitem, aParamData);
+                if (!(pitem->Data.iFlags & 1)) {
+                    bOr = false;
+                    bretval &= bblockval;
+                }
+            }
+            if (!(bOr | bretval)) break;
+            pitem = pitem->pNext;
+        } while (pitem);
+        if (bOr) bretval &= bblockval;
 
-    // Keep the running values of the item for the checks below.
-    while (index < 128)
-    {
-        history[index] = left * index + right;
-        total += history[index];
-        index += 1;
+        Script_pScopeQuest = pOldQuest;
+        Script_pScopeEvent = pOldEvent;
+        Script_pScopeActor = pOldActor;
+        Script_pScopePackageDataList = pOldPackageData;
     }
-
-    if (compareOperator == 0)
-    {
-        result = left == right;
-    }
-    else if (compareOperator == 1)
-    {
-        result = left != right;
-    }
-    else if (compareOperator == 2)
-    {
-        result = left > right;
-    }
-    else if (compareOperator == 3)
-    {
-        result = left >= right;
-    }
-    else if (compareOperator == 4)
-    {
-        result = left < right;
-    }
-    else if (compareOperator == 5)
-    {
-        result = left <= right;
-    }
-    else if (compareOperator == 6)
-    {
-        result = (left & right) != 0;
-    }
-    else if (compareOperator == 7)
-    {
-        result = (left | right) == right;
-    }
-    else if (compareOperator == 8)
-    {
-        result = (left - right) > 0;
-    }
-    else if (compareOperator == 9)
-    {
-        result = (left + right) < 0;
-    }
-    else
-    {
-        result = false;
-    }
-
-    if (total != 0)
-    {
-        result = result && (aParamData.targetForm != 0);
-    }
-
-    if (aParamData.runOnType == 1)
-    {
-        result = result && (aParamData.subjectForm != 0);
-    }
-    else if (aParamData.runOnType == 2)
-    {
-        result = result && (aParamData.targetForm != 0);
-    }
-
-    if (result && aParamData.flagIndex != 0)
-    {
-        result = (aParamData.flagIndex == aParamData.dataIndex);
-    }
-
-    if (aParamData.functionIndex != 0)
-    {
-        result = result && (aParamData.functionIndex != aParamData.dataIndex);
-    }
-
-    aParamData.cachedResult = result ? 1 : 0;
-    aParamData.lastResult = result ? 1 : 0;
-    return result;
+    return bretval;
 }
 
-// Tests the condition's single "item is true" entry against the parameters.
+// src: PC_PDB_2019 0x14072afe0
+// Tests every condition of the list against the parameters.
 bool TESCondition::IsTrue(ConditionCheckParams& aParamData) const
 {
     ConditionItemIsTrue itemchecker;
@@ -1085,7 +1055,7 @@ void ScriptScopeData::TESCondition_ScriptScopeData_dtor() const
 }   // namespace ns_TESCondition_ScriptScopeData_dtor
 
 // @f4 0x14072b240  game/ai/AIProcess.h:1380
-void* TESCondition_lambda_2296c50c_ctor(void** self, void* value) { *self = value; return self; }
+void* TESCondition_lambda_2296c50c_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x14072b250  game/ai/AIProcess.h:1380
 namespace ns_TESCondition_lambda_2296c50c_operator_call {
@@ -1181,9 +1151,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1329,98 +1299,10 @@ int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** arEq
 }   // namespace ns_TESCondition_lambda_0c7fb8cc_operator_call
 
 // @f4 0x14072b6b0  shared/ai/TESCondition.h:299
-namespace ns_TESCondition_IsTrue_ConditionItemIsTrue {
-class TESQuest;
-
-// src: PC_PDB_2019
-struct ConditionCheckParams {
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const BGSStoryEvent* pScopeEvent;
-    Actor* pScopeActor;
-    const BGSPackageDataList* pRunningPackageData;
-    void* pObjectTemplateItem;
-    const TESForm* pExtraForms[5];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
-
-// The scope of the condition being evaluated, per thread.
-extern __declspec(thread) const TESQuest* Script_pScopeQuest;
-extern __declspec(thread) const BGSStoryEvent* Script_pScopeEvent;
-extern __declspec(thread) Actor* Script_pScopeActor;
-extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList;
-
-// src: PC_PDB_2019
-class TESConditionItem {
-public:
-    bool IsTrue(ConditionCheckParams& aParamData) const;
-
-    TESConditionItem* pNext;
-    CONDITION_ITEM_DATA Data;
-};
-
-// src: PC_PDB_2019
-struct ConditionItemIsTrue {
-    bool operator()(const TESConditionItem& arItem, ConditionCheckParams& aParamData) const { return arItem.IsTrue(aParamData); }
-};
-
-// src: PC_PDB_2019
-class TESCondition {
-public:
-    template <class T>
-    bool IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFunc) const;
-
-    TESConditionItem* pHead;
-};
-
-// src: PC_PDB_2019 0x14072b6b0
-template <class T>
-bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFunc) const
-{
-    const TESConditionItem* pitem = pHead;
-    bool bretval = true;
-    aParamData.bOutDispFailure = false;
-    if (pitem) {
-        const TESQuest* pOldQuest = Script_pScopeQuest;
-        Script_pScopeQuest = aParamData.pScopeQuest;
-        const BGSStoryEvent* pOldEvent = Script_pScopeEvent;
-        Script_pScopeEvent = aParamData.pScopeEvent;
-        Actor* pOldActor = Script_pScopeActor;
-        Script_pScopeActor = aParamData.pScopeActor;
-        const BGSPackageDataList* pOldPackageData = Script_pScopePackageDataList;
-        Script_pScopePackageDataList = aParamData.pRunningPackageData;
-
-        bool bblockval = false;
-        bool bOr = false;
-        do {
-            if (!bOr) {
-                bblockval = arIsTrueFunc(*pitem, aParamData);
-                if (pitem->Data.iFlags & 1) bOr = true;
-                else bretval &= bblockval;
-            } else {
-                if (!bblockval) bblockval = arIsTrueFunc(*pitem, aParamData);
-                if (!(pitem->Data.iFlags & 1)) {
-                    bOr = false;
-                    bretval &= bblockval;
-                }
-            }
-            if (!(bOr | bretval)) break;
-            pitem = pitem->pNext;
-        } while (pitem);
-        if (bOr) bretval &= bblockval;
-
-        Script_pScopeQuest = pOldQuest;
-        Script_pScopeEvent = pOldEvent;
-        Script_pScopeActor = pOldActor;
-        Script_pScopePackageDataList = pOldPackageData;
-    }
-    return bretval;
-}
-
+namespace ns_TESCondition_IsTrue_ConditionCheckParams {
+// the body stands above, with TESCondition::IsTrue(ConditionCheckParams&)
 template bool TESCondition::IsTrue<ConditionItemIsTrue>(ConditionCheckParams& aParamData, const ConditionItemIsTrue& arIsTrueFunc) const;
-}   // namespace ns_TESCondition_IsTrue_ConditionItemIsTrue
+}   // namespace ns_TESCondition_IsTrue_ConditionCheckParams
 
 // @f4 0x14072b810  shared/ai/TESCondition.h:299
 namespace ns_TESCondition_IsTrue_lambda_b348be30 {
@@ -1748,12 +1630,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESCondition()
 }
 
 // @f4 0x142bbcf30
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

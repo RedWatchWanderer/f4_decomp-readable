@@ -261,8 +261,8 @@ struct MovieImpl
 }
 }
 
-void Scaleform_GFx_MovieImpl_SetActionErrorsSuppress(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Scaleform_GFx_MovieImpl_SetActionErrorsSuppress(uint32_t* fields, bool suppressActionErrors) {
+    if (suppressActionErrors) {
         reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags |= 0x40;
     } else {
         reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags &= ~0x40;
@@ -509,13 +509,13 @@ struct PreferredValue
 	int mPresetCursorType;  // 40
 	int CursorType;    // 44
 
-	void Scaleform_GFx_MouseState_SetCursorType(int a_fallback);
+	void Scaleform_GFx_MouseState_SetCursorType(int curs);
 };
 
 // Uses the preferred value when it is set, otherwise the fallback.
-void PreferredValue::Scaleform_GFx_MouseState_SetCursorType(int a_fallback)
+void PreferredValue::Scaleform_GFx_MouseState_SetCursorType(int curs)
 {
-	CursorType = (mPresetCursorType == -1) ? a_fallback : mPresetCursorType;
+	CursorType = (mPresetCursorType == -1) ? curs : mPresetCursorType;
 }
 
 // @f4 0x1421091e0  Scaleform/gfx/GFx_LoaderImpl.h:276
@@ -598,15 +598,15 @@ struct Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Entry
 // Reasoned: sets the object of entry i (48-byte entries at 0x28d0).
 struct Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Table
 {
-    void Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity(uint32_t index, void* object);
+    void Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity(uint32_t mouseIndex, void* topmostEntity);
 
     uint8_t             unk0000[0x28d0];
     Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Entry entries[1]; // 0x28d0
 };
 
-void Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Table::Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity(uint32_t index, void* object)
+void Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Table::Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity(uint32_t mouseIndex, void* topmostEntity)
 {
-    entries[index].object = object;
+    entries[mouseIndex].object = topmostEntity;
 }
 
 // @f4 0x1421092e0  Scaleform/gfx/GFx_PlayerImpl.h:762
@@ -804,15 +804,15 @@ struct PairAndFlag
 	void* pLastData;  // 18
 	bool IsLastDispObj;     // 20
 
-	void Scaleform_GFx_ASUserData_SetLastObjectValue(void* a_first, void* a_second, bool a_flag);
+	void Scaleform_GFx_ASUserData_SetLastObjectValue(void* pobjIfc, void* pdata, bool isdobj);
 };
 
 // Sets both pointers and the flag.
-void PairAndFlag::Scaleform_GFx_ASUserData_SetLastObjectValue(void* a_first, void* a_second, bool a_flag)
+void PairAndFlag::Scaleform_GFx_ASUserData_SetLastObjectValue(void* pobjIfc, void* pdata, bool isdobj)
 {
-	pLastObjectInterface = a_first;
-	pLastData = a_second;
-	IsLastDispObj = a_flag;
+	pLastObjectInterface = pobjIfc;
+	pLastData = pdata;
+	IsLastDispObj = isdobj;
 }
 
 // @f4 0x142109ac0  Scaleform/gfx/GFx_PlayerImpl.cpp:4367
@@ -1378,28 +1378,28 @@ struct ScreenToWorld
 }
 }
 
-void Scaleform_Render_ScreenToWorld_SetProjection(Scaleform::Render::ScreenToWorld* destination, const Value* source)
+void Scaleform_Render_ScreenToWorld_SetProjection(Scaleform::Render::ScreenToWorld* destination, const Value* mProj)
 {
-    destination->MatProj.element1 = source->element1;
-    destination->MatProj.element2 = source->element2;
-    destination->MatProj.element3 = source->element3;
-    destination->MatProj.element4 = source->element4;
-    destination->MatProj.element5 = source->element5;
-    destination->MatProj.element6 = source->element6;
-    destination->MatProj.element7 = source->element7;
-    destination->MatProj.element8 = source->element8;
-    destination->MatProj.element9 = source->element9;
-    destination->MatProj.element10 = source->element10;
-    destination->MatProj.element11 = source->element11;
-    destination->MatProj.element12 = source->element12;
-    destination->MatProj.element13 = source->element13;
-    destination->MatProj.element14 = source->element14;
-    destination->MatProj.element15 = source->element15;
-    destination->MatProj.element16 = source->element16;
+    destination->MatProj.element1 = mProj->element1;
+    destination->MatProj.element2 = mProj->element2;
+    destination->MatProj.element3 = mProj->element3;
+    destination->MatProj.element4 = mProj->element4;
+    destination->MatProj.element5 = mProj->element5;
+    destination->MatProj.element6 = mProj->element6;
+    destination->MatProj.element7 = mProj->element7;
+    destination->MatProj.element8 = mProj->element8;
+    destination->MatProj.element9 = mProj->element9;
+    destination->MatProj.element10 = mProj->element10;
+    destination->MatProj.element11 = mProj->element11;
+    destination->MatProj.element12 = mProj->element12;
+    destination->MatProj.element13 = mProj->element13;
+    destination->MatProj.element14 = mProj->element14;
+    destination->MatProj.element15 = mProj->element15;
+    destination->MatProj.element16 = mProj->element16;
 }
 
 // @f4 0x142109ed0  Scaleform/gfx/GFx_PlayerImpl.cpp:1297
-extern "C" void Scaleform_GFx_MovieImpl_SetProjectionMatrix3D(void* self, void* arg)
+extern "C" void Scaleform_GFx_MovieImpl_SetProjectionMatrix3D(void* self, void* projMat)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     void* result = reinterpret_cast<Scaleform::GFx::ASMovieRootBase*>(obj)->GetRootMovie(nullptr);
@@ -1407,7 +1407,7 @@ extern "C" void Scaleform_GFx_MovieImpl_SetProjectionMatrix3D(void* self, void* 
         void** rvtable = *reinterpret_cast<void***>(result);
         typedef void (*CallFunc)(void*, void*);
         CallFunc call = reinterpret_cast<CallFunc>(rvtable[7]);
-        call(result, arg);
+        call(result, projMat);
     }
 }
 
@@ -1423,11 +1423,11 @@ struct Scaleform__GFx__MovieImpl
     }
 };
 
-void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__MovieImpl* arLocation)
+void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__MovieImpl* rect)
 {
     Scaleform__GFx__MovieImpl* pThis = (Scaleform__GFx__MovieImpl*)apThis;
-    float x = ((float*)arLocation)[0];
-    pThis->SetSafeRect(x, (((float*)arLocation)[1]), (((float*)arLocation)[2]), (((float*)arLocation)[3]));
+    float x = ((float*)rect)[0];
+    pThis->SetSafeRect(x, (((float*)rect)[1]), (((float*)rect)[2]), (((float*)rect)[3]));
 }
 
 // @f4 0x142109fd0  Scaleform/gfx/GFx_PlayerImpl.h:1216
@@ -1677,15 +1677,15 @@ public:
 // Reasoned: forwards to the object at 0x18.
 struct Scaleform_GFx_Movie_SetVariableArray_Forwarder
 {
-    void* Scaleform_GFx_Movie_SetVariableArray(void* a, void* b, void* c, void* d);
+    void* Scaleform_GFx_Movie_SetVariableArray(void* type, void* ppathToVar, void* index, void* pdata);
 
     uint8_t         unk00[0x18];
     Scaleform_GFx_Movie_SetVariableArray_Target* target; // 0x18
 };
 
-void* Scaleform_GFx_Movie_SetVariableArray_Forwarder::Scaleform_GFx_Movie_SetVariableArray(void* a, void* b, void* c, void* d)
+void* Scaleform_GFx_Movie_SetVariableArray_Forwarder::Scaleform_GFx_Movie_SetVariableArray(void* type, void* ppathToVar, void* index, void* pdata)
 {
-    return target->Handle(a, b, c, d);
+    return target->Handle(type, ppathToVar, index, pdata);
 }
 
 // @f4 0x14210a200  Scaleform/gfx/GFx_PlayerImpl.cpp:236
@@ -1756,8 +1756,8 @@ void Movie::SetVariableArraySize() { pASMovieRoot->target(); }
 
 // @f4 0x14210a210  Scaleform/gfx/GFx_PlayerImpl.h:768
 // src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetVerboseAction; description (ours): sets or clears one field bit according to the requested state.
-void Scaleform_GFx_MovieImpl_SetVerboseAction(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Scaleform_GFx_MovieImpl_SetVerboseAction(uint32_t* fields, bool verboseAction) {
+    if (verboseAction) {
         reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags |= 0x4;
     } else {
         reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags &= ~0x4;
@@ -1796,20 +1796,20 @@ struct Scaleform_Render_ScreenToWorld_SetView_Dst {
     uint32_t unk7c;
 };
 
-extern "C" void Scaleform_Render_ScreenToWorld_SetView(Scaleform_Render_ScreenToWorld_SetView_Dst* self, Scaleform_Render_ScreenToWorld_SetView_Src* src)
+extern "C" void Scaleform_Render_ScreenToWorld_SetView(Scaleform_Render_ScreenToWorld_SetView_Dst* self, Scaleform_Render_ScreenToWorld_SetView_Src* mView)
 {
-    self->MatView_M_0_0 = src->unk00;
-    self->unk54 = src->unk04;
-    self->unk58 = src->unk08;
-    self->unk5c = src->unk0c;
-    self->unk60 = src->unk10;
-    self->unk64 = src->unk14;
-    self->unk68 = src->unk18;
-    self->unk6c = src->unk1c;
-    self->unk70 = src->unk20;
-    self->unk74 = src->unk24;
-    self->unk78 = src->unk28;
-    self->unk7c = src->unk2c;
+    self->MatView_M_0_0 = mView->unk00;
+    self->unk54 = mView->unk04;
+    self->unk58 = mView->unk08;
+    self->unk5c = mView->unk0c;
+    self->unk60 = mView->unk10;
+    self->unk64 = mView->unk14;
+    self->unk68 = mView->unk18;
+    self->unk6c = mView->unk1c;
+    self->unk70 = mView->unk20;
+    self->unk74 = mView->unk24;
+    self->unk78 = mView->unk28;
+    self->unk7c = mView->unk2c;
 }
 
 // @f4 0x14210a280  Scaleform/gfx/GFx_PlayerImpl.cpp:1321
@@ -1866,7 +1866,7 @@ public:
     virtual void slot50();
     virtual void slot58();
     virtual void SetViewport(const Snapshot& snapshot);
-    void SetViewAlignment(uint32_t value);
+    void SetViewAlignment(uint32_t align);
 
     uint8_t padding[0x98];
     Snapshot mViewport;
@@ -1875,9 +1875,9 @@ public:
 };
 
 // Records the new value, snapshots the state and hands it to the handler.
-void SnapshotSource::SetViewAlignment(uint32_t value)
+void SnapshotSource::SetViewAlignment(uint32_t align)
 {
-    this->ViewAlignment = value;
+    this->ViewAlignment = align;
     Snapshot copy;
     copy = mViewport;
     ++mViewport.Flags;
@@ -1885,12 +1885,12 @@ void SnapshotSource::SetViewAlignment(uint32_t value)
 }
 
 // @f4 0x14210a330  Scaleform/gfx/GFx_PlayerImpl.cpp:1281
-extern "C" void Scaleform_GFx_MovieImpl_SetViewMatrix3D(void* self, void* arg)
+extern "C" void Scaleform_GFx_MovieImpl_SetViewMatrix3D(void* self, void* viewMat)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     void* result = reinterpret_cast<Scaleform::GFx::ASMovieRootBase*>(obj)->GetRootMovie(nullptr);
     if (result != nullptr) {
-        reinterpret_cast<Scaleform::GFx::DisplayObjContainer*>(result)->SetViewMatrix3D(arg);
+        reinterpret_cast<Scaleform::GFx::DisplayObjContainer*>(result)->SetViewMatrix3D(viewMat);
     }
 }
 
@@ -2246,9 +2246,9 @@ struct Object
 	float x2;
 };
 
-void Scaleform_Render_Rect_float_SetWidth(Object* apThis, float afArg1)
+void Scaleform_Render_Rect_float_SetWidth(Object* apThis, float width)
 {
-	apThis->x2 = afArg1 + apThis->x1;
+	apThis->x2 = width + apThis->x1;
 }
 
 // @f4 0x14210a6e0  Scaleform/gfx/GFx_PlayerImpl.h:798
@@ -2538,15 +2538,15 @@ struct StateOwner
     uint8_t unk00[0x10];
     StateBag states;
 
-    bool Scaleform_GFx_MovieImpl_UnregisterGeolocation(uint32_t value);
+    bool Scaleform_GFx_MovieImpl_UnregisterGeolocation(uint32_t geolocationId);
 };
 
-bool StateOwner::Scaleform_GFx_MovieImpl_UnregisterGeolocation(uint32_t value)
+bool StateOwner::Scaleform_GFx_MovieImpl_UnregisterGeolocation(uint32_t geolocationId)
 {
     StateRef state = {states.GetStateAddRef(0xb)};
     if (state.object)
     {
-        bool result = state.object->Apply(value);
+        bool result = state.object->Apply(geolocationId);
         state.object->Scaleform_RefCountImpl_Release();
         return result;
     }

@@ -753,20 +753,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x1405b2250
-void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, const NiPoint3* weight) const {
+void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, const NiPoint3* apWeight) const {
     BoneScaleMap kboneScaleMap;
     NiPointer<TESObjectREFR> sprequester;
     BoneScaleMap* pmap = &kboneScaleMap;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRequester, sprequester);
     TESObjectREFR* const object = sprequester.m_pObject;
 
-    if (!weight && object) {
+    if (!apWeight && object) {
         NiPoint3 referenceWeight;
         referenceWeight = NiPoint3_ZERO;
         GetWeight(*object, referenceWeight);
         FillBoneScaleMap(apRoot, pmap, &referenceWeight);
     } else {
-        FillBoneScaleMap(apRoot, pmap, weight);
+        FillBoneScaleMap(apRoot, pmap, apWeight);
     }
     ScaleSkinBones(ahRequester, apRoot, pmap, false);
     if (object)
@@ -3664,14 +3664,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t hash, const uint32_t* key, const Transform* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apTable, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue);
 };
 
 // src: PC_PDB_2019 0x1405c9bc0
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apTable, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform(sentinel, *aKey, *aValue);
             --freeCount;
@@ -3687,11 +3687,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Tra
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = BSTScatterTableKernel_GetNewEntry_Transform(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = BSTScatterTableKernel_GetNewEntry_Transform(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_Transform(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

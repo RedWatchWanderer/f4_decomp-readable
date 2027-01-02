@@ -8,10 +8,10 @@
 
 void BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSDecomposeVectorModifier(void* apThis)
+void finishLoadedObjectBSDecomposeVectorModifier(void* p)
 {
-	if (apThis)
-		BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0ff0  Havok/behavior/custom/classes/reflections/BSDecomposeVectorModifierReflection.cpp:160

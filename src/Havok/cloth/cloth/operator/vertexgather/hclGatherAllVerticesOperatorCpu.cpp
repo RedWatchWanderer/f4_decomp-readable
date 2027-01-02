@@ -96,7 +96,7 @@ struct Cls {
     uint8_t m_gatherNormals;
 };
 
-extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* arg)
+extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* tracker)
 {
     int32_t i = 0;
     if (self->m_vertexInputFromVertexOutput_m_size <= 0) {
@@ -106,11 +106,11 @@ extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* arg
     do {
         int32_t val = self->m_vertexInputFromVertexOutput_m_data[off];
         if (val >= 0) {
-            hclBufferUsageTracker_flagVertexRead(arg, self->m_inputBufferIdx, val, 0);
-            hclBufferUsageTracker_flagVertexWritten(arg, self->m_outputBufferIdx, i, 0);
+            hclBufferUsageTracker_flagVertexRead(tracker, self->m_inputBufferIdx, val, 0);
+            hclBufferUsageTracker_flagVertexWritten(tracker, self->m_outputBufferIdx, i, 0);
             if (self->m_gatherNormals != 0) {
-                hclBufferUsageTracker_flagVertexRead(arg, self->m_inputBufferIdx, val, 1);
-                hclBufferUsageTracker_flagVertexWritten(arg, self->m_outputBufferIdx, i, 1);
+                hclBufferUsageTracker_flagVertexRead(tracker, self->m_inputBufferIdx, val, 1);
+                hclBufferUsageTracker_flagVertexWritten(tracker, self->m_outputBufferIdx, i, 1);
             }
         }
         ++i;

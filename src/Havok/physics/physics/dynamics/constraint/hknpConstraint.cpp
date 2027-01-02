@@ -76,7 +76,7 @@ public:
   typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant>
       ImmediateId;
   ImmediateId m_immediateId;
-  enum FlagsEnum { IS_EXPORTABLE = 1, IS_IMMEDIATE = 2, IS_BREAKABLE = 0x80 };
+  enum FlagsEnum { IS_EXPORTABLE = 1, IS_IMMEDIATE = 2, RAISE_CONSTRAINT_FORCE_EXCEEDED_EVENTS = 0x80 };
   typedef hkFlags<FlagsEnum, hkUint8> Flags;
   Flags m_flags;
   hkUint8 m_type;
@@ -111,7 +111,7 @@ public:
     m_flags = flags;
     m_flags.clear(IS_IMMEDIATE);
     if (data->getType() == hkpConstraintData::BREAKABLE)
-      m_flags.orWith(IS_BREAKABLE | IS_EXPORTABLE);
+      m_flags.orWith(RAISE_CONSTRAINT_FORCE_EXCEEDED_EVENTS | IS_EXPORTABLE);
     hkpConstraintData::RuntimeInfo runtime;
     data->getRuntimeInfo(m_flags.get(IS_EXPORTABLE), runtime);
     m_numSolverResults = static_cast<hkUint8>(runtime.m_numSolverResults);
@@ -650,7 +650,7 @@ struct hkpConstraintAtom { enum SolvingMethod; };
 class hkpConstraintData : public hkReferencedObject
 {
 public:
-    enum ConstraintType { kTypeBreakable = 12, kTypeMalleable = 13 };  // reasoned: hknpBreakable/MalleableConstraintData wrap a constraint
+    enum ConstraintType { CONSTRAINT_TYPE_BREAKABLE = 12, CONSTRAINT_TYPE_MALLEABLE = 13 };  // reasoned: hknpBreakable/MalleableConstraintData wrap a constraint
     struct ConstraintInfo : hkpConstraintInfo
     {
         const hkpConstraintAtom* atoms;
@@ -731,8 +731,8 @@ void hknpConstraint::_initPermanent(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpC
 
     m_atoms = constraintInfo.atoms;
 
-    if (data->getType() == hkpConstraintData::kTypeBreakable ||
-        data->getType() == hkpConstraintData::kTypeMalleable)
+    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE ||
+        data->getType() == hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE)
     {
         m_type = (hkpConstraintData::ConstraintType)((const hkpWrappedConstraintData*)data)->GetWrappedConstraintData()->getType();
     }
@@ -749,7 +749,7 @@ void hknpConstraint::_initPermanent(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpC
     m_immediateId = hkHandle<unsigned short, 0xffff, hknpImmediateConstraintIdDiscriminant>(0xffff);
     m_flags = hkFlags<FlagsEnum, unsigned char>(flags.get() & 0xfd);
 
-    if (data->getType() == hkpConstraintData::kTypeBreakable)
+    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE)
         m_flags.orWith(0x81);
 
     hkpConstraintData::RuntimeInfo runtimeInfo;

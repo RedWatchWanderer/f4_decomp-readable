@@ -12,10 +12,10 @@
 
 void hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbEventDrivenModifier(void* apThis)
+void finishLoadedObjecthkbEventDrivenModifier(void* p)
 {
-	if (apThis)
-		hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de2700  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierReflection.cpp:134

@@ -323,7 +323,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(QBuffer())[index]; }
 };
 
-
 bool BSSoundHandle_IsValid(const BSSoundHandle* handle); // BSSoundHandle::GetSoundType
 void DoCrossFade(BSSoundHandle* track, BSSoundHandle* finale); // DoCrossFade
 namespace BSAudioUtil { uint32_t SecondsToMilliseconds(float seconds); }
@@ -406,7 +405,6 @@ void BGSMusicSingleTrack::DoUpdate()
 namespace ns_BGSMusicSingleTrack_DoPlay {
 struct AudioManager;
 struct MusicRoute { void* dispatch; };
-
 
 struct LoopData
 {
@@ -528,8 +526,6 @@ struct ID {
 };
 }
 
-
-
 class BSAudioManager {
 public:
     void GetSoundHandleByFile(BSSoundHandle& handle, const BSResource::ID& id, unsigned int flags, unsigned char type, const char* name);
@@ -623,7 +619,6 @@ namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation {
 // Sets the track's ducking: its sound fades to the ducking level over the ducking time setting, clamped to milliseconds.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 extern float fMusicDuckingSeconds_uValue_str;   // the ducking time setting, in seconds
@@ -686,11 +681,9 @@ namespace ns_BGSMusicSingleTrack_GetDurationImpl {
 // The track's duration in seconds: its sound's duration (in milliseconds) scaled by a global factor.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 extern float fSecondsPerMillisecondC_BGSMusicSingleTrack;   // milliseconds to seconds
-
 
 // src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
 class BSIMusicTrack
@@ -770,17 +763,17 @@ void DoCrossFade(void* arTrack, void* arFinale)
 // @f4 0x1404b9a00  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 
@@ -841,54 +834,6 @@ void BSTArray_float::QuickSort_float_BSTArrayHeapAllocator()
     SortAll(this, &Less());
 }
 }   // namespace ns_QuickSort_float_BSTArrayHeapAllocator
-
-// @f4 0x1404b9ba0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack {
-extern const void* AutoRegisterFactory_vftable_BGSMusicSingleTrack[]; // base music track factory vtable
-extern const void* AutoRegisterCreator_vftable_BGSMusicSingleTrack[]; // single-track creator vtable
-
-struct MusicTrackFactory
-{
-    const void** vtable;
-};
-
-struct MusicFactoryTable {};
-
-struct MusicFactoryRegistry
-{
-    uint64_t lock;
-    MusicFactoryTable table;
-};
-
-MusicFactoryRegistry* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(MusicFactoryTable* table, const uint32_t* type, MusicTrackFactory* const* factory);
-
-MusicTrackFactory* AutoRegisterCreator_ctor_BGSMusicSingleTrack(MusicTrackFactory* factory, const uint32_t* arIdentifier)
-{
-    factory->vtable = AutoRegisterFactory_vftable_BGSMusicSingleTrack;
-    MusicTrackFactory* registration = factory;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(&BSTSingletonImplicit_QInstance_BSIMusicTrack()->table, arIdentifier, &registration);
-    factory->vtable = AutoRegisterCreator_vftable_BGSMusicSingleTrack;
-    return factory;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack
-
-// @f4 0x1404b9bf0  bssystem/bstfactory.h:205
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-extern const void* const AutoRegisterFactory_vftable_BGSMusicSingleTrack;
-
-void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-// (constructor): registers the creator under its key with the BSIMusicTrack factory manager.
-const void** AutoRegisterFactory_BGSMusicSingleTrack(const void** creator, const unsigned int& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSMusicSingleTrack;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
-    return creator;
-}
 
 // @f4 0x1404b9c40  bscore/BSTArray.inl:72
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
@@ -992,36 +937,6 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_dt
     return this;
 }
 }   // namespace ns_BGSMusicSingleTrack_scalar_deleting_dtor
-
-// @f4 0x1404b9ed0  bssystem/bstcreatefactory.h:110
-struct MemoryManager;
-struct BGSMusicSingleTrack;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-BGSMusicSingleTrack* BGSMusicSingleTrack_ctor(void* storage);
-
-BGSMusicSingleTrack* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create()
-{
-    void* storage = operator new(0x70);
-    return storage ? BGSMusicSingleTrack_ctor(storage) : 0;
-}
-
-// @f4 0x1404b9f20  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
-#define BSIMusicTrack_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b9f40  shared/tesforms/gameplay/BGSMusicSingleTrack.h:124
 extern int uiSingleClassKey;

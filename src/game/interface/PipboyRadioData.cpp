@@ -180,14 +180,14 @@ struct PipboyRadioData {
 uint32_t PipboyArray_GetSize(const ObjectWithValue28* obj);
 uint32_t PipboyValue_GetId(void* item);
 
-void* PipboyRadioData_GetRadioStation(PipboyRadioData* self, uint32_t key)
+void* PipboyRadioData_GetRadioStation(PipboyRadioData* self, uint32_t auiId)
 {
     void* result = 0;
     for (uint32_t i = 0; i < PipboyArray_GetSize((const ObjectWithValue28*)self->rRadioStations); ++i)
     {
         void* item = self->rRadioStations->Elements_pBuffer[i];
         uint32_t v = PipboyValue_GetId(item);
-        if (v == key)
+        if (v == auiId)
         {
             result = item;
         }
@@ -237,8 +237,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -359,8 +359,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -446,7 +446,7 @@ struct AddStationFunctor
     BSContainer::ForEachResult operator()(const float& afFrequency) const
     {
         __this->AddStation(afFrequency);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     PipboyRadioData* __this;
 };
@@ -468,8 +468,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_321bd5c9 {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -478,7 +478,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -515,7 +515,7 @@ struct SetWork321bd5c9 {
     BSContainer::ForEachResult operator()(const float& key)
     {
         data->PipboyRadioData_AddStation(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     PipboyRadioData*& data;
@@ -540,8 +540,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_321bd5c9<SetWor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;

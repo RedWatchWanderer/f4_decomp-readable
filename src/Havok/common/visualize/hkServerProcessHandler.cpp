@@ -192,8 +192,8 @@ class hkOArchive
 public:
     int writeRaw(const void* buf, int nbytes);
 };
-void hkOArchive_write8u(hkOArchive* a, unsigned char v);
-void hkOArchive_write16u(hkOArchive* a, unsigned short v);
+void hkOArchive_write8u(hkOArchive* a, unsigned char u);
+void hkOArchive_write16u(hkOArchive* a, unsigned short u);
 void hkOArchive_write32(hkOArchive* a, unsigned int v);
 
 class hkServerProcessHandler
@@ -227,11 +227,11 @@ hkResult hkServerProcessHandler::registerProcess(const char* name, int id)
 extern void hkOArchive_write8u(uint64_t, uint8_t);
 extern void hkOArchive_write32(uint64_t, uint64_t);
 
-uint32_t * hkServerProcessHandler_selectProcess(int64_t argument1,uint32_t *argument2,uint32_t argument3)
+uint32_t * hkServerProcessHandler_selectProcess(int64_t argument1,uint32_t *argument2,uint32_t id)
 {
   hkOArchive_write32(*(uint64_t *)(argument1 + 0x20), (uint64_t)(5));
   hkOArchive_write8u(*(uint64_t *)(argument1 + 0x20), (uint8_t)(0xc1));
-  hkOArchive_write32(*(uint64_t *)(argument1 + 0x20), (uint64_t)(argument3));
+  hkOArchive_write32(*(uint64_t *)(argument1 + 0x20), (uint64_t)(id));
   *argument2 = 0;
   return argument2;
 }
@@ -700,11 +700,11 @@ struct Allocator {
     virtual void* bufAlloc(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkProcessContext(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkProcessContext(Allocator* allocator, uint32_t* reqNumInOut)
 {
-    uint32_t bytes = *size << 3;
+    uint32_t bytes = *reqNumInOut << 3;
     void* result = allocator->bufAlloc(&bytes);
-    *size = (int)bytes / 8;
+    *reqNumInOut = (int)bytes / 8;
     return result;
 }
 
@@ -833,14 +833,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkCommandRouter_operator_delete(GameObject* object, uint64_t index)
+void hkCommandRouter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a77f90  Havok/common/visualize/hkServerProcessHandler.h:31
@@ -848,14 +848,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t index)
+void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a77fe0  Havok/common/base/container/array/hkarray.inl:583

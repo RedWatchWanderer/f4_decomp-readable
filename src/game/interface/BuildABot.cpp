@@ -468,11 +468,11 @@ struct BSScrapArray_BSTTuple_BGSMod_Attachment_Mod_unsigned_char {
 struct F1 { Visitor1 v; uint32_t operator()(const Elem16* e) { return BuildABot_lambda_c0f20f60_operator_call(&v, e); } };
 struct F2 { Visitor2 v; uint32_t operator()(const Elem16* e) { return BuildABot_lambda_83eccdfc_operator_call(&v, e); } };
 
-extern "C" void* BuildABot_ModTreeNode_BuildModTree(const BSScrapArray_BSTTuple_BGSMod_Attachment_Mod_unsigned_char* self) {
+extern "C" void* BuildABot_ModTreeNode_BuildModTree(const BSScrapArray_BSTTuple_BGSMod_Attachment_Mod_unsigned_char* arModAndIdxA) {
     void* prootNode = nullptr;
     {
         Visitor1 v1 = { &prootNode };
-        for (const Elem16* it = self->begin(), *end = self->end(); it != end; ++it) {
+        for (const Elem16* it = arModAndIdxA->begin(), *end = arModAndIdxA->end(); it != end; ++it) {
             if (BuildABot_lambda_c0f20f60_operator_call(&v1, it) != 1) break;
         }
     }
@@ -481,7 +481,7 @@ extern "C" void* BuildABot_ModTreeNode_BuildModTree(const BSScrapArray_BSTTuple_
         Visitor2 v2 = { &prootNode, &changed };
         do {
             changed = false;
-            for (const Elem16* it = self->begin(), *end = self->end(); it != end; ++it) {
+            for (const Elem16* it = arModAndIdxA->begin(), *end = arModAndIdxA->end(); it != end; ++it) {
                 if (BuildABot_lambda_83eccdfc_operator_call(&v2, it) != 1) break;
             }
         } while (changed);
@@ -519,7 +519,7 @@ void BSVisit_TraverseScenegraphGeometries_lambda_50dbdd85(void* source, Wrapper*
 void BSTObjectArena_ForEach_BSConnectPoint(BSTObjectArena* local, Callback* callback);
 void BSTObjectArena_dtor_BSConnectPoint(BSTObjectArena* local);
 
-uint8_t BuildABot_ModTreeNode_AddNodesFor3DConnectPoints(void* owner, NiAVObject* ap3d)
+uint8_t BuildABot_ModTreeNode_AddNodesFor3DConnectPoints(void* arRoot, NiAVObject* ap3d)
 {
     uint8_t result = 0;
     BSTObjectArena connectChildOriginA;
@@ -534,7 +534,7 @@ uint8_t BuildABot_ModTreeNode_AddNodesFor3DConnectPoints(void* owner, NiAVObject
     wrapper.connectChildOriginA = &connectChildOriginA;
     BSVisit_TraverseScenegraphGeometries_lambda_50dbdd85(ap3d, &wrapper);
     Callback callback;
-    callback.arRoot = owner;
+    callback.arRoot = arRoot;
     callback.nodesAdded = &result;
     BSTObjectArena_ForEach_BSConnectPoint(&connectChildOriginA, &callback);
     uint8_t r = result;
@@ -2743,20 +2743,20 @@ extern "C" bool BuildABot_InitializeToIdleAnimation(Actor* pOwner, bool bArg);
 
 // Queries the current result, forwards it, and records success.
 // src: reasoned name
-bool BuildABot_InitializeAnimation(Actor& pOwner)
+bool BuildABot_InitializeAnimation(Actor& arRobot)
 {
     BuildABot_ChangeRegistrationForTransformDelta moveRegisterFunctor;
     moveRegisterFunctor.bRegisterScene = BuildABot_bEnabled;
-    moveRegisterFunctor.rActor = &pOwner;
+    moveRegisterFunctor.rActor = &arRobot;
 
     BSAnimationGraphManager* pResult = NULL;
     BuildABot_ChangeRegistrationForTransformDelta* hkbgraphVisitor = &moveRegisterFunctor;
-    if (pOwner.m_kQuery.GetAnimationGraphManagerImpl(&pResult))
+    if (arRobot.m_kQuery.GetAnimationGraphManagerImpl(&pResult))
         BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(pResult, &hkbgraphVisitor);
 
     ReleaseResult(pResult);
 
-    bool bResult = BuildABot_InitializeToIdleAnimation(&pOwner, false);
+    bool bResult = BuildABot_InitializeToIdleAnimation(&arRobot, false);
     BuildABot_InitializedAnimation = bResult ? 1 : BuildABot_InitializedAnimation;
     return bResult;
 }
@@ -4792,9 +4792,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool BuildABot_lambda_d208a4e3_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BuildABot_lambda_d208a4e3_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -5019,7 +5019,7 @@ int BuildABot_lambda_4c7f5157_operator_call(TypeMatcher* matcher, Form** arEquip
 
 // @f4 0x1409ee320  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BuildABot_lambda_6698172e_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409ee320
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -5077,7 +5077,7 @@ int32_t EntryVisitor::BuildABot_lambda_6698172e_operator_call(const BGSMod_Objec
 
 // @f4 0x1409ee3a0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BuildABot_lambda_89f2ec48_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409ee3a0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -5135,7 +5135,7 @@ int32_t EntryVisitor::BuildABot_lambda_89f2ec48_operator_call(const BGSMod_Objec
 
 // @f4 0x1409ee420  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BuildABot_lambda_878728b6_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409ee420
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -7022,7 +7022,7 @@ struct SharedArray {
         return it;
     }
 
-    uint32_t BSTArray_ForEach_lambda_f1e3f634(SharedVisitor* visitor);
+    uint32_t BSTArray_ForEach_lambda_f1e3f634(SharedVisitor* functor);
 
     Shared** data;
     uint64_t capacity;
@@ -7030,10 +7030,10 @@ struct SharedArray {
 };
 
 // Visits every element until the visitor stops.
-uint32_t SharedArray::BSTArray_ForEach_lambda_f1e3f634(SharedVisitor* visitor) {
+uint32_t SharedArray::BSTArray_ForEach_lambda_f1e3f634(SharedVisitor* functor) {
     uint32_t result = 1;
     for (Shared* element : *this) {
-        result = visitor->BuildABot_lambda_f1e3f634_operator_call(SharedRef(element));
+        result = functor->BuildABot_lambda_f1e3f634_operator_call(SharedRef(element));
         if (result != 1) {
             break;
         }
@@ -7276,11 +7276,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_1ef4ff48(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_1ef4ff48(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(object, &holderPtr);
 }
@@ -7296,11 +7296,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_6c918f0f(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_6c918f0f(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(object, &holderPtr);
 }
@@ -7589,7 +7589,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<BGSKeyword*,BSTScatterTableDefaultHashPolicy,BSTScatte  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -7622,7 +7622,7 @@ struct SetForEachConstShimFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5<SetForEachConstShimFunctor<FindKeyword>>(SetForEachConstShimFunctor<FindKeyword>& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5<SetForEachConstShimFunctor<FindKeyword>>(SetForEachConstShimFunctor<FindKeyword>& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -7641,7 +7641,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5<SetFor
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     while (entry != stop && eresult == BSContainer::Continue) {
-        eresult = functor(entry->Item);
+        eresult = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -7878,7 +7878,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<NiPointer<BSGeometry>,BSTScatterTableDefaultHashPolicy  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BSGeometry(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BSGeometry(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -7897,7 +7897,7 @@ struct Opaqued84a282d {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSGeometry<Opaqued84a282d>(Opaqued84a282d& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSGeometry<Opaqued84a282d>(Opaqued84a282d& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -7916,7 +7916,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSGeometry<Opaqued84a2
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Item);
+        result = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -8507,9 +8507,9 @@ class PassedValue;
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03(BGSObjectInstanceExtra* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03(BGSObjectInstanceExtra* owner, PassedValue* arFunctor)
 {
-    PassedValue* copy = value;
+    PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(owner, &copy);
 }
 
@@ -8536,9 +8536,9 @@ class PassedValue;
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_c19da631(BGSObjectInstanceExtra* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_c19da631(BGSObjectInstanceExtra* owner, PassedValue* arFunctor)
 {
-    PassedValue* copy = value;
+    PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(owner, &copy);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c19da631
@@ -9300,14 +9300,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const NiPointer_BSGeometry* key);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const NiPointer_BSGeometry* aKey);
 };
 
 // src: PC_PDB_2019 0x1409f15c0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const NiPointer_BSGeometry* aKey) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const NiPointer_BSGeometry* aKey) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -9322,11 +9322,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_BSGeometry(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_BSGeometry(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item.m_pObject, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
@@ -10750,25 +10750,25 @@ struct BSInputEventUser {
 void BSInputEventUser::HandleInputEvent(const InputEvent* apEvent) {
     if (InputEventHandlingEnabled && apEvent && apEvent->eHandled != 2 && ShouldHandleEvent(apEvent)) {
         switch (apEvent->eEventType) {
-        case 0:
+        case IET_BUTTON:
             On0(apEvent);
             break;
-        case 3:
+        case IET_CHAR:
             On3(apEvent);
             break;
-        case 1:
+        case IET_MOUSE_MOVE:
             On1(apEvent);
             break;
-        case 2:
+        case IET_CURSOR_MOVE:
             On2(apEvent);
             break;
-        case 4:
+        case IET_THUMBSTICK:
             On4(apEvent);
             break;
-        case 5:
+        case IET_DEVICE_CONNECT:
             On5(apEvent);
             break;
-        case 6:
+        case IET_KINECT:
             On6(apEvent);
             break;
         default:
@@ -11597,12 +11597,12 @@ void init_bhkConvert_vHk2BSScaleSC_BuildABot()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BuildABot
 
 // @f4 0x142bc6dd0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

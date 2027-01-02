@@ -12,9 +12,9 @@ struct Holder {
 };
 
 // Reports entry 52 as "Hazard".  src: STRING "Hazard"
-void GameScript_BindBGSHazardTypeToScript(Holder* holder)
+void GameScript_BindBGSHazardTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(52, "Hazard");
+    apVM->pPtr->RegisterObjectType(52, "Hazard");
 }
 
 // @f4 0x142ad6b00  bsscript/bsscriptconstants.h:46

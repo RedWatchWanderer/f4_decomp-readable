@@ -10,10 +10,10 @@
 
 void hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbMirrorModifier(void* apThis)
+void finishLoadedObjecthkbMirrorModifier(void* p)
 {
-	if (apThis)
-		hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de56f0  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:103

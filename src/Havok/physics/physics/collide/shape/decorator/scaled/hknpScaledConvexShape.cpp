@@ -424,7 +424,7 @@ protected:
 class hknpDecoratorShape : public hknpShape
 {
 protected:
-    __declspec(align(16)) hkRefPtr<const hknpShape> m_childShape;
+    __declspec(align(16)) hkRefPtr<const hknpShape> m_coreShape;
 };
 
 // src: PC_PDB_2019 0x1416dfe50
@@ -461,7 +461,7 @@ int hknpScaledConvexShapeBase::getSupportingFace(const hkVector4f& direction,
     }
 
     hkVector4f planeOutLocal = directionLocal;
-    const int faceId = m_childShape->getSupportingFace(directionLocal, surfacePointLocal,
+    const int faceId = m_coreShape->getSupportingFace(directionLocal, surfacePointLocal,
         gskCache, useB, prevFaceId, planeOutLocal, minAngleOut);
 
     if (m_scale.getInt24W() == 0) {
@@ -520,7 +520,7 @@ private:
 class hknpDecoratorShape : public hknpShape
 {
 protected:
-    const hknpShape* m_childShape;
+    const hknpShape* m_coreShape;
 };
 
 class hknpScaledConvexShapeBase : public hknpDecoratorShape
@@ -535,7 +535,7 @@ private:
 // src: PC_PDB_2019 0x1416e0050
 hkReal hknpScaledConvexShapeBase::calcMinAngleBetweenFaces() const
 {
-    const hkReal childAngle = m_childShape->calcMinAngleBetweenFaces();
+    const hkReal childAngle = m_coreShape->calcMinAngleBetweenFaces();
     hkVector4f scale = m_scale;
     scale.normalize<3>();
     scale.setAbs(scale);
@@ -601,8 +601,8 @@ public:
 class hknpScaledConvexShapeBase : public hknpShape
 {
 public:
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& queryInfo,
+    virtual void queryPointImpl(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query,
+                                const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
                                 hknpCollisionQueryCollector* collector) const;
 };
 
@@ -929,7 +929,7 @@ protected:
 class hknpConvexShape : public hknpShape {};
 class hknpDecoratorShape : public hknpShape {
 protected:
-    const hknpShape* m_childShape;
+    const hknpShape* m_coreShape;
 };
 
 class hknpScaledConvexShapeBase : public hknpDecoratorShape {
@@ -952,7 +952,7 @@ struct hknpShapeUtil {
 void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& massConfig,
                                                     hkDiagonalizedMassProperties& massPropertiesOut) const
 {
-    const hknpConvexShape* child = static_cast<const hknpConvexShape*>(m_childShape);
+    const hknpConvexShape* child = static_cast<const hknpConvexShape*>(m_coreShape);
     const int capacity = getNumberOfSupportVertices();
     hkcdVertex* buffer = hkAllocateStack<hkcdVertex>(capacity);
     const hkcdVertex* vertices = getSupportVertices(buffer, getNumberOfSupportVertices());
@@ -1319,14 +1319,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t index)
+void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1416e2ff0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:32
@@ -1856,7 +1856,7 @@ public:
     void* unk50;
     void* unk58;
 
-    void hknpScaledConvexShapeBase_setScale(const __m128& newScale, uint32_t mode);
+    void hknpScaledConvexShapeBase_setScale(const __m128& scale, uint32_t mode);
 };
 
 static inline bool AllEqualXYZ(const __m128& v)
@@ -1866,10 +1866,10 @@ static inline bool AllEqualXYZ(const __m128& v)
 }
 
 // Sets the shape's scale, recomputes its radius and bounds, and marks a uniform scale in the scale's w.
-void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uint32_t mode)
+void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& scale, uint32_t mode)
 {
     ShapeData* source = m_coreShape;
-    m_scale = newScale;
+    m_scale = scale;
     radius = source->m_convexRadius;
     __m128* scaleOut = &m_scale;
     float* radiusOut = &radius;

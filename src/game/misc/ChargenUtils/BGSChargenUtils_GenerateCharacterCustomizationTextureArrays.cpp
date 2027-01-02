@@ -2,6 +2,7 @@
 #include "NiPointer_NiTexture.h"
 #include "SEX.h"
 #include "Actor.h"
+#include "enums/BSResource_ErrorCode.h"
 
 class NiTexture : public NiRefObject
 {
@@ -39,11 +40,6 @@ class TexturePointer : public NiPointer<NiTexture>
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    RC_NOT_EXIST = 1,
-    RC_INVALID = 8
-};
 struct ID
 {
     unsigned uiFile, uiExt, uiDir;
@@ -128,7 +124,7 @@ extern void BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baec
 
 static __forceinline ErrorCode RequestTexture(TextureDB* db, TextureHandle& handle, const ID& id)
 {
-    ErrorCode result = RC_INVALID;
+    ErrorCode result = EC_UNSUPPORTED;
     TextureEntry* entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(db->cache, id, BSResource_REntryCache_NoOpFunctor_NiTexture);
     if (entry)
     {
@@ -184,7 +180,7 @@ void BGSChargenUtils::GenerateCharacterCustomizationTextureArrays()
         {
             TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             ErrorCode result = RequestTexture(db, handle, ID(PlayerCustomizationTextureIDs[eSex][i]));
-            if (result == RC_NOT_EXIST)
+            if (result == EC_NOT_EXIST)
             {
                 TextureArrayArgs args = {i, eSex};
                 BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(BSTSingletonSDMBase_pinstanceS_BSTextureDB, &CharacterCustomizationTextureArraysHandles[i], args);

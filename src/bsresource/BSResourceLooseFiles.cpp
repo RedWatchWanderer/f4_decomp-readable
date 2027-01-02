@@ -16,6 +16,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/BSEventFlag.h"
 #include "types/BSResource_LocationTraverser.h"
+#include "enums/BSResource_ErrorCode.h"
 #include "shared/bscoremath.h"
 
 // @f4 0x141b83b20  bsresource/BSResourceLooseFiles.cpp:37
@@ -106,13 +107,6 @@ void LooseFileLocation::BuildCannonicalNames(const char* apPath, char* apDirName
 // @f4 0x141b840c0  bsresource/BSResourceLooseFiles.cpp:1451
 
 namespace BSResource {
-    enum ErrorCode {
-        // enumerator names after the community CommonLibF4 headers (guess, not from the pdb)
-        kNone = 0,
-        kNotExist = 1,
-        kInvalidPath = 2,
-        kFileError = 3
-    };
 
     unsigned int QPathSeparator();
 
@@ -168,11 +162,11 @@ BSResource::ErrorCode BSResource::LooseFileLocation::RenameFile(char const* apSo
     }
 
     switch (BSSystemFile::RenameFile(sourcePath, destPath, true)) {
-    case BSSystemFile::EC_NONE: return kNone;
-    case BSSystemFile::EC_INVALID_FILE: return kFileError;
-    case BSSystemFile::EC_NOT_EXIST: return kNotExist;
-    case BSSystemFile::EC_INVALID_PATH: return kInvalidPath;
-    default: return kFileError;
+    case BSSystemFile::EC_NONE: return EC_NONE;
+    case BSSystemFile::EC_INVALID_FILE: return EC_FILE_ERROR;
+    case BSSystemFile::EC_NOT_EXIST: return EC_NOT_EXIST;
+    case BSSystemFile::EC_INVALID_PATH: return EC_INVALID_PATH;
+    default: return EC_FILE_ERROR;
     }
 }
 
@@ -426,8 +420,8 @@ namespace BSResource
     // src: PC_PDB_2019 (BSResource::ErrorCode)
     enum ErrorCode
     {
-        kNone = 0,
-        kNotExist = 1
+        EC_NONE = 0,
+        EC_NOT_EXIST = 1
     };
 
     class LocationTraverser;
@@ -483,9 +477,9 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
     ppathstart[uiDirLength] = 0;
     if (DirectoryExists(path.Buffer)) {
         BSResource_TraversePath(path.Buffer, ppathstart, ppathstart + uiDirLength, arTraverser, *this);
-        return kNone;
+        return EC_NONE;
     }
-    return kNotExist;
+    return EC_NOT_EXIST;
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoTraversePrefix
 
@@ -992,13 +986,13 @@ struct AsyncRequestBase {
 struct AsyncChild : ChildStream, AsyncRequestBase {
     AsyncStreamOwner* spSource;    // 0x88
 
-    uint32_t BSResource_LooseFileAsyncChild_DoStartWrite(const void* buffer, uint32_t size, uint64_t offset);
+    uint32_t BSResource_LooseFileAsyncChild_DoStartWrite(const void* apBuffer, uint32_t auiBytes, uint64_t auiOffset);
 };
 
 // Starts an overlapped write and maps the file error to the stream's result code.
-uint32_t AsyncChild::BSResource_LooseFileAsyncChild_DoStartWrite(const void* buffer, uint32_t size, uint64_t offset)
+uint32_t AsyncChild::BSResource_LooseFileAsyncChild_DoStartWrite(const void* apBuffer, uint32_t auiBytes, uint64_t auiOffset)
 {
-    uint32_t error = StartWrite(spSource->File, buffer, size, offset);
+    uint32_t error = StartWrite(spSource->File, apBuffer, auiBytes, auiOffset);
     switch (error) {
     case 0: return 0;
     case 1: return 3;
@@ -2383,7 +2377,7 @@ extern "C" void BSResource_LooseFileStream_DoClose(void* self)
 __int64 BSFixedString_QString(__int64);
 __int64 BSResource_LooseFileLocation_CreateAsyncStreamFromNames(__int64, __int64, __int64, __int64, __int64, unsigned char);
 
-__int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
+__int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 arspResult)
 {
     __int64 value6;
     unsigned int flags = *(int*)(obj + 0xc);
@@ -2391,7 +2385,7 @@ __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
     __int64 string2 = BSFixedString_QString(obj + 24);
     unsigned char flag = (unsigned char)((unsigned char)flags & 1);
     __int64 location = *(__int64*)(obj + 0x48);
-    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(location, string2, string, value, (__int64)&value6, flag);
+    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(location, string2, string, arspResult, (__int64)&value6, flag);
 }
 
 // @f4 0x141b85ff0  bsresource/BSResourceLooseFiles.cpp:660
@@ -2681,7 +2675,7 @@ namespace BSSystemFileStreamer {
 
 namespace BSResource {
     // Enumerator names are inferred from the file error mapping.
-    enum ErrorCode { kSuccess, kNotExist, kInvalidPath, kFileError };
+    enum ErrorCode { kSuccess, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR };
 
     namespace { struct LooseFileSBTraits; }
     template <class Traits> class StreamBuffer;
@@ -2697,10 +2691,10 @@ namespace {
     {
         switch (error) {
         case 0: return kSuccess;
-        case 1: return kFileError;
-        case 2: return kNotExist;
-        case 4: return kInvalidPath;
-        default: return kFileError;
+        case 1: return EC_FILE_ERROR;
+        case 2: return EC_NOT_EXIST;
+        case 4: return EC_INVALID_PATH;
+        default: return EC_FILE_ERROR;
         }
     }
 
@@ -2881,7 +2875,7 @@ private:
 
 namespace BSResource {
     // Enumerator names inferred from the seek and error mappings.
-    enum ErrorCode { kSuccess, kNotExist, kInvalidPath, kFileError };
+    enum ErrorCode { kSuccess, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR };
     enum SeekMode { kBegin, kCurrent, kEnd };
     template<class Traits> class StreamBuffer;
     namespace {
@@ -2931,10 +2925,10 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoSeek(int64_t aiOffset, Seek
         ErrorCode converted;
         switch (fileError) {
         case 0: converted = kSuccess; break;
-        case 1: converted = kFileError; break;
-        case 2: converted = kNotExist; break;
-        case 4: converted = kInvalidPath; break;
-        default: converted = kFileError; break;
+        case 1: converted = EC_FILE_ERROR; break;
+        case 2: converted = EC_NOT_EXIST; break;
+        case 4: converted = EC_INVALID_PATH; break;
+        default: converted = EC_FILE_ERROR; break;
         }
         result = converted;
     } else {
@@ -3177,7 +3171,7 @@ uint32_t BSSystemFileStreamer_ReadAtAsync(Part28_BSResource_LooseFileStream_DoSt
 
 class Holder_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead {
 public:
-    uint32_t BSResource_LooseFileStream_DoStartTaggedPrioritizedRead(void* a, void* b, void* c, uint32_t d, void* e, void* f, void* g);
+    uint32_t BSResource_LooseFileStream_DoStartTaggedPrioritizedRead(void* apBuffer, void* auiBytes, void* auiOffset, uint32_t auiPriority, void* apuiCompletionTagOut, void* aruiCompletionTagWaitValue, void* apEventFlag);
 
     void* f00;
     void* f08;
@@ -3188,10 +3182,10 @@ public:
     Part38_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead part38;
 };
 
-uint32_t Holder_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead::BSResource_LooseFileStream_DoStartTaggedPrioritizedRead(void* a, void* b, void* c, uint32_t d, void* e, void* f, void* g)
+uint32_t Holder_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead::BSResource_LooseFileStream_DoStartTaggedPrioritizedRead(void* apBuffer, void* auiBytes, void* auiOffset, uint32_t auiPriority, void* apuiCompletionTagOut, void* aruiCompletionTagWaitValue, void* apEventFlag)
 {
     uint32_t result = 8;
-    if (!BSSystemFileStreamer_ReadAtAsync(&File, &part38, a, b, c, d, e, f, g, true, 0))
+    if (!BSSystemFileStreamer_ReadAtAsync(&File, &part38, apBuffer, auiBytes, auiOffset, auiPriority, apuiCompletionTagOut, aruiCompletionTagWaitValue, apEventFlag, true, 0))
         result = 0;
     return result;
 }
@@ -3761,10 +3755,10 @@ inline BufferResult recordStatus(BSSystemFile *file, int code) {
   return result;
 }
 BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(BufferedFile *stream, char *&apBuffer,
-                           FilePosition &auiAvailBytes, FilePosition requested) {
+                           FilePosition &auiAvailBytes, FilePosition auiPosition) {
   BufferResult result = Success;
   stream->uiFlags |= 1;
-  if (requested < stream->uiStartPosInStream || stream->uiEndPosInStream <= requested) {
+  if (auiPosition < stream->uiStartPosInStream || stream->uiEndPosInStream <= auiPosition) {
     if (stream->uiStartPosInStream < stream->uiPosInStream && stream->uiPosInStream <= stream->uiEndPosInStream) {
       FilePosition written = 0;
       BSSystemFile *file = stream->rStream;
@@ -3773,9 +3767,9 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
                               stream->uiPosInStream - stream->uiStartPosInStream, written));
     }
     if (result == Success) {
-      if (requested != stream->uiEndPosInStream) {
-        FilePosition uibufferOffset = requested % stream->uiBufferSize;
-        FilePosition uinewpos = requested - uibufferOffset;
+      if (auiPosition != stream->uiEndPosInStream) {
+        FilePosition uibufferOffset = auiPosition % stream->uiBufferSize;
+        FilePosition uinewpos = auiPosition - uibufferOffset;
         __int64 distance = uinewpos - stream->uiPosInStream;
         if (distance) {
           BSSystemFile *file = stream->rStream;
@@ -3800,7 +3794,7 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
           }
           stream->uiStartPosInStream = uinewpos;
           stream->uiEndPosInStream = uinewpos + stream->uiBufferSize;
-          stream->uiPosInStream = requested;
+          stream->uiPosInStream = auiPosition;
         }
       } else {
         stream->uiStartPosInStream = stream->uiPosInStream;
@@ -3809,10 +3803,10 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
     }
   }
   if (result == Success) {
-    if (stream->uiStartPosInStream < stream->uiEndPosInStream && stream->uiStartPosInStream <= requested &&
-        requested < stream->uiEndPosInStream) {
-      apBuffer = stream->pBuffer + (requested - stream->uiStartPosInStream);
-      auiAvailBytes = stream->uiEndPosInStream - requested;
+    if (stream->uiStartPosInStream < stream->uiEndPosInStream && stream->uiStartPosInStream <= auiPosition &&
+        auiPosition < stream->uiEndPosInStream) {
+      apBuffer = stream->pBuffer + (auiPosition - stream->uiStartPosInStream);
+      auiAvailBytes = stream->uiEndPosInStream - auiPosition;
     } else
       auiAvailBytes = 0;
   }

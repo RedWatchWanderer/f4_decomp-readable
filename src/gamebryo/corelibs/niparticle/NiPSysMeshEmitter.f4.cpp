@@ -325,19 +325,19 @@ public:
 };
 
 // src: RTTI (decorated constructor name in the symbol map) 0x141c58e70
-NiPSysMeshEmitter::NiPSysMeshEmitter(const char* name, BSTriShape* emitterMesh, MeshEmissionType emissionType,
-                                     InitialVelocityType velocityType, NiPoint3 emissionAxis, float speed,
-                                     float speedVariation, float declination, float declinationVariation,
-                                     float planarAngle, float planarAngleVariation, NiColorA initialColor,
-                                     float initialRadius, float lifeSpan, float lifeSpanVariation,
-                                     float radiusVariation)
-    : NiPSysEmitter(name, 1000, speed, speedVariation, declination, declinationVariation, planarAngle,
-                    planarAngleVariation, initialColor, initialRadius, lifeSpan, lifeSpanVariation, radiusVariation),
+NiPSysMeshEmitter::NiPSysMeshEmitter(const char* pcName, BSTriShape* pkGeomEmitter, MeshEmissionType eMeshEmissionType,
+                                     InitialVelocityType eInitialVelocityType, NiPoint3 kEmitAxis, float fSpeed,
+                                     float fSpeedVar, float fDeclination, float fDeclinationVar,
+                                     float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor,
+                                     float fInitialRadius, float fLifeSpan, float fLifeSpanVar,
+                                     float fRadiusVar)
+    : NiPSysEmitter(pcName, 1000, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle,
+                    fPlanarAngleVar, kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar),
       meshesUpdated(false), nextMeshIndex(0), useGeometry(false), emitterMeshes(1, 2), emitterGeometries(0, 1),
-      initialVelocityType(velocityType), emissionType(emissionType), emissionAxis(emissionAxis)
+      initialVelocityType(eInitialVelocityType), emissionType(eMeshEmissionType), emissionAxis(kEmitAxis)
 {
-    if (emitterMesh)
-        emitterMeshes.Add(emitterMesh);
+    if (pkGeomEmitter)
+        emitterMeshes.Add(pkGeomEmitter);
 }
 }   // namespace ns_NiPSysMeshEmitter_ctor_char
 

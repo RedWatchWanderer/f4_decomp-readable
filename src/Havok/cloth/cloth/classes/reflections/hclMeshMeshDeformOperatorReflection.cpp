@@ -223,14 +223,14 @@ struct HavokBuffer
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffer, HavokAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffer, HavokAllocator* alloc)
 {
     buffer->m_size = 0;
     const int32_t capacityAndFlags = buffer->m_capacityAndFlags;
     if (capacityAndFlags >= 0)
     {
         const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        allocator->dispatch->bufFree(allocator, buffer->m_data, capacity * 0x30);
+        alloc->dispatch->bufFree(alloc, buffer->m_data, capacity * 0x30);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

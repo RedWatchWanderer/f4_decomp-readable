@@ -66,7 +66,7 @@ unsigned char* hclSkinOperator_spuSupported(const void* context, unsigned char* 
 // @f4 0x141e36c50  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:252
 namespace ns_hclSkinOperator_getBufferUsage {
 struct hclBufferUsage {
-    enum Component : int { POSITION, NORMAL, TANGENT, BITANGENT };
+    enum Component : int { COMPONENT_POSITION, COMPONENT_NORMAL, COMPONENT_TANGENT, COMPONENT_BITANGENT };
 };
 
 
@@ -106,20 +106,20 @@ void hclSkinOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
         if (influenceCount == 0)
             continue;
         if (m_skinPositions) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::POSITION);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::POSITION);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_POSITION);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_POSITION);
         }
         if (m_skinNormals) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::NORMAL);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::NORMAL);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_NORMAL);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_NORMAL);
         }
         if (m_skinTangents) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::TANGENT);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::TANGENT);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_TANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_TANGENT);
         }
         if (m_skinBiTangents) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::BITANGENT);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::BITANGENT);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_BITANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_BITANGENT);
         }
     }
 }
@@ -1202,13 +1202,13 @@ struct Array {
     Element* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& alloc);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& alloc) {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

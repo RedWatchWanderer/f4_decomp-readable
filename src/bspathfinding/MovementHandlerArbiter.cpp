@@ -27,6 +27,7 @@
 #include "types/NiNode.h"
 #include "shared/BSPathingStreamRead.h"
 #include "BSTArray.inl"
+#include "types/MovementHandlerArbiter.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -103,7 +104,6 @@ struct NiNode
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern unsigned char MovementHandlerArbiter_vftable[];
 void BSTArrayBase_dtor(void*);
@@ -237,11 +237,6 @@ void MovementHandlerArbiter_RegisterWithController(MovementHandlerArbiter* self,
 
 // @f4 0x1424e7f20  bspathfinding/MovementHandlerArbiter.cpp:158
 namespace ns_MovementHandlerArbiter_UnregisterWithController {
-class IMovementControllerRegisterInterface;
-struct MovementHandlerArbiter {
-    char m_pad_0x0[0x60];
-    IMovementControllerRegisterInterface* pRegisterInterface;
-};
 
 void MovementHandlerArbiter_UnregisterWithController(MovementHandlerArbiter* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 }   // namespace ns_MovementHandlerArbiter_UnregisterWithController
@@ -314,7 +309,6 @@ public:
     unsigned char pad00[0x48];
     PtrArray<MovementHandler*> pAgentsA;   // 0x48
 };
-
 
 void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
 {
@@ -537,57 +531,20 @@ void MovementHandlerArbiter_LoadGame(MovementHandlerArbiter*)
 }   // namespace ns_MovementHandlerArbiter_LoadGame
 
 // @f4 0x1424e8300  bspathfinding/MovementHandlerArbiter.cpp:470
-namespace ns_MovementHandlerArbiter_SetInDataTracker {
-struct MovementHandlerArbiter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pMovementState;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t pAgentsA_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t pRegisterInterface;
-    uint64_t spDebugGeometry;
-    void* pInDataTracker;
-    void SetInDataTracker(void* value);
-};
 
-void MovementHandlerArbiter::SetInDataTracker(void* arTracker) {
-    pInDataTracker = arTracker;
+void MovementHandlerArbiter::SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
+{
+    pInDataTracker = &arTracker;
 }
-}   // namespace ns_MovementHandlerArbiter_SetInDataTracker
+
 
 // @f4 0x1424e8310  bspathfinding/MovementHandlerArbiter.cpp:477
-namespace ns_MovementHandlerArbiter_SetOutDataTracker {
-struct MovementHandlerArbiter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pMovementState;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t pAgentsA_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t pRegisterInterface;
-    uint64_t spDebugGeometry;
-    uint64_t pInDataTracker;
-    void* pOutDataTracker;
-    void SetOutDataTracker(void* value);
-};
 
-void MovementHandlerArbiter::SetOutDataTracker(void* arTracker) {
-    pOutDataTracker = arTracker;
+void MovementHandlerArbiter::SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
+{
+    pOutDataTracker = &arTracker;
 }
-}   // namespace ns_MovementHandlerArbiter_SetOutDataTracker
+
 
 // @f4 0x1424e8320  bspathfinding/MovementHandlerArbiter.cpp:242
 namespace ns_MovementHandlerArbiter_UpdateSmallDelta_MovementHandlerUpdateDataSmallDelta {
@@ -652,13 +609,6 @@ class IMovementAgentDataTracker
 public:
 	virtual ~IMovementAgentDataTracker();
 	virtual void TrackData(Agent* apAgent, Data* apData) = 0;
-};
-
-class MovementArbiter
-{
-public:
-	virtual ~MovementArbiter();
-	char pad08[0x10];
 };
 
 class MovementHandlerArbiter : public MovementArbiter
@@ -1003,15 +953,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -1022,11 +972,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_MovementArbiter(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -1079,134 +1029,12 @@ unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, BSFixedString* aK
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter
 
-// @f4 0x1424e88f0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementHandlerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementArbiter>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementHandlerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementHandlerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerArbiter
-
-// @f4 0x1424e8940  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementArbiter;
-class MovementHandlerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementArbiter>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerArbiter
-
 // @f4 0x1424e8990  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_ctor {
 
 class MovementHandlerArbiter
 {
 };
-
 
 template <class Key, class Base, int Size>
 class BSTCreateFactoryManager
@@ -1332,6 +1160,12 @@ void IMovementHandlerAgentPtrArray::BSTArray_IMovementHandlerAgent_BSTArrayHeapA
 
 // @f4 0x1424e8cd0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1347,7 +1181,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1355,6 +1191,12 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x1424e8d20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1370,7 +1212,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1378,6 +1222,12 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x1424e8d70
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementHandlerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1393,7 +1243,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1601,40 +1453,6 @@ void BSTScatterTableKernel_ConstructEntry_MovementArbiter(ChainTarget* apEntry, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementArbiter
 
-// @f4 0x1424e9210  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Create {
-
-class MovementHandlerArbiter;
-
-
-MovementArbiter* MovementHandlerArbiter_ctor(void* memory);  // MovementHandlerArbiter's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementHandlerArbiter on the
-// engine heap for this creator.
-MovementArbiter* Create(BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>* creator)
-{
-    void* memory = operator new(0x80);
-    if (memory) {
-        return MovementHandlerArbiter_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Create
-
-// @f4 0x1424e9260  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementArbiter_DESTRUCTOR_DECLARED
-#define MovementArbiter_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-
 // @f4 0x1424e9280  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -1797,14 +1615,14 @@ struct BSTArray_BSFixedString_BSScrapArrayAllocator {
     void** pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* self, BSTArray_BSFixedString_BSScrapArrayAllocator* arRetVal)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* arStream, BSTArray_BSFixedString_BSScrapArrayAllocator* arRetVal)
 {
     uint32_t isize;
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(arStream->vtable[4])(arStream, &isize);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         void** data = arRetVal->pBuffer;
-        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
+        reinterpret_cast< ::BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
     }
     return true;
 }
@@ -1892,21 +1710,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(BSTScatte
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

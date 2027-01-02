@@ -274,7 +274,6 @@ namespace ns_BGSMusicPaletteTrack_DoPause {
 // pause time (GetTickCount64) is kept and the status becomes paused (2).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // A BSTArray's layout over the shared headers: its heap block, then its element count.
@@ -344,7 +343,6 @@ namespace ns_BGSMusicPaletteTrack_DoFinish {
 // same arguments, then the status becomes finished (3).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // A BSTArray's layout over the shared headers: its heap block, then its element count.
@@ -409,7 +407,6 @@ void BGSMusicPaletteTrack::DoFinish(bool abImmediate, float afFadeTime)
 
 // @f4 0x1404b7150  bscore/BSTArray.h:676
 class TESFile;
-
 
 class FormSecondBase
 {
@@ -686,7 +683,7 @@ void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* arFunc)
 // @f4 0x1404b73d0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xd8);
@@ -695,12 +692,12 @@ void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool re
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0xd8) = nullptr;
         }
@@ -753,11 +750,11 @@ inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* Find(BS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -768,11 +765,11 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -839,58 +836,6 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_ui
         BSTScatterTableBase_Rehash_BSIMusicTrack();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack
-
-// @f4 0x1404b7680  bssystem/bstcreatefactory.h:124
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-extern const void* const AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
-// vtable of AutoRegisterCreator<BGSMusicPaletteTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-extern const void* const AutoRegisterCreator_vftable_BGSMusicPaletteTrack;
-
-void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSMusicPaletteTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the BSIMusicTrack
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSMusicPaletteTrack(const void** creator, const unsigned int& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSMusicPaletteTrack;
-    return creator;
-}
-
-// @f4 0x1404b76d0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack {
-struct MusicPaletteFactory
-{
-    const void* vtable;
-};
-
-struct MusicTrackCreatorMap;
-struct MusicTrackFactoryManager
-{
-    void* managerState;
-    MusicTrackCreatorMap* CreatorMap()
-    {
-        return reinterpret_cast<MusicTrackCreatorMap*>(this + 1);
-    }
-};
-
-extern const void* const AutoRegisterFactory_vftable_BGSMusicPaletteTrack[];
-MusicTrackFactoryManager* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(MusicTrackCreatorMap* map, const uint32_t& key, MusicPaletteFactory* const* creator);
-
-MusicPaletteFactory* AutoRegisterFactory_ctor_BGSMusicPaletteTrack(MusicPaletteFactory* factory, const uint32_t& aIdentifier)
-{
-    factory->vtable = AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
-    MusicPaletteFactory* creator = factory;
-    MusicTrackFactoryManager* manager = BSTSingletonImplicit_QInstance_BSIMusicTrack();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(manager->CreatorMap(), aIdentifier, &creator);
-    return factory;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack
 
 // @f4 0x1404b7720  bscore/BSTArray.inl:43
 template BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::BSTArray();
@@ -1157,7 +1102,6 @@ inline void GameHeapFree(void* memory)
     operator delete(memory);
 }
 
-
 // Factory interface that creates objects of a base type.  src: RTTI
 template <class Base>
 class IBSTCreator
@@ -1256,49 +1200,6 @@ template unsigned int BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::AddUninit
 // @f4 0x1404b7f20  bscore/BSTArray.inl:1188
 template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::Clear(bool);
 
-// @f4 0x1404b7f70  bssystem/bstcreatefactory.h:110
-class BGSMusicPaletteTrack;
-class BSIMusicTrack;
-
-extern BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual BGSMusicPaletteTrack* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-BGSMusicPaletteTrack* BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x88;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return BGSMusicPaletteTrack_ctor(storage);
-    }
-    return nullptr;
-}
-
-// @f4 0x1404b7fd0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
-#define BSIMusicTrack_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-
 // @f4 0x1404b7ff0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* apEntry)
 {
@@ -1330,7 +1231,6 @@ struct BSIMusicTrack {
     virtual void s3();
     virtual void DoFinish();
 };
-
 
 void BSIMusicTrack_Finish(__int64 self)
 {
@@ -1378,9 +1278,9 @@ float BGSMusicPaletteTrack::GetDuration()
 }   // namespace ns_BGSMusicPaletteTrack_GetDurationImpl
 
 // @f4 0x1404b8050  bscore/BSTArray.inl:865
-int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -1554,7 +1454,6 @@ struct BSIMusicTrack {
     virtual void DoPause();
 };
 
-
 void BSIMusicTrack_Pause(__int64 self)
 {
     (*(__int64*)((char*)(self)));
@@ -1592,7 +1491,6 @@ void BSIMusicTrack::Play()
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIMusicTrack>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSIMusicTrack;
@@ -1845,21 +1743,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(BSTScatterT
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

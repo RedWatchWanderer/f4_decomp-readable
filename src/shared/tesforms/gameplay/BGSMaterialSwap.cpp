@@ -1316,13 +1316,13 @@ struct BSTScatterTableKernel {
 
     // Inserts or updates a fixed-string key/value entry in the scatter table.
     // src: PC_PDB_2019 0x1402d7950
-    bool SetAt(BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* entries, uint32_t hash, const BSFixedString& key, const Entry& val);
+    bool SetAt(BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apTable, uint32_t auiHashValue, const BSFixedString& aKey, const Entry& aValue);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* entries, uint32_t auiHashValue, const BSFixedString& aKey, const Entry& aValue) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apTable, uint32_t auiHashValue, const BSFixedString& aKey, const Entry& aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry(aKey, aValue, pTerminator);
             --uiFree;
@@ -1342,11 +1342,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_BSFixedString_BGSMaterial
                 cur->Value = aValue;
                 result = true;
             } else {
-                BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* spare = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry*>(BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(this, entries));
+                BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* spare = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry*>(BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(this, apTable));
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(phead->Key.pData), 0);
-                    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(spare, phead->pNext, &aKey, &aValue);
                         phead->pNext = spare;
@@ -1963,11 +1963,11 @@ void BSCRC32_GenerateCRC_uint64(int* result, void* object, int flags);
 void BSTScatterTableKernel_GetAt_BGSMaterialSwap(Target* target, void* cached, int result, Source* source, void* extra);
 }
 
-extern "C" void BSTScatterTableBase_GetAtImpl_BGSMaterialSwap(Target* target, Source* source, void* extra)
+extern "C" void BSTScatterTableBase_GetAtImpl_BGSMaterialSwap(Target* target, Source* aKey, void* aValue)
 {
     int result;
-    BSCRC32_GenerateCRC_uint64(&result, source->pData, 0);
-    BSTScatterTableKernel_GetAt_BGSMaterialSwap(target, target->pTable, result, source, extra);
+    BSCRC32_GenerateCRC_uint64(&result, aKey->pData, 0);
+    BSTScatterTableKernel_GetAt_BGSMaterialSwap(target, target->pTable, result, aKey, aValue);
 }
 
 // @f4 0x1402d8760  shared/formcomponents/TESForm.h:219
@@ -1995,9 +1995,9 @@ void* ConcreteFormFactory_BGSMaterialSwap_145_GetFormName(ConcreteFormFactory_BG
 }   // namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormName
 
 // @f4 0x1402d8780  bscore/BSTArray.inl:865
-int64_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -2347,20 +2347,20 @@ inline BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* GetFreeEntry(BS
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;

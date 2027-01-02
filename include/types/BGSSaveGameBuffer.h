@@ -2,6 +2,9 @@
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
 #include "f4_common.h"
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+#include "NiPoint3.h"
+#endif
 #include "shared/BGSSaveLoadBuffer.h"
 
 class Actor;
@@ -45,17 +48,56 @@ public:
     void SaveData(const hkQuaternionf *, unsigned int, unsigned int);
     void SaveData(const NiQuaternion *, unsigned int, unsigned int);
     void SaveData(const hkVector4f *, unsigned int, unsigned int);
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+    // opt-in: the members that the game's code inlines
+    template<class T> void SaveSimpleData(T aValue)
+    {
+        unsigned int uinewPosition = iBufferPosition + sizeof(T);
+        if (uinewPosition > iBufferSize)
+            ExpandBuffer(uinewPosition);
+        *reinterpret_cast<T *>(Buffer.pBuffer + iBufferPosition) = aValue;
+        iBufferPosition = uinewPosition;
+    }
+    void SaveData(const NiPoint3 *apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)   // opt-in, like SaveSimpleData
+    {
+        if (auiSize == sizeof(NiPoint3))
+            SaveSimpleData(*apData);
+        else
+            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
+    }
+#else
     void SaveData(const NiPoint3 *, unsigned int, unsigned int);
+#endif
     void SaveData(const NiPoint2 *, unsigned int, unsigned int);
     void SaveData(const double *, unsigned int, unsigned int);
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+    void SaveData(const float *apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)   // opt-in, like SaveSimpleData
+    {
+        if (auiSize == sizeof(float))
+            SaveSimpleData(*apData);
+        else
+            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
+    }
+#else
     void SaveData(const float *, unsigned int, unsigned int);
+#endif
     void SaveData(const unsigned __int64 *, unsigned int, unsigned int);
     void SaveData(const __int64 *, unsigned int, unsigned int);
     void SaveData(const unsigned int *, unsigned int, unsigned int);
     void SaveData(const int *, unsigned int, unsigned int);
     void SaveData(const unsigned short *, unsigned int, unsigned int);
     void SaveData(const short *, unsigned int, unsigned int);
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+    void SaveData(const unsigned char *apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)   // opt-in, like SaveSimpleData
+    {
+        if (auiSize == sizeof(unsigned char))
+            SaveSimpleData(*apData);
+        else
+            SaveDataEndian(apData, auiSize, sizeof(unsigned char), aiUnusuedMetaDataArg);
+    }
+#else
     void SaveData(const unsigned char *, unsigned int, unsigned int);
+#endif
     void SaveData(const char *, unsigned int, unsigned int);
     void SaveData(const bool *, unsigned int, unsigned int);
     void SaveDataToBuffer(const void *, unsigned int, bool);

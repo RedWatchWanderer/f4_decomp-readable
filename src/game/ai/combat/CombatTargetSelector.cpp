@@ -226,7 +226,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorPtrHandle;
 
-
 template <class T>
 class NiPointer {
 public:
@@ -379,7 +378,6 @@ struct StackObj20
     void* m10; // +0x10
 };
 
-
 extern int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
@@ -484,7 +482,6 @@ void CombatTargetSelectorStandard_ClearCombatController(CombatTargetSelectorStan
 // @f4 0x1410a3020  game/ai/combat/CombatTargetSelector.cpp:501
 namespace ns_CombatTargetSelectorStandard_SaveGame {
 struct BGSSaveGameBuffer;
-
 
 // src: PDB 1.10.155 (name)
 struct CombatTargetSelectorStandard {
@@ -604,8 +601,6 @@ uint32_t CombatTargetSelectorStandard_GetObjectType() {
 namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-
 
 // src: PC_PDB_2019 0x14089c630
 class CombatController {
@@ -951,7 +946,7 @@ struct CombatTargetSelectorFixed {
     CombatTargetSelectorFixed(void* o, void* arg3, int idx);
 };
 
-CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int idx)
+CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int aePriority)
 {
     int zero = 0;
     void** vt = &this->vftable;
@@ -962,7 +957,7 @@ CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, v
     vt = &this->vftable;
     *vt = CombatTargetSelector_vftable;
     this->hTarget = zero;
-    this->ePriority = idx;
+    this->ePriority = aePriority;
     this->Flags = 1;
     CombatController_AddTargetSelector(this->pCombatController, this);
     int initialValue;
@@ -1253,7 +1248,6 @@ struct Target {
     float value;
 };
 
-
 Target* CombatPtr_GetObjectA(void* self);
 uint32_t* Actor_GetActorHandle(void* key, uint32_t* out);
 
@@ -1453,371 +1447,6 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor(Registran
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor
-
-// @f4 0x1410a4d20  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorFixed {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatTargetSelectorFixed;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatTargetSelectorFixed, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatTargetSelectorFixed, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorFixed
-
-// @f4 0x1410a4d70  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorPreferred[];
-extern const void* const AutoRegisterCreator_vftable_CombatTargetSelectorPreferred[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatTargetSelectorPreferred(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorPreferred(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_CombatTargetSelectorPreferred;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred
-
-// @f4 0x1410a4dc0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorRandom {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatTargetSelectorRandom;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatTargetSelectorRandom, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatTargetSelectorRandom, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorRandom
-
-// @f4 0x1410a4e10  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorStandard[];
-extern const void* const AutoRegisterCreator_vftable_CombatTargetSelectorStandard[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatTargetSelectorStandard(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorStandard(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_CombatTargetSelectorStandard;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_CombatTargetSelectorStandard;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard
-
-// @f4 0x1410a4e60  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorFixed {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatTargetSelectorFixed;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorFixed
-
-// @f4 0x1410a4eb0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>,
-// BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
-extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
-
-void* BSTSingletonImplicit_QInstance_CombatObjectBase();
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>, ...>
-// (constructor): registers the factory under its key with the combat object factory manager.
-const void** AutoRegisterFactory_CombatTargetSelectorPreferred(const void** factory, const unsigned int& aIdentifier)
-{
-    *factory = &AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
-    const void* self = factory;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, aIdentifier, &self);
-    return factory;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred
-
-// @f4 0x1410a4f00  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom {
-// vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorRandom[];
-
-struct Key;
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map key -> creator)
-};
-// The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-// Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const Key& key, void* const& creator);
-
-// Stand-in for the AutoRegisterFactory.
-struct LocalAutoRegisterFactory {
-    const void* const* vftable;
-
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_CombatTargetSelectorRandom(const Key& key);
-};
-
-// src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatTargetSelectorRandom(const Key& aIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_CombatTargetSelectorRandom;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom
-
-// @f4 0x1410a4f50  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatTargetSelectorStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard
 
 // @f4 0x1410a4fe0  game/ai/combat/combatdelegate.h:87
 extern "C" {
@@ -3141,62 +2770,6 @@ CombatTargetSelectorStandard* BSTDerivedCreator_CombatTargetSelectorStandard_Com
 }
 }   // namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Create
 
-// @f4 0x1410a5f60  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x1410a5f80  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x1410a5fa0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x1410a5fc0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x1410a5fe0  game/ai/combat/CombatTargetSelector.h:61
 // Object whose flag word lives at offset 0x20; earlier fields are not known yet.
 struct Unk {
@@ -3289,7 +2862,6 @@ uint32_t CombatTargetSelectorStandard_GetClassType() {
 
 // @f4 0x1410a6130  game/ai/combat/CombatGroup.h:466
 
-
 void CombatGroup_UpdateCombatStrength();
 
 float CombatGroup::GetMemberTotalHealth()
@@ -3299,7 +2871,6 @@ float CombatGroup::GetMemberTotalHealth()
 }
 
 // @f4 0x1410a6150  game/ai/combat/CombatGroup.h:470
-
 
 void CombatGroup_UpdateCombatStrength();
 
@@ -3577,12 +3148,10 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector
 
 // @f4 0x142beadf0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

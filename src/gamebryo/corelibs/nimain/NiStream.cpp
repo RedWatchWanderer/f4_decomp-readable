@@ -158,10 +158,10 @@ extern "C" void NiMemStream_dtor(NiMemStream* self);
 
 // Builds a stream over the arguments and hands it to the consumer.
 // src: reasoned name
-bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
+bool NiStream_Load_uint64(StreamConsumer* self, void* apcBuffer, size_t auiBufferSize)
 {
     NiMemStream kIstr;
-    NiMemStream_ctor_uint64(&kIstr, data, size);
+    NiMemStream_ctor_uint64(&kIstr, apcBuffer, auiBufferSize);
 
     bool bResult = self->Load(&kIstr);
 
@@ -249,9 +249,7 @@ bool NiStream::Load(NiBinaryStream* pkIstr)
 // Saves the stream's objects to an output stream: the output is set for the save and cleared after it; returns what the save returned.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
-
 
 // Gamebryo's object stream: virtual slots 00-0F and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -294,7 +292,6 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dest, size_t size, const cha
 extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, char** context);
 extern "C" __declspec(dllimport) int atoi(const char* str);
 }
-
 
 // Parses a dotted string such as "1.2.3.4" into one 32-bit value, first part in the top byte.
 unsigned int NiStream_GetVersionFromString(const char* pcVersionString)
@@ -359,7 +356,6 @@ namespace ns_NiStream_SaveCString {
 // src: PC_PDB_2019 0x141bb99c0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
 {
@@ -371,7 +367,6 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 {
     kStream.Write(&kValue, sizeof(T));
 }
-
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
@@ -390,7 +385,6 @@ public:
     } kData;
     unsigned int uiSize;
 };
-
 
 class NiObjectGroup;
 class NiSearchPath;
@@ -433,7 +427,6 @@ namespace ns_NiStream_SaveFixedString {
 // src: PC_PDB_2019 0x141bb9af0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-
 class BSFixedString
 {
 public:
@@ -448,7 +441,6 @@ public:
     const char* pData;
 };
 
-
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
 {
@@ -460,7 +452,6 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 {
     kStream.Write(&kValue, sizeof(T));
 }
-
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
@@ -479,7 +470,6 @@ public:
     } kData;
     unsigned int uiSize;
 };
-
 
 class NiStream
 {
@@ -573,7 +563,6 @@ bool NiStream_RegisterFixedString(BSStream* self, void** kString) {
 namespace ns_NiStream_GetLinkIDFromObject {
 // The link ID registered for an object while saving, or 0xFFFFFFFF when it has none (or no object is given).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 class NiObject;
@@ -880,9 +869,9 @@ void* Holder::Get(uint32_t index)
     return base[index];
 }
 
-void* NiStream_GetGroupFromID(Holder* obj, uint32_t index)
+void* NiStream_GetGroupFromID(Holder* obj, uint32_t uiID)
 {
-    return obj->Get(index);
+    return obj->Get(uiID);
 }
 
 // @f4 0x141bba2f0  gamebryo/corelibs/nimain/NiStream.cpp:870
@@ -1351,7 +1340,6 @@ class NiRTTI;
 class NiSearchPath;
 class NiObjectGroup;
 
-
 // src: PDB 1.10.155
 class NiObject : public NiRefObject
 {
@@ -1390,7 +1378,6 @@ public:
     virtual void PostLinkObject(NiStream& stream);
 };
 
-
 // src: PDB 1.10.155
 template <class T, class Size>
 class NiArrayStorage
@@ -1411,7 +1398,6 @@ public:
     Size m_effectiveSize;
     Size m_growBy;
 };
-
 
 // src: reasoned name from the inline group storage
 struct StreamObjectGroups
@@ -1793,7 +1779,6 @@ namespace ns_NiStream_RegisterObjects {
 // Registers each top-level object of the stream.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 class NiLight;
 class bhkNiCollisionObject;
@@ -1842,7 +1827,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-
 template <class T>
 class NiTLargeObjectArray
 {
@@ -1855,7 +1839,6 @@ public:
     uint32_t m_uiESize;
     uint32_t m_uiGrowBy;
 };
-
 
 // src: RTTI (NiStream). Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -1895,7 +1878,6 @@ namespace ns_NiStream_SaveTopLevelObjects {
 // Writes the number of top-level objects, then a link to each of them.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 class NiLight;
 class bhkNiCollisionObject;
@@ -1903,7 +1885,6 @@ class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class NiStream;
-
 
 template <class T>
 class NiTLargeObjectArray
@@ -1917,7 +1898,6 @@ public:
     uint32_t m_uiESize;
     uint32_t m_uiGrowBy;
 };
-
 
 // src: RTTI (NiStream). Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -2197,10 +2177,10 @@ struct ErrorReporter {
     char m_acLastErrorMessage[0x104];
 };
 
-void NiStream_RTTIError(ErrorReporter* reporter, const char* name)
+void NiStream_RTTIError(ErrorReporter* reporter, const char* pcRTTI)
 {
     reporter->m_uiLastError = 5;
-    strcpy_s(reporter->m_acLastErrorMessage, 0x104, name);
+    strcpy_s(reporter->m_acLastErrorMessage, 0x104, pcRTTI);
     strcat_s(reporter->m_acLastErrorMessage, 0x104, ": cannot find create function.");
 }
 
@@ -2240,7 +2220,6 @@ namespace ns_NiStream_SaveFixedStringTable {
 // src: PC_PDB_2019 0x141bbc2f0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-
 template <class T>
 inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 {
@@ -2265,7 +2244,6 @@ protected:
     unsigned int m_uiGrowBy;
 };
 
-
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T>
 {
@@ -2283,7 +2261,6 @@ public:
     } kData;
     unsigned int uiSize;
 };
-
 
 class NiStream
 {
@@ -2421,7 +2398,6 @@ public:
     Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
-
 
 // A reader or writer of NIF files.  src: PC_PDB_2019 NiStream
 class NiStream {
@@ -2564,49 +2540,6 @@ void NiStreamSaveBinary<bool>(NiStream& kStream, bool& value)
 }
 }   // namespace ns_NiStreamSaveBinary_bool
 
-// @f4 0x141bbcae0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor {
-// The vtable of BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>.
-// src: symbol (??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CA@@@@@6B@)
-extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
-
-// Initialises the small-array allocator's size field.  src: reasoned name
-extern "C" void BSTArrayBase_ctor(void* pField);
-
-// Fills the array with uiCount default elements through the functor.
-// src: reasoned name
-extern "C" void BSTArrayBase_InitialReserve(void* pArray, void* pFunctor, uint32_t uiCount,
-                              uint32_t uiItemSize);
-
-// The array owner: the small-array size at +0 and the allocator at +0x28.
-// src: reasoned name
-struct BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32 {
-    uint32_t m_uiSize;   // +0x00
-    char pad04[0x24];    // +0x04
-    uint32_t m_uiAlloc;  // +0x28
-};
-
-// The 16-byte allocator functor handed to the fill routine.  src: reasoned name
-struct AllocFunctor {
-    void* m_pVtable;  // +0x00
-    void* m_pOwner;   // +0x08
-};
-
-// Builds the array with uiCount elements and returns it.  src: reasoned name
-BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32* BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor(BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32* pArray, uint32_t aiReserveSize)
-{
-    pArray->m_uiSize = 0x80000000;
-    BSTArrayBase_ctor(&pArray->m_uiAlloc);
-
-    AllocFunctor kFunctor;
-    kFunctor.m_pVtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-    kFunctor.m_pOwner = pArray;
-
-    BSTArrayBase_InitialReserve(&pArray->m_uiAlloc, &kFunctor, aiReserveSize, 8);
-    return pArray;
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor
-
 // @f4 0x141bbcb40  bscore/BSTSmallArray.inl:141
 namespace ns_BSTSmallArray_NiObjectGroup_4_ctor {
 struct Object;
@@ -2710,7 +2643,6 @@ uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_cto
 // @f4 0x141bbccb0  gamebryo/corelibs/nimain/NiTLargeArray.inl:20
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_ctor {
 void* NiTNewInterface_BSFixedString_Allocate(uint32_t count); // allocates count fixed strings
-
 
 // src: RTTI
 template <class T, class Alloc>
@@ -4092,82 +4024,6 @@ void* ScalarDeletingDestructor(NiStream* object, unsigned int flags)
 }
 }   // namespace ns_NiStream_scalar_deleting_dtor
 
-// @f4 0x141bbdf50  bscore/BSTArray.inl:602
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream {
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-extern "C" uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
-
-struct Functor {
-    void* vftable;
-    void* allocator;
-};
-
-struct BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32 {
-    uint32_t m_o0;
-    uint32_t m_o4;
-    union {
-        uint64_t* m_o8;
-        uint64_t m_inline[4];
-    };
-    uint32_t m_o28;
-};
-
-uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream(BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32* self, const uint64_t* amValue) {
-    Functor functor;
-    functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-    functor.allocator = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o28, &functor, self->m_o0 & 0x7FFFFFFF, 8);
-    uint64_t* data = (self->m_o0 & 0x80000000) ? self->m_inline : self->m_o8;
-    uint64_t* elem = &data[iindex];
-    if (elem) {
-        *elem = *amValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream
-
-// @f4 0x141bbdfc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2 {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to four pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2
-
 // @f4 0x141bbe040  gamebryo/corelibs/nimain/NiTLargeArray.inl:197
 namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add {
 struct NiTLargeArray;
@@ -4292,7 +4148,7 @@ class NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString
 public:
     virtual void Unk_00();
 
-    unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& a_name);
+    unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& element);
     void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(unsigned int a_size) throw();
     void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(unsigned int a_index, const BSFixedString& a_name) throw();
 
@@ -4303,9 +4159,9 @@ public:
     unsigned int m_uiGrowBy;
 };
 
-unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& a_name)
+unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& element)
 {
-    if (IsEmptyName(a_name)) {
+    if (IsEmptyName(element)) {
         return 0xffffffff;
     }
     unsigned int i;
@@ -4317,7 +4173,7 @@ unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLarge
             isEmpty = m_pBase[i].pData == emptyName->pData;
         }
         if (isEmpty) {
-            m_pBase[i].BSFixedString_operator_assign(a_name);
+            m_pBase[i].BSFixedString_operator_assign(element);
             ++m_uiESize;
             return i;
         }
@@ -4326,71 +4182,10 @@ unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLarge
     if (i >= m_uiMaxSize) {
         NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(m_uiGrowBy + i);
     }
-    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(i, a_name);
+    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(i, element);
     return i;
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty
-
-// @f4 0x141bbe260  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_AddUninitialized {
-// The same machine code as BSTArray<NiPointer<NiAVObject>,BSTSmallArrayHeapAllocator<32>>::AddUninitialized(void) (0x1401eccb0); the declarations below are named after that copy's types.
-
-struct NiPointerNiAVObject;  // NiPointer<NiAVObject>
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32>>
-struct NiPointerNiAVObjectArraySmall32 : BSTSmallArrayHeapAllocator<32>, BSTArrayBase {
-    uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerNiAVObjectArraySmall32::BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_AddUninitialized()
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NiAVObject>) */);
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_AddUninitialized
-
-// @f4 0x141bbe350  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear {
-struct BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* pointer;
-    uint8_t unknown010[0x18];
-    uint32_t iSize;
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32* object);
-
-void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear(BSTArray_NiObjectGroup_ptr_BSTSmallArrayHeapAllocator_32* object, bool abFreeMemory)
-{
-    void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
-    if (target != NULL)
-    {
-        if (abFreeMemory)
-        {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(object);
-        }
-        object->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear
 
 // @f4 0x141bbe390  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
@@ -4442,7 +4237,6 @@ namespace ns_NiTStringTemplateMap_ClearValue_NiObject {
 
 // The registered factory: creates one NiObject instance.  // src: reasoned
 typedef NiObject* (*NiObjectCreator)();
-
 
 template <class T>
 class NiTPointerAllocator : public BSPointerAllocator
@@ -4590,12 +4384,6 @@ void NiTPointerMap_NiObject_unsigned_int_DeleteItem(unsigned __int64 auiArg0, Ni
 }
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_DeleteItem
 
-// @f4 0x141bbe4e0  bscore/BSTArray.inl:1452
-// Empty stub.
-void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_DestructItems()
-{
-}
-
 // @f4 0x141bbe4f0  gamebryo/corelibs/nimain/NiTLargeArray.inl:63
 struct UnknownRecord
 {
@@ -4614,15 +4402,15 @@ int NiTLargeArray_GetAllocatedSize(const UnknownRecord* record)
 // Reasoned: element i of the 32-bit array at 0x08.
 struct BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array
 {
-    uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t index);
+    uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t aiIndex);
 
     uint64_t  pScrapHeap;
     uint32_t* pBuffer; // 0x08
 };
 
-uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array::BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t index)
+uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array::BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t aiIndex)
 {
-    return &pBuffer[index];
+    return &pBuffer[aiIndex];
 }
 
 // @f4 0x141bbe510  gamebryo/corelibs/nimain/NiTArray.inl:144
@@ -4772,7 +4560,6 @@ class NiTPointerAllocator
 {
 };
 
-
 template <class TAllocator, class TKey, class TVal>
 class NiTMapBase
 {
@@ -4817,41 +4604,6 @@ void NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, unsigned sho
     pos = nullptr;
 }
 }   // namespace ns_NiTMapBase_GetNext_ushort
-
-// @f4 0x141bbe850  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSTSmallArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray141bbe850 {
-    BSTSmallArrayHeapAllocator<0x20> allocator;  // 00
-    BSTArrayBase base;                // 28
-
-    bool BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray141bbe850::BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve
 
 // @f4 0x141bbe890  gamebryo/corelibs/nimain/nitmapbase.inl:181
 bool NiTMapBase_IsKeysEqual_ushort(const void* context, const void* key1, const void* key2)
@@ -5160,19 +4912,19 @@ inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
     return count;
 }
 
-uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
+uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t uiIndex)
 {
     int64_t *v1;
 
-    if (a2 >= *(uint32_t *)(self + 0x14)) {
+    if (uiIndex >= *(uint32_t *)(self + 0x14)) {
         *(uint64_t *)a1 = 0;
         return a1;
     }
-    int64_t *v2 = *(int64_t **)((uint64_t)a2 * 8 + *(int64_t *)(self + 8));
+    int64_t *v2 = *(int64_t **)((uint64_t)uiIndex * 8 + *(int64_t *)(self + 8));
     if (v2 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v2 + 1));
     }
-    int64_t *v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)a2 * 8);
+    int64_t *v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)uiIndex * 8);
     int64_t *v3 = (int64_t *)*v4;
     if (v3 != nullptr) {
         *v4 = 0;
@@ -5182,7 +4934,7 @@ uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
     if (v2 != nullptr) {
         --*(int *)(self + 0x18);
     }
-    if (a2 == *(int *)(self + 0x14) - 1U) {
+    if (uiIndex == *(int *)(self + 0x14) - 1U) {
         *(uint32_t *)(self + 0x14) = *(int *)(self + 0x14) - 1U;
     }
     *(int64_t **)a1 = v2;
@@ -5256,40 +5008,6 @@ bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t key)
 }
 }   // namespace ns_NiTMapBase_RemoveAt_char
 
-// @f4 0x141bbef40  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_SetAllocSize {
-struct NiObjectGroup;  // NiObjectGroup
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<NiObjectGroup*, BSTSmallArrayHeapAllocator<32>>
-struct NiObjectGroupPtrArraySmall32 : BSTSmallArrayHeapAllocator<32>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void NiObjectGroupPtrArraySmall32::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(NiObjectGroup*));
-}
-}   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_SetAllocSize
-
 // @f4 0x141bbef80  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_NiStream {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
@@ -5361,8 +5079,6 @@ void IndexArray_141bbeff0::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigne
 // NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::SetAt
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
-
-
 
 template <class T, class TAlloc>
 void NiTLargeArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)

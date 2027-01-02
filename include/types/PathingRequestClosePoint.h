@@ -10,6 +10,7 @@ class BSPathingLocation;
 class PathingRequestClosePoint : public PathingRequest
 {
 public:
+    PathingRequestClosePoint();
     virtual ~PathingRequestClosePoint();
     bool ValidateGoal(const BSPathingLocation &, const BSPathingLocation &);
 

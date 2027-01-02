@@ -11,10 +11,10 @@
 
 void hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpExternMeshShape(void* apThis)
+void finishLoadedObjecthknpExternMeshShape(void* p)
 {
-	if (apThis)
-		hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e00ae0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:91

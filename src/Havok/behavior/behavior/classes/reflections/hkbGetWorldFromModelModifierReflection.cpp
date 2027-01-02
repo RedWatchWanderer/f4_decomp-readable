@@ -11,10 +11,10 @@
 
 void hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbGetWorldFromModelModifier(void* apThis)
+void finishLoadedObjecthkbGetWorldFromModelModifier(void* p)
 {
-	if (apThis)
-		hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de43e0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:121

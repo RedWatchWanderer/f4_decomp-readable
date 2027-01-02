@@ -180,13 +180,13 @@ void* BSiStateTaggingStateListener_operator_new(hk_size_t nbytes)
 }   // namespace ns_BSiStateTaggingStateListener_operator_new
 
 // @f4 0x1418b1280  bsanimation/BSiStateTaggingUtils.cpp:68
-void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arContext, uint64_t arGenerator)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arGenerator + 0x43);
     if (value1 != 0x15) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg3 + 0x90);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arGenerator + 0x90);
     if (value2 == 0) {
         return;
     }

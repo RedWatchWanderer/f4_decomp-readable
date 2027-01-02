@@ -243,7 +243,7 @@ private:
 };
 
 class Actor : public TESObjectREFR {};
-enum DEFAULT_OBJECT : int { kDefaultObjectCount = 0x18a };
+enum DEFAULT_OBJECT : int { DO_COUNT = 0x18a };
 
 
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -252,7 +252,7 @@ public:
 
 private:
     unsigned char formData[0x20];
-    BGSAction* objects[kDefaultObjectCount];
+    BGSAction* objects[DO_COUNT];
 };
 
 class BSFixedString {
@@ -655,7 +655,7 @@ enum DEFAULT_OBJECT
     DO_ACTION_TURN_RIGHT = 96,
     DO_ACTION_TURN_LEFT = 97,
     DO_ACTION_IDLE_STOP_INSTANT = 105,
-    DEFAULT_OBJECT_COUNT = 394
+    DO_COUNT = 394
 };
 
 class BGSDefaultObjectManager : public TESForm
@@ -669,7 +669,7 @@ public:
         return static_cast<T*>(pDefaultObjectA[eObject]);
     }
 
-    TESForm* pDefaultObjectA[DEFAULT_OBJECT_COUNT];
+    TESForm* pDefaultObjectA[DO_COUNT];
 };
 
 class ActionInput
@@ -8595,8 +8595,8 @@ extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class BGSSaveLoadGame {
 public:
   char pad00[0x360];
-  unsigned int uiFlags;
-  bool TestFlag(unsigned int auiBit) const { return (uiFlags >> auiBit) & 1; }
+  unsigned int iGlobalFlags;
+  bool TestFlag(unsigned int auiBit) const { return (iGlobalFlags >> auiBit) & 1; }
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
 
@@ -9174,22 +9174,22 @@ inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
 
 namespace {
 // src: PC_PDB_2019 0x140e62b60
-void OnNewHeadTrackTarget(HighProcessData &data,
+void OnNewHeadTrackTarget(HighProcessData &arData,
                                  MiddleHighProcessData &arMHData,
                                  Actor *apActor,
                                  BSFaceGenAnimationData *apFaceAnimData) {
   RefHandle hnewTarget = BSUntypedPointerHandle_21_5_hNull;
   for (int i = 5; i >= 0 && hnewTarget.value == BSUntypedPointerHandle_21_5_hNull.value; --i) {
-    if (data.HeadTrackingTargetFlags[i])
-      hnewTarget = data.HeadTrackingTargets[i];
+    if (arData.HeadTrackingTargetFlags[i])
+      hnewTarget = arData.HeadTrackingTargets[i];
   }
   if (apActor == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson() &&
       hnewTarget.value != BSTSingletonSDMBase_pinstanceS_MenuTopicManager->target.value)
     hnewTarget = BSUntypedPointerHandle_21_5_hNull;
-  if (data.hLastTarget.value == hnewTarget.value)
+  if (arData.hLastTarget.value == hnewTarget.value)
     return;
-  data.bForceRotate = false;
-  data.hLastTarget = hnewTarget;
+  arData.bForceRotate = false;
+  arData.hLastTarget = hnewTarget;
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(hnewTarget,
@@ -9197,7 +9197,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
   NiPointer<NiAVObject> speyeTarget;
   if (spref.ptr) {
     NiPoint3 position;
-    data.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
+    arData.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
     Actor *actor =
         spref.ptr->formType == 65 ? static_cast<Actor *>(spref.ptr) : 0;
     if (actor == pPlayer && !pPlayer->IsThirdPerson())
@@ -9205,12 +9205,12 @@ void OnNewHeadTrackTarget(HighProcessData &data,
     else
       FindActorEyeObject(actor, speyeTarget);
   }
-  data.fHeadTrackTargetOffsetTimer = 0;
-  data.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
+  arData.fHeadTrackTargetOffsetTimer = 0;
+  arData.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
   if (apActor->TestFlag(31))
-    UpdateEyeTrackingTarget(data, apActor, speyeTarget.ptr, apFaceAnimData);
+    UpdateEyeTrackingTarget(arData, apActor, speyeTarget.ptr, apFaceAnimData);
   else
-    UpdateEyeTrackingTarget(data, apActor, 0, apFaceAnimData);
+    UpdateEyeTrackingTarget(arData, apActor, 0, apFaceAnimData);
   PendingHeadTrackQueue_AddPending(0.4f, apActor, &arMHData, NiPoint3_ZERO);
 }
 }
@@ -9633,8 +9633,8 @@ namespace
 
 // @f4 0x140e657f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_AIProcess_High_lambda_6e130bc2_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140e657f0
+// src: reasoned; PC_PDB_2019 0x140e657f0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();

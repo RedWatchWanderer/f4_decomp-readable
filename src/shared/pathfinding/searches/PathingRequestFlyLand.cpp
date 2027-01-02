@@ -131,16 +131,16 @@ struct Arg1
 
 void PathingRequestFly_CopyTo();
 
-void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
+void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apDest)
 {
-	apArg1->u164 = apThis->GroundLocation_x;
-	apArg1->u168 = apThis->GroundLocation_y;
-	apArg1->u16c = apThis->GroundLocation_z;
-	apArg1->u170 = apThis->eLandingType;
-	apArg1->u174 = apThis->SearchRadius;
-	apArg1->u178 = apThis->SphereRadius;
-	apArg1->MaxSearchAttempts = apThis->MaxSearchAttempts;
-	apArg1->u17e = apThis->bSearchOverrideGoalAngle;
+	apDest->u164 = apThis->GroundLocation_x;
+	apDest->u168 = apThis->GroundLocation_y;
+	apDest->u16c = apThis->GroundLocation_z;
+	apDest->u170 = apThis->eLandingType;
+	apDest->u174 = apThis->SearchRadius;
+	apDest->u178 = apThis->SphereRadius;
+	apDest->MaxSearchAttempts = apThis->MaxSearchAttempts;
+	apDest->u17e = apThis->bSearchOverrideGoalAngle;
 	PathingRequestFly_CopyTo();
 }
 
@@ -194,7 +194,7 @@ public:
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
 
 struct PackageData {
-    void PathingRequestFlyLand_Write(BSPathingStreamWrite* stream);
+    void PathingRequestFlyLand_Write(BSPathingStreamWrite* arStream);
     void PathingRequestFly_Write(BSPathingStreamWrite* stream);
 
     uint8_t unk00[0x160];
@@ -210,16 +210,16 @@ struct PackageData {
 };
 
 // Saves the package data including the target's form ID.
-void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
-    PathingRequestFly_Write(stream);
-    stream->DoWrite(x);
-    stream->DoWrite(y);
-    stream->DoWrite(z);
-    stream->WriteUInt32(eLandingType);
-    stream->DoWrite(SearchRadius);
-    stream->DoWrite(SphereRadius);
-    stream->WriteUInt16(flags);
-    stream->WriteUInt8(bSearchOverrideGoalAngle);
+void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* arStream) {
+    PathingRequestFly_Write(arStream);
+    arStream->DoWrite(x);
+    arStream->DoWrite(y);
+    arStream->DoWrite(z);
+    arStream->WriteUInt32(eLandingType);
+    arStream->DoWrite(SearchRadius);
+    arStream->DoWrite(SphereRadius);
+    arStream->WriteUInt16(flags);
+    arStream->WriteUInt8(bSearchOverrideGoalAngle);
     TESObjectREFR* target = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&targetHandle, &target);
     TESObjectREFR* held = target;
@@ -227,7 +227,7 @@ void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     if (held) {
         formID = held->iFormID;
     }
-    stream->DoWriteNumericID(formID);
+    arStream->DoWriteNumericID(formID);
     if (held) {
         held->DecRefCount();
     }
@@ -346,133 +346,6 @@ void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* areRet
     *areRetValue = ivalue;
     return status;
 }
-
-// @f4 0x140795670  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyLand {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestFlyLand;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<PathingRequestFlyLand, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<PathingRequestFlyLand, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyLand
-
-// @f4 0x1407956c0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyLand {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestFlyLand;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-    virtual T* Create() const = 0;
-    virtual void Destroy(const T*) const = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    virtual Base* Create() const;
-    virtual void Destroy(const Base*) const;
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyLand
 
 // @f4 0x140795710  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand {
@@ -612,51 +485,6 @@ void* PathingRequestFlyLand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestFlyLand_scalar_deleting_dtor
 
-// @f4 0x1407959d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Create {
-class PathingRequestFlyLand;
-class BSPathingRequest;
-
-extern PathingRequestFlyLand* PathingRequestFlyLand_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual PathingRequestFlyLand* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-PathingRequestFlyLand* BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x180;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return PathingRequestFlyLand_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Create
-
-// @f4 0x140795a20  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
 // @f4 0x140795a40  bspathfinding/bspathingstream.h:284
 namespace ns_BSPathingStream_Trait_unsigned_short_Read {
 struct BSPathingStreamRead {
@@ -668,7 +496,6 @@ struct BSPathingStreamRead {
     virtual void s5();
     virtual void DoRead();
 };
-
 
 void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
@@ -688,7 +515,6 @@ struct BSPathingStreamWrite {
     virtual void s5();
     virtual void DoWrite();
 };
-
 
 void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
@@ -727,12 +553,12 @@ void init_autoRegisterPathingRequestFlyLand()
 }   // namespace ns_init_autoRegisterPathingRequestFlyLand
 
 // @f4 0x142bbe4e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

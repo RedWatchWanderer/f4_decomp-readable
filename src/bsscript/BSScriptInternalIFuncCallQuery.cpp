@@ -226,7 +226,7 @@ namespace BSScript
             bool WriteQuery(BSStorage& arkStorage, const IVMSaveLoadInterface& akSaveLoadInterface) const;
 
         private:
-            enum CallType { kDefaultCall }; // src: reasoned name, serialized call kind
+            enum CallType { METHOD }; // src: reasoned name, serialized call kind
 
             virtual bool GetCallInfo(CallType& callType, BSTSmartPointer<ObjectTypeInfo>& objectType,
                                      BSFixedString& funcName, Variable& self,
@@ -260,7 +260,7 @@ private:
 bool BSScript::Internal::IFuncCallQuery::WriteQuery(
     BSStorage& arkStorage, const BSScript::IVMSaveLoadInterface& akSaveLoadInterface) const
 {
-    CallType ecallType = kDefaultCall;
+    CallType ecallType = METHOD;
     BSTSmartPointer<ObjectTypeInfo> pobjType;
     BSFixedString sfuncName;
     Variable kself;

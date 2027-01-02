@@ -150,7 +150,7 @@ struct hknpBodyId
 
 struct hknpBody
 {
-    uint8_t pad00[0x40];
+    uint8_t m_transform[0x40];
     uint8_t m_flags;
     uint8_t pad41[0x4f];
 };
@@ -440,7 +440,6 @@ public:
 struct PropertyBuffer;
 struct ScheduledBodyChange;
 enum ScheduledBodyFlagsEnum {};
-struct PropertyBuffer;
 struct ScheduledBodyChange
 {
 hknpBodyId m_bodyId;
@@ -503,7 +502,6 @@ template<class T0> struct hkSignal1 : public hkSignal
 class hknpShapeManager
 {
 public:
-struct MutableShapeInfo;
 struct MutableShapeInfo;
 hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
@@ -803,7 +801,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSpaceSplitter;
 namespace hkBlockStreamBase {
 class Range
 {
@@ -823,14 +820,9 @@ template<class T0> class hknpGrid
 public:
 hkArray<T0,hkContainerHeapAllocator> m_entries;
 };
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
 namespace hkBlockStreamBase {
 struct Block;
 }
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity
 {
 public:
@@ -848,7 +840,6 @@ hknpMotionId m_originalMotionId;
 hknpMotionPropertiesId m_motionPropertiesId;
 hkHalf m_angularSpeedLimit;
 };
-class hknpDeactivationManager;
 struct hknpBodyCinfo
 {
 const hknpShape* m_shape;
@@ -1010,7 +1001,6 @@ hkArray<hknpSolverData::ThreadData,hkContainerHeapAllocator> m_threadData;
 hknpSimulationContext* m_simulationContext;
 unsigned char pad_0158[0x8];
 };
-class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
@@ -1139,7 +1129,6 @@ public:
 enum Type {};
 hkEnum<hknpShapeTagCodec::Type,unsigned char> m_type;
 };
-class hknpNullShapeTagCodec;
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
@@ -1185,8 +1174,6 @@ class hkTask : public hkReferencedObject
 {
 public:
 };
-class hknpPostCollideTask;
-class hknpPostSolveTask;
 class hkCommand
 {
 public:
@@ -1196,8 +1183,6 @@ unsigned char m_filterBits;
 hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
 unsigned short m_secondaryType;
 };
-class hknpSimulationContext;
-class hknpActionManager;
 class hknpBroadPhaseConfig : public hkReferencedObject
 {
 public:
@@ -1208,7 +1193,6 @@ public:
 enum Type {};
 hkEnum<hknpCollisionFilter::Type,unsigned char> m_type;
 };
-struct _RTL_CRITICAL_SECTION_DEBUG;
 template<class T0> struct hkMinHeapDefaultOperations
 {
 };
@@ -1310,14 +1294,10 @@ struct hknpSolverIdDiscriminant
 struct hknpImmediateConstraintIdDiscriminant
 {
 };
-struct hkpConstraintAtom;
 class hkLocalFrame : public hkReferencedObject
 {
 public:
 };
-class hkRefCountedProperties;
-class hknpSurfaceVelocity;
-class hkThreadLocalBlockStreamAllocator;
 template<class T0> struct hkbnpRefCountedId : public hkReferencedObject
 {
 T0 m_id;
@@ -1914,7 +1894,7 @@ void hknpWorld_stepSolve(void* manager, Result* result, LocalContext* context);
 void hkTaskQueue_close(LocalContext* context);
 
 // src: PC_PDB_2019 0x1418d5e50
-void hkbnpPhysicsInterface_step(Self* self, float value)
+void hkbnpPhysicsInterface_step(Self* self, float timestep)
 {
     if (self->Manager() == 0)
         return;
@@ -1934,7 +1914,7 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
     }
 
     Params params;
-    params.m_deltaTime = value;
+    params.m_deltaTime = timestep;
     params.combined = 0;
     params.m_stepLocalStreamAllocator = self->Source();
 
@@ -3304,7 +3284,7 @@ public:
 class hknpBody
 {
 public:
-    char pad00[0x40];
+    char m_transform[0x40];
     uint32_t m_flags;           // 0x40
     char pad44[0x90 - 0x44];
 };
@@ -4316,8 +4296,8 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(hkStreamReader* reader, Erro
 
 // @f4 0x1418d8b20  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hkSimplePropertyValue {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x1418d8b20
+// src: public symbol names, PC_PDB_2019 0x1418d8b20
 
 
 struct hknpThreadSafetyCheck {
@@ -4354,8 +4334,8 @@ void hknpWorld::hknpWorld_setBodyProperty_hkSimplePropertyValue(hknpBodyId bodyI
 
 // @f4 0x1418d8b90  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hkbnpStoredMotionInfo {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x1418d8b90
+// src: public symbol names, PC_PDB_2019 0x1418d8b90
 
 
 struct hknpThreadSafetyCheck {
@@ -5466,14 +5446,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
+void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418d9bd0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
@@ -5534,14 +5514,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
+void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418d9d00  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
@@ -5600,14 +5580,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index)
+void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418d9e40  Havok/common/base/types/hkrefptr.inl:109
@@ -6092,15 +6072,15 @@ struct HavokPointerArray
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& alloc);
 };
 
-void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& allocator)
+void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& alloc)
 {
     const int32_t flags = m_capacityAndFlags;
     m_size = 0;
     if (flags >= 0)
-        allocator.bufFree(m_data, (flags & 0x3fffffff) * sizeof(*m_data));
+        alloc.bufFree(m_data, (flags & 0x3fffffff) * sizeof(*m_data));
 
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;
@@ -6435,7 +6415,7 @@ struct hknpMotion {
     uint32_t unk38;
     uint16_t m_maxRotationToPreventTunneling_m_value;
     uint8_t m_cellIndex;
-    uint8_t m_isAllocated;
+    uint8_t m_spaceSplitterWeight;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -6467,7 +6447,7 @@ public:
 // src: PC_PDB_2019 0x1418dad50
 unsigned int hknpMotionManager::isMotionValid(hknpMotionId id) const {
     if (id.value() <= m_peakMotionIndex) {
-        if (m_motions[static_cast<int32_t>(id.value())].m_isAllocated != 0) {
+        if (m_motions[static_cast<int32_t>(id.value())].m_spaceSplitterWeight != 0) {
             return 1;
         }
     }

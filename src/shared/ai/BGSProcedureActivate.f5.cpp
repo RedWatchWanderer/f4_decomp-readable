@@ -491,7 +491,7 @@ public:
     uint64_t unk128;
     uint64_t unk130;
     uint16_t unk138;
-    bool bMaintainSpeedAtGoal;   // 0x13a
+    bool bDisablePathEndIdle;   // 0x13a
     uint8_t unk13b;
     uint32_t unk13c;
 
@@ -1072,7 +1072,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             if (AIProcess_GetFurnitureEntryFootstepDeltaTarget(pprocess) >= 0.0f) {
               float fMaxSpeed = Actor_GetNormalizedSpeedFromMoveMode(pactor, false, false);
               spRequest->fMaxSpeed = fMaxSpeed;
-              spRequest->bMaintainSpeedAtGoal = true;
+              spRequest->bDisablePathEndIdle = true;
               bCheckedIfCanMaintainSpeedAtGoal = false;
             }
           }
@@ -1152,7 +1152,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               if (AIProcess_GetFurnitureEntryFootstepDeltaTarget(pprocess) >= 0.0f) {
                 float fMaxSpeed = Actor_GetNormalizedSpeedFromMoveMode(pactor, false, false);
                 spRequest->fMaxSpeed = fMaxSpeed;
-                spRequest->bMaintainSpeedAtGoal = true;
+                spRequest->bDisablePathEndIdle = true;
                 bCheckedIfCanMaintainSpeedAtGoal = false;
               }
             }

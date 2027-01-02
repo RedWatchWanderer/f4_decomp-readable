@@ -139,9 +139,9 @@ extern "C" BSSpinLock ActiveTriggers_TriggerDataLock;
 extern "C" char ActiveTriggers_ActiveTriggersA;
 extern "C" volatile long ActiveTriggers_TriggerDataLock_uiLockCount;
 
-extern "C" void ActiveTriggers_ClearCurrentRefs(layout::BSPointerHandle_TESObjectREFR* self)
+extern "C" void ActiveTriggers_ClearCurrentRefs(layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    uint32_t value = self->iBits;
+    uint32_t value = ahRef->iBits;
     BSSpinLock_Lock(&ActiveTriggers_TriggerDataLock, 0);
     BSTArray_ConditionalRemove_ActiveTriggers(&ActiveTriggers_ActiveTriggersA, &value, false);
     long count = ActiveTriggers_TriggerDataLock_uiLockCount;
@@ -214,10 +214,10 @@ struct Cell {
     void* pParentCell;
 };
 
-extern "C" void* TESTrapListener_GetListener(Cell* self)
+extern "C" void* TESTrapListener_GetListener(Cell* apTrap)
 {
-    if (self != nullptr) {
-        void* pcell = self->pParentCell;
+    if (apTrap != nullptr) {
+        void* pcell = apTrap->pParentCell;
         if (pcell != nullptr) {
             void* pw = TESObjectCELL_GetbhkWorld(pcell);
             if (pw != nullptr) {
@@ -248,10 +248,10 @@ struct TargetOwner {
 extern "C" bool TESObjectACTI_GetCanInteract(void* arg, TargetOwner* owner);
 
 // Hands the check to the target's own handler for the interactive kind, otherwise succeeds.
-bool TESTrapListener_CheckTargetValid(TargetOwner* owner, void* arg)
+bool TESTrapListener_CheckTargetValid(TargetOwner* apTrigger, void* apTarget)
 {
-    if (owner->data_pObjectReference->cFormType == 0x1b)
-        return TESObjectACTI_GetCanInteract(arg, owner);
+    if (apTrigger->data_pObjectReference->cFormType == 0x1b)
+        return TESObjectACTI_GetCanInteract(apTarget, apTrigger);
     return true;
 }
 
@@ -387,7 +387,6 @@ class TESObjectREFR;
 class hknpBSWorld;
 class ZoneEntry;
 
-
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle
 {
@@ -396,7 +395,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
     uint32_t uiHandle;
 };
-
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -655,7 +653,6 @@ public:
 extern ActiveTriggers::TrapTriggerInfoArray ActiveTriggers_ActiveTriggersA;
 extern BSSpinLock ActiveTriggers_TriggerDataLock;
 
-
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     explicit BSTObjectArenaScrapAlloc(uint32_t alignment) : allocationCount(0), alignment(alignment) {}
 
@@ -755,7 +752,6 @@ struct hknpBodyId
     int m_value;
 };
 
-
 namespace hknpEventType
 {
     enum Enum
@@ -786,7 +782,6 @@ struct hknpEventSignal : public hkSignal2<const hknpEventHandlerInput&, const hk
 {
 };
 
-
 struct hknpBody
 {
     unsigned long long unk00;
@@ -811,7 +806,6 @@ struct hknpBody
     unsigned long long m_motionToBodyRotation;
     unsigned long long m_userData;
 };
-
 
 struct hknpMaterialPalette
 {
@@ -1622,61 +1616,6 @@ template unsigned Find<ActiveTriggers::TrapTriggerInfo, TriggerPredicate, BSTArr
     const BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>&, const ActiveTriggers::TrapTriggerInfo&, unsigned, TriggerPredicate&);
 }   // namespace ns_Find_ActiveTriggers
 
-// @f4 0x140642bb0  bscore/bstarrayalg.h:197
-struct IdArray
-{
-    uint32_t capacityAndFlags;
-    union
-    {
-        uint32_t* allocated;
-        uint32_t inlineEntries[2];
-    };
-    uint32_t count;
-
-};
-
-uint32_t Find_hknpBodyId_4(const IdArray* array, const uint32_t& value, uint32_t start, const ArrayEqualFunctor<hknpBodyId,hknpBodyId>& arFunctor)
-{
-    uint32_t found = uint32_t(-1);
-    for (uint32_t index = start; index < array->count && found == uint32_t(-1); ++index)
-    {
-        const uint32_t* data = array->capacityAndFlags & 0x80000000u ? array->inlineEntries : array->allocated;
-        if (data[index] == value)
-            found = index;
-    }
-    return found;
-}
-
-// @f4 0x140642c10  bscore/bstarrayalg.h:220
-struct SearchArray
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t iSize;
-};
-
-int Find_hknpBodyId_BSTSmallArrayHeapAllocator_4_hknpBodyId(SearchArray* object, const uint32_t& target)
-{
-    uint32_t count = object->iSize;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (object->flags & 0x80000000u)
-            entries = object->localEntries;
-        else
-            entries = object->heapEntries;
-        if (entries[i] == target)
-            found = (int)i;
-    }
-    return found;
-}
-
 // @f4 0x140642c70  bscore/bstscrapset.h:82
 extern "C" {
     void BSTBTreePolicy_IterateNode_BSPointerHandle(void* param_rcx, void* param_rdx);
@@ -1684,12 +1623,12 @@ extern "C" {
 
 void BSTScrapSet_ForEach(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* treeRoot = *(void**)((uint8_t*)self + 0x10);
     void* param_rdx_ptr = arFunctor;
 
-    if (param_rcx_10 != nullptr)
+    if (treeRoot != nullptr)
     {
-        BSTBTreePolicy_IterateNode_BSPointerHandle(param_rcx_10, &param_rdx_ptr);
+        BSTBTreePolicy_IterateNode_BSPointerHandle(treeRoot, &param_rdx_ptr);
     }
 }
 
@@ -1703,7 +1642,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
 
 class NiRefObject
 {
@@ -1746,8 +1684,6 @@ class BSUntypedPointerHandle
 public:
     unsigned int m_handleEntryIndex;
 };
-
-
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -1995,30 +1931,6 @@ Unknown_Array* Unknown_Array::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_c
     return this;
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener
-
-// @f4 0x140642fc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener_2 {
-// The base constructor is not declared in BSTArray.h yet; call it here by its
-// placeholder name as a free function taking the object pointer.
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A container whose first word is a sentinel index and whose element count is
-// kept in an array base at offset 0x10.  src: reasoned name
-struct IndexedArray {
-    int index;              // +0x00
-    uint32_t unk04;         // +0x04
-    uint32_t unk08;         // +0x08
-    uint32_t unk0c;         // +0x0c
-    BSTArrayBase array;     // +0x10
-};
-
-IndexedArray* BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener_2(IndexedArray* self)
-{
-    self->index = 0x80000000;
-    BSTArrayBase_ctor(&self->array);
-    return self;
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener_2
 
 // @f4 0x140643030  bscore/BSTObjectArena.h:145
 template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
@@ -2359,13 +2271,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete(void* p)
@@ -2383,7 +2289,6 @@ namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_cal
 // BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::SetForEachConstShimFunctor<<lambda_fcd86065518896d613a06576ac24d166>>::operator()
 
 namespace BSContainer { enum ForEachResult { Continue = 1, Stop = 0 }; }
-
 
 struct BSPointerHandle_TESObjectREFR { unsigned int iBits; };
 
@@ -2686,43 +2591,6 @@ uint32_t BSTArray_ActiveTriggers_TrapTriggerInfo::Add(const TrapTriggerInfo& aVa
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Add
 
-// @f4 0x140643a80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<4> allocator;  // 00
-    BSTArrayBase base;                        // 10
-
-    uint32_t BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (iindex != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add
-
 // @f4 0x140643b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActiveTriggers {
 struct TrapTriggerInfo {
@@ -2730,19 +2598,6 @@ struct TrapTriggerInfo {
 };
 }   // namespace ns_BSTArray_AddUninitialized_ActiveTriggers
 template unsigned int BSTArray<ns_BSTArray_AddUninitialized_ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x140643b40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized
 
 // @f4 0x140643b80  bscore/BSTObjectArena.h:554
 template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
@@ -2805,42 +2660,6 @@ void TrapTriggerArray::Clear(bool abFreeMemory)
     }
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Clear
-
-// @f4 0x140643c90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear {
-// BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-};
-
-struct BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4 {
-    void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 10
-};
-
-void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear
 
 // @f4 0x140643cd0  bscore/BSTObjectArena.h:367
 template void BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
@@ -2907,6 +2726,11 @@ void BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_hkn
 
 // @f4 0x140643eb0  shared/havok/TESTrapListener.h:201
 namespace ns_TESTrapListener_CreateZoneEntry {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
 struct BSPointerHandle_TESObjectREFR {
     uint32_t iBits;
     BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& o) : iBits(o.iBits) {}
@@ -2923,6 +2747,12 @@ class TrapEntry : public TrapBase_ZoneEntry_ctor {
 public:
     TrapEntry(BSPointerHandle_TESObjectREFR handle, hknpBodyId flags) throw() : TrapBase_ZoneEntry_ctor(handle, flags) {}
     virtual ~TrapEntry();
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
 };
 
 // src: RTTI (TESTrapListener, virtual slot 1)
@@ -3014,18 +2844,6 @@ float BSPrecisionTimeStamp::ElapsedTime()
     return (float)(now - iTimeStamp) * scale;
 }
 
-// @f4 0x1406440d0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, aiReserveSize, 0x4);
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve
-
 // @f4 0x140644110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems {
 struct TrapTriggerInfo {
@@ -3033,29 +2851,6 @@ struct TrapTriggerInfo {
 };
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems
 template void BSTArray<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems::TrapTriggerInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-
-// @f4 0x140644140  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems {
-extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct Array {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    BSTArrayBase base;
-};
-
-extern "C" void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems(Array* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* items;
-    if ((self->flags & 0x80000000U) != 0) {
-        items = &self->data;
-    } else {
-        items = self->data;
-    }
-    BSTArrayBase_MoveItems(&self->base, items, aiDestIndex, aiSrcIndex, aiCount, 4);
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems
 
 // @f4 0x140644210  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove {
@@ -3127,9 +2922,9 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, 
 // @f4 0x1406442e0  bscore/BSTArray.inl:1076
 extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(void* self, uint32_t index, uint32_t count);
 
-uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* aWhere)
 {
-    ptrdiff_t idx = (*it - *self) / 40;
+    ptrdiff_t idx = (*aWhere - *self) / 40;
     BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(self, static_cast<uint32_t>(idx), 1);
     if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
         *outIt = nullptr;
@@ -3191,20 +2986,6 @@ void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_ui
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x140644480  bscore/BSTArray.inl:1146
-// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x4);
-    entries->size -= count;
-}
-
 // @f4 0x1406444e0  bscore/BSTObjectArena.h:105
 template void BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
@@ -3259,31 +3040,6 @@ struct TrapTriggerInfo {
 };
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end
 template BSTArrayIterator<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end::TrapTriggerInfo> BSTArray<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end::TrapTriggerInfo, BSTArrayHeapAllocator>::end();
-
-// @f4 0x1406446b0  bscore/BSTArray.inl:297
-struct Cls {
-    uint32_t flags;
-    uint8_t unk04[4];
-    void* data;
-    uint32_t iSize;
-};
-
-extern "C" void** BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end(Cls* self, void** result)
-{
-    uint32_t count = self->iSize;
-    if (count == 0) {
-        *result = nullptr;
-        return result;
-    }
-    void* target;
-    if (self->flags & 0x80000000U) {
-        target = reinterpret_cast<uint8_t*>(self) + 8;
-    } else {
-        target = self->data;
-    }
-    *result = static_cast<uint8_t*>(target) + (static_cast<uint64_t>(count) << 2);
-    return result;
-}
 
 // @f4 0x1406446f0  bscore/BSTObjectArena.h:551
 template BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::end() const;
@@ -3555,13 +3311,13 @@ struct Slot {
 };
 
 // The global entry table; the sweep walks it from the last slot down to the first.
-extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
+extern Slot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Teardown sweep: drops one reference from every table entry and destroys the entries
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
-    int i = 0x1fffff;
-    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    Slot* it = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

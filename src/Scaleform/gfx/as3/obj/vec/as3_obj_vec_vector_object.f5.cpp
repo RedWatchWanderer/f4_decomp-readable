@@ -270,8 +270,8 @@ public:
         ASString Message;
     };
     const ClassTraits::Traits& GetClassTraits(const Value& v) const;
-    void ThrowSecurityError(const Error& error);
-    void ThrowUninitializedError(const Error& error);
+    void ThrowRangeError(const Error& error);
+    void ThrowTypeError(const Error& error);
 };
 
 class CheckResult
@@ -291,7 +291,7 @@ public:
     {
         if (Fixed) {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::FixedVectorErrorID, vm));
+            vm.ThrowRangeError(VM::Error(VM::FixedVectorErrorID, vm));
         }
         return !Fixed;
     }
@@ -309,7 +309,7 @@ public:
         if (OfCorrectType(argc, argv, tr))
             return true;
         VM& vm = VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::TypeErrorID, vm));
+        vm.ThrowTypeError(VM::Error(VM::TypeErrorID, vm));
         return false;
     }
 
@@ -435,8 +435,8 @@ public:
         ASString Message;
     };
     const ClassTraits::Traits& GetClassTraits(const Value& v) const;
-    void ThrowSecurityError(const Error& error);
-    void ThrowUninitializedError(const Error& error);
+    void ThrowRangeError(const Error& error);
+    void ThrowTypeError(const Error& error);
 };
 
 class CheckResult
@@ -456,7 +456,7 @@ public:
     {
         if (Fixed) {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::FixedVectorErrorID, vm));
+            vm.ThrowRangeError(VM::Error(VM::FixedVectorErrorID, vm));
         }
         return !Fixed;
     }
@@ -474,7 +474,7 @@ public:
         if (OfCorrectType(argc, argv, tr))
             return true;
         VM& vm = VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::TypeErrorID, vm));
+        vm.ThrowTypeError(VM::Error(VM::TypeErrorID, vm));
         return false;
     }
 

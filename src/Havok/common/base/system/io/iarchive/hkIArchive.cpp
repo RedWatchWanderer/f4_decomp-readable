@@ -162,7 +162,7 @@ void hkIArchive::readArrayFloat32(double* buf, int nelem)
 
 class hkIArchive {
 public:
-    void readArrayGeneric(void* array, int elemSize, int numElem);
+    void readArrayGeneric(void* array, int elemsize, int arraySize);
 
     uint8_t m_unk00[0x10];
     hkStreamReader* m_streamReader;
@@ -175,20 +175,20 @@ static inline void swapBytes(uint8_t& a, uint8_t& b) {
     b = tmp;
 }
 
-void hkIArchive::readArrayGeneric(void* array, int elemSize, int numElem) {
-    m_streamReader->read(array, elemSize * numElem);
+void hkIArchive::readArrayGeneric(void* array, int elemsize, int arraySize) {
+    m_streamReader->read(array, elemsize * arraySize);
     if (m_byteSwap) {
-        switch (elemSize) {
+        switch (elemsize) {
         case 2: {
             uint8_t* p = (uint8_t*)array;
-            for (int i = 0; i < numElem; ++i, p += 2) {
+            for (int i = 0; i < arraySize; ++i, p += 2) {
                 swapBytes(p[0], p[1]);
             }
             break;
         }
         case 4: {
             uint8_t* p = (uint8_t*)array;
-            for (int i = 0; i < numElem; ++i, p += 4) {
+            for (int i = 0; i < arraySize; ++i, p += 4) {
                 swapBytes(p[0], p[3]);
                 swapBytes(p[1], p[2]);
             }
@@ -196,7 +196,7 @@ void hkIArchive::readArrayGeneric(void* array, int elemSize, int numElem) {
         }
         case 8: {
             uint8_t* p = (uint8_t*)array;
-            for (int i = 0; i < numElem; ++i, p += 8) {
+            for (int i = 0; i < arraySize; ++i, p += 8) {
                 swapBytes(p[0], p[7]);
                 swapBytes(p[1], p[6]);
                 swapBytes(p[2], p[5]);

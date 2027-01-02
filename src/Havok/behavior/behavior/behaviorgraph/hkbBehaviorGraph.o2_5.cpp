@@ -672,18 +672,18 @@ public:
 
 class hkbBehaviorGraph {
 public:
-    void setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touchedNodeInfos);
+    void setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touched);
 };
 
 // src: PC_PDB_2019 0x1417425d0
-void hkbBehaviorGraph::setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touchedNodeInfos) {
+void hkbBehaviorGraph::setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touched) {
     hkbNodeInfo *nodeInfo = nodeClone->m_nodeInfo;
     if (nodeInfo->isGenerator() && !nodeInfo->touched()) {
         nodeInfo->setTouched();
-        touchedNodeInfos.pushBack(nodeInfo);
+        touched.pushBack(nodeInfo);
         const int numChildren = nodeInfo->m_activeChildren.getSize();
         for (int i = 0; i < numChildren; ++i) {
-            setNodeTouchedInternal(nodeInfo->m_activeChildren[i].m_nodeClone, touchedNodeInfos);
+            setNodeTouchedInternal(nodeInfo->m_activeChildren[i].m_nodeClone, touched);
         }
     }
 }
@@ -823,7 +823,7 @@ struct hkbNode {
     virtual void getMaxNumChildren();
     virtual void getChildren();
     virtual bool isValid(hkbCharacter*, ErrorString&) = 0;
-    union { volatile long countAndFlags; struct { unsigned short refCount, memFlags; }; };
+    union { volatile long m_memSizeAndRefCount; struct { unsigned short refCount, memFlags; }; };
     char bindableData[0x24];
     uint64_t m_userData;
     const char* m_name;
@@ -835,9 +835,9 @@ struct hkbNode {
         if (memFlags) {
             long previous, replacement;
             do {
-                previous = countAndFlags;
+                previous = m_memSizeAndRefCount;
                 replacement = (previous & ~0xffff) | ((previous - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&countAndFlags, replacement, previous) != previous);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, replacement, previous) != previous);
             if ((unsigned short)replacement == 0) DeleteThis();
         }
     }

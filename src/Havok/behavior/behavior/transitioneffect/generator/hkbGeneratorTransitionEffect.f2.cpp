@@ -106,8 +106,8 @@ protected:
 class hkbGeneratorTransitionEffect : public hkbTransitionEffect
 {
     enum ChildState : int;
-    enum ToGeneratorState { TO_GENERATOR_INACTIVE };
-    enum Stage { BLENDING_IN, PLAYING_TRANSITION, BLENDING_OUT };
+    enum ToGeneratorState { STATE_INACTIVE };
+    enum Stage { STAGE_BLENDING_IN, STAGE_PLAYING_TRANSITION_GENERATOR, STAGE_BLENDING_OUT };
 
     hkRefPtr<hkbGenerator> m_transitionGenerator;
     float m_blendInDuration;
@@ -141,7 +141,7 @@ void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
 {
     m_timeInTransition = 0.0f;
     m_duration = 0.0f;
-    m_toGeneratorState = TO_GENERATOR_INACTIVE;
+    m_toGeneratorState = STATE_INACTIVE;
     m_justActivated = true;
     m_echoTransitionGenerator = computeSelfTransitionMode(context, m_transitionGenerator) != SELF_TRANSITION_MODE_CONTINUE;
     m_toGeneratorSelfTransitionMode = computeSelfTransitionMode(context, m_toGenerator);
@@ -151,9 +151,9 @@ void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
 
     if (m_duration == 0.0f) {
         if (m_effectiveBlendInDuration == 0.0f)
-            m_stage = PLAYING_TRANSITION;
+            m_stage = STAGE_PLAYING_TRANSITION_GENERATOR;
         else
-            m_stage = BLENDING_IN;
+            m_stage = STAGE_BLENDING_IN;
     } else {
         float blendInDuration;
         float blendOutDuration;
@@ -161,9 +161,9 @@ void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
 
         hkEnum<Stage, hkInt8> stage;
         if (m_timeInTransition < blendInDuration)
-            stage = BLENDING_IN;
+            stage = STAGE_BLENDING_IN;
         else
-            stage = blendOutDuration > m_duration - m_timeInTransition ? BLENDING_OUT : PLAYING_TRANSITION;
+            stage = blendOutDuration > m_duration - m_timeInTransition ? STAGE_BLENDING_OUT : STAGE_PLAYING_TRANSITION_GENERATOR;
         m_stage = hkMath::max2(m_stage, stage);
     }
 }
@@ -215,7 +215,7 @@ public:
     virtual void update(const hkbContext& context, float timestep);
 
 private:
-    enum ChildState : signed char { BLENDING_IN, PLAYING_TRANSITION, BLENDING_OUT };
+    enum ChildState : signed char { CHILD_FROM_GENERATOR, CHILD_TRANSITION_GENERATOR, CHILD_TO_GENERATOR };
 
     void updateInternal(const hkbContext& context);
 
@@ -244,18 +244,18 @@ void hkbGeneratorTransitionEffect::update(const hkbContext& context, float times
 
     if (m_duration == 0.0f) {
         if (m_effectiveBlendInDuration == 0.0f)
-            m_childState = PLAYING_TRANSITION;
+            m_childState = CHILD_TRANSITION_GENERATOR;
         else
-            m_childState = BLENDING_IN;
+            m_childState = CHILD_FROM_GENERATOR;
     } else {
         float blendIn;
         float blendOut;
         hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(*this, blendIn, blendOut);
         hkEnum<ChildState, char> nextState;
         if (m_timeInTransition < blendIn)
-            nextState = BLENDING_IN;
+            nextState = CHILD_FROM_GENERATOR;
         else
-            nextState = blendOut > m_duration - m_timeInTransition ? BLENDING_OUT : PLAYING_TRANSITION;
+            nextState = blendOut > m_duration - m_timeInTransition ? CHILD_TO_GENERATOR : CHILD_TRANSITION_GENERATOR;
         m_childState = hkMath::max2(m_childState, nextState);
     }
 

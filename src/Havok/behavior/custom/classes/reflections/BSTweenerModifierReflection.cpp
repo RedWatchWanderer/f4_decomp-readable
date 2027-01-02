@@ -7,10 +7,10 @@
 
 void BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSTweenerModifier(void* apThis)
+void finishLoadedObjectBSTweenerModifier(void* p)
 {
-	if (apThis)
-		BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df2c30  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:172

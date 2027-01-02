@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/ContainerAllocator.h"
 #include "shared/HeapAllocator.h"
+#include "types/hclBuffer.h"
 
 // @f4 0x141eb4610  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cxx:13
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent {
@@ -17,11 +18,6 @@ inline HeapAllocator& containerAllocator()
 }
 
 struct Element;
-
-struct hclBuffer {
-    uint8_t pad[0x30];
-    uint32_t m_triangles_m_numElements;
-};
 
 struct Target {
     uint8_t pad[0xc0];
@@ -120,9 +116,9 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP(hclBoneSpaceMeshM
 {
     uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->m_triangles_m_numElements;
+        count = inputMesh->m_triangles.m_numElements;
     }
-    if (inputMesh->m_triangles_m_numElements != 0) {
+    if (inputMesh->m_triangles.m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
         hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
@@ -145,11 +141,6 @@ inline HeapAllocator& containerAllocator()
 }
 
 struct Element;
-
-struct hclBuffer {
-    uint8_t pad[0x30];
-    uint32_t m_triangles_m_numElements;
-};
 
 struct Target {
     uint8_t pad[0xc0];
@@ -248,9 +239,9 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP(hclBoneSpaceMeshM
 {
     uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->m_triangles_m_numElements;
+        count = inputMesh->m_triangles.m_numElements;
     }
-    if (inputMesh->m_triangles_m_numElements != 0) {
+    if (inputMesh->m_triangles.m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
         hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
@@ -273,11 +264,6 @@ inline HeapAllocator& containerAllocator()
 }
 
 struct Element;
-
-struct hclBuffer {
-    uint8_t pad[0x30];
-    uint32_t m_triangles_m_numElements;
-};
 
 struct Target {
     uint8_t pad[0xc0];
@@ -376,9 +362,9 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedB
 {
     uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->m_triangles_m_numElements;
+        count = inputMesh->m_triangles.m_numElements;
     }
-    if (inputMesh->m_triangles_m_numElements != 0) {
+    if (inputMesh->m_triangles.m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
         hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
@@ -401,11 +387,6 @@ inline HeapAllocator& containerAllocator()
 }
 
 struct Element;
-
-struct hclBuffer {
-    uint8_t pad[0x30];
-    uint32_t m_triangles_m_numElements;
-};
 
 struct Target {
     uint8_t pad[0xc0];
@@ -504,9 +485,9 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedB
 {
     uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->m_triangles_m_numElements;
+        count = inputMesh->m_triangles.m_numElements;
     }
-    if (inputMesh->m_triangles_m_numElements != 0) {
+    if (inputMesh->m_triangles.m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
         hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);

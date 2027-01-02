@@ -96,13 +96,13 @@ void AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles(unsigned __int64 
 namespace ns_AnimationSystemUtils_GetDirectoryFileID {
 extern char DirectoryFileSC;
 
-class BGSProcedureRangeExecState
+class AnimationSystemUtils
 {
 public:
     const void* AnimationSystemUtils_GetDirectoryFileID() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID() const
+const void* AnimationSystemUtils::AnimationSystemUtils_GetDirectoryFileID() const
 {
     return &DirectoryFileSC;
 }
@@ -110,9 +110,9 @@ const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID(
 
 // @f4 0x1414aebb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

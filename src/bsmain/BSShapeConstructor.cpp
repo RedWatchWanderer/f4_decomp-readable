@@ -446,7 +446,7 @@ struct Elem1_8
 	float f8;
 };
 
-unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Object* apThis, float afArg1, float afArg2, float afArg3)
+unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Object* apThis, float aP0, float aP1, float aP2)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm48(&apThis->k0);
@@ -456,9 +456,9 @@ unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Objec
 	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->f0 = afArg1;
-	v1->f4 = afArg2;
-	v1->f8 = afArg3;
+	v1->f0 = aP0;
+	v1->f4 = aP1;
+	v1->f8 = aP2;
 	}
 	}
 	return iindex;

@@ -2249,24 +2249,24 @@ long Scaleform::GFx::Stream::ReadS32()
 // @f4 0x1422fb5b0  Scaleform/gfx/GFx_Stream.cpp:175
 uint32_t Scaleform_GFx_Stream_ReadUInt();
 
-uint32_t Scaleform_GFx_Stream_ReadSInt(uint32_t unused, uint32_t bit)
+uint32_t Scaleform_GFx_Stream_ReadSInt(uint32_t unused, uint32_t bitcount)
 {
     uint32_t mask = Scaleform_GFx_Stream_ReadUInt();
-    uint8_t index = (uint8_t)(bit - 1);
+    uint8_t index = (uint8_t)(bitcount - 1);
     if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
+        mask |= 0xFFFFFFFFu << bitcount;
     return mask;
 }
 
 // @f4 0x1422fb5e0  Scaleform/gfx/gfx_streamcontext.h:235
 uint32_t Scaleform_GFx_StreamContext_ReadUInt();
 
-uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
+uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bitcount)
 {
     uint32_t mask = Scaleform_GFx_StreamContext_ReadUInt();
-    uint8_t index = (uint8_t)(bit - 1);
+    uint8_t index = (uint8_t)(bitcount - 1);
     if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
+        mask |= 0xFFFFFFFFu << bitcount;
     return mask;
 }
 
@@ -3123,13 +3123,13 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_char_AllocatorGH_char_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_char_AllocatorGH_char_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_char(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_char(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_char(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_char(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

@@ -1,13 +1,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // The animation-data-setup event; only its name is needed here.
 // src: RTTI (EventSource<AnimationDataSetupEvent>)
 struct AnimationDataSetupEvent;
 
-// The event notification result.  src: RTTI (ProcessEvent's return type)
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 template <class Event> class BSTEventSource;
 
@@ -16,6 +15,8 @@ extern "C" void* BSTArrayHeapAllocator_ctor(void* alloc);
 extern "C" void* BSTArrayBase_ctor(void* base);
 // Registers the new event source with the global event manager.  src: traced callee
 extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* mgr, void* source);
+// BSTEventSource<BSTGlobalEvent::KillSDMEvent>::UnregisterSink
+extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* mgr, void* source);
 // The singleton instance pointer this source registers itself in.
 // src: reasoned name (the global the event-source accessors test and cache)
 extern "C" void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
@@ -111,11 +112,17 @@ BSTGlobalEvent::EventSource<Event>::EventSource(void* mgr)
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(mgr, this);
 }
 
-// Shutdown events are handled by the manager, not here.  src: reasoned name
+// At the shutdown event the source stops listening and destroys itself (its storage is static, so nothing is freed).
 template <class Event>
-BSEventNotifyControl BSTGlobalEvent::EventSource<Event>::ProcessEvent(const KillSDMEvent&, ::BSTEventSource<KillSDMEvent>*)
+BSEventNotifyControl BSTGlobalEvent::EventSource<Event>::ProcessEvent(const KillSDMEvent&, ::BSTEventSource<KillSDMEvent>* src)
 {
-    return kContinue;
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(src, this);
+    EventSource<Event>* source = static_cast<EventSource<Event>*>(BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent);
+    if (source) {
+        source->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = NULL;
+    }
+    return Continue;
 }
 
 template struct BSTGlobalEvent::EventSource<AnimationDataSetupEvent>;

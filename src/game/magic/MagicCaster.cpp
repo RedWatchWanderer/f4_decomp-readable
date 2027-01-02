@@ -504,7 +504,7 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
 
 // @f4 0x140c63250  game/magic/MagicCaster.cpp:251
 namespace ns_MagicCaster_CastAbility {
-// addr: 0x140c632f0
+// addr: 0x140c63250
 
 class TESObjectREFR;
 class LocalActor;
@@ -1246,13 +1246,13 @@ typedef uint32_t (__fastcall* TargetCheckFn)(VTableObject* target);
 typedef VTableObject* (__fastcall* ProviderGetFn)(VTableObject* provider);
 typedef void (__fastcall* CompletionFn)(void* target, void* provider, uint32_t arg);
 
-void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* params)
+void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* arParams)
 {
-    if (params->pSpell == 0)
+    if (arParams->pSpell == 0)
         return;
 
     uint32_t zero = 0;
-    void* spell = params->pSpell;
+    void* spell = arParams->pSpell;
     self->pCurrentSpell = spell;
     if (spell != 0)
         ((SelfCallFn)self->unk00[0x15])(self);
@@ -1263,14 +1263,14 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
     }
     self->eState = zero;
     ((SelfCallArgFn)self->unk00[0x11])(self, spell);
-    MagicCaster_SetDesiredTarget(self, params->pTarget);
+    MagicCaster_SetDesiredTarget(self, arParams->pTarget);
 
-    void* ptarget = params->pTarget;
-    if (MagicItem_IsPermanent(params->pSpell))
+    void* ptarget = arParams->pTarget;
+    if (MagicItem_IsPermanent(arParams->pSpell))
     {
         if (ptarget == 0)
         {
-            VTableObject* targetObject = (VTableObject*)params->pSpell;
+            VTableObject* targetObject = (VTableObject*)arParams->pSpell;
             if (((TargetCheckFn)targetObject->unk00[0x6b])(targetObject) != 0)
                 goto failure;
             ptarget = ((SelfFetchFn)self->unk00[0xc])(self);
@@ -1279,20 +1279,20 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
         }
         VTableObject* providerObject = (VTableObject*)ptarget;
         void* pmagicTarget = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
-        if (pmagicTarget == 0 || MagicTarget_IsSpellTarget(pmagicTarget, params->pSpell)) goto failure;
-        bool flag = params->LoadCast;
-        void* data = params->pSource;
+        if (pmagicTarget == 0 || MagicTarget_IsSpellTarget(pmagicTarget, arParams->pSpell)) goto failure;
+        bool flag = arParams->LoadCast;
+        void* data = arParams->pSource;
         float scale = 1.0f;
         int state = (int)zero;
         if (!MagicCaster_FindTargets_uint(self, scale, &state, data, flag, zero != 0)) goto failure;
     }
     else
-    if (!MagicCaster_ReleaseCast(self, params->pSource, 0))
+    if (!MagicCaster_ReleaseCast(self, arParams->pSource, 0))
         return;
     {
-        CompletionFn completion = (CompletionFn)params->pSuccessCallback;
+        CompletionFn completion = (CompletionFn)arParams->pSuccessCallback;
         if (completion != 0)
-            completion(params->pSpell, ptarget, params->SuccessCallbackPayload);
+            completion(arParams->pSpell, ptarget, arParams->SuccessCallbackPayload);
     }
     return;
 failure:
@@ -1307,18 +1307,18 @@ extern "C" void MagicCaster_FindTargets_NiPoint3(void* owner, void* extras, void
                               float itemValue, float sourceValue,
                               bool useItemValue, bool useSourceValue);
 
-void MagicCaster_FindTargets_Explosion(void* owner, const void* source, const void* item)
+void MagicCaster_FindTargets_Explosion(void* owner, const void* apExplosion, const void* apProjectile)
 {
-    if (!source || !item)
+    if (!apExplosion || !apProjectile)
         return;
 
-    const char* sourceBytes = static_cast<const char*>(source);
-    const char* itemBytes = static_cast<const char*>(item);
+    const char* sourceBytes = static_cast<const char*>(apExplosion);
+    const char* itemBytes = static_cast<const char*>(apProjectile);
     float sourceValue = *reinterpret_cast<const float*>(sourceBytes + 0x53c);
     float itemValue = *reinterpret_cast<const float*>(itemBytes + 0x218);
 
     MagicCaster_FindTargets_NiPoint3(owner, const_cast<char*>(itemBytes + 0xd0),
-                  const_cast<void*>(item), 0, itemValue, sourceValue,
+                  const_cast<void*>(apProjectile), 0, itemValue, sourceValue,
                   true, true);
 }
 
@@ -3822,10 +3822,10 @@ bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, layout::BS
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -3887,9 +3887,9 @@ bool MagicCaster_lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& aHandle
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MagicCaster_lambda_2d22699f_operator_call(void*, void** handle)
+bool MagicCaster_lambda_2d22699f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -4010,12 +4010,12 @@ struct Cls {
     uint32_t iSize;
 };
 
-extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uint32_t start, void* value)
+extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* arArray, void* arValue, uint32_t aiStartIndex, void* arFunctor)
 {
-    uint32_t isize = self->iSize;
+    uint32_t isize = arArray->iSize;
     uint32_t iretIndex = 0xFFFFFFFF;
-    for (uint32_t i = start; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
-        if (Projectile_FindMatchingProjectileFunctor_operator_call(value, &self->pBuffer[i], key)) {
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
+        if (Projectile_FindMatchingProjectileFunctor_operator_call(arFunctor, &arArray->pBuffer[i], arValue)) {
             iretIndex = i;
         }
     }
@@ -4038,7 +4038,7 @@ public:
     Item** begin() const { return empty() ? 0 : pBuffer; }
     Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
-    uint32_t BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor);
+    uint32_t BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* functor);
 
     uint8_t unknown000[0x8];
     Item** pBuffer;
@@ -4046,12 +4046,12 @@ public:
     uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* functor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
     {
-        result = visitor->MagicCaster_FindTargetsInAreaFunctor_operator_call(item);
+        result = functor->MagicCaster_FindTargetsInAreaFunctor_operator_call(item);
         if (result != 1)
             break;
     }
@@ -4085,11 +4085,11 @@ int BSTArray_ForEach_lambda_6aec5a6b(ElementList* list, void* functor)
 
 // @f4 0x140c695b0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_6aec5a6b {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_6aec5a6b(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_6aec5a6b(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_6aec5a6b();
 
@@ -4097,7 +4097,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_6aec5a6b()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_6aec5a6b()
 {
     unk18++;
     BSTArray_ForEach_lambda_6aec5a6b(this);
@@ -4225,9 +4225,9 @@ struct TargetObject {
     void* m_pObject;
 };
 
-TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, void* unk_arg1) {
+TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, void* ahHandle) {
     self->m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(unk_arg1, self);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(ahHandle, self);
     return self;
 }
 
@@ -4250,9 +4250,9 @@ struct RefPtr
     RefObject* object;
 };
 
-RefPtr& NiPointer_Projectile_operator_assign_MagicCaster(RefPtr* self, RefPtr* source)
+RefPtr& NiPointer_Projectile_operator_assign_MagicCaster(RefPtr* self, RefPtr* arPtr)
 {
-    RefObject* next = source->object;
+    RefObject* next = arPtr->object;
     RefObject* previous = self->object;
     if (previous != next)
     {

@@ -218,24 +218,24 @@ extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t ali
 
 // src: reasoned name — allocates a zeroed block for the caller, aligned for the
 // aligned-allocation request type.
-void* BSNiAllocator_AllocateExternal(void* unused, size_t* pSize, uint32_t* pAlignment, uint32_t type)
+void* BSNiAllocator_AllocateExternal(void* unused, size_t* stSizeInBytes, uint32_t* stAlignment, uint32_t eEventType)
 {
     void* memory;
 
-    if (type == 0xd)
+    if (eEventType == 0xd)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, *pSize, *pAlignment, true);
+        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, *stSizeInBytes, *stAlignment, true);
     }
     else
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, *pSize, 0, false);
+        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, *stSizeInBytes, 0, false);
     }
 
-    memset(memory, 0, *pSize);
+    memset(memory, 0, *stSizeInBytes);
     return memory;
 }
 

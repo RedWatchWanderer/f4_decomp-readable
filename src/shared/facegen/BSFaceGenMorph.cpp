@@ -20,9 +20,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenMorph_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, key->aeNewPriority);
+bool BSFaceGenMorph_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -146,18 +146,18 @@ struct MorphAccess {
 };
 extern void CompactingStore_Accessor_ctor(MorphAccess *);
 extern void CompactingStore_Accessor_dtor(MorphAccess *);
-void ApplyStatisticalMorphToBase(const HeadMorph *morph, float weight, MorphPoint *points,
-                   unsigned count) {
-  if (weight >= -1.0f && !(weight > 1.0f)) {
+void ApplyStatisticalMorphToBase(const HeadMorph *apMorph, float afModifierValue, MorphPoint *apDestBaseVerts,
+                   unsigned auiNumVerts) {
+  if (afModifierValue >= -1.0f && !(afModifierValue > 1.0f)) {
     MorphAccess access;
     CompactingStore_Accessor_ctor(&access);
-    const unsigned *pwhichMeshVerts = morph->indices.begin();
-    unsigned uifirstIndex = morph->first;
-    for (unsigned i = 0; i < count; ++i) {
-      MorphPoint &point = points[pwhichMeshVerts[i]];
-      const MorphPoint &source = points[uifirstIndex + i];
+    const unsigned *pwhichMeshVerts = apMorph->indices.begin();
+    unsigned uifirstIndex = apMorph->first;
+    for (unsigned i = 0; i < auiNumVerts; ++i) {
+      MorphPoint &point = apDestBaseVerts[pwhichMeshVerts[i]];
+      const MorphPoint &source = apDestBaseVerts[uifirstIndex + i];
       MorphPoint delta = source - point;
-      delta = delta * weight;
+      delta = delta * afModifierValue;
       point += delta;
     }
     CompactingStore_Accessor_dtor(&access);

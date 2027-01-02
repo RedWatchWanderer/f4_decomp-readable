@@ -260,7 +260,7 @@ void memset_2(void* dst, int val, size_t count);
 namespace BSStorageDefs {
     enum ErrorCode : int {
         NONE = 0,
-        PARAM_ERROR = 1,
+        FAILED = 1,
         NOTSUPPORTED = 2
     };
     enum SeekMode : int {

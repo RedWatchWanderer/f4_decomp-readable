@@ -856,9 +856,9 @@ unsigned int BSDFPrePassShader_GetBonesVertexConstant(const BSDFPrePassShader*)
 
 // @f4 0x142867ce0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSDFPrePassShader_lambda_b1b998a0_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSDFPrePassShader_lambda_b1b998a0_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -892,9 +892,9 @@ bool __fastcall BSDFPrePassShader_lambda_b1b998a0_operator_call(  // src: PDB 1.
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDFPrePassShader_lambda_f86af920_operator_call(void*, void** handle)
+bool BSDFPrePassShader_lambda_f86af920_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -1332,7 +1332,7 @@ extern __declspec(thread) void* BSGraphics_pCurContext;
 namespace BSGraphics {
 
 enum TextureAddressMode {
-    TAM_WRAP = 0,
+    TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
     TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
     TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
     TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3
@@ -1342,7 +1342,7 @@ enum TextureFilterMode {
     TEXTURE_FILTER_MODE_NEAREST = 0,
     TEXTURE_FILTER_MODE_BILERP = 1,
     TEXTURE_FILTER_MODE_TRILERP = 2,
-    TFM_ANISOTROPIC = 3
+    TEXTURE_FILTER_MODE_ANISO = 3
 };
 
 struct RendererShadowState {

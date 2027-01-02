@@ -1286,9 +1286,9 @@ bool Scaleform_GFx_Clipboard_ContainsRichText(Clipboard* apArg1)
 // @f4 0x1422f78f0  Scaleform/kernel/sf_allocator.h:377
 void memmove_2(void* dest, const void* src, size_t count);
 
-void Scaleform_ConstructorMov_CopyArrayBackward_GFx(void* dest, const void* src, size_t count)
+void Scaleform_ConstructorMov_CopyArrayBackward_GFx(void* dst, const void* src, size_t count)
 {
-    memmove_2(dest, src, count << 4);
+    memmove_2(dst, src, count << 4);
 }
 
 // @f4 0x1422f7900  Scaleform/kernel/sf_allocator.h:359
@@ -1508,7 +1508,7 @@ int Scaleform_GFx_TextFieldDef_GetType()
 }
 
 // @f4 0x1422f7e60  Scaleform/gfx/GFx_Loader.h:985
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_Clipboard_HasFormat()
 {
     return false;
@@ -1859,13 +1859,13 @@ void KeyMapArrayData::Resize(UPInt newSize)
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextKeyMap(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_KeyMapEntry_AllocatorGH_KeyMapEntry_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_KeyMapEntry_AllocatorGH_KeyMapEntry_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_TextKeyMap(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_TextKeyMap(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_TextKeyMap(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_TextKeyMap(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -2077,10 +2077,10 @@ void Clipboard::SetText(const wchar_t* ptext, unsigned __int64 len)
 void Scaleform_GFx_Clipboard_SetStyledText(void*, void*, void*, void*);
 void Scaleform_GFx_Clipboard_SetText_wchar_t(void*, void*, void*);
 
-void Scaleform_GFx_Clipboard_SetTextAndStyledText(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void Scaleform_GFx_Clipboard_SetTextAndStyledText(void* apArg1, void* ptext, void* len, void* pstyledText)
 {
-    Scaleform_GFx_Clipboard_SetStyledText(apArg1, apArg4, apArg3, apArg4);
-    Scaleform_GFx_Clipboard_SetText_wchar_t(apArg1, apArg2, apArg3);
+    Scaleform_GFx_Clipboard_SetStyledText(apArg1, pstyledText, len, pstyledText);
+    Scaleform_GFx_Clipboard_SetText_wchar_t(apArg1, ptext, len);
 }
 
 // @f4 0x142b24460  Scaleform/kernel/sf_array.h:100

@@ -212,9 +212,9 @@ hkResult hknpShapeUtil::buildSphereMassProperties(const hknpShape::MassConfig& m
 // @f4 0x1417badf0  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:524
 void buildShapeDisplayGeometriesRecursive(void* a, void* b, void* c, void* d, uint8_t flag, void* extra);
 
-void hknpShapeUtil_buildShapeDisplayGeometries(void* a, void* b, void* c, void* d, void* extra)
+void hknpShapeUtil_buildShapeDisplayGeometries(void* shape, void* transform, void* scale, void* radiusMode, void* displayGeometriesOut)
 {
-    buildShapeDisplayGeometriesRecursive(a, b, c, d, 0, extra);
+    buildShapeDisplayGeometriesRecursive(shape, transform, scale, radiusMode, 0, displayGeometriesOut);
 }
 
 // @f4 0x1417bb470  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:653
@@ -1205,12 +1205,12 @@ void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(hknpCollisionQueryConte
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_hknpShapeUtil(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x1417bd160  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785

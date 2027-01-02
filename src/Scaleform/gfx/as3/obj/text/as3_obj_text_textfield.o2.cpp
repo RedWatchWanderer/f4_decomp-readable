@@ -47,9 +47,9 @@ struct Object3
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(TextField* apArg1, void* result, bool apArg3)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(TextField* apArg1, void* result, bool value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         apArg1->pDispObj->me0->m148 &= -0x21;
         return;
@@ -550,20 +550,20 @@ void TextField::getLineIndexAtPoint(long& result, double x, double y)
 // @f4 0x1423b4880  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:956
 extern "C" int32_t Scaleform_Render_Text_DocView_GetLineIndexOfChar(void* self, uint32_t index);
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar(void* self, uint32_t* out, int32_t index)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar(void* self, uint32_t* result, int32_t charIndex)
 {
-    if (index < 0) {
-        *out = 0xFFFFFFFFU;
+    if (charIndex < 0) {
+        *result = 0xFFFFFFFFU;
         return;
     }
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x60);
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xE0);
-    int32_t r = Scaleform_Render_Text_DocView_GetLineIndexOfChar(q, static_cast<uint32_t>(index));
+    int32_t r = Scaleform_Render_Text_DocView_GetLineIndexOfChar(q, static_cast<uint32_t>(charIndex));
     uint32_t v = 0xFFFFFFFFU;
     if (r != -1) {
         v = static_cast<uint32_t>(r);
     }
-    *out = v;
+    *result = v;
 }
 
 // @f4 0x1423b48c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:970
@@ -597,20 +597,20 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Te
 // @f4 0x1423b4c40  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1006
 extern "C" uint64_t Scaleform_Render_Text_DocView_GetLineOffset(void* self, uint32_t index);
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset(void* self, uint32_t* out, int32_t index)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset(void* self, uint32_t* result, int32_t lineIndex)
 {
-    if (index < 0) {
-        *out = 0xFFFFFFFFU;
+    if (lineIndex < 0) {
+        *result = 0xFFFFFFFFU;
         return;
     }
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x60);
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0xE0);
-    uint64_t r = Scaleform_Render_Text_DocView_GetLineOffset(q, static_cast<uint32_t>(index));
+    uint64_t r = Scaleform_Render_Text_DocView_GetLineOffset(q, static_cast<uint32_t>(lineIndex));
     uint32_t v = 0xFFFFFFFFU;
     if (r != 0xFFFFFFFFFFFFFFFFULL) {
         v = static_cast<uint32_t>(r);
     }
-    *out = v;
+    *result = v;
 }
 
 // @f4 0x1423b4dd0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1036
@@ -1148,9 +1148,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -1201,9 +1201,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -1254,9 +1254,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -1307,9 +1307,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -1360,9 +1360,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -1455,9 +1455,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -1639,7 +1639,7 @@ struct TextField
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void mouseWheelEnabledSet(void* apArg2, bool apArg3);
+    void mouseWheelEnabledSet(void* result, bool value);
 };
 
 struct Object2
@@ -1649,9 +1649,9 @@ struct Object2
 };
 
 
-void TextField::mouseWheelEnabledSet(void* result, bool apArg3)
+void TextField::mouseWheelEnabledSet(void* result, bool value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mfc |= 0x80;
         return;
@@ -2090,9 +2090,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -2201,14 +2201,14 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet(TargetObject* self
 extern "C" void Scaleform_Render_Text_DocView_SetVScrollOffset(void* self, int index);
 extern "C" void Scaleform_GFx_TextField_SetDirtyFlag(void* self);
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet(void* self, int unused, int count)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet(void* self, int result, int value)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x60);
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xE0);
-    if (count < 1) {
-        count = 1;
+    if (value < 1) {
+        value = 1;
     }
-    Scaleform_Render_Text_DocView_SetVScrollOffset(target, count - 1);
+    Scaleform_Render_Text_DocView_SetVScrollOffset(target, value - 1);
     Scaleform_GFx_TextField_SetDirtyFlag(obj);
 }
 
@@ -2344,9 +2344,9 @@ void TextField::selectionEndIndexGet(void* out_ptr) {
 // @f4 0x1423b7ce0  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:240
 void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor(void* obj, void* unused, uint32_t value)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor(void* obj, void* result, uint32_t hexColor)
 {
-    uint32_t temp = value;
+    uint32_t temp = hexColor;
     ((uint8_t*)&temp)[3] = 0xff;
     Scaleform_GFx_StaticTextSnapshotData_SetSelectColor((uint8_t*)obj + 0x40, &temp);
 }
@@ -2456,23 +2456,23 @@ struct StyleSheet
     uint8_t unk00[0x58];
     StyleManager writer;
 
-    void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const void* owner, const ASString& name, const Value& value);
+    void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const void* result, const ASString& styleName, const Value& styleObject);
 };
 
 // Writes one named member: a null value as its bare name (names starting with '.' are
 // marked), an object value as "name{...}" with the object's contents in braces.
-void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const void* result, const ASString& name, const Value& styleObject)
+void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const void* result, const ASString& styleName, const Value& styleObject)
 {
-    if (name.GetSize() == 0)
+    if (styleName.GetSize() == 0)
         return;
     if (styleObject.IsNull())
     {
-        if (name.GetSize() > 0)
+        if (styleName.GetSize() > 0)
         {
-            if (name.ToCStr()[0] == '.')
-                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(Scaleform::Render::Text::StyleManagerBase_KeyType::CSS_Class, name.ToCStr(), -1);
+            if (styleName.ToCStr()[0] == '.')
+                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(Scaleform::Render::Text::StyleManagerBase_KeyType::CSS_Class, styleName.ToCStr(), -1);
             else
-                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(Scaleform::Render::Text::StyleManagerBase_KeyType::CSS_Tag, name.ToCStr(), -1);
+                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(Scaleform::Render::Text::StyleManagerBase_KeyType::CSS_Tag, styleName.ToCStr(), -1);
         }
         return;
     }
@@ -2481,7 +2481,7 @@ void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const v
     {
         ScriptObject* object = styleObject.object;
         String text;
-        text.AppendString(name.ToCStr(), -1);
+        text.AppendString(styleName.ToCStr(), -1);
         text.AppendChar('{');
         Scaleform_GFx_AS3_CSSStringBuilder_Process(text, object);
         text.AppendChar('}');
@@ -2627,9 +2627,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -4152,9 +4152,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")

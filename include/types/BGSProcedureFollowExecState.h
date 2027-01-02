@@ -16,6 +16,7 @@ class IAIWorldLocation;
 class BGSProcedureFollowExecState : public BGSTypedItem<BGSProcedureFollowExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureFollowExecState();
     virtual ~BGSProcedureFollowExecState();
     void Process(BGSProcessContext &, bool);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

@@ -297,7 +297,7 @@ struct hkcdTreeQueries
         hkBool32 m_continue;
 
         template <typename Context>
-        void processLeaf(const Context& context);
+        void processLeaf(const Context& leaf);
     };
 };
 
@@ -309,9 +309,9 @@ template <>
 template <>
 template <>
 void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsWithEarlyExitWrapper<TJunctionsQuery>::
-    processLeaf<NodeContext>(const NodeContext& context)
+    processLeaf<NodeContext>(const NodeContext& leaf)
 {
-    m_continue = m_continue && m_query.processLeaf(context);
+    m_continue = m_continue && m_query.processLeaf(leaf);
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_hkGeometryProcessingInternals
 #pragma pop_macro("g_vectorfConstants")

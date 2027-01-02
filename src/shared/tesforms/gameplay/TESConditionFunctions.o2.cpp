@@ -741,21 +741,21 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_TESConditionFunctions(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
         void** entries;
-        if (object->unknown000 & 0x80000000)
-            entries = &object->data;
+        if (arArray->unknown000 & 0x80000000)
+            entries = &arArray->data;
         else
-            entries = (void**)object->data;
-        if (entries[startIndex] == target->value)
-            result = startIndex;
+            entries = (void**)arArray->data;
+        if (entries[aiStartIndex] == arValue->value)
+            result = aiStartIndex;
     }
     return result;
 }
@@ -1144,7 +1144,6 @@ namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99 {
 // TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99: when the owner has its shared data, adds a_item to the data's list under the
 // data's lock.
 
-
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* a_lock) throw();
 
@@ -1265,9 +1264,9 @@ int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(AIProcess* owner, uint8_t 
 int AIProcess_ForEachEquippedItem_lambda_1d513bb3(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_092a8db5(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_092a8db5(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_1d513bb3(process, 0x2b, &slot);
 }
 
@@ -1468,7 +1467,6 @@ namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
 public:
@@ -1482,7 +1480,6 @@ struct Unknown_Functor {
     const void* const* vtable;
     Unknown_ScrapAllocator* allocator;
 };
-
 
 // The forms a container holds that the condition counts.  src: PC_PDB_2019 (anonymous namespace)::GetItemCountFunctor
 struct GetItemCountFunctor {
@@ -1562,15 +1559,15 @@ void BGSListForm::ForEachInList(GetItemCountFunctor& arFunc)
 }   // namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor
 
 // @f4 0x1404dcc70  bscore/bstarrayalg.h:305
-bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions(uint8_t* arr, const uint64_t* key)
+bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions(uint8_t* arArray, const uint64_t* arValue)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -1742,7 +1739,6 @@ namespace ns_GetItemCountFunctor_ctor {
 
 // BSTArrayBase constructor (not declared in BSTArray.h yet).
 void BSTArrayBase_ctor(BSTArrayBase* array);
-
 
 // A BSScrapArray of forms.
 struct GetItemCountFunctor {
@@ -2240,7 +2236,6 @@ struct Container {
     BSTArrayBase base;
 };
 
-
 int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* apFormListForm)
 {
     if (apFormListForm)
@@ -2347,6 +2342,10 @@ struct TBO_InstanceData
     int uiRefCount; // +0x8
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
 {
@@ -2369,7 +2368,11 @@ void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -2403,8 +2406,11 @@ struct ObjectTypeInfo
     int uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESObjectREFRDef_IAliasFunctor_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int apArg2)
@@ -2420,16 +2426,20 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
     BSFixedString_dtor(&apArg1->m18);
     if (apArg1->pScriptType != 0)
     {
-        ObjectTypeInfo* scriptType = apArg1->pScriptType;
+        ObjectTypeInfo* value4 = apArg1->pScriptType;
         if (_InterlockedDecrement((long*)&apArg1->pScriptType->uiRefCount) == 0)
         {
-            scriptType->vf0(1);
+            value4->vf0(1);
         }
     }
     apArg1->m0 = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -2576,7 +2586,6 @@ struct TBO_InstanceData
     virtual void vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 void BSScrapArrayAllocator_Deallocate(BSTArray_EquippedItem_BSScrapArrayAllocator*);
 
@@ -2726,7 +2735,7 @@ namespace BSScript {
 class TypeInfo {
 public:
     // The raw type codes.  src: reasoned (int 3 and bool 5, read from the code)
-    enum RawType { kNone = 0, kObject = 1, kString = 2, kInt = 3, kFloat = 4, kBool = 5 };
+    enum RawType { NONE = 0, OBJECT = 1, STRING = 2, INT = 3, FLOAT = 4, BOOL = 5 };
 
     // BSScript::TypeInfo::GetRawType  // src: modding community (Buffout 4 PDB)
     RawType BSScript_TypeInfo_GetRawType() const;
@@ -2761,7 +2770,7 @@ template <>
 bool TypeTraits<bool>::ExtractFromVariable(Variable& akVar, IVirtualMachine& vm)
 {
     bool result = false;
-    if (akVar.VarType.BSScript_TypeInfo_GetRawType() == TypeInfo::kBool) {
+    if (akVar.VarType.BSScript_TypeInfo_GetRawType() == TypeInfo::BOOL) {
         result = akVar.uiValue.p != 0;
     }
     return result;
@@ -2802,7 +2811,6 @@ unsigned ActorState::GetFlyState() const
 // @f4 0x1404ddfa0  game/ai/ActorState.h:45
 namespace ns_ActorState_GetFlying {
 // Same code as 0x140dc3af0 (matched). Original: ActorState::GetFlying
-
 
 extern "C" bool ActorState_GetFlying(TargetStruct* self)
 {
@@ -3172,27 +3180,6 @@ void* FixedStrings_QBip01Spine()
 {
     return FixedStrings_strBip01Spine;
 }
-
-// @f4 0x1404de7c0  bscore/BSTSmallArray.inl:77
-namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_104_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_104_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer
 
 // @f4 0x1404de7e0  game/ai/Actor.h:2578
 namespace ns_Actor_QCheckAddEffectDualCast {
@@ -4824,10 +4811,10 @@ struct ScriptArrayCallbackImpl5 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_f95be250e8271d8ad375030edbfb2dd7>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Copy(const ScriptArrayCallbackImpl5* impl, void* where)
+ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Copy(const ScriptArrayCallbackImpl5* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(where);
+    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }
@@ -4961,10 +4948,10 @@ struct ScriptArrayCallbackImpl5 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_f95be250e8271d8ad375030edbfb2dd7>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Move(const ScriptArrayCallbackImpl5* impl, void* where)
+ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Move(const ScriptArrayCallbackImpl5* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(where);
+    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }

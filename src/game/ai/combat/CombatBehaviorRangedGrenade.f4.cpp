@@ -1548,7 +1548,7 @@ public:
 };
 class CombatUtilities {
 public:
-  static float CalculateDesiredAttackRange(Actor *apTarget, TESObjectREFR *apAttacker);
+  static float CalculateDesiredAttackRange(Actor *apAttacker, TESObjectREFR *apTarget);
 };
 
 static inline bool IsBeyondRange(Actor *apTarget, Actor *apAttacker, float afRange) {

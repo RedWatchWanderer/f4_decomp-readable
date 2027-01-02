@@ -129,16 +129,16 @@ struct Cls_141c7eca0 {
     void* spBound;
 };
 
-extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* self, void* arg)
+extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* self, void* arStream)
 {
-    bool bresult = NiPSysModifier_RegisterStreamables(self, arg);
+    bool bresult = NiPSysModifier_RegisterStreamables(self, arStream);
     if (bresult) {
         void* obj = self->spBound;
         if (obj != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vtbl[0x1d]);
-            fn(obj, arg);
+            fn(obj, arStream);
         }
     }
     return bresult;

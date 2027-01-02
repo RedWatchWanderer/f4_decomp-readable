@@ -16,6 +16,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "enums/BSScript_Internal_StringIndexSize.h"
 
 inline void* operator new(size_t, void* apMemory) { return apMemory; }
 inline void operator delete(void*, void*) {}
@@ -398,11 +399,6 @@ namespace BSScript
 
     namespace Internal
     {
-        enum StringIndexSize
-        {
-            kSmall = 0,
-            kLarge = 1
-        };
 
         class ReadableStringTable
         {
@@ -534,7 +530,7 @@ namespace BSScript
                     pErrorLogger->PostError<char*>(serrorString, ErrorLogger::ERR_ERROR);
                     bSuccess = false;
                 } else if (bSuccess) {
-                    bSuccess = kStringTable.Init(arBuffer, (usSaveVersion >= 3) ? kLarge : kSmall);
+                    bSuccess = kStringTable.Init(arBuffer, (usSaveVersion >= 3) ? Large : Small);
                     if (!bSuccess) {
                         pErrorLogger->PostError("Failed to load string table for internal VM save data", ErrorLogger::ERR_ERROR);
                     } else if (!kTypeTable.Init(arBuffer, *this, *this)) {

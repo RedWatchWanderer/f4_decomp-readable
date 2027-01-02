@@ -238,10 +238,10 @@ struct Header {
     uint32_t m_mask;
 };
 
-void* hkbInternal_hks_HashTable_hashPartAllocationToNodes(const Header* header, char* base)
+void* hkbInternal_hks_HashTable_hashPartAllocationToNodes(const Header* header, char* alloc)
 {
     uint32_t index = header->m_mask + 1;
-    return base + (uint64_t)(index * 3) * 8;
+    return alloc + (uint64_t)(index * 3) * 8;
 }
 
 // @f4 0x141a1d2f0  Havok/script/vm/virtualmachine/kstable/table.cpp:93

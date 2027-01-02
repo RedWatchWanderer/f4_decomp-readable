@@ -87,11 +87,11 @@ Scaleform_Render_ImageScanlineBuffer_2048* Scaleform_Render_ImageScanlineBuffer_
 // @f4 0x142301cd0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -913,12 +913,12 @@ uint32_t Scaleform_Render_MemoryBufferImage_GetUse(const MemoryBufferImage* obje
 // @f4 0x1423027b0  Scaleform/gfx/GFx_ImageSupport.cpp:69
 extern const uint16_t GFx_UndoPremultiplyTable[256];
 
-void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* rgb, uint8_t alpha)
+void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* prgb, uint8_t alpha)
 {
     uint32_t scale = GFx_UndoPremultiplyTable[alpha];
-    rgb[0] = static_cast<uint8_t>(((rgb[0] <= alpha ? rgb[0] : alpha) * scale) >> 8);
-    rgb[1] = static_cast<uint8_t>(((rgb[1] <= alpha ? rgb[1] : alpha) * scale) >> 8);
-    rgb[2] = static_cast<uint8_t>(((rgb[2] <= alpha ? rgb[2] : alpha) * scale) >> 8);
+    prgb[0] = static_cast<uint8_t>(((prgb[0] <= alpha ? prgb[0] : alpha) * scale) >> 8);
+    prgb[1] = static_cast<uint8_t>(((prgb[1] <= alpha ? prgb[1] : alpha) * scale) >> 8);
+    prgb[2] = static_cast<uint8_t>(((prgb[2] <= alpha ? prgb[2] : alpha) * scale) >> 8);
 }
 
 // @f4 0x142302820  Scaleform/gfx/GFx_ImageSupport.cpp:117

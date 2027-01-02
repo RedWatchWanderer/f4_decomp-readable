@@ -7,13 +7,13 @@
 namespace ns_BSBehaviorGraphSwapGenerator_staticClass {
 extern char BSBehaviorGraphSwapGeneratorClass;
 
-class BGSProcedureRangeExecState
+class BSBehaviorGraphSwapGenerator
 {
 public:
     const void* BSBehaviorGraphSwapGenerator_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::BSBehaviorGraphSwapGenerator_staticClass() const
+const void* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_staticClass() const
 {
     return &BSBehaviorGraphSwapGeneratorClass;
 }
@@ -26,10 +26,10 @@ const void* BGSProcedureRangeExecState::BSBehaviorGraphSwapGenerator_staticClass
 // block in place and hands it back.
 void *BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(void *object, int mode);
 
-void finishLoadedObjectBSBehaviorGraphSwapGenerator(void *object, int mode)
+void finishLoadedObjectBSBehaviorGraphSwapGenerator(void *object, int finishing)
 {
     if (object != nullptr)
-        BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(object, mode);
+        BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(object, finishing);
 }
 
 // @f4 0x141df09e0  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:105

@@ -2203,14 +2203,14 @@ void Scaleform_HeapPT_AllocEngine_freeSegmentLocked(uint64_t self,uint64_t seg)
 void* Scaleform_HeapPT_AllocEngine_Alloc(void* allocator, size_t count, size_t flags);
 void Scaleform_HeapPT_AllocEngine_Free(void* allocator, void* destination, const void* source);
 
-void* Scaleform_HeapPT_AllocEngine_reallocGeneral(void* allocator, void* destination, const void* source, size_t sourceSize, size_t capacity, size_t index)
+void* Scaleform_HeapPT_AllocEngine_reallocGeneral(void* allocator, void* seg, const void* oldPtr, size_t oldSize, size_t newSize, size_t alignShift)
 {
-    void* result = Scaleform_HeapPT_AllocEngine_Alloc(allocator, capacity, (size_t)1 << index);
+    void* result = Scaleform_HeapPT_AllocEngine_Alloc(allocator, newSize, (size_t)1 << alignShift);
     if (result != 0)
     {
-        size_t copySize = sourceSize < capacity ? sourceSize : capacity;
-        memcpy(result, source, copySize);
-        Scaleform_HeapPT_AllocEngine_Free(allocator, destination, source);
+        size_t copySize = oldSize < newSize ? oldSize : newSize;
+        memcpy(result, oldPtr, copySize);
+        Scaleform_HeapPT_AllocEngine_Free(allocator, seg, oldPtr);
     }
     return result;
 }

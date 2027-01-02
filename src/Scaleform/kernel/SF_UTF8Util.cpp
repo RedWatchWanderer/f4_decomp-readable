@@ -868,24 +868,24 @@ UInt32 Scaleform_UTF8Util_GetCharAt(SPInt index, const char* putf8str, SPInt len
 // src: PDB 1.10.155 name Scaleform::UTF8Util::GetEncodeCharSize.
 // Returns how many bytes a code point takes in UTF-8, using the original 1-6 byte form of the encoding;
 // 0 for values above 0x7FFFFFFF.
-int Scaleform_UTF8Util_GetEncodeCharSize(unsigned int codePoint)
+int Scaleform_UTF8Util_GetEncodeCharSize(unsigned int ucs_character)
 {
-    if (codePoint <= 0x7F) {
+    if (ucs_character <= 0x7F) {
         return 1;
     }
-    if (codePoint <= 0x7FF) {
+    if (ucs_character <= 0x7FF) {
         return 2;
     }
-    if (codePoint <= 0xFFFF) {
+    if (ucs_character <= 0xFFFF) {
         return 3;
     }
-    if (codePoint <= 0x1FFFFF) {
+    if (ucs_character <= 0x1FFFFF) {
         return 4;
     }
-    if (codePoint <= 0x3FFFFFF) {
+    if (ucs_character <= 0x3FFFFFF) {
         return 5;
     }
-    return codePoint <= 0x7FFFFFFF ? 6 : 0;
+    return ucs_character <= 0x7FFFFFFF ? 6 : 0;
 }
 
 // @f4 0x14211e010  Scaleform/kernel/SF_UTF8Util.cpp:285

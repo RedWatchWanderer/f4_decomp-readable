@@ -28,30 +28,30 @@ public:
         MODE_COPY_DATA
     };
 
-    static hkResult getGeometryInsideAabb(const hkGeometry& input, hkGeometry& output, const hkAabb& aabb,
+    static hkResult getGeometryInsideAabb(const hkGeometry& geometryIn, hkGeometry& geometryOut, const hkAabb& aabb,
                                          hkArray<int>& vertexRemap, GetGeometryInsideAabbMode mode);
 };
 
 // src: PC_PDB_2019 0x141834030
-hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeometry& geometryOut, const hkAabb& aabb,
+hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& geometryIn, hkGeometry& geometryOut, const hkAabb& aabb,
                                               hkArray<int>& vertexRemap, GetGeometryInsideAabbMode mode)
 {
     const int unmappedVertex = -1;
     vertexRemap.clear();
-    const hkResult vertexRemapRes = vertexRemap.reserve(input.m_vertices.getSize());
+    const hkResult vertexRemapRes = vertexRemap.reserve(geometryIn.m_vertices.getSize());
     if (vertexRemapRes != HK_SUCCESS) {
         return HK_FAILURE;
     }
-    vertexRemap.setSize(input.m_vertices.getSize(), unmappedVertex);
+    vertexRemap.setSize(geometryIn.m_vertices.getSize(), unmappedVertex);
 
     int numVertices = 0;
     int numTriangles = 0;
-    for (int i = 0; i < input.m_triangles.getSize(); ++i) {
-        const hkGeometry::Triangle& triangle = input.m_triangles[i];
+    for (int i = 0; i < geometryIn.m_triangles.getSize(); ++i) {
+        const hkGeometry::Triangle& triangle = geometryIn.m_triangles[i];
         const hkVector4 verts[3] = {
-            input.m_vertices[triangle.m_indices[0]],
-            input.m_vertices[triangle.m_indices[1]],
-            input.m_vertices[triangle.m_indices[2]],
+            geometryIn.m_vertices[triangle.m_indices[0]],
+            geometryIn.m_vertices[triangle.m_indices[1]],
+            geometryIn.m_vertices[triangle.m_indices[2]],
         };
         hkAabb triangleBounds;
         triangleBounds.setFromTriangle(verts[0], verts[1], verts[2]);

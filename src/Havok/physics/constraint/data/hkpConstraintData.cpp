@@ -11,15 +11,15 @@
 #include "types/hkpConstraintAtom.h"
 
 // @f4 0x1419c8270  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkpConstraintData(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkpConstraintData(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x1419c8280  Havok/common/base/math/functions/hkmathfuncs.h:828
-int hkMath_max2_int(int apArg1, int apArg2)
+int hkMath_max2_int(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x1419c8290  Havok/physics/constraint/data/hkpConstraintData.cpp:16
@@ -208,9 +208,9 @@ Object* hkpConstraintData_getInertiaStabilizationFactor(void* apArg1, Object* ap
 
 // @f4 0x1419c8360  Havok/physics/constraint/data/hkpConstraintData.cpp:31
 // src: PC_PDB_2019 0x1419c8360  virtual hkpSolverResults* hkpConstraintData::getSolverResults(hkpConstraintRuntime* runtime) const
-void* hkpConstraintData_getSolverResults(unsigned __int64 size, void* p)
+void* hkpConstraintData_getSolverResults(unsigned __int64 size, void* runtime)
 {
-    return p;
+    return runtime;
 }
 
 // @f4 0x1419c8370  Havok/physics/constraint/data/hkpConstraintData.cpp:23
@@ -728,8 +728,8 @@ void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D(hkpConst
 
 // @f4 0x1419c8710  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkpConstraintAtom: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_hkpConstraintAtom(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_hkpConstraintAtom(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x1419c8720  Havok/common/base/types/hkBaseTypes.h:759
@@ -753,10 +753,10 @@ struct AllocationStats {
     uint32_t m_numSolverElemTemps;
 };
 
-void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* stats) {
-    stats->m_sizeOfSchemas += 0x40;
-    stats->m_numSolverResults += 2;
-    stats->m_numSolverElemTemps += 2;
+void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* infoOut) {
+    infoOut->m_sizeOfSchemas += 0x40;
+    infoOut->m_numSolverResults += 2;
+    infoOut->m_numSolverElemTemps += 2;
 }
 
 // @f4 0x1419c8740  Havok/physics/constraint/atom/hkpConstraintAtom.h:235
@@ -843,11 +843,11 @@ void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
 }
 
 // @f4 0x1419c8790  Havok/physics/constraint/atom/hkpConstraintAtom.h:774
-void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x30;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x30;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c87a0  Havok/physics/constraint/atom/hkpConstraintAtom.h:942
@@ -903,19 +903,19 @@ void hkpBallSocketConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut
 }   // namespace ns_hkpBallSocketConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c87c0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1313
-void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x40;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x40;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c87d0  Havok/physics/constraint/atom/hkpConstraintAtom.h:852
-void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x30;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x30;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c87e0  Havok/physics/constraint/atom/hkpConstraintAtom.h:321
@@ -945,19 +945,19 @@ struct CounterBlock {
 };
 
 // src: no development-build name is bound to this address
-void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBlock* counters)
+void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBlock* infoOut)
 {
-    counters->m_sizeOfSchemas += 128;
-    counters->m_numSolverResults += 3;
-    counters->m_numSolverElemTemps += 3;
+    infoOut->m_sizeOfSchemas += 128;
+    infoOut->m_numSolverResults += 3;
+    infoOut->m_numSolverElemTemps += 3;
 }
 
 // @f4 0x1419c8800  Havok/physics/constraint/atom/hkpConstraintAtom.h:617
-void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x30;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x30;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c8810  Havok/physics/constraint/atom/hkpConstraintAtom.h:1032
@@ -987,11 +987,11 @@ void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
 }   // namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8820  Havok/physics/constraint/atom/hkpConstraintAtom.h:677
-void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x40;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x40;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c8830  Havok/physics/constraint/atom/hkpConstraintAtom.h:1201
@@ -1014,27 +1014,27 @@ void hkpLinMotorConstraintAtom_addToConstraintInfo(const hkpLinMotorConstraintAt
 }   // namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8840  Havok/physics/constraint/atom/hkpConstraintAtom.h:646
-void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x40;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x40;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c8850  Havok/physics/constraint/atom/hkpConstraintAtom.h:1239
-void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x40;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x40;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c8860  Havok/physics/constraint/atom/hkpConstraintAtom.h:1266
-void hkpRackAndPinionConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpRackAndPinionConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x40;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x40;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c8870  Havok/physics/constraint/atom/hkpConstraintAtom.h:996
@@ -1064,19 +1064,19 @@ void hkpRagdollMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoO
 }   // namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8880  Havok/physics/constraint/atom/hkpConstraintAtom.h:491
-void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x30;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x30;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c8890  Havok/physics/constraint/atom/hkpConstraintAtom.h:804
-void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* infoOut)
 {
-    stats->m_sizeOfSchemas += 0x30;
-    stats->m_numSolverResults++;
-    stats->m_numSolverElemTemps++;
+    infoOut->m_sizeOfSchemas += 0x30;
+    infoOut->m_numSolverResults++;
+    infoOut->m_numSolverElemTemps++;
 }
 
 // @f4 0x1419c88a0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1137

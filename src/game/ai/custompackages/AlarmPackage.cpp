@@ -1121,16 +1121,16 @@ struct AlarmPackage_IsCrimeInList_Node
 // Reasoned: whether the list at 0xc8 contains the item.
 struct AlarmPackage_IsCrimeInList_Object
 {
-    bool AlarmPackage_IsCrimeInList(void* item) const;
+    bool AlarmPackage_IsCrimeInList(void* apCrime) const;
 
     uint8_t            unk00[0xc8];
     AlarmPackage_IsCrimeInList_Node Crimes; // 0xc8
 };
 
-bool AlarmPackage_IsCrimeInList_Object::AlarmPackage_IsCrimeInList(void* item) const
+bool AlarmPackage_IsCrimeInList_Object::AlarmPackage_IsCrimeInList(void* apCrime) const
 {
     const AlarmPackage_IsCrimeInList_Node* node = &Crimes;
-    while (node && node->m_item != item)
+    while (node && node->m_item != apCrime)
         node = node->m_pkNext;
     return node != NULL;
 }
@@ -1341,7 +1341,7 @@ void AlarmPackage_InitLoadGame(void)
 }
 
 // @f4 0x140f516e0  game/ai/AIProcess.h:1380
-void* AlarmPackage_lambda_b807a286_ctor(void** self, void* value) { *self = value; return self; }
+void* AlarmPackage_lambda_b807a286_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140f516f0  game/ai/AIProcess.h:1380
 namespace ns_AlarmPackage_lambda_b807a286_operator_call {
@@ -1379,9 +1379,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
+bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
