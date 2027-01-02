@@ -39,15 +39,15 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 // @f4 0x1423186d0  Scaleform/kernel/sf_hash.h:283
 void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(const void* object, const void* key, const uint8_t* source, uint64_t hash);
 
-void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* key, const uint8_t* source)
+void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* pmemAddr, const uint8_t* key)
 {
     uint64_t count = 4;
     uint64_t hash = 0x1505;
     do {
-        uint8_t value = source[--count];
+        uint8_t value = key[--count];
         hash = hash * 0x1003f + value;
     } while (count != 0);
-    Scaleform_HashSetBase_add_uint_HashsetCachedEntry(object, key, source, hash);
+    Scaleform_HashSetBase_add_uint_HashsetCachedEntry(object, pmemAddr, key, hash);
 }
 
 // @f4 0x142318700  Scaleform/render/render_boundbox.h:234

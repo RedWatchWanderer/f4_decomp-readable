@@ -1405,13 +1405,13 @@ struct hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Object
     int count;
 };
 
-void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Object* obj, hkbVariableValue* out, int index, uint16_t* value, bool flag)
+void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Object* syncVariableSetup, hkbVariableValue* value, int variableIndex, uint16_t* memberDataPtr, bool reverse)
 {
-    if (flag) {
-        hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry* entries = obj->entries;
-        uint16_t selected = *value;
-        if (entries && index < obj->count) {
-            hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry* entry = &entries[index];
+    if (reverse) {
+        hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry* entries = syncVariableSetup->entries;
+        uint16_t selected = *memberDataPtr;
+        if (entries && variableIndex < syncVariableSetup->count) {
+            hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry* entry = &entries[variableIndex];
             uint16_t low = entry->value;
             uint16_t high = entry->limit;
             if ((int16_t)selected < (int16_t)low)
@@ -1419,10 +1419,10 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVaria
             else if ((int16_t)selected > (int16_t)high)
                 selected = high;
         }
-        out->m_value = (int16_t)selected;
+        value->m_value = (int16_t)selected;
         return;
     }
-    *value = (uint16_t)out->m_value;
+    *memberDataPtr = (uint16_t)value->m_value;
 }
 
 // @f4 0x1418d2860  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15

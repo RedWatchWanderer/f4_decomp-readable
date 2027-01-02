@@ -408,17 +408,17 @@ struct KeySetOwner
     KeySet keys;
 };
 
-int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* const& key, void* unused, KeySetOwner*& owner, bool& empty)
+int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* const& key, void* unused, KeySetOwner*& apTargetList, bool& arbRemove)
 {
-    empty = owner == 0;
-    if (!empty)
+    arbRemove = apTargetList == 0;
+    if (!arbRemove)
     {
-        KeySetOwner* current = owner;
+        KeySetOwner* current = apTargetList;
         uint32_t crc;
         BSCRC32_GenerateCRC_uint64(crc, key, 0);
         RemoveHint hint;
         current->keys.BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(current->keys.entries, crc, key, hint);
-        empty = owner->keys.size() == 0;
+        arbRemove = apTargetList->keys.size() == 0;
     }
     return BSContainer::Continue;
 }

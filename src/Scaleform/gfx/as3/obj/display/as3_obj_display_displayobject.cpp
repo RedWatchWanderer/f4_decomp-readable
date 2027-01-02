@@ -13988,23 +13988,23 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 
-Object* Scaleform_GFx_AS3_UnboxArgV2_unsigned_long_long_long_ctor(Object* vm, VM* a_result, void* result, int argv, Object6* da, Object2* apArg6)
+Object* Scaleform_GFx_AS3_UnboxArgV2_unsigned_long_long_long_ctor(Object* vm, VM* a_result, void* result, int argc, Object6* argv, Object2* da)
 {
     StackObj58 tmp;
     vm->Result = result;
     vm->Vm = a_result;
     vm->r = 0;
     Object3* sub = (Object3*)&vm->m18;
-    sub->m0 = apArg6->_0;
-    if (argv != 0)
+    sub->m0 = da->_0;
+    if (argc != 0)
     {
-        Scaleform_GFx_AS3_Value_Convert2Int32(da, &tmp, sub);
+        Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&vm->m20;
-    sub2->m0 = apArg6->_1;
-    if (a_result->HandleException == 0 && (unsigned int)argv > 1)
+    sub2->m0 = da->_1;
+    if (a_result->HandleException == 0 && (unsigned int)argc > 1)
     {
-        Scaleform_GFx_AS3_Value_Convert2Int32(&da->m20, &tmp, sub2);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
     }
     return vm;
 }

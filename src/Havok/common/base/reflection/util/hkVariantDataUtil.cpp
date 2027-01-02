@@ -191,12 +191,12 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 // @f4 0x141932840  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:185
 void hkVariantDataUtil_setInt(int code, void* arg, void* arg2);
 
-void hkVariantDataUtil_setInt_2(int code, int value, void* arg, void* arg2)
+void hkVariantDataUtil_setInt_2(int type, int subType, void* data, void* value)
 {
-    if (code == 0x18 || code == 0x1f)
-        hkVariantDataUtil_setInt(value, arg, arg2);
+    if (type == 0x18 || type == 0x1f)
+        hkVariantDataUtil_setInt(subType, data, value);
     else
-        hkVariantDataUtil_setInt(code, arg, arg2);
+        hkVariantDataUtil_setInt(type, data, value);
 }
 
 // @f4 0x141932870  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:203

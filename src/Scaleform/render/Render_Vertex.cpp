@@ -358,49 +358,49 @@ uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat,
 }
 
 // @f4 0x14233edd0  Scaleform/render/Render_Vertex.cpp:169
-void Scaleform_Render_CopyVertexElements(uint8_t* src, uint64_t srcStride, uint8_t* dest, uint64_t destStride, uint64_t count, uint64_t copySize)
+void Scaleform_Render_CopyVertexElements(uint8_t* source, uint64_t sourceFormatSize, uint8_t* dest, uint64_t destFormatSize, uint64_t elementSize, uint64_t count)
 {
-    uint8_t* srcCur = src;
+    uint8_t* srcCur = source;
     uint8_t* destCur = dest;
-    uint8_t* srcEnd = src + srcStride * copySize;
+    uint8_t* srcEnd = source + sourceFormatSize * count;
 
-    switch (count) {
+    switch (elementSize) {
     case 1:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
                 uint8_t value = *srcCur;
-                srcCur += srcStride;
+                srcCur += sourceFormatSize;
                 *destCur = value;
-                destCur += destStride;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;
     case 2:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
                 uint16_t value = *(uint16_t*)srcCur;
-                srcCur += srcStride;
+                srcCur += sourceFormatSize;
                 *(uint16_t*)destCur = value;
-                destCur += destStride;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;
     case 4:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
                 uint32_t value = *(uint32_t*)srcCur;
-                srcCur += srcStride;
+                srcCur += sourceFormatSize;
                 *(uint32_t*)destCur = value;
-                destCur += destStride;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;
     default:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
-                memcpy(destCur, srcCur, count);
-                srcCur += srcStride;
-                destCur += destStride;
+                memcpy(destCur, srcCur, elementSize);
+                srcCur += sourceFormatSize;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;

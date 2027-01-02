@@ -2676,9 +2676,9 @@ void Lambdafad6a62dFuncImpl::_Delete_this(bool _Deallocate)
 // @f4 0x1405174b0  VC/functional:239
 void BSFixedString_operator_shl(void*, const char*);
 
-void std_Func_impl_Do_call_lambda_fad6a62d(void* apArg1, void* apArg2)
+void std_Func_impl_Do_call_lambda_fad6a62d(void* apArg1, void* _V0)
 {
-    BSFixedString_operator_shl(apArg2, "console");
+    BSFixedString_operator_shl(_V0, "console");
 }
 
 // @f4 0x1405174c0  VC/xrefwrap:326

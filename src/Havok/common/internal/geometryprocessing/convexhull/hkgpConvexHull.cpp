@@ -11273,11 +11273,11 @@ void hkArray<VertexInfo, hkContainerHeapAllocator>::setSize(int size)
 // @f4 0x14182ec10  Havok/common/internal/geometryprocessing/hkGeometryProcessing.inl:309
 void hkMatrix3f_getDeterminant(__m128* diffs, void* object);
 
-void* hkGeometryProcessing_tetrahedronVolume6(void* object, __m128* base, __m128* a, __m128* b, __m128* d)
+void* hkGeometryProcessing_tetrahedronVolume6(void* object, __m128* base, __m128* b, __m128* c, __m128* d)
 {
     __m128 diffs[3];
-    diffs[0] = _mm_sub_ps(*a, *base);
-    diffs[1] = _mm_sub_ps(*b, *base);
+    diffs[0] = _mm_sub_ps(*b, *base);
+    diffs[1] = _mm_sub_ps(*c, *base);
     diffs[2] = _mm_sub_ps(*d, *base);
     hkMatrix3f_getDeterminant(diffs, object);
     return object;

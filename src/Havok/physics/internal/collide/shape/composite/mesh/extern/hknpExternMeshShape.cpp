@@ -2860,40 +2860,40 @@ namespace hkcdSimdTreeUtils {
 
     template <typename COMPACT, int UNROLL2, int B1, int B2, typename QUERY>
     void aabbOverlaps_Internal(
-        const hkcdSimdTree::TransposedAabb& aabb,
+        const hkcdSimdTree::TransposedAabb& aabbT,
         const hkcdSimdTree::Node* nodes,
         QUERY& query,
-        const unsigned int* stack,
-        unsigned int* __restrict top);
+        const unsigned int* stackBase,
+        unsigned int* __restrict stack);
 
     // src: PC_PDB_2019 0x14166cfe0
     template <>
     void aabbOverlaps_Internal<CompactAndCount_SSE42, 1, 0, 0, hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> >(
-        const hkcdSimdTree::TransposedAabb& aabb,
+        const hkcdSimdTree::TransposedAabb& aabbT,
         const hkcdSimdTree::Node* nodes,
         hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>& query,
-        const unsigned int* stack,
-        unsigned int* __restrict top)
+        const unsigned int* stackBase,
+        unsigned int* __restrict stack)
     {
-        long long stackSize = top - stack;
+        long long stackSize = stack - stackBase;
         if (stackSize != 0) {
             do {
                 hkIntVector zero;
                 zero.setZero();
                 if ((unsigned long long)stackSize >= 2) {
-                    const hkcdSimdTree::Node& node0 = nodes[top[-2]];
-                    const hkcdSimdTree::Node& node1 = nodes[top[-1]];
+                    const hkcdSimdTree::Node& node0 = nodes[stack[-2]];
+                    const hkcdSimdTree::Node& node1 = nodes[stack[-1]];
 
                     hkIntVector sh0;
                     hkVector4fComparison isInt0;
                     decodeNodeData(node0.m_data, zero, sh0, isInt0);
-                    hkVector4fComparison ov0 = aabb.overlaps_aabb_1v4(node0);
+                    hkVector4fComparison ov0 = aabbT.overlaps_aabb_1v4(node0);
                     hkVector4fComparison ovInt0, ovLeaf0;
                     splitOverlap(ov0, isInt0, ovInt0, ovLeaf0);
                     hkIntVector intIds0;
                     int nInt0 = CompactAndCount_SSE42::compactAndCount(ovInt0, sh0, intIds0);
-                    storeIntVec(top - 2, intIds0);
-                    top = (top + nInt0) - 2;
+                    storeIntVec(stack - 2, intIds0);
+                    stack = (stack + nInt0) - 2;
                     hkIntVector leafIds0;
                     int nLeaf0 = CompactAndCount_SSE42::compactAndCount(ovLeaf0, sh0, leafIds0);
                     emitLeaves(query, leafIds0, nLeaf0);
@@ -2901,33 +2901,33 @@ namespace hkcdSimdTreeUtils {
                     hkIntVector sh1;
                     hkVector4fComparison isInt1;
                     decodeNodeData(node1.m_data, zero, sh1, isInt1);
-                    hkVector4fComparison ov1 = aabb.overlaps_aabb_1v4(node1);
+                    hkVector4fComparison ov1 = aabbT.overlaps_aabb_1v4(node1);
                     hkVector4fComparison ovInt1, ovLeaf1;
                     splitOverlap(ov1, isInt1, ovInt1, ovLeaf1);
                     hkIntVector intIds1;
                     int nInt1 = CompactAndCount_SSE42::compactAndCount(ovInt1, sh1, intIds1);
-                    storeIntVec(top, intIds1);
-                    top += nInt1;
+                    storeIntVec(stack, intIds1);
+                    stack += nInt1;
                     hkIntVector leafIds1;
                     int nLeaf1 = CompactAndCount_SSE42::compactAndCount(ovLeaf1, sh1, leafIds1);
                     emitLeaves(query, leafIds1, nLeaf1);
                 } else {
-                    const hkcdSimdTree::Node& n0 = nodes[*--top];
+                    const hkcdSimdTree::Node& n0 = nodes[*--stack];
                     hkIntVector sh0;
                     hkVector4fComparison isInt0;
                     decodeNodeData(n0.m_data, zero, sh0, isInt0);
-                    hkVector4fComparison ov0 = aabb.overlaps_aabb_1v4(n0);
+                    hkVector4fComparison ov0 = aabbT.overlaps_aabb_1v4(n0);
                     hkVector4fComparison ovInt0, ovLeaf0;
                     splitOverlap(ov0, isInt0, ovInt0, ovLeaf0);
                     hkIntVector intIds0;
                     int nInt0 = CompactAndCount_SSE42::compactAndCount(ovInt0, sh0, intIds0);
-                    storeIntVec(top, intIds0);
-                    top += nInt0;
+                    storeIntVec(stack, intIds0);
+                    stack += nInt0;
                     hkIntVector leafIds0;
                     int nLeaf0 = CompactAndCount_SSE42::compactAndCount(ovLeaf0, sh0, leafIds0);
                     emitLeaves(query, leafIds0, nLeaf0);
                 }
-                stackSize = top - stack;
+                stackSize = stack - stackBase;
             } while (stackSize != 0);
         }
     }

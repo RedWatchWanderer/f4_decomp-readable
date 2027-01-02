@@ -1816,7 +1816,7 @@ struct Elem1_8
 	float f4;
 };
 
-unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiArg1, float afArg2)
+unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int aP0, float aP1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
@@ -1826,8 +1826,8 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->f4 = afArg2;
-	v1->u0 = auiArg1;
+	v1->f4 = aP1;
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;

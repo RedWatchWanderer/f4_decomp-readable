@@ -3804,10 +3804,10 @@ struct Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_B
 };
 
 // Reasoned: a callback: hands B's value to A's target when there is one (the first arguments are not used).
-void Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry(void*, void*, Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_A* a, Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_B* b)
+void Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry(void*, void*, Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_A* p, Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_B* r)
 {
-    if (a->pBundle)
-        Scaleform_Render_ComplexPrimitiveBundle_Draw(a->pBundle, b->pHal);
+    if (p->pBundle)
+        Scaleform_Render_ComplexPrimitiveBundle_Draw(p->pBundle, r->pHal);
 }
 
 // @f4 0x14239a6a0  Scaleform/render/Render_PrimitiveBundle.cpp:639

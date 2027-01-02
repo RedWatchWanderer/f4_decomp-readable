@@ -20217,19 +20217,19 @@ struct Params
     uint32_t m_r1Version;
 };
 
-Params* hkbInternal_hks_HksOpcodeDesc_ctor(Params* out, uint32_t a, uint32_t b, uint32_t c,
-                                uint32_t d, uint32_t e, uint64_t f, uint32_t g,
-                                uint32_t h, uint32_t i)
+Params* hkbInternal_hks_HksOpcodeDesc_ctor(Params* out, uint32_t opcode, uint32_t mode, uint32_t useRA,
+                                uint32_t opB, uint32_t opC, uint64_t name, uint32_t makeR1,
+                                uint32_t useR1, uint32_t r1Version)
 {
-    out->m_opcode = a;
-    out->m_argMode = b;
-    out->m_opb = d;
-    out->m_useRA = c;
-    out->m_opc = e;
-    out->m_name = f;
-    out->m_makeR1 = g;
-    out->m_useR1 = h;
-    out->m_r1Version = i;
+    out->m_opcode = opcode;
+    out->m_argMode = mode;
+    out->m_opb = opB;
+    out->m_useRA = useRA;
+    out->m_opc = opC;
+    out->m_name = name;
+    out->m_makeR1 = makeR1;
+    out->m_useR1 = useR1;
+    out->m_r1Version = r1Version;
     return out;
 }
 

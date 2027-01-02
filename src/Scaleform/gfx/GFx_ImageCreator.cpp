@@ -181,15 +181,15 @@ struct Target
     virtual void CreateCompatibleImage(Param* param);
 };
 
-void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, Target* target)
+void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* info, Target* source)
 {
     Param param;
-    param.unk08 = source->pHeap;
-    param.unk00 = source->unk10;
+    param.unk08 = info->pHeap;
+    param.unk00 = info->unk10;
     param.unk18 = 0;
     param.unk10 = holder->unk18;
-    param.unk20 = (source->unk14 == 3) ? 9 : 0;
-    target->CreateCompatibleImage(&param);
+    param.unk20 = (info->unk14 == 3) ? 9 : 0;
+    source->CreateCompatibleImage(&param);
 }
 
 // @f4 0x1422fd360  Scaleform/gfx/GFx_ImageCreator.cpp:53

@@ -427,15 +427,15 @@ struct Base
 const Object2& Actor_GetCurrentAttackData(const Actor* actor);
 int32_t CombatFormulas_CalcStagger(ActorValueOwner* apAttacker, ActorValueOwner* apTarget, int32_t aiStaggerMagnitude);
 
-int32_t CombatFormulas::CalcAttackStagger(ActorValueOwner* victim, ActorValueOwner* attacker,
-                      const BGSObjectInstance& weapon)
+int32_t CombatFormulas::CalcAttackStagger(ActorValueOwner* apAttacker, ActorValueOwner* apTarget,
+                      const BGSObjectInstance& arItem)
 {
-    Object* form = weapon.form;
+    Object* form = arItem.form;
     int32_t attackDamage = 0;
 
     BGSObjectInstance instance =
         (form != 0 && form->cFormType == 0x2b)
-        ? BGSObjectInstance(weapon)
+        ? BGSObjectInstance(arItem)
         : BGSObjectInstance(0, 0);
 
     int32_t weaponDamage = instance.form
@@ -443,14 +443,14 @@ int32_t CombatFormulas::CalcAttackStagger(ActorValueOwner* victim, ActorValueOwn
         : 0;
 
     AttackDataRef attack =
-        (static_cast<Actor*>(victim) != 0)
-        ? AttackDataRef(Actor_GetCurrentAttackData(static_cast<Actor*>(victim)))
+        (static_cast<Actor*>(apAttacker) != 0)
+        ? AttackDataRef(Actor_GetCurrentAttackData(static_cast<Actor*>(apAttacker)))
         : AttackDataRef();
 
     if (attack.ptr)
         attackDamage = attack.ptr->unk34;
 
-    return CombatFormulas_CalcStagger(victim, attacker, weaponDamage + attackDamage);
+    return CombatFormulas_CalcStagger(apAttacker, apTarget, weaponDamage + attackDamage);
 }
 
 

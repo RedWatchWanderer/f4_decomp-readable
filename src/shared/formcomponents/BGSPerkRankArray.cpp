@@ -301,7 +301,7 @@ struct Elem1_8
 	unsigned int u0;
 };
 
-unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis, unsigned int auiArg1)
+unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis, unsigned int aP0)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -311,7 +311,7 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;

@@ -3729,13 +3729,13 @@ struct Transform
     float fAngleAcceleration;
 };
 
-void MovementParameters_SetParameters(Transform* transform, float rotX, float rotY, float rotZ, const Point3* position, float scale)
+void MovementParameters_SetParameters(Transform* transform, float afMaxSpeedC, float afAccelerationC, float afDecelerationC, const Point3* arMaxRotationSpeedMultC, float afAngleAccelerationC)
 {
-    transform->fMaxSpeed = rotX;
-    transform->fAcceleration = rotY;
-    transform->fDeceleration = rotZ;
-    transform->MaxRotationSpeedMult = *position;
-    transform->fAngleAcceleration = scale;
+    transform->fMaxSpeed = afMaxSpeedC;
+    transform->fAcceleration = afAccelerationC;
+    transform->fDeceleration = afDecelerationC;
+    transform->MaxRotationSpeedMult = *arMaxRotationSpeedMultC;
+    transform->fAngleAcceleration = afAngleAccelerationC;
 }
 
 // @f4 0x1406e0c00  bspathfinding/bspathingstream.h:330

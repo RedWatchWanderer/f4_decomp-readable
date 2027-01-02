@@ -1726,7 +1726,7 @@ struct Elem1_0
 	unsigned __int64 u8;
 };
 
-unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int aP0, unsigned __int64 aP1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -1736,8 +1736,8 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
-	v1->u8 = auiArg2;
+	v1->u0 = aP0;
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;

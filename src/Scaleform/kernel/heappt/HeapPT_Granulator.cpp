@@ -568,7 +568,7 @@ public:
     BSTArrayHeapAllocator m_heap;   // +0x88 (data at +0x88, capacity at +0x90)
     BSSpinLock m_lock;              // +0x98
 
-    void Scaleform_HeapPT_Granulator_VisitSegments(void* arg2, uint32_t arg3, uint32_t arg4);
+    void Scaleform_HeapPT_Granulator_VisitSegments(void* visitor, uint32_t catSeg, uint32_t catUnused);
 };
 
 void Scaleform_HeapPT_Granulator_visitSegments(Scaleform_HeapPT_Granulator_VisitSegments_class* self, void* data, void* arg2, uint32_t arg3);
@@ -576,10 +576,10 @@ void Scaleform_HeapPT_AllocLite_VisitUnused(BSSpinLock* lock, void* arg2, uint32
 
 // Hands the heap block's data to the first routine with the owner as context, then runs
 // the second routine on the lock member, forwarding the saved arguments.
-void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulator_VisitSegments(void* self, uint32_t visitor, uint32_t catSeg)
+void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulator_VisitSegments(void* visitor, uint32_t catSeg, uint32_t catUnused)
 {
-    Scaleform_HeapPT_Granulator_visitSegments(this, m_heap.data, self, visitor);
-    return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, self, catSeg);
+    Scaleform_HeapPT_Granulator_visitSegments(this, m_heap.data, visitor, catSeg);
+    return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, visitor, catUnused);
 }
 
 // @f4 0x14241df40  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:81

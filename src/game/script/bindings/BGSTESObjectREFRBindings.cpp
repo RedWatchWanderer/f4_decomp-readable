@@ -5313,16 +5313,16 @@ struct Local20
 extern void* GameScript_LinkParentFunctor_lambda_3bab0297_vftable[];
 void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(unsigned __int64, void*);
 
-unsigned int GameScript_mem_ObjectReference_CountActorsLinkedToMe(void*, void*, Arg2* apArg2, unsigned __int64 auiArg3, unsigned __int64 arg2)
+unsigned int GameScript_mem_ObjectReference_CountActorsLinkedToMe(void*, void*, Arg2* apSelf, unsigned __int64 arg1, unsigned __int64 arg2)
 {
 	Localm28 kLocalm28;
 	Local18 kLocal18;
 	Local20 kLocal20;
-	unsigned __int64 u1002 = apArg2->spExtraList;
+	unsigned __int64 u1002 = apSelf->spExtraList;
 	kLocal20.p0 = &kLocal18;
 	kLocal18.u0 = 0;
 	kLocalm28.pVtable = GameScript_LinkParentFunctor_lambda_3bab0297_vftable;
-	kLocalm28.u10 = auiArg3;
+	kLocalm28.u10 = arg1;
 	kLocalm28.p8 = &kLocal20;
 	kLocalm28.u18 = arg2;
 	ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(u1002, &kLocalm28);
@@ -5379,16 +5379,16 @@ struct Local20
 extern void* GameScript_LinkParentFunctor_lambda_c273be97_vftable[];
 void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(unsigned __int64, void*);
 
-unsigned int GameScript_mem_ObjectReference_CountRefsLinkedToMe(void*, void*, Arg2* apArg2, unsigned __int64 auiArg3, unsigned __int64 arg2)
+unsigned int GameScript_mem_ObjectReference_CountRefsLinkedToMe(void*, void*, Arg2* apSelf, unsigned __int64 arg1, unsigned __int64 arg2)
 {
 	Localm28 kLocalm28;
 	Local18 kLocal18;
 	Local20 kLocal20;
-	unsigned __int64 u1002 = apArg2->spExtraList;
+	unsigned __int64 u1002 = apSelf->spExtraList;
 	kLocal20.p0 = &kLocal18;
 	kLocal18.u0 = 0;
 	kLocalm28.pVtable = GameScript_LinkParentFunctor_lambda_c273be97_vftable;
-	kLocalm28.u10 = auiArg3;
+	kLocalm28.u10 = arg1;
 	kLocalm28.p8 = &kLocal20;
 	kLocalm28.u18 = arg2;
 	ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(u1002, &kLocalm28);

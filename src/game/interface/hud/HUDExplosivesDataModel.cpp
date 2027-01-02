@@ -313,7 +313,7 @@ struct Elem1_0
 	float f8;
 };
 
-unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int auiArg1, float afArg2, float afArg3)
+unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int aP0, float aP1, float aP2)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
@@ -323,9 +323,9 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->f4 = afArg2;
-	v1->f8 = afArg3;
-	v1->u0 = auiArg1;
+	v1->f4 = aP1;
+	v1->f8 = aP2;
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;

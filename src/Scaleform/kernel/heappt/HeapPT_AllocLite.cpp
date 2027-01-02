@@ -1521,9 +1521,9 @@ struct DualTNode
 }
 }
 
-void Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent(Scaleform::HeapPT::DualTNode* p, __int64 v)
+void Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent(Scaleform::HeapPT::DualTNode* n, __int64 p)
 {
-    p->AddrParent = v;
+    n->AddrParent = p;
 }
 
 // @f4 0x142122150  Scaleform/kernel/heappt/HeapPT_AllocLite.h:104

@@ -868,10 +868,10 @@ struct TargetObject {
     uint32_t unk_field_3;
 };
 
-TargetObject* BSGFxObject_AcquireFlashObjectByPath(TargetObject* self, void* arAbsolutePathToMember) {
+TargetObject* BSGFxObject_AcquireFlashObjectByPath(TargetObject* self, void* arParentMovie) {
     self->unk_field_1 = 0;
     self->unk_field_2 = 0;
-    Scaleform_GFx_Movie_GetVariable(arAbsolutePathToMember, self);
+    Scaleform_GFx_Movie_GetVariable(arParentMovie, self);
     return self;
 }
 

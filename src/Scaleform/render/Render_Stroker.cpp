@@ -518,10 +518,10 @@ struct Grad {
     void Scaleform_Render_StrokeSorter_AddVertexNV(float x, float y, int mode);
     void Scaleform_Render_StrokeSorter_AddCubic(float x2, float y2, float x3, float y3, float x4, float y4);
 };
-void Grad::Scaleform_Render_StrokeSorter_AddCubic(float self, float y0, float x1, float y1, float y3, float y2) {
-    Scaleform_Render_StrokeSorter_AddVertexNV(self, y0, 3);
-    Scaleform_Render_StrokeSorter_AddVertexNV(x1, y1, 3);
-    Scaleform_Render_StrokeSorter_AddVertexNV(y3, y2, 3);
+void Grad::Scaleform_Render_StrokeSorter_AddCubic(float x2, float y2, float x3, float y3, float x4, float y4) {
+    Scaleform_Render_StrokeSorter_AddVertexNV(x2, y2, 3);
+    Scaleform_Render_StrokeSorter_AddVertexNV(x3, y3, 3);
+    Scaleform_Render_StrokeSorter_AddVertexNV(x4, y4, 3);
 }
 
 // @f4 0x142385f20  Scaleform/render/Render_Stroker.cpp:710

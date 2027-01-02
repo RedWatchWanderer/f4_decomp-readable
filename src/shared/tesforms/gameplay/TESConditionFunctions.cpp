@@ -467,7 +467,7 @@ struct NiRefObject
 extern Object2* __restrict pPlayer;
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*, void*, Object*);
 
-bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apArg2, void* apParam2, Object* afReturnValue)
+bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apParam1, void* apParam2, Object* afReturnValue)
 {
     BSPointerHandleSmartPointer spgrab;
     afReturnValue->m0 = 0;
@@ -475,7 +475,7 @@ bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict a
     spgrab.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spgrab, apParam2, afReturnValue);
     void* grabbed = spgrab.m_pObject;
-    if (apArg2 != 0 && grabbed == apArg2)
+    if (apParam1 != 0 && grabbed == apParam1)
     {
         afReturnValue->m0 = 0x3f800000;
     }
@@ -11977,11 +11977,11 @@ struct ValueRecord
 
 // Reads the source's value into the caller's slot when it is the wanted kind.
 // src: reasoned name
-bool Script_GetGroupTargetCountConditionFunction(ValueOwner* self, void* aArg2, void* aArg3, float* aOut)
+bool Script_GetGroupTargetCountConditionFunction(ValueOwner* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    *(int*)aOut = 0;
+    *(int*)afReturnValue = 0;
 
-    SourceObject* source = self->pActionRef;
+    SourceObject* source = arData->pActionRef;
     if (source)
     {
         SourceObject* pactor = (source->cFormType == 0x41) ? source : NULL;
@@ -11989,7 +11989,7 @@ bool Script_GetGroupTargetCountConditionFunction(ValueOwner* self, void* aArg2, 
         {
             ValueRecord* pgroup = (ValueRecord*)pactor->m_pVtable->m_pGetValue(pactor);
             if (pgroup)
-                *aOut = (float)pgroup->TargetArray_iSize;
+                *afReturnValue = (float)pgroup->TargetArray_iSize;
         }
     }
     return true;

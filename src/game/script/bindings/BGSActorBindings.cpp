@@ -4162,12 +4162,12 @@ char* TESObjectREFR_GetHandle(char*, uint64_t*);
 void ExtraDataList_SetHorse(ExtraDataList*, char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor* apSelf, char* arg3)
+void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor* apSelf, char* arg1)
 {
     uint64_t out1;
-    if (arg3 != 0) {
+    if (arg1 != 0) {
         ExtraDataList* extraList = apSelf->spExtraList.pPtr;
-        ExtraDataList_SetHorse(extraList, TESObjectREFR_GetHandle(arg3, &out1));
+        ExtraDataList_SetHorse(extraList, TESObjectREFR_GetHandle(arg1, &out1));
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetVehicle
