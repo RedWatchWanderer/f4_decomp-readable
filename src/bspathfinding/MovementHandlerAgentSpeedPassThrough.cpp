@@ -87,92 +87,6 @@ void MovementHandlerAgentSpeedPassThrough_UpdateLargeDelta(MovementHandlerAgentS
 }
 }   // namespace ns_MovementHandlerAgentSpeedPassThrough_UpdateLargeDelta
 
-// @f4 0x142547b80  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentSpeedPassThrough {
-class BSFixedString;
-
-// Name-to-creator map of the movement agent factory manager.
-struct MovementAgentCreatorMap
-{
-    void BSTScatterTableBase_SetAtImpl_MovementAgent(const BSFixedString& name, const void* const& creator);
-};
-
-// BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>.
-struct MovementAgentFactoryManager
-{
-    const void* const* vtable;         // 00
-    MovementAgentCreatorMap creators;  // 08
-};
-
-MovementAgentFactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough, MovementAgent>, ...> vtable.
-extern const void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough[];
-// AutoRegisterCreator<MovementHandlerAgentSpeedPassThrough, ...> vtable.
-extern const void* AutoRegisterCreator_vftable_MovementHandlerAgentSpeedPassThrough[];
-
-// Registers the MovementHandlerAgentSpeedPassThrough creator under its name.
-const void** AutoRegisterCreator_MovementHandlerAgentSpeedPassThrough(const void** self, const BSFixedString& arIdentifier)  // src: RTTI
-{
-    *self = AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
-    const void* creator = self;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(arIdentifier, creator);
-    *self = AutoRegisterCreator_vftable_MovementHandlerAgentSpeedPassThrough;
-    return self;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentSpeedPassThrough
-
-// @f4 0x142547bd0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSpeedPassThrough {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementHandlerAgentSpeedPassThrough;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSpeedPassThrough
-
 // @f4 0x142547c20  bspathfinding/MovementAgent.h:166
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
@@ -264,7 +178,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -295,7 +208,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -381,20 +293,6 @@ MovementHandlerAgentSpeedPassThrough* CreateMovementHandlerAgentSpeedPassThrough
     return 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentSpeedPassThrough
-
-// @f4 0x142547f10  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_MovementHandlerAgentSpeedPassThrough(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3e1c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentSpeedPassThrough {

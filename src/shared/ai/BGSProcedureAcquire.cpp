@@ -340,7 +340,6 @@ public:
     Actor* pUnknownActor00;
 };
 
-
 class BGSProcessContext {
 public:
     BGSProcessParams& rParams;
@@ -543,7 +542,6 @@ template <class T> struct IBSTCreator {
     virtual T* Create() const = 0;
     virtual void Recycle(T* object) const = 0;
 };
-
 
 template <class Key, class Creator, unsigned int InlineCapacity, template <class> class Singleton>
 class BSTFactoryManager : public Singleton<BSTFactoryManager<Key, Creator, InlineCapacity, Singleton>> {
@@ -802,8 +800,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -848,8 +844,6 @@ struct PathingStreamSaveGame
     void* m_vtable;                 // 00
     BGSSaveGameBuffer* m_buffer;    // 08
 };
-
-
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -1340,7 +1334,6 @@ IAITarget* BGSProcedureBase::GetParam<IAITarget>(BGSProcessContext& context, uin
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureAcquire {
 class BGSProcedureAcquire;
 
-
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
 {
@@ -1538,8 +1531,6 @@ extern "C" BSTSmallArrayHeapAllocator* BSTSmallArray_TESFaction_128_ctor_uint(BS
 // @f4 0x1406c3360  shared/ai/BGSProcedureAcquire.h:56
 namespace ns_BGSProcedureAcquire_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureAcquire)
-
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1798,20 +1789,6 @@ void* BGSProcedureAcquireExecState_scalar_deleting_dtor(void** self, uint32_t fl
     return self;
 }
 }   // namespace ns_BGSProcedureAcquireExecState_scalar_deleting_dtor
-
-// @f4 0x1406c3760  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406c3780  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes {

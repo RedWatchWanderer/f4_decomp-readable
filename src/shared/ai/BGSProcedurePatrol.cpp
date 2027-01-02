@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedurePatrol in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -16,7 +20,6 @@
 #include "BSScrapArray.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
@@ -50,6 +53,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
+#include "BSTCreateFactory.h"
 class IProcedureTreeExecState;
 
 // @f4 0x1406ebe90  bsmain/BSModelDB.h:365
@@ -685,6 +689,7 @@ void BGSProcedurePatrol_Process(BGSProcedurePatrol* source, BGSProcessContext* a
 
 // @f4 0x1406ec650  shared/ai/BGSProcedurePatrol.cpp:164
 namespace ns_BGSProcedurePatrol_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedurePatrol; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -2775,18 +2780,8 @@ void BSTArray_BSPathingLocation_BSScrapArrayAllocator_Clear(BSTArray_BSPathingLo
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_Clear
 
 // @f4 0x1406f1f20  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedurePatrol;
+template void BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406f1f40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_DestructItems {

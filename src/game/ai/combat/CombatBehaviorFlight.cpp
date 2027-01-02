@@ -266,7 +266,6 @@ struct BSPointerHandle_Actor
     uint32_t iBits;
 };
 
-
 class Actor
 {
 public:
@@ -453,7 +452,6 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-
 class NiRefObject
 {
 public:
@@ -554,7 +552,6 @@ public:
 	T* m_pObject;
 };
 
-
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
 
@@ -649,7 +646,6 @@ struct SharedHandle {
 
 struct Source;
 
-
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source) throw();
 void AITimer_LoadGame(Tail* tail, Source* source) throw();
 
@@ -706,10 +702,6 @@ extern "C" void CombatBehaviorLand_SaveGame(const CombatBehaviorLand* self, BGSS
 
 // @f4 0x141151270  game/ai/combat/CombatBehaviorFlight.cpp:952
 namespace ns_CombatBehaviorLand_LoadGame {
-
-
-
-
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -789,7 +781,6 @@ extern "C" bool CombatBehaviorLand_CheckDistance(Cls* self, Cls* apLandMarker, N
 namespace ns_CombatBehaviorPerchAttack_Enter {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-
 // src: PC_PDB_2019 NiPointer<T>
 template <class T>
 class NiPointer
@@ -809,9 +800,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-
-
-
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
 class BSUntypedPointerHandle
@@ -828,10 +816,8 @@ public:
     unsigned int iBits;
 };
 
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -1014,7 +1000,6 @@ public:
     bool bInactive;                                  // +0x18c
 };
 
-
 // src: PC_PDB_2019 BSTTuple<T1,T2>
 template <class T1, class T2>
 class BSTTuple
@@ -1045,7 +1030,6 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<T, N>
 public:
     unsigned int uiSize;
 };
-
 
 // src: PC_PDB_2019 CombatBehaviorThread
 class CombatBehaviorThread
@@ -1148,7 +1132,6 @@ public:
         pThread->Ascend();
     }
 };
-
 
 struct FindPerchFunctor;
 
@@ -1358,10 +1341,6 @@ void CombatBehaviorPerchAttack::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x141151ee0  game/ai/combat/CombatBehaviorFlight.cpp:834
 namespace ns_CombatBehaviorPerchAttack_LoadGame {
 
-
-
-
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -1382,7 +1361,6 @@ public:
 // src: PC_PDB_2019 (CombatDisableActionController)
 class CombatDisableActionController : public CombatObject {
 };
-
 
 // Attacks from a perch.  src: PC_PDB_2019 CombatBehaviorPerchAttack
 class CombatBehaviorPerchAttack : public CombatBehaviorAction {
@@ -1408,7 +1386,6 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x141151f80  game/ai/combat/CombatBehaviorFlight.cpp:797
 namespace ns_CombatBehaviorPerchAttack_CheckTargetAngle {
 // CombatBehaviorPerchAttack_CheckTargetAngle: is the target within the allowed heading cone of the actor.
-
 
 struct Actor
 {
@@ -1477,7 +1454,6 @@ inline long AtomicDecrement(volatile long* value)
     long count = _InterlockedDecrement(value);
     return count;
 }
-
 
 // Intrusively reference-counted object (count at +8, DeleteThis in slot 1).
 class NiRefObject
@@ -2769,9 +2745,7 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFlyingAttack {
 // the new record and constructs it in place (no pointers, the point from the global NiPoint3_ZERO, both limits at
 // the lowest float). Real names unknown.
 
-
 extern NiPoint3 NiPoint3_ZERO;
-
 
 struct Record
 {
@@ -3050,7 +3024,6 @@ struct Arg2
 	float f0;
 };
 
-
 extern unsigned int CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack*, unsigned int);
 
@@ -3273,7 +3246,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorPerchAttack {
 // the new record and constructs it in place (no pointers, all four values at the lowest float; skipped for a null
 // address like a placement new). Real names unknown.
 
-
 struct Record
 {
     Record()
@@ -3440,9 +3412,6 @@ CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorTakeof
 // @f4 0x141155ab0  game/ai/combat/CombatBehaviorExpression.h:22
 namespace ns_OpEquals_Apply_uint_Actor {
 
-
-
-
 enum FLY_STATE : int;
 
 template <class Object, class Member>
@@ -3553,7 +3522,6 @@ private:
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 };
-
 
 class BSPathingGoal {
     NiPoint3 position;
@@ -4505,7 +4473,6 @@ struct Object4
     int m8; // +0x8
 };
 
-
 extern int CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
 
 void CombatBehaviorStack::Deallocate()
@@ -4923,7 +4890,6 @@ namespace ns_Shuffle_NiPoint3_BSScrapArrayAllocator {
 namespace BSRandom { uint32_t UnsignedInt(uint32_t aMax); }
 namespace BSTArrayInternal { void SwapElements(void* a, void* b, void* temp, uint32_t size); }
 
-
 template <class T, class A>
 class BSTArray : public A
 {
@@ -5001,127 +4967,6 @@ Registrant* AutoRegisterCombatObject_DiveBombPathController_ctor(Registrant* obj
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_DiveBombPathController_ctor
-
-// @f4 0x141156d80  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_DiveBombPathController {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class DiveBombPathController;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<DiveBombPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<DiveBombPathController, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<DiveBombPathController, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<DiveBombPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<DiveBombPathController, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<DiveBombPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_DiveBombPathController
-
-// @f4 0x141156dd0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_DiveBombPathController {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class DiveBombPathController;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<DiveBombPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_DiveBombPathController
 
 // @f4 0x141156e20  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSPathingGoal_ctor {
@@ -7606,7 +7451,6 @@ struct CombatPath
     int m_uiRefCount; // +0x8
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -7677,7 +7521,6 @@ struct CombatPath
     int m_uiRefCount; // +0x8
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern int CombatBehaviorTrackedFlightAction_uiActiveCount;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -7741,7 +7584,6 @@ struct CombatPath
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
@@ -7807,7 +7649,6 @@ struct CombatPath
     int m_uiRefCount; // +0x8
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern int CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -7871,7 +7712,6 @@ struct CombatPath
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -7996,7 +7836,6 @@ struct CombatPath
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -8507,7 +8346,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
 struct BSTDerivedCreator {
@@ -8583,18 +8421,7 @@ CombatObjectBase* BSTDerivedCreator<DiveBombPathController, CombatObjectBase>::C
 }
 }   // namespace ns_BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Create
 
-// @f4 0x141159800  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141159820  bscore/BSTArray.inl:1452
@@ -9065,7 +8892,6 @@ struct CombatTime {
     float time;
 };
 
-
 // The zero point.  src: reasoned (.data, copied into new behaviors)
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -9247,7 +9073,6 @@ public:
     AITimer TimerA;
     AITimer TimerB;
 };
-
 
 template <class Node>
 class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNode {
@@ -10631,7 +10456,6 @@ extern "C" {
     void CombatBehaviorStack_CheckBuffer(void* aStack, unsigned int aNewSize);
     void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apLoadGameBuffer);
 }
-
 
 class CombatBehaviorThread {
 public:

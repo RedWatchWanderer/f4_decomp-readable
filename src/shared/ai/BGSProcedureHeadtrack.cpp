@@ -912,7 +912,6 @@ const void** AutoRegisterFactory_BGSProcedureHeadtrack(const void** creator, con
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHeadtrackParamTypes_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>)
 
-
 extern const BGSProcedureParamInfo kProcedureHeadtrackParamTypes[];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1055,8 +1054,6 @@ BGSProcedureBase::BGSProcedureBase() : Parameters_bPointerMode(false) {}
 // @f4 0x1400108d0  shared/ai/BGSProcedureHeadtrack.h:53
 namespace ns_BGSProcedureHeadtrack_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureHeadtrack)
-
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1994,8 +1991,6 @@ void* IProcedureTreeExecState_scalar_deleting_dtor(PolymorphicObject* object, ui
 // @f4 0x140011500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Add {
 
-
-
 struct EquippedItem {
     TESForm* Item_pObject;
     TBO_InstanceData* Item_spInstanceData;
@@ -2040,8 +2035,6 @@ uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(BSTArray_EquippedItem_B
 
 // @f4 0x1400115b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add {
-
-
 
 class EquippedItemData;
 struct EquippedWeapon {
@@ -2368,27 +2361,6 @@ long NiRefObject_DecRefCount(RefObj* self)
     }
     return r;
 }
-
-// @f4 0x140011910  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Destroy {
-class BGSProcedureHeadtrack;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator;
-
-template <>
-struct BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure> {
-    virtual ~BSTDerivedCreator();
-    virtual BGSProcedureHeadtrack* Create();
-    virtual void Destroy(IProcedure* object);
-};
-
-// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>::Destroy(IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Destroy
 
 // @f4 0x140011930  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_LipSynchAnim {
@@ -2727,7 +2699,6 @@ namespace ns_BGSProcedureBase_GetFollowTarget {
 // Returns an invalid reference handle: this procedure has no target.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;           // the invalid handle value
 
@@ -2993,7 +2964,6 @@ struct BGSProcedureBase {
     virtual void InitExecState();
 };
 
-
 void BGSProcedureBase_InitActorLocation(__int64 self)
 {
     (*(__int64*)((char*)(self)));
@@ -3239,7 +3209,6 @@ void Dispatcher::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackPar
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IProcedure>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedure;
@@ -3544,9 +3513,6 @@ bool BSTFactoryManager_RegisterFactory_IProcedure(uint64_t* object, uint64_t arN
 
 // @f4 0x140012400  bscore/BSTScatterTable.h:916
 // src: PC_PDB_2019 0x140012400
-
-
-
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

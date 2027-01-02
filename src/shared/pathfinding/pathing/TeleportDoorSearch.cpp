@@ -120,7 +120,6 @@ public:
     bool bWorldMapOnly;         // 48
 };
 
-
 enum TELEPORT_DOOR_PATH_RESTRICTION {
     TELEPORT_DOOR_PATH_NONE = 0,
     TELEPORT_DOOR_PATH_INTERIORS_ONLY = 2
@@ -205,7 +204,6 @@ namespace ns_TeleportDoorSearch_IsGoalNode {
 // addr: 0x14077d090
 // src: PC_PDB_2019 0x14077d090
 // src: reasoned
-
 
 // TESWorldSpace::GetWorldMapData
 extern "C" WORLD_MAP_DATA* TESWorldSpace_GetWorldMapData(void* apWorldSpace);
@@ -356,7 +354,6 @@ void* BSTObjectArena_Reserve_ParentSpaceNode(NodeBlockPool* pool);
 
 class TESWorldSpace;
 
-
 struct AStarNode_ParentSpaceNode_TeleportLink
 {
     AStarNode_ParentSpaceNode_TeleportLink(const ParentSpaceNode& k) : next(0), NodeData(k), iKey(0), pParentAStarNode(0), ppPrevNode(0), pNextNode(0) {}
@@ -369,7 +366,6 @@ struct AStarNode_ParentSpaceNode_TeleportLink
     void* ppPrevNode;            // 48
     void* pNextNode;             // 50
 };
-
 
 // src: reasoned name; takes a node from the block pool and constructs it in place around the key.
 AStarNode_ParentSpaceNode_TeleportLink* AllocatePooledListNode(NodeBlockPool* pool, const ParentSpaceNode& arU0)
@@ -431,7 +427,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
 };
 
-
 namespace BSTArrayInternal
 {
 void SwapElements(void* first, void* second, void* temp, uint32_t itemSize);
@@ -453,7 +448,6 @@ template void ArrayReverse<ParentSpaceNode, BSTArrayHeapAllocator>(BSTArray<Pare
 
 // @f4 0x14077d610  bscore/bstarrayalg.inl:404
 namespace ns_ArrayReverse_TeleportLink_BSTArrayHeapAllocator {
-
 
 extern "C" void BSTArrayInternal_SwapElements(void* element1, void* element2, void* temp, unsigned int elemSize);
 
@@ -681,8 +675,6 @@ struct Unknown_Functor {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 class TESWorldSpace;
-
-
 
 // The door that leads from one parent space to the next.  src: PC_PDB_2019 TeleportLink
 struct TeleportLink {
@@ -1170,70 +1162,6 @@ bool BSTBTreePolicy_Node::Search(const unsigned __int64& arKey, unsigned __int64
 }
 }   // namespace ns_BSTBTreePolicy_Search_ParentSpaceNode
 
-// @f4 0x14077e210  bspathfinding/astarsearch.h:404
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator {
-extern "C" {
-bool BSPathManagerUtils_QIsTaskletThread();
-__int64 BSPrecisionTimer_GetTimer();
-bool AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart(void* aThis);
-bool BuildPathStep(void* aThis);
-void AStarSearch_GetPathToNode_ParentSpaceNode(void* aThis, void* aNode, void* aReturnArray, void* aReturnLinkArray);
-}
-
-// Layout from the 1.10.155 type definitions of AStarSearch<ParentSpaceNode,TeleportLink,1>.
-// src: PDB 1.10.155
-struct AStarSearch_ParentSpaceNode_TeleportLink_1 {
-    char pad0[0x110];
-    void* pBestNodeSoFar;
-    void* pLastSearchedNode;
-    char pad120[8];
-    __int64 iStartTime;
-    __int64 iTargetTime;
-    char pad138[0x18];
-    bool bIsRunningInTasklet;
-};
-
-// Searches the teleport-link graph, returning the best path found when the search ends before reaching the goal.
-bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(AStarSearch_ParentSpaceNode_TeleportLink_1* aThis, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
-{
-    aThis->bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();
-    AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart(aThis);
-
-    bool bretValue = abReturnBestPathIfFailed;
-    void* pBestNodeSoFar;
-
-    while (aThis->pLastSearchedNode != nullptr
-        && (aThis->iTargetTime == 0
-            || (BSPrecisionTimer_GetTimer() - aThis->iStartTime) <= aThis->iTargetTime))
-    {
-        if (!BuildPathStep(aThis))
-            continue;
-        pBestNodeSoFar = aThis->pBestNodeSoFar;
-        if (pBestNodeSoFar != nullptr)
-        {
-            bretValue = true;
-            goto checkPath;
-        }
-        break;
-    }
-
-    if (bretValue)
-    {
-        pBestNodeSoFar = aThis->pBestNodeSoFar;
-        bretValue = false;
-        goto checkPath;
-    }
-    return false;
-
-checkPath:
-    if (pBestNodeSoFar != nullptr && aThis->pLastSearchedNode == nullptr)
-        AStarSearch_GetPathToNode_ParentSpaceNode(aThis, pBestNodeSoFar, aReturnArray, aReturnLinkArray);
-    return bretValue;
-
-    return false;
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator
-
 // @f4 0x14077e2f0  bscore/bstbtree.h:251
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch {
 struct Arg;
@@ -1246,48 +1174,9 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearc
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch
 
-// @f4 0x14077e390  bspathfinding/astarqueue.h:77
-extern "C" {
-    void memset_2(void* dest, void* src, size_t count);
-}
-
-void* AStarQueue_ParentSpaceNode_TeleportLink_ctor(void* self) {
-    struct Target {
-        float first_float;
-        uint64_t unk_field_1;
-        uint64_t unk_field_2;
-        uint64_t unk_field_3;
-        uint64_t unk_field_4;
-        uint64_t unk_field_5;
-        uint64_t unk_field_6;
-        uint64_t unk_field_7;
-        uint64_t unk_field_8;
-        uint64_t unk_field_9;
-        uint64_t unk_field_10;
-        uint64_t unk_field_11;
-        uint64_t unk_field_12;
-        uint64_t unk_field_13;
-        uint64_t unk_field_14;
-        uint64_t unk_field_15;
-        uint64_t unk_field_16;
-        uint64_t unk_field_17;
-        uint64_t unk_field_18;
-        uint64_t unk_field_19;
-        uint64_t unk_field_20;
-    };
-
-    Target* target = (Target*)self;
-    target->first_float = -1.0f;
-
-    memset_2((uint8_t*)self + 8, nullptr, 0xa0);
-
-    return self;
-}
-
 // @f4 0x14077e3c0  bspathfinding/astarsearch.h:281
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_ctor {
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
-
 
 // AStarNodeHeap<..., 512>
 struct NodeHeapType
@@ -1951,53 +1840,6 @@ uint32_t BSTArray_Add_ParentSpaceNode(SmallPointerArray* array, void* const& aVa
 }
 }   // namespace ns_BSTArray_Add_ParentSpaceNode
 
-// @f4 0x14077ed10  bspathfinding/astarqueue.h:101
-namespace ns_AStarQueue_ParentSpaceNode_TeleportLink_AddNode {
-// src: reasoned (a queued item: start plus duration gives its due time)
-struct AStarNode_ParentSpaceNode_TeleportLink
-{
-    float            fCost;    // 0x00
-    float            fHeuristic; // 0x04
-    uint8_t          unk08[0x40];
-    AStarNode_ParentSpaceNode_TeleportLink** ppPrevNode; // 0x48, the link that points at this item
-    AStarNode_ParentSpaceNode_TeleportLink*  pNextNode;     // 0x50
-};
-
-// src: reasoned (a time-bucketed queue)
-struct AStarQueue_ParentSpaceNode_TeleportLink
-{
-    void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(AStarNode_ParentSpaceNode_TeleportLink* item);
-
-    float           fMaxFitness;        // 0x00
-    uint32_t        unk04;
-    AStarNode_ParentSpaceNode_TeleportLink* Buckets[20]; // 0x08
-};
-
-// Inserts the item into its time bucket, keeping each bucket sorted by due time.
-void AStarQueue_ParentSpaceNode_TeleportLink::AStarQueue_ParentSpaceNode_TeleportLink_AddNode(AStarNode_ParentSpaceNode_TeleportLink* apNode)
-{
-    float due = apNode->fHeuristic + apNode->fCost;
-    uint32_t ibucket;
-    if (due >= fMaxFitness)
-        ibucket = 19;
-    else
-        ibucket = (uint32_t)(due * 19.0f / fMaxFitness);
-    AStarNode_ParentSpaceNode_TeleportLink** link = &Buckets[ibucket];
-    while (*link)
-    {
-        AStarNode_ParentSpaceNode_TeleportLink* current = *link;
-        if (current->fHeuristic + current->fCost >= due)
-            break;
-        link = &current->pNextNode;
-    }
-    if (*link)
-        (*link)->ppPrevNode = &apNode->pNextNode;
-    apNode->pNextNode = *link;
-    apNode->ppPrevNode = link;
-    *link = apNode;
-}
-}   // namespace ns_AStarQueue_ParentSpaceNode_TeleportLink_AddNode
-
 // @f4 0x14077ed90  bspathfinding/astarsearch.h:338
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode {
 struct AStarNode_ParentSpaceNode_TeleportLink {
@@ -2042,17 +1884,6 @@ AStarNode_ParentSpaceNode_TeleportLink* Table::AStarSearch_ParentSpaceNode_Telep
 	return 0;
 }
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode
-
-// @f4 0x14077ee10  bspathfinding/astarsearch.h:312
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch {
-void AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2(void* a, void* b, void* c, float start, float end);
-
-// Reasoned: AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2 starting from 0.
-void AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch(void* a, void* aiKey, void* aNodeData, float afHeuristic)
-{
-    AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2(a, aiKey, aNodeData, 0.0f, afHeuristic);
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch
 
 // @f4 0x14077ee30  bspathfinding/astarsearch.h:323
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2 {
@@ -2169,8 +2000,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(Dest* object, BSTB
 namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch_2 {
 // src: PC_PDB_2019 0x14077ef50
 
-
-
 template <class Data, class Link>
 class AStarNode
 {
@@ -2189,7 +2018,6 @@ public:
     AStarNode** ppPrevNode;       // +0x48
     AStarNode* pNextNode;         // +0x50
 };
-
 
 // Fixed-size arena of preallocated nodes.
 template <class Item, class Alloc, unsigned int BlockSize>
@@ -2231,227 +2059,6 @@ AStarNode<ParentSpaceNode, TeleportLink>* AllocAStarNode(
     return rArena.Allocate();
 }
 }   // namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch_2
-
-// @f4 0x14077ef90  bspathfinding/astarnodeheap.h:110
-namespace ns_AStarNodeHeap_ParentSpaceNode_TeleportLink_512_AllocateNode_TeleportDoorSearch {
-struct ParentSpaceNode {
-  void *first;
-  void *pWorldSpace;
-  void *pInteriorCell;
-};
-struct AStarNode_ParentSpaceNode_TeleportLink {
-  void *next;
-  void *first;
-  void *NodeData_pWorldSpace;
-  void *NodeData_pInteriorCell;
-  uintptr_t ParentLink_pDoor;
-  uintptr_t unknown28;
-  uintptr_t unknown30;
-  uint64_t  iKey;
-  void *pParentAStarNode;
-  void *ppPrevNode;
-  void *pNextNode;
-  AStarNode_ParentSpaceNode_TeleportLink(const ParentSpaceNode &source)
-      : next(0), first(source.first), NodeData_pWorldSpace(source.pWorldSpace),
-        NodeData_pInteriorCell(source.pInteriorCell), iKey(0), pParentAStarNode(0), ppPrevNode(0), pNextNode(0) {}
-};
-extern AStarNode_ParentSpaceNode_TeleportLink *BSTObjectArena_Reserve_ParentSpaceNode(void *owner);
-// src: reasoned — initializes a newly allocated node from three source
-// pointers.
-AStarNode_ParentSpaceNode_TeleportLink *
-CreateNodeFromPointerTriple(void *owner, const ParentSpaceNode *arNodeData) {
-  AStarNode_ParentSpaceNode_TeleportLink *node = BSTObjectArena_Reserve_ParentSpaceNode(owner);
-  return new (node) AStarNode_ParentSpaceNode_TeleportLink(*arNodeData);
-}
-}   // namespace ns_AStarNodeHeap_ParentSpaceNode_TeleportLink_512_AllocateNode_TeleportDoorSearch
-
-// @f4 0x14077efe0  bspathfinding/astarnodeheap.h:93
-namespace ns_AStarNodeHeap_ParentSpaceNode_TeleportLink_512_AllocateNode_TeleportDoorSearch_2 {
-// src: PC_PDB_2019 0x14077efe0
-
-
-
-template <class Data, class Link>
-class AStarNode
-{
-public:
-    AStarNode()
-        : fCost(0.0f), fHeuristic(0.0f), iKey(0), pParentAStarNode(0), ppPrevNode(0), pNextNode(0)
-    {
-    }
-
-    float fCost;                  // +0x00
-    float fHeuristic;             // +0x04
-    Data NodeData;                // +0x08
-    Link ParentLink;              // +0x20
-    unsigned __int64 iKey;        // +0x38
-    AStarNode* pParentAStarNode;  // +0x40
-    AStarNode** ppPrevNode;       // +0x48
-    AStarNode* pNextNode;         // +0x50
-};
-
-
-template <class Item, class Alloc, unsigned int BlockSize>
-class AStarNodeHeap;
-
-// Fixed-size arena of preallocated objects.
-template <class Item, class Alloc, unsigned int BlockSize>
-class BSTObjectArena : public Alloc
-{
-    template <class, class, unsigned int> friend class AStarNodeHeap;
-
-public:
-    struct Page;
-
-    Item* Allocate();
-
-    Page* pHead;           // +0x00
-    Page** ppTail;         // +0x08
-    Page* pCurr;           // +0x10
-    Page* pAvail;          // +0x18
-    char* pCurrAddPos;     // +0x20
-    char* pCurrHeadPos;    // +0x28
-    unsigned int Size;     // +0x30
-
-private:
-    void* Reserve();
-};
-
-template <class Item, class Alloc, unsigned int BlockSize>
-Item* BSTObjectArena<Item, Alloc, BlockSize>::Allocate()
-{
-    Item* pNew = Reserve();
-    if (pNew)
-        return new (pNew) Item;
-    return 0;
-}
-
-// The A* search's node pool.
-template <class Data, class Link, unsigned int BlockSize>
-class AStarNodeHeap
-{
-public:
-    AStarNode<Data, Link>* AllocateNode();
-
-    BSTObjectArena<AStarNode<Data, Link>, BSTObjectArenaHeapAlloc, BlockSize> Arena;   // +0x00
-};
-
-template <class Data, class Link, unsigned int BlockSize>
-AStarNode<Data, Link>* AStarNodeHeap<Data, Link, BlockSize>::AllocateNode()
-{
-    AStarNode<Data, Link>* pNew = (AStarNode<Data, Link>*)Arena.Reserve();
-    if (pNew)
-        return new (pNew) AStarNode<Data, Link>;
-    return 0;
-}
-
-// The engine reaches both entry points; keeping them used emits their bodies.
-AStarNode<ParentSpaceNode, TeleportLink>* AllocFromHeap(AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>& rHeap)
-{
-    return rHeap.AllocateNode();
-}
-}   // namespace ns_AStarNodeHeap_ParentSpaceNode_TeleportLink_512_AllocateNode_TeleportDoorSearch_2
-
-// @f4 0x14077f020  bspathfinding/astarsearch.h:489
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildNodePath {
-extern "C" void AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart(void* self);
-extern "C" bool BuildPathStep(void* self);
-extern "C" int64_t BSPrecisionTimer_GetTimer();
-
-struct AStarSearch_ParentSpaceNode_TeleportLink_1
-{
-    uint8_t unk000[0x110];
-    void* pBestNodeSoFar;
-    void* pLastSearchedNode;
-    uint8_t unk120[0x8];
-    void* SearchTimer_iStartTime;
-    void* SearchTimer_iTargetTime;
-};
-
-extern "C" void* AStarSearch_ParentSpaceNode_TeleportLink_1_BuildNodePath(AStarSearch_ParentSpaceNode_TeleportLink_1* self)
-{
-    AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart(self);
-    for (;;)
-    {
-        if (self->pLastSearchedNode == nullptr)
-            break;
-        if (self->SearchTimer_iTargetTime != nullptr)
-        {
-            int64_t diff = BSPrecisionTimer_GetTimer() - (int64_t)self->SearchTimer_iStartTime;
-            if (diff > (int64_t)self->SearchTimer_iTargetTime)
-                break;
-        }
-        if (!BuildPathStep(self))
-            continue;
-        return self->pBestNodeSoFar;
-    }
-    return nullptr;
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildNodePath
-
-// @f4 0x14077f080  bspathfinding/astarsearch.h:502
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart {
-// addr: 0x1407881e0
-// src: public PC_PDB_2019 0x1407881e0
-// AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStart
-
-struct AStarNode {
-    char pad00[0x48];
-    void* ppPrevNode;
-    AStarNode* pNextNode;
-};
-
-struct AStarSearch_ParentSpaceNode_TeleportLink_1 {
-    char pad00[0x70];
-    AStarNode* SearchQueue_Buckets[20];
-    AStarNode* pBestNodeSoFar;
-    AStarNode* pLastSearchedNode;
-};
-
-void AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart(AStarSearch_ParentSpaceNode_TeleportLink_1* self) {
-    if (self->pLastSearchedNode) return;
-    AStarNode* e = 0;
-    AStarNode** p = self->SearchQueue_Buckets;
-    for (unsigned int i = 0; i < 20; ++i, ++p) {
-        if (*p) {
-            e = *p;
-            if ((*p)->pNextNode) {
-                (*p)->pNextNode->ppPrevNode = p;
-                *p = (*p)->pNextNode;
-            } else {
-                *p = 0;
-            }
-            e->ppPrevNode = 0;
-            e->pNextNode = 0;
-            break;
-        }
-    }
-    self->pLastSearchedNode = e;
-    self->pBestNodeSoFar = e;
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart
-
-// @f4 0x14077f2c0  bspathfinding/astarsearch.h:237
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_CheckSearchTimer {
-extern "C" uint64_t BSPrecisionTimer_GetTimer();
-
-struct AStarSearch_ParentSpaceNode_TeleportLink_1 {
-    uint8_t unk000[0x128];
-    uint64_t SearchTimer_iStartTime;
-    uint64_t SearchTimer_iTargetTime;
-};
-
-extern "C" bool AStarSearch_ParentSpaceNode_TeleportLink_1_CheckSearchTimer(AStarSearch_ParentSpaceNode_TeleportLink_1* self)
-{
-    if (self->SearchTimer_iTargetTime != 0) {
-        uint64_t now = BSPrecisionTimer_GetTimer();
-        if (static_cast<int64_t>(now - self->SearchTimer_iStartTime) > static_cast<int64_t>(self->SearchTimer_iTargetTime)) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_CheckSearchTimer
 
 // @f4 0x14077f300  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ParentSpaceNode {
@@ -2795,43 +2402,6 @@ char BSTBTreePolicy_GetAtImpl_ParentSpaceNode(BSTBTreePolicy* pTree, unsigned __
     return 0;
 }
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_ParentSpaceNode
-
-// @f4 0x14077f790  bspathfinding/astarsearch.h:719
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch {
-struct Entry
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-void AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConstructNodeHelper(void* object, void* source, void* count, void** results, void* context);
-
-void AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch(Entry* object, void* aiKey, void* afCost, void* arpRetNode)
-{
-    void* results[1];
-    results[0] = &object->unknown010;
-    AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConstructNodeHelper(object, aiKey, afCost, results, arpRetNode);
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch
-
-// @f4 0x14077f7c0  bspathfinding/astarsearch.h:733
-namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch_2 {
-struct Entry
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-void AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(void* object, void* source, void* count, void** results, void* context);
-
-void AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch_2(Entry* object, void* aiKey, void* afCost, void* arNodeData, void* arpRetNode)
-{
-    void* constructNodeHelper[2];
-    constructNodeHelper[0] = &object->unknown010;
-    constructNodeHelper[1] = arNodeData;
-    AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(object, aiKey, afCost, constructNodeHelper, arpRetNode);
-}
-}   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_GetOrCreateAStarNode_TeleportDoorSearch_2
 
 // @f4 0x14077f800  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_ParentSpaceNode {

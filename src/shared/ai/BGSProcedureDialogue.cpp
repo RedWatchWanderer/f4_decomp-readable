@@ -440,8 +440,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -487,7 +485,6 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-
 // src: PC_PDB_2019 (BGSTopicSubtypeUnion)
 class BGSTopicSubtypeUnion
 {
@@ -496,7 +493,6 @@ public:
 
     uint8_t pad00[0x8];
 };
-
 
 // src: RTTI (BGSProcedureDialogueExecState); the layout is reasoned from this function
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState
@@ -549,7 +545,6 @@ struct Member10_Object
 {
 	char iBits[0x4];
 };
-
 
 struct Member1c_Object
 {
@@ -1088,7 +1083,6 @@ public:
 	virtual Base* Create();
 };
 
-
 template <class Key, class Base, int SIZE>
 class BSTCreateFactoryManager  // src: RTTI
 {
@@ -1218,8 +1212,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueParamTypes>::BGSP
 // @f4 0x1406c8fa0  shared/ai/BGSProcedureDialogue.h:51
 namespace ns_BGSProcedureDialogue_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureDialogue)
-
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1443,20 +1435,6 @@ BGSProcedureDialogue* BGSProcedureDialogue_scalar_deleting_dtor(BGSProcedureDial
     return procedure;
 }
 }   // namespace ns_BGSProcedureDialogue_scalar_deleting_dtor
-
-// @f4 0x1406c92f0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureDialogue_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406c9310  shared/ai/IPackageData.h:148
 namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTopic {

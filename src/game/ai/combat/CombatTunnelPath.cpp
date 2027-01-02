@@ -306,7 +306,6 @@ public:
         kSearchTypeMask = 3
     };
 
-
     uint32_t hActor;
     CombatFlagsT<int> Flags;
     float fTargetHeight;
@@ -410,10 +409,8 @@ class BSUntypedPointerHandle
     uint32_t handle;
 };
 
-
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& handle, Actor*& actor);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESForm* form, unsigned int flags);
-
 
 // src: PC_PDB_2019 0x1408ab100
 template <class T>
@@ -928,7 +925,6 @@ public:
     }
 };
 
-
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
 {
@@ -1207,7 +1203,6 @@ public:
     }
 };
 
-
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
 {
@@ -1225,7 +1220,6 @@ template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
-
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -1363,116 +1357,6 @@ Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant*
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor
-
-// @f4 0x1409bb3a0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController {
-class CombatTunnelPathController;
-
-template<class Derived, class Base>
-struct BSTDerivedCreator
-{
-    virtual Base* Create() const;
-};
-
-struct FactoryTable;
-struct CombatFactoryManager
-{
-    void* registrationState;
-    FactoryTable* Table()
-    {
-        return reinterpret_cast<FactoryTable*>(this + 1);
-    }
-};
-
-CombatFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(FactoryTable* table, const uint32_t* key, const void* creator);
-
-template<class Key, class Base, unsigned Capacity>
-class BSTCreateFactoryManager;
-
-template<class Creator, class Manager>
-class AutoRegisterFactory : public Creator
-{
-public:
-    AutoRegisterFactory(const uint32_t* key)
-    {
-        AutoRegisterFactory* creator = this;
-        BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), key, &creator);
-    }
-};
-
-template<class Derived, class Manager>
-class AutoRegisterCreator :
-    public AutoRegisterFactory<BSTDerivedCreator<Derived, CombatObjectBase>, Manager>
-{
-public:
-    AutoRegisterCreator(const uint32_t* key)
-        : AutoRegisterFactory<BSTDerivedCreator<Derived, CombatObjectBase>, Manager>(key) {}
-    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatTunnelPathController(const uint32_t* key);
-};
-
-typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> Manager;
-
-template<>
-AutoRegisterCreator<CombatTunnelPathController, Manager>*
-AutoRegisterCreator<CombatTunnelPathController, Manager>::AutoRegisterCreator_ctor_CombatTunnelPathController(const uint32_t* arIdentifier)
-{
-    this->AutoRegisterCreator::AutoRegisterCreator(arIdentifier);
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController
-
-// @f4 0x1409bb3f0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatTunnelPathController {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatTunnelPathController;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTunnelPathController
 
 // @f4 0x1409bb450  game/ai/combat/CombatBlackboard.inl:513
 namespace ns_CombatBlackboardKey_AITimer_ctor {
@@ -1820,7 +1704,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
 struct BSTDerivedCreator {
@@ -1947,17 +1830,6 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_Comb
     }
 }
 
-// @f4 0x1409bb9d0  bssystem/bstcreatefactory.h:111
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
-}
-
 // @f4 0x1409bb9f0  game/ai/combat/CombatBlackboard.h:59
 // Does nothing (an empty override or callback).
 void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_DestroyObject()
@@ -1987,7 +1859,6 @@ uint32_t CombatEvent::GenerateClassType(const char* apClassName)
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
     return id;
 }
-
 
 // @f4 0x1409bba50  game/ai/combat/CombatPathUtilities.h:287
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType {

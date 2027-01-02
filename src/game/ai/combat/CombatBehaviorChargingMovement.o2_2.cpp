@@ -95,45 +95,6 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
-// @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge(DeletableObject* object) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge
-
-// @f4 0x14086eaf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw {
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw(DeletableObject* object) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw
-
-// @f4 0x14086eb10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy {
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy(DeletableObject* object) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy
-
 // @f4 0x14086eb30  bscore/BSTScatterTable.h:211
 template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableEntry*);
 
@@ -3897,35 +3858,6 @@ int32_t CombatChargingSearchData_GetObjectType()
 }
 }   // namespace ns_CombatChargingSearchData_GetObjectType
 
-// @f4 0x140874d60  bspathfinding/astarsearch.h:719
-void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_DefaultConstructNodeHelper(void* object, void* first, void* second, void** member, void* third);
-
-// Calls AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_DefaultConstructNodeHelper with the address of a local holding the object's member at +0x10.
-void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_CombatBehaviorChargingMovem(char* object, void* first, void* second, void* third)
-{
-    void* member = object + 0x10;
-    AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_DefaultConstructNodeHelper(object, first, second, &member, third);
-}
-
-// @f4 0x140874d90  bspathfinding/astarsearch.h:733
-namespace ns_AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_CombatBehaviorChargingMovem_2 {
-struct CopyConstructNodeHelper {
-    void* rHeap;
-    void* rNodeData;
-};
-
-void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHelper(void* object, void* first, void* second, CopyConstructNodeHelper* pair, void* fourth);
-
-// Calls AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHelper with a local pair of the object's member at +0x10 and the third argument.
-void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_CombatBehaviorChargingMovem_2(char* object, void* aiKey, void* afCost, void* arNodeData, void* arpRetNode)
-{
-    CopyConstructNodeHelper constructNodeHelper;
-    constructNodeHelper.rHeap = object + 0x10;
-    constructNodeHelper.rNodeData = arNodeData;
-    AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHelper(object, aiKey, afCost, &constructNodeHelper, arpRetNode);
-}
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_CombatBehaviorChargingMovem_2
-
 // @f4 0x140875160  game/ai/combat/CombatSharedPath.inl:538
 namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDestination {
 struct BSTSmartPointerIntrusiveRefCount;
@@ -6619,54 +6551,6 @@ void CombatBehaviorThread_Pause(void* obj)
 {
     *(uint32_t *)&((fields::CombatBehaviorThread *)obj)->Flags_Flags |= 1u;
 }
-
-// @f4 0x140878e80  bspathfinding/astarqueue.h:131
-namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront {
-
-template <class Node, class Edge> class AStarNode {
-public:
-    float fCost;
-    float fHeuristic;
-    Node NodeData;
-    Edge ParentLink;
-    uint64_t iKey;
-    AStarNode* pParentAStarNode;
-    AStarNode** ppPrevNode;
-    AStarNode* pNextNode;
-};
-
-template <class Node, class Edge> class AStarQueue {
-    typedef AStarNode<Node, Edge> Entry;
-    float fMaxFitness;
-    Entry* Buckets[20];
-
-public:
-    Entry* PopFront();
-};
-
-// src: PC_PDB_2019 0x140878e80
-template <>
-AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>*
-AStarQueue<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::PopFront() {
-    Entry* pret = nullptr;
-    Entry** head = Buckets;
-    for (unsigned int i = 0; i < 20; ++i, ++head) {
-        if (*head) {
-            pret = *head;
-            if (pret->pNextNode) {
-                pret->pNextNode->ppPrevNode = head;
-                *head = (*head)->pNextNode;
-            } else {
-                *head = nullptr;
-            }
-            pret->ppPrevNode = nullptr;
-            pret->pNextNode = nullptr;
-            break;
-        }
-    }
-    return pret;
-}
-}   // namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront
 
 // @f4 0x140878ee0  game/ai/combat/CombatBehaviorThread.h:81
 namespace ns_CombatBehaviorThread_QAborted {

@@ -17785,164 +17785,37 @@ void CombatBlackboardMember_CreateObject_CombatCoverUtilities_2(void *, void **a
 }
 }   // namespace ns_CombatBlackboardMember_CreateObject_CombatCoverUtilities_2
 
-// @f4 0x14101dc50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dc70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dc90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dcb0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dcd0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dcf0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dd10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dd30  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dd50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatCoverSearchResult_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dd70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatEnterCoverPathController {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CombatEnterCoverPathController(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatEnterCoverPathController
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14101dd90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatMantlePathController_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14101ddb0  game/ai/combat/CombatBlackboard.h:59

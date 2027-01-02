@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureDialogueActivate in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -11,7 +15,6 @@
 #include "NiPointer.h"
 #include "shared/ActorHandle.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/Form.h"
@@ -26,7 +29,6 @@
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
 #include "shared/BGSPackageDataList.h"
-#include "shared/BSPathingRequest.h"
 #include "MemoryManager.h"
 #include "fields/BGSProcedureDialogueActivateExecState.h"
 #include "types/TESPackage.h"
@@ -39,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1406c9460  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -422,6 +425,7 @@ extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialo
 
 // @f4 0x1406c99d0  shared/ai/BGSProcedureDialogueActivate.cpp:88
 namespace ns_BGSProcedureDialogueActivate_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureDialogueActivate; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -616,6 +620,13 @@ extern "C" void BGSProcedureDialogueActivateExecState_Process(void* self, layout
 
 // @f4 0x1406c9e80  shared/ai/BGSProcedureDialogueActivate.cpp:689
 namespace ns_BGSProcedureDialogueActivateExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1626,18 +1637,8 @@ void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(BGSProcedureDia
 }   // namespace ns_BGSProcedureDialogueActivateExecState_scalar_deleting_dtor
 
 // @f4 0x1406cb8e0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureDialogueActivate;
+template void BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406cb900  shared/ai/IPackageData.h:148
 // src: reasoned name

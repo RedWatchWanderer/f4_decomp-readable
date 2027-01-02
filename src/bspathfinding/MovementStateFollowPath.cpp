@@ -267,7 +267,6 @@ class IMovementState;
 
 extern BSFixedString IMovementQueryPathFollowing_TypeString; // IMovementQueryPathFollowing::TypeString, src: PDB 1.10.155
 
-
 class IMovementState : public IMovementInterface
 {
 public:
@@ -360,7 +359,6 @@ void MovementStateFollowPath::DoGetLocation(NiPoint3* arRetLocation)
 namespace ns_MovementStateFollowPath_DoGetEulerAngles {
 // The interface name the movement query tweener registers under (set up by InitializeIMovementQueryTweenerFixedString).
 extern BSFixedString IMovementQueryTweener_TypeString;
-
 
 // The wrapped state as this function reads it: IMovementState's slot 4 is DoGetEulerAngles (declared here
 // with the NiPoint3& it takes).
@@ -629,7 +627,6 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
 namespace ns_MovementStateFollowPath_DoGetMovementRotation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-
 static inline __m128 loadRow(const NiPoint4 &row) {
     return _mm_load_ps(row.m_pt);
 }
@@ -659,7 +656,6 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
     result.m_pEntry[2] = rotatedThird;
     return result;
 }
-
 
 // Slot nine is unresolved on IMovementState. The call passes a point by reference.
 class IMovementState : public IMovementInterface {
@@ -735,91 +731,6 @@ void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotat
 }
 }   // namespace ns_MovementStateFollowPath_DoGetMovementRotation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-
-// @f4 0x14254f0d0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementStateFollowPath {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_MovementStateFollowPath[];
-extern const void* const AutoRegisterCreator_vftable_MovementStateFollowPath[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementStateFollowPath(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementStateFollowPath(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_MovementStateFollowPath;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_MovementStateFollowPath;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementStateFollowPath
-
-// @f4 0x14254f120  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementStateFollowPath {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementStateFollowPath;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementStateFollowPath
 
 // @f4 0x14254f170  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor {
@@ -898,7 +809,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -929,7 +839,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1049,18 +958,7 @@ MovementStateFollowPath* CreateMovementStateFollowPath()
 }
 }   // namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Create
 
-// @f4 0x14254f460  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3f080  bscore/bscoremath.h:47

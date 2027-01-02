@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureFollow in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -10,8 +14,6 @@
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSNamedPackageData.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSPathingRequest.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
@@ -33,7 +35,6 @@
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
 #include "shared/IBSTCreator.h"
-#include "shared/BSPathingSolution.h"
 #include "BSPointerHandle.h"
 #include "shared/BGSTypedItem.h"
 #include "NiRefObject.h"
@@ -61,6 +62,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSFixedString.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1406da3c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -486,6 +488,7 @@ unsigned char GetDataByteValue(const void*, const BGSProcessContext* arContext)
 
 // @f4 0x1406daa00  shared/ai/BGSProcedureFollow.cpp:120
 namespace ns_BGSProcedureFollow_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureFollow; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -823,6 +826,7 @@ BSPointerHandle_TESObjectREFR BGSProcedureFollow::BGSProcedureFollowTo_GetFollow
 
 // @f4 0x1406db000  shared/ai/BGSProcedureFollow.cpp:161
 namespace ns_BGSProcedureFollowTo_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureFollowTo; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1494,6 +1498,17 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
 
 // @f4 0x1406db9b0  shared/ai/BGSProcedureFollow.cpp:2056
 namespace ns_BGSProcedureFollowExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
+struct BSPathingSolution {
+    BSPathingSolution();
+    volatile long refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -2030,6 +2045,13 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
 
 // @f4 0x1406deb50  shared/ai/BGSProcedureFollow.cpp:1799
 namespace ns_BGSProcedureFollowExecState_ClearTargetNotFollowingPathData {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 extern "C" void BSActorPathingMessageQueue_scalar_deleting_dtor(void* self, uint32_t flag);
 extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* self, void* other);
@@ -2103,6 +2125,13 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
 
 // @f4 0x1406defc0  shared/ai/BGSProcedureFollow.cpp:1872
 namespace ns_BGSProcedureFollowExecState_CheckForPlayerFollowerWarping {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 extern "C" bool CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(void* self);
 extern "C" void CompanionWarpUtil_Initialize(void* self, int a, float b, int c, uint8_t d);
 extern "C" bool CompanionWarpUtil_CheckDistancesWarpRequest(void* self, void* a, void* b, int c);
@@ -3348,31 +3377,15 @@ void* BGSProcedureFollowTo::BGSProcedureFollowTo_scalar_deleting_dtor(unsigned i
 
 // @f4 0x1406e0820  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureFollow;
+template void BSTDerivedCreator<BGSProcedureFollow, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e0840  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureFollowTo;
+template void BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e0860  shared/ai/BGSProcedureFollow.h:80
 namespace ns_BGSProcedureFollow_GetAllowPreferredSpeed {

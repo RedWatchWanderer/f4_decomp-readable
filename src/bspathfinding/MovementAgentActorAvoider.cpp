@@ -380,7 +380,6 @@ extern float fMaxTimeBlockedByActorsSC_uValue_str;
 extern char IMovementQueryPathFollowing_TypeString[];
 extern char IMovementPlannerSetArbitration_TypeString[];
 
-
 class IMovementQueryPathFollowing {
 public:
   virtual void v0();
@@ -447,7 +446,6 @@ public:
   virtual void DoGetCharacterState();
   virtual bool IsMoving() const;
 };
-
 
 class MovementAgent {
 public:
@@ -661,11 +659,9 @@ struct BSPathingStreamWrite {
     BSPathingStreamWriteVtbl* vtable;
 };
 
-
 // BSTArray<AvoidActorInfo,BSTArrayHeapAllocator>  // src: PDB 1.10.155
 struct AvoidActorInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
-
 
 // The members of MovementAgentActorAvoider this function touches.  // src: PDB 1.10.155
 struct MovementAgentActorAvoider {
@@ -726,7 +722,6 @@ struct RecordArray
     uint32_t growth;
     uint32_t count;
 };
-
 
 void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(RecordArray* records, uint32_t count);
 void AvoidActorInfo_Read(Record* record, BSPathingStreamRead* input);
@@ -1000,101 +995,6 @@ bool BSPathingStreamWrite_Write_MovementAvoidancePriority(char* rcx, char* arVal
 }
 }   // namespace ns_BSPathingStreamWrite_Write_MovementAvoidancePriority
 
-// @f4 0x142545db0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementAgentActorAvoider {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgentActorAvoider;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementAgentActorAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementAgentActorAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementAgentActorAvoider
-
-// @f4 0x142545e00  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementAgentActorAvoider {
-struct AutoRegisterFactory_ctor_MovementAgentActorAvoider_Registrar {
-    void** vtable;
-};
-
-struct AutoRegisterFactory_ctor_MovementAgentActorAvoider_Manager {
-    uint8_t base[8];
-    uint8_t factories[1];
-};
-
-AutoRegisterFactory_ctor_MovementAgentActorAvoider_Manager* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const char* name, AutoRegisterFactory_ctor_MovementAgentActorAvoider_Registrar** creator);
-
-extern void* AutoRegisterFactory_vftable_MovementAgentActorAvoider[];
-
-// Constructor: sets the vtable and registers this creator with the factory manager under the given name.
-AutoRegisterFactory_ctor_MovementAgentActorAvoider_Registrar* AutoRegisterFactory_ctor_MovementAgentActorAvoider(AutoRegisterFactory_ctor_MovementAgentActorAvoider_Registrar* self, const char* aIdentifier)
-{
-    AutoRegisterFactory_ctor_MovementAgentActorAvoider_Registrar* creator = self;
-    self->vtable = AutoRegisterFactory_vftable_MovementAgentActorAvoider;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, aIdentifier, &creator);
-    return self;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementAgentActorAvoider
-
 // @f4 0x142545e50  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorAvoider_ctor {
 // Vtables stored into the object during construction.
@@ -1284,7 +1184,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1316,7 +1215,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1347,7 +1245,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1479,8 +1376,6 @@ void* MovementAgentActorAvoider_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142546540  bscore/BSTArray.inl:584
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add {
-
-
 
 struct Array : BSScrapArrayAllocator, BSTArrayBase
 {
@@ -1656,48 +1551,7 @@ void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x142546900  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Create {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-class MovementAgentActorAvoider;
-
-
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-MovementAgent* MovementAgentActorAvoider_ctor(void* memory);  // MovementAgentActorAvoider's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementAgentActorAvoider on the
-// engine heap for this creator.
-MovementAgent* Create(BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent>* creator)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
-    if (memory) {
-        return MovementAgentActorAvoider_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Create
-
-// @f4 0x142546950  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142546970  bscore/BSTArray.inl:1452
@@ -2191,7 +2045,6 @@ public:
 	virtual void DoWriteNumericID(unsigned int);
 };
 
-
 struct AvoidActorInfo
 {
 	float CurrentLocation_x;
@@ -2294,7 +2147,6 @@ void SettingT_INISettingCollection_InitCollection();                 // initiali
 __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bUseActorAvoidanceSC();                 // atexit destructor for the setting  // src: PDB 1.10.155
 
-
 void init_bUseActorAvoidanceSC()
 {
     int savedGuard = etMemContextS;
@@ -2343,7 +2195,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorAvoider()
 
 // @f4 0x142b3de60  bspathfinding/MovementAgentActorAvoider.cpp:53
 namespace ns_init_iMaxActorsToAvoidSC {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2397,7 +2248,6 @@ void atexit_autoRegisterMovementAgentActorAvoider()
 // @f4 0x142c03680
 namespace ns_atexit_bUseActorAvoidanceSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseActorAvoidanceSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -2417,7 +2267,6 @@ void DestroyINISetting_bUseActorAvoidance_Pathfinding()
 // @f4 0x142c03700
 namespace ns_atexit_fAvoidNodeRadiusAddSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAvoidNodeRadiusAddSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -2436,7 +2285,6 @@ void DestroyINISetting_fAvoidNodeRadiusAdd_Pathfinding()
 
 // @f4 0x142c03740
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAvoidanceTimeDeltaSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -2454,7 +2302,6 @@ void DestroyINISetting_fAvoidanceTimeDelta_Pathfinding()
 
 // @f4 0x142c03780
 namespace ns_atexit_fMaxAvoidanceRadiusSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxAvoidanceRadiusSC;
@@ -2475,7 +2322,6 @@ void DestroyINISetting_fMaxAvoidanceRadius_Pathfinding()
 // @f4 0x142c037c0
 namespace ns_atexit_fMaxDistanceMovedSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxDistanceMovedSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -2493,7 +2339,6 @@ void atexit_fMaxDistanceMovedSC()
 
 // @f4 0x142c03800
 namespace ns_atexit_fMaxTimeBlockedByActorsSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxTimeBlockedByActorsSC;
@@ -2513,7 +2358,6 @@ void DestroyINISetting_fMaxTimeBlockedByActors_Pathfinding()
 
 // @f4 0x142c03840
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxTimeSizeAvoidNodeSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -2531,7 +2375,6 @@ void DestroyINISetting_fMaxTimeSizeAvoidNode_Pathfinding()
 
 // @f4 0x142c03880
 namespace ns_atexit_fMinAvoidanceRadiusSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinAvoidanceRadiusSC;
@@ -2552,7 +2395,6 @@ void DestroyINISetting_fMinAvoidanceRadius_Pathfinding()
 // @f4 0x142c038c0
 namespace ns_atexit_fMinDistanceMovedSC {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinDistanceMovedSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -2570,7 +2412,6 @@ void atexit_fMinDistanceMovedSC()
 
 // @f4 0x142c03900
 namespace ns_atexit_iMaxActorsToAvoidSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iMaxActorsToAvoidSC;

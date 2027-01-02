@@ -354,7 +354,6 @@ public:
     uint64_t unk08;
 };
 
-
 template <class T, class Manager, class SaveBuf, class LoadBuf>
 class CombatObjectT {
 public:
@@ -415,7 +414,6 @@ void CombatBehaviorContextMelee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
 // @f4 0x1411662e0  game/ai/combat/CombatBehaviorMelee.cpp:708
 namespace ns_CombatBehaviorContextMelee_LoadGame {
 
-
 void LoadFourByteField(unsigned int& arField, BGSLoadGameBuffer* apBuffer);
 
 class CombatObject : public NiRefObject
@@ -443,7 +441,6 @@ class CombatMeleeAimController : public CombatObject
 {
 };
 
-
 class AITimer
 {
 public:
@@ -453,7 +450,6 @@ public:
     float fStartTime;
     float fTargetTime;
 };
-
 
 class CombatAttackData
 {
@@ -481,8 +477,6 @@ public:
 };
 
 class TBO_InstanceData;
-
-
 
 template <class B>
 class CombatStaticBlackboard : public B
@@ -680,7 +674,6 @@ inline ActorPointer LookupActor(const ActorHandle& h)
     return actor;
 }
 
-
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -737,7 +730,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public T
@@ -745,7 +737,6 @@ class CombatObjectT : public T
 public:
     virtual void SaveGame(SaveBuffer* apSaveGameBuffer) const;
 };
-
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -1188,7 +1179,6 @@ struct BGSEquipIndex
     int uiIndex; // +0x0
 };
 
-
 BGSEquipIndex* TESObjectREFR_GetEquipIndex(void*, void*, void*);
 void BSTArray_Add_CombatAttackData_BGSAttackData(void*, void*);
 
@@ -1411,7 +1401,6 @@ struct BigObject {
     uint8_t pad138[0x20];
     ControllerHolder* holder158;
 };
-
 
 extern __declspec(thread) BigObject* CombatBehaviorController_pCurrentThread;
 
@@ -2191,7 +2180,6 @@ int Find_BGSAttackData(BSTArray_CombatAttackData* arArray, uint64_t* arValue, ui
 // @f4 0x141169b70  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_5f3b6869 {
 
-
 // src: PDB 1.10.155
 struct CombatAttackDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
@@ -2602,127 +2590,6 @@ Registrant* AutoRegisterCombatObject_CombatMeleeDebugData_ctor(Registrant* objec
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatMeleeDebugData_ctor
-
-// @f4 0x14116a1a0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatMeleeDebugData {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatMeleeDebugData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMeleeDebugData
-
-// @f4 0x14116a1f0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatMeleeDebugData {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatMeleeDebugData;
-class CombatObjectBase;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMeleeDebugData
 
 // @f4 0x14116a240  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_CombatAttackData_float_ctor {
@@ -4295,7 +4162,6 @@ protected:
 class CombatBehaviorThread;
 struct AttackListener;
 
-
 class CombatEventSource
 {
 protected:
@@ -4399,7 +4265,6 @@ protected:
 
 class CombatBehaviorThread;
 struct RetargetAttackListener;
-
 
 class CombatEventSource
 {
@@ -4758,20 +4623,6 @@ void CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITime
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextMelee()
 {
 }
-
-// @f4 0x14116ba90  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14116bab0  game/ai/combat/CombatBlackboard.h:59
 // Does nothing (an empty override or callback).

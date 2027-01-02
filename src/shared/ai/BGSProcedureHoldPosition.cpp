@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureHoldPosition in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -8,7 +12,6 @@
 #include <atomic>
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
@@ -22,7 +25,6 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "TESForm.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
@@ -41,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1406e3dd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -193,6 +196,7 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
 
 // @f4 0x1406e4040  shared/ai/BGSProcedureHoldPosition.cpp:65
 namespace ns_BGSProcedureHoldPosition_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureHoldPosition; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -371,6 +375,13 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
 // @f4 0x1406e42c0  shared/ai/BGSProcedureHoldPosition.cpp:116
 namespace ns_BGSProcedureHoldPositionExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1392,18 +1403,8 @@ void* BGSProcedureHoldPosition::BGSProcedureHoldPosition_scalar_deleting_dtor(un
 }   // namespace ns_BGSProcedureHoldPosition_scalar_deleting_dtor
 
 // @f4 0x1406e4f70  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureHoldPosition;
+template void BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e4f90  shared/ai/BGSProcedureHoldPosition.h:57
 namespace ns_BGSProcedureHoldPosition_GetCombatProcedure {

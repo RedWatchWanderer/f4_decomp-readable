@@ -364,9 +364,6 @@ extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
-
-
-
 template <class T>
 class BSTSmartPointer
 {
@@ -620,118 +617,6 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
     return target;
 }
 
-// @f4 0x142535170  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementMessageActivateDoor {
-class MovementMessageActivateDoor;
-
-// src: RTTI
-
-// The key-to-creator map; its layout is not known yet.
-struct CreatorMap
-{
-    uint64_t unk00;
-};
-
-// src: RTTI
-template <class Base, uint32_t Size>
-class BSTSmartPointerPathingFactoryManager
-{
-public:
-    uint64_t             unk00;
-    CreatorMap creators; // 0x08
-};
-
-typedef BSTSmartPointerPathingFactoryManager<MovementMessage, 64> MessageFactory;
-
-MessageFactory* BSTSingletonImplicit_QInstance_MovementMessage(); // the movement message factory
-
-// src: RTTI
-template <class Creator, class Factory>
-class AutoRegisterFactory
-{
-public:
-    // Registers this creator with the factory under the given key.
-    AutoRegisterFactory(const BSFixedString& key)
-    {
-        AutoRegisterFactory* self = this;
-        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(&BSTSingletonImplicit_QInstance_MovementMessage()->creators, key, &self);
-    }
-    virtual ~AutoRegisterFactory() {}
-};
-
-typedef AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>, MessageFactory> DoorRegisterFactory;
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(CreatorMap* creators, const BSFixedString& key, DoorRegisterFactory** creator);
-
-// src: RTTI
-template <class Derived, class Factory>
-class AutoRegisterCreator : public DoorRegisterFactory
-{
-public:
-    AutoRegisterCreator(const BSFixedString& key);
-    virtual ~AutoRegisterCreator() {}
-};
-
-// Constructor: registers the activate-door message creator.
-template <>
-AutoRegisterCreator<MovementMessageActivateDoor, MessageFactory>::AutoRegisterCreator(const BSFixedString& key) :
-    DoorRegisterFactory(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageActivateDoor
-
-// @f4 0x1425351c0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementMessageActivateDoor {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
-class MovementMessageActivateDoor;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageActivateDoor
-
 // @f4 0x142535210  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageActivateDoor {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageActivateDoor;
@@ -781,7 +666,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -813,7 +697,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -844,7 +727,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -926,7 +808,6 @@ struct BSPathingDoor
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementMessageDoor_vftable[];
@@ -1019,7 +900,6 @@ struct Header
     uint32_t unk08;
 };
 
-
 class __declspec(novtable) MovementMessage : public Header
 {
 public:
@@ -1033,7 +913,6 @@ public:
     virtual void GetMessageType() {}
     uint64_t spDoor_pPtr;
 };
-
 
 class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFollowerAction
 {
@@ -1059,20 +938,6 @@ MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_Movement
     return object;
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create
-
-// @f4 0x1425356e0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementMessage_DESTRUCTOR_DECLARED
-#define MovementMessage_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142535700  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageApproachingDoor_Release {

@@ -88,85 +88,6 @@ void MovementMessageBlocked_FixupNumericID(MovementMessageBlocked*)
 }
 }   // namespace ns_MovementMessageBlocked_FixupNumericID
 
-// @f4 0x142536950  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementMessageBlocked {
-struct AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar {
-    void** vtable;
-};
-
-struct AutoRegisterCreator_ctor_MovementMessageBlocked_Manager {
-    uint8_t base[8];
-    uint8_t factories[1];
-};
-
-AutoRegisterCreator_ctor_MovementMessageBlocked_Manager* BSTSingletonImplicit_QInstance_MovementMessage();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* factories, uint64_t id, AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar** creator);
-
-extern void* AutoRegisterFactory_vftable_MovementMessageBlocked[];
-extern void* AutoRegisterCreator_vftable_MovementMessageBlocked[];
-
-// Constructor: registers this creator with the factory manager under the given id, then installs the final vtable.
-AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* AutoRegisterCreator_ctor_MovementMessageBlocked(AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* self, uint64_t arIdentifier)
-{
-    AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* creator = self;
-    self->vtable = AutoRegisterFactory_vftable_MovementMessageBlocked;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, arIdentifier, &creator);
-    self->vtable = AutoRegisterCreator_vftable_MovementMessageBlocked;
-    return self;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageBlocked
-
-// @f4 0x1425369a0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementMessageBlocked {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class MovementMessageBlocked;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageBlocked
-
 // @f4 0x1425369f0  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageBlocked {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageBlocked;
@@ -216,7 +137,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -247,7 +167,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -308,7 +227,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -391,20 +309,6 @@ void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {
     }
     return nullptr;
 }
-
-// @f4 0x142536d00  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementMessage_DESTRUCTOR_DECLARED
-#define MovementMessage_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c550  bspathfinding/MovementMessageBlocked.cpp:23
 namespace ns_init_autoRegisterMovementMessageBlocked {

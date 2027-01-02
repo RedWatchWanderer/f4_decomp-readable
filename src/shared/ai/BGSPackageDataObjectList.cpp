@@ -343,8 +343,6 @@ Handle ObjectListItem::ObjectListItem_GetRefOrContainer()
 // @f4 0x1406ae7f0  shared/ai/BGSPackageDataObjectList.cpp:217
 namespace ns_ObjectListItem_GetObjectA {
 
-
-
 // src: modding community (ObjectRefHandle, a 32-bit handle into the reference table)
 class BSPointerHandle_TESObjectREFR
 {
@@ -354,7 +352,6 @@ public:
 
     uint32_t iBits;
 };
-
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& a_handle, NiPointer<TESObjectREFR>& a_refOut) throw();  // LookupReferenceByHandle
 
@@ -534,7 +531,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // The handle value that points at nothing.  src: reasoned (.data)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -625,7 +621,6 @@ private:
 
     long refCountAndHandle;
 };
-
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class TESBoundObject : public TESForm {};
@@ -805,7 +800,6 @@ struct SourceObject
     uint32_t unk30;
 };
 
-
 extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64_t* dest)
 {
     ContainerObject* pSelf = self;
@@ -918,7 +912,6 @@ public:
     bool GetChunkData(void* data, unsigned int size);
     bool NextChunk();
 };
-
 
 class IPackageData
 {
@@ -1814,7 +1807,6 @@ struct RefHandle {
     unsigned int iBits;
 };
 
-
 class ObjectListItem : public IAITarget {
 public:
     RefHandle hRef;
@@ -2050,7 +2042,6 @@ public:
     }
 };
 
-
 extern bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self, unsigned int aiIndex, ObjectListItem const& aValue);
 
 template<class T, class Allocator>
@@ -2086,52 +2077,6 @@ unsigned int SortedInsert(BSTArray<ObjectListItem, BSTArrayHeapAllocator>& arArr
     return index;
 }
 }   // namespace ns_SortedInsert_ObjectListItem_BSTArrayHeapAllocator
-
-// @f4 0x1406b0370  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSPackageDataObjectList {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataObjectList;
-// vtable of AutoRegisterCreator<BGSPackageDataObjectList, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_BGSPackageDataObjectList;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSPackageDataObjectList, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSPackageDataObjectList(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataObjectList;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSPackageDataObjectList;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataObjectList
-
-// @f4 0x1406b03c0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSPackageDataObjectList {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataObjectList;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): registers the creator under its key with the IPackageData factory manager.
-const void** AutoRegisterFactory_BGSPackageDataObjectList(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataObjectList;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataObjectList
 
 // @f4 0x1406b0410  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ctor {
@@ -2484,44 +2429,6 @@ void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 void ObjectListItem_Copy()
 {
 }
-
-// @f4 0x1406b0b90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t type, uint32_t a, uint32_t b);
-extern "C" void* BGSPackageDataObjectList_ctor(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
-extern "C" void* BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create()
-{
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
-    if (p != nullptr) {
-        void* q = BGSPackageDataObjectList_ctor(p);
-        if (q != nullptr) {
-            return static_cast<uint8_t*>(q) + 8;
-        }
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create
-
-// @f4 0x1406b0bf0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IPackageData_DESTRUCTOR_DECLARED
-#define IPackageData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406b0c10  bscore/BSTArray.inl:1452
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

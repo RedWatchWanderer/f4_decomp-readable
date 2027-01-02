@@ -70,7 +70,6 @@ uint32_t PathingDoor::GetClassType()
     return hash;
 }
 
-
 // @f4 0x140777a70  shared/pathfinding/pathing/PathingDoor.cpp:80
 namespace ns_PathingDoor_GetType {
 namespace BSCRC32 {
@@ -303,7 +302,6 @@ public:
   }
 };
 
-
 class TESFileArray;
 class TESForm {
 public:
@@ -329,7 +327,6 @@ public:
 extern DoorTeleportData *TESObjectREFR_GetTeleport(const TESObjectREFR *self) throw();
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *self) throw();
 extern const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR *self) throw();
-
 
 class BSPathingLocation {
 public:
@@ -530,7 +527,6 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWo
 DoorTeleportData* TESObjectREFR_GetTeleport(TESObjectREFR* object);
 DoorTeleportData* TESObjectREFR_GetLinkedDoorTeleportRotation(TESObjectREFR* object);
 
-
 class PathingDoor : public BSPathingDoor
 {
 public:
@@ -718,7 +714,6 @@ public:
     char pad1b[0x28 - 0x1b];
     uint32_t refCount;                // 0x28
 };
-
 
 class PathingDoor
 {
@@ -969,7 +964,6 @@ public:
     bool operator==(const BSUntypedPointerHandle<21, 5>& arOther) const { return this->iHandle == arOther.iHandle; }
 };
 
-
 template <class T, class M>
 class BSPointerHandleManagerInterface {
 public:
@@ -993,7 +987,6 @@ public:
 };
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-
 
 class PathingDoor : public BSPathingDoor {
 public:
@@ -1278,90 +1271,6 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor
 
-// @f4 0x140778f70  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingDoor {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_PathingDoor[];
-extern const void* const AutoRegisterCreator_vftable_PathingDoor[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingDoor();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_PathingDoor(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingDoor(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_PathingDoor;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(BSTSingletonImplicit_QInstance_BSPathingDoor()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_PathingDoor;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingDoor
-
-// @f4 0x140778fc0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingDoor {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(uint32_t& key, IBSTCreator<BSPathingDoor>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingDoor();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingDoor, BSPathingDoor >, BSTSmartPointerPathingFactoryManager<BSPathingDoor, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingDoor>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingDoor()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingDoor
-
 // @f4 0x140779200  bscore/BSTScatterTable.h:1024
 void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor(char* entry, void** value);
 
@@ -1609,26 +1518,6 @@ void* PathingDoor::PathingDoor_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_PathingDoor_scalar_deleting_dtor
 
-// @f4 0x140779680  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingDoor_DESTRUCTOR_DECLARED
-#define BSPathingDoor_DESTRUCTOR_DECLARED
-class BSPathingDoor {
-public:
-    virtual ~BSPathingDoor();
-};
-#endif
-
-void BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy(void*, BSPathingDoor* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy
-#pragma pop_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
-
 // @f4 0x1407796a0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSPathingDoor(void* apEntry)
 {
@@ -1686,7 +1575,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor()
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingDoor>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingDoor;

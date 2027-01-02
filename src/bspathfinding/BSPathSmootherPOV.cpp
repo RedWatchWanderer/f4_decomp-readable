@@ -194,7 +194,6 @@ struct BSPathSmootherPOV
     int32_t eType;   // 0x00
 };
 
-
 struct BSPathSmootherPOVNode
 {
     BSPathSmootherPOV* rPOV;   // 0x00
@@ -556,12 +555,6 @@ struct AngleSinCosArc {
     ANGLE_DIRECTION Dir;
 };
 
-
-
-
-
-
-
 struct BSPathSmootherPOVNode {
     const BSPathSmootherPOV& uiUnknown00;  // meaning unknown
     ANGLE_DIRECTION uiUnknown08;  // meaning unknown
@@ -587,7 +580,6 @@ struct IPathingNodeGenerator {
                                      const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeLocation&) = 0;
     virtual bool GenerateNodesForSegment(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeLocation&) = 0;
 };
-
 
 template<class T, class Alloc, unsigned PageSize>
 class BSTObjectArena : public Alloc {
@@ -629,7 +621,6 @@ class AStarQueue {
     AStarNode<N, E>* uiUnknown08[20];  // meaning unknown; queue buckets
 };
 
-
 template<int Bytes>
 class BSTSmallArrayHeapAllocator {
     uint32_t uiUnknown00;  // meaning unknown
@@ -641,7 +632,6 @@ class BSTSmallArrayHeapAllocator {
 
 template<class T, unsigned Capacity>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Capacity> > {};
-
 
 template<class N, class E, int Connections>
 class AStarSearch : public AStarSearchBase {
@@ -660,7 +650,6 @@ class AStarSearch : public AStarSearchBase {
 public:
     virtual ~AStarSearch();
 };
-
 
 class BSPathSmootherPOVSearch : public AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12> {
     void CreatePathingNodes(const BSScrapArray<BSPathSmootherPOVNode>& arNodes,
@@ -817,7 +806,6 @@ enum ANGLE_DIRECTION
     AD_CCW,
     AD_CW
 };
-
 
 // src: PC_PDB_2019, sine and cosine components of a planar angle
 struct AngleSinCos
@@ -1598,7 +1586,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1638,7 +1625,6 @@ class ScrapHeap {
 public:
     void Deallocate(void* pBlock);
 };
-
 
 namespace BSContainer {
     // Deletes each element it visits.  src: PC_PDB_2019 (class name)
@@ -2245,7 +2231,6 @@ namespace BSPathManagerUtils
 	bool QIsTaskletThread();
 }
 
-
 template <class Node, class Link, int N> class AStarSearch
 {
 public:
@@ -2291,15 +2276,6 @@ void* BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmoo
     return BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(object, arKey, arValue, arPreviousValue, false);
 }
 
-// @f4 0x1424d3000  bspathfinding/astarqueue.h:77
-// Sets the first float to -1 and clears the 0xA0 bytes after it (from +0x8); returns the object.
-char* AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor(layout::AStarQueue_BSPathSmootherPOVNode* object)
-{
-    object->fMaxFitness = -1.0f;
-    memset(reinterpret_cast<char*>(&object->Buckets), 0, 0xA0);
-    return reinterpret_cast<char*>(object);
-}
-
 // @f4 0x1424d3030  bspathfinding/astarsearch.h:281
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor {
@@ -2315,7 +2291,6 @@ public:
 
 // src: PC_PDB_2019 0x1424d3030 (function name)
 // src: PDB 1.10.155 (class, base, member, method and parameter names, layouts)
-
 
 // src: PDB 1.10.155 (members, Initialize with the body of the game's own copy 0x14000e110); the buffer union is not
 // used here
@@ -2369,7 +2344,6 @@ class AStarSearchBase : public BSIntrusiveRefCounted
 {
 };
 
-
 // src: PDB 1.10.155 (base, members, the page type, the constructor with the body of the game's own copy 0x1424d3880)
 template <class T, class PageAllocator, unsigned int PageItems>
 class BSTObjectArena : protected PageAllocator
@@ -2391,7 +2365,6 @@ private:
     char* pCurrHeadPos;
     unsigned int Size;
 };
-
 
 // src: PDB 1.10.155 (member, the constructor, as the game's own copy 0x1424d2fe0 builds it)
 template <class SearchNode, class SearchLink, unsigned int ArenaItems>
@@ -2525,7 +2498,6 @@ private:
     BSTSmallArray<AStarNode<SearchNode, SearchLink>*, ConnectionCount> ConnectedNodes;
     bool bIsRunningInTasklet;
 };
-
 
 // The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
 // class template's member; the body is the template's for these node and link types. A new search: no nodes, an empty
@@ -3623,65 +3595,6 @@ void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSPathSmootherPOVSearch_scalar_deleting_dtor
 
-// @f4 0x1424d4750  bspathfinding/astarqueue.h:101
-namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode {
-
-// src: PC_PDB_2019 (AStarNode<Node, Link>, reduced to the fields used here)
-template <class Node, class Link>
-class AStarNode
-{
-public:
-    float fCost;                     // 00
-    float fHeuristic;                // 04
-    char NodeData[0x78 - 0x08];      // 08 NodeData, ParentLink
-    unsigned __int64 iKey;           // 78
-    AStarNode* pParentAStarNode;     // 80
-    AStarNode** ppPrevNode;          // 88
-    AStarNode* pNextNode;            // 90
-};
-
-// src: PC_PDB_2019 (AStarQueue<Node, Link>): open list bucketed by fitness (cost + heuristic), each bucket sorted.
-template <class Node, class Link>
-class AStarQueue
-{
-public:
-    enum { kNumBuckets = 20 };
-
-    void AddNode(AStarNode<Node, Link>* apNode);
-
-    float fMaxFitness;                               // 00
-    AStarNode<Node, Link>* Buckets[kNumBuckets];     // 08
-};
-
-// src: PC_PDB_2019 0x1424d4750
-template <class Node, class Link>
-void AStarQueue<Node, Link>::AddNode(AStarNode<Node, Link>* apNode)
-{
-    float fFitness = apNode->fHeuristic + apNode->fCost;
-    unsigned int ibucket;
-    if (fFitness >= fMaxFitness)
-        ibucket = kNumBuckets - 1;
-    else
-        ibucket = (unsigned int)(fFitness * (float)(kNumBuckets - 1) / fMaxFitness);
-
-    AStarNode<Node, Link>** ppNode = &Buckets[ibucket];
-    while (*ppNode) {
-        if ((*ppNode)->fHeuristic + (*ppNode)->fCost >= fFitness)
-            break;
-        ppNode = &(*ppNode)->pNextNode;
-    }
-
-    if (*ppNode)
-        (*ppNode)->ppPrevNode = &apNode->pNextNode;
-    apNode->pNextNode = *ppNode;
-    apNode->ppPrevNode = ppNode;
-    *ppNode = apNode;
-}
-
-template void AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::AddNode(
-    AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>* apNode);
-}   // namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode
-
 // @f4 0x1424d47e0  bspathfinding/astarsearch.h:338
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddNode {
 // Looks up or inserts an entry for a_key; a newly inserted entry gets a_value stored at +4 and is linked into the list
@@ -3743,17 +3656,6 @@ AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* Table::AStarSearch_BSPath
 	}
 }
 }   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddNode
-
-// @f4 0x1424d4860  bspathfinding/astarsearch.h:312
-namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode {
-void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(void* object, void* first, void* second, float start, float value);
-
-// Calls AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2 with a start of 0 and the given value, passing the other arguments through.
-void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode(void* object, void* aiKey, void* aNodeData, float afHeuristic)
-{
-    AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2(object, aiKey, aNodeData, 0.0f, afHeuristic);
-}
-}   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode
 
 // @f4 0x1424d4880  bspathfinding/astarsearch.h:323
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddStartNode_2 {
@@ -3932,95 +3834,6 @@ template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*
 BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::Allocate<BSPathSmootherPOVNode>(const BSPathSmootherPOVNode& arU0);
 }   // namespace ns_AStarNodeHeap_AllocateNode_BSPathSmootherPOVNode
 
-// @f4 0x1424d4b80  bspathfinding/astarsearch.h:489
-namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildNodePath {
-
-
-template <class N, class L>
-class AStarQueue
-{
-public:
-    AStarNode<N, L>* PopFront();
-    __int64 data[0x15];
-};
-
-class BSPrecisionTimer
-{
-public:
-    static __int64 GetTimer();
-
-    __int64 iStartTime;      // 0x00
-    __int64 iTargetTime;      // 0x08
-};
-
-
-template <class N, class L, int Size>
-class AStarSearch : public AStarSearchBase
-{
-public:
-    virtual ~AStarSearch();
-    AStarNode<N, L>* BuildNodePath();
-    bool BuildPathStep();
-
-    char pad10[0x68 - 0x10];
-    AStarQueue<N, L> SearchQueue;           // 0x68
-    AStarNode<N, L>* pBestNodeSoFar;        // 0x110
-    AStarNode<N, L>* pLastSearchedNode;     // 0x118
-    AStarNode<N, L>* pStartAStarNode;       // 0x120
-    BSPrecisionTimer SearchTimer;           // 0x128
-};
-
-// src: PC_PDB_2019 0x1424d4b80
-template <>
-AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>* AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::BuildNodePath()
-{
-    if (!pLastSearchedNode)
-        pBestNodeSoFar = pLastSearchedNode = SearchQueue.PopFront();
-    AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>* result = 0;
-    bool done = false;
-    while (!done)
-    {
-        if (!pLastSearchedNode)
-            done = true;
-        else if (SearchTimer.iTargetTime && BSPrecisionTimer::GetTimer() - SearchTimer.iStartTime > SearchTimer.iTargetTime)
-            done = true;
-        else if (BuildPathStep())
-        {
-            result = pBestNodeSoFar;
-            done = true;
-        }
-    }
-    return result;
-}
-}   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildNodePath
-
-// @f4 0x1424d4c00  bspathfinding/astarsearch.h:502
-void* AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront(void* member);
-
-// Creates the object's cached entry from its member at +0x68 (AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront) unless it exists; stores it at +0x118
-// and +0x110.
-void AStarSearch_BuildPathStart_BSPathSmootherPOVNode(layout::AStarSearch_BSPathSmootherPOVNode* object)
-{
-    if (!object->pLastSearchedNode) {
-        void* entry = AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront(&object->SearchQueue);
-        object->pLastSearchedNode = reinterpret_cast<layout::AStarNode_BSPathSmootherPOVNode*>(entry);
-        object->pBestNodeSoFar = reinterpret_cast<layout::AStarNode_BSPathSmootherPOVNode*>(entry);
-    }
-}
-
-// @f4 0x1424d4e20  bspathfinding/astarsearch.h:237
-int64_t BSPrecisionTimer_GetTimer();  // the current tick count
-
-// Answers whether the timer's limit (+0x130) is set and more ticks than that have passed since its start (+0x128).
-bool AStarSearch_CheckSearchTimer_BSPathSmootherPOVNode(layout::AStarSearch_BSPathSmootherPOVNode* object)
-{
-    int64_t limit = object->SearchTimer.iTargetTime;
-    if (limit && BSPrecisionTimer_GetTimer() - object->SearchTimer.iStartTime > object->SearchTimer.iTargetTime) {
-        return true;
-    }
-    return false;
-}
-
 // @f4 0x1424d4e60  bscore/BSTArray.inl:1188
 template void BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::Clear(bool);
 
@@ -4117,7 +3930,6 @@ struct Page {
     Page* pNext;
 };
 
-
 struct BSTObjectArena {
     Page* pHead;
     Page** ppTail;
@@ -4130,7 +3942,6 @@ struct BSTObjectArena {
     // src: reasoned name
     void Clear(bool freeChunks);
 };
-
 
 extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* q, Page* page);
 
@@ -4264,7 +4075,6 @@ public:
 };
 // src: PC_PDB_2019 0x1424d5190
 
-
 enum ANGLE_DIRECTION
 {
     AD_CCW,
@@ -4281,7 +4091,6 @@ struct BSPathSmootherPOVNode
     {
     }
 };
-
 
 template <class TNode, class TLink>
 class AStarNode;
@@ -4486,25 +4295,6 @@ float AngleSinCosArc_GetLength(void* object, float afRadius)
     return AngleSinCosArc_GetAngleLength(object, afRadius) * afRadius;
 }
 
-// @f4 0x1424d56b0  bspathfinding/astarsearch.h:733
-namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV {
-struct CopyConstructNodeHelper {
-    void* rHeap;
-    void* rNodeData;
-};
-
-void AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(void* object, void* first, void* second, CopyConstructNodeHelper* pair, void* fourth);
-
-// Calls AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper with a local pair of the object's member at +0x10 and the third argument.
-void AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV(char* object, void* aiKey, void* afCost, void* arNodeData, void* arpRetNode)
-{
-    CopyConstructNodeHelper constructNodeHelper;
-    constructNodeHelper.rHeap = object + 0x10;
-    constructNodeHelper.rNodeData = arNodeData;
-    AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(object, aiKey, afCost, &constructNodeHelper, arpRetNode);
-}
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV
-
 // @f4 0x1424d5860  bscore/BSTArray.inl:1478
 template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
@@ -4578,59 +4368,6 @@ BSTBTreePolicy_Node* BSTBTreePolicy_NewNode_BSPathSmootherPOVNode(BSTBTreePolicy
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSPathSmootherPOVNode
 
-// @f4 0x1424d5990  bspathfinding/astarqueue.h:131
-namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront {
-
-
-template <class TNode, class TEdge>
-class AStarNode {
-public:
-    float fCost;
-    float fHeuristic;
-    TNode NodeData;
-    TEdge ParentLink;
-    unsigned __int64 iKey;
-    AStarNode* pParentAStarNode;
-    AStarNode** ppPrevNode;
-    AStarNode* pNextNode;
-};
-
-template <class TNode, class TEdge>
-class AStarQueue {
-public:
-    float fMaxFitness;
-    AStarNode<TNode, TEdge>* Buckets[20];
-
-    // src: PC_PDB_2019 0x1424d5990
-    AStarNode<TNode, TEdge>* PopFront();
-};
-
-template <class TNode, class TEdge>
-AStarNode<TNode, TEdge>* AStarQueue<TNode, TEdge>::PopFront()
-{
-    AStarNode<TNode, TEdge>* pret = 0;
-    for (unsigned int i = 0; i < 20; ++i) {
-        AStarNode<TNode, TEdge>** p = Buckets + i;
-        if (*p) {
-            pret = *p;
-            if (pret->pNextNode) {
-                pret->pNextNode->ppPrevNode = p;
-                *p = (*p)->pNextNode;
-            } else {
-                *p = 0;
-            }
-            pret->ppPrevNode = 0;
-            pret->pNextNode = 0;
-            break;
-        }
-    }
-    return pret;
-}
-
-template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*
-AStarQueue<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::PopFront();
-}   // namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront
-
 // @f4 0x1424d5a00  bscore/BSTArray.inl:367
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_QAllocSize {
 struct BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator
@@ -4669,26 +4406,8 @@ bool BSPathSmootherPOV_QAvoidActor(const BSPathSmootherPOV* value)
     return value->eType == 0x5u;
 }
 
-// @f4 0x1424d5a30  bspathfinding/AStarNode.h:192
-namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QCost {
-struct AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink {
-    float fCost;
-};
-
-float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QCost(AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* self) {
-    return self->fCost;
-}
-}   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QCost
-
 // @f4 0x1424d5a40  bscore/BSTObjectArena.h:157
 template bool BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::QEmpty() const;
-
-// @f4 0x1424d5a50  bspathfinding/AStarNode.h:221
-// Returns the sum of the two floats at the start of the object (the second plus the first).
-float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QFitness(const layout::AStarNode_BSPathSmootherPOVNode* pair)
-{
-    return pair->fHeuristic + pair->fCost;
-}
 
 // @f4 0x1424d5a60  bspathfinding/bspathsmootherpovdata.h:59
 bool BSPathSmootherPOV_QGoal(const BSPathSmootherPOV* value)
@@ -4707,10 +4426,6 @@ bool BSPathSmootherPOV_QGoalEdgeHelper(const BSPathSmootherPOV* value)
 {
     return value->eType == 0x7u;
 }
-
-// @f4 0x1424d5a90  bspathfinding/AStarNode.h:206
-struct LocalS { float fCost; float fHeuristic; };
-float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QHeuristic(LocalS* self) { return self->fHeuristic; }
 
 // @f4 0x1424d5aa0  bscore/bstsingleton.h:341
 extern void* BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
@@ -4751,46 +4466,6 @@ struct BSPathSmootherPOV {
 bool BSPathSmootherPOV::QLeftVert() { return eType == ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX; }
 }   // namespace ns_BSPathSmootherPOV_QLeftVert
 
-// @f4 0x1424d5ae0  bspathfinding/AStarNode.h:154
-namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QNodeData {
-struct UnkObject {
-    uint64_t unk00;
-    unsigned char NodeData[0x10];
-};
-
-void* AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QNodeData(UnkObject* self) {
-    return self->NodeData;
-}
-}   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QNodeData
-
-// @f4 0x1424d5af0  bspathfinding/AStarNode.h:179
-namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t NodeData_rPOV;
-    uint64_t unk10;
-    unsigned char ParentLink[0x60];
-};
-
-void* AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink(UnkObject* self) {
-    return self->ParentLink;
-}
-}   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink
-
-// @f4 0x1424d5b00  bspathfinding/AStarNode.h:173
-namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink_2 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t NodeData_rPOV;
-    uint64_t unk10;
-    unsigned char ParentLink[0x60];
-};
-
-void* AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink_2(UnkObject* self) {
-    return self->ParentLink;
-}
-}   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink_2
-
 // @f4 0x1424d5b10  bscore/bstbtree.h:184
 // Returns the pointer that follows entry `index` in the pointer table at offset 0x540 of the object.
 void* BSTBTreePolicy_Node_QRightEntryNode_uint64(void* object, unsigned int index)
@@ -4803,21 +4478,6 @@ bool BSPathSmootherPOV_QRightVert(const BSPathSmootherPOV* value)
 {
     return value->eType == 0x1u;
 }
-
-// @f4 0x1424d5b30  bspathfinding/astarsearch.h:211
-// Answers whether the object's pointer at offset 0x118 is null.
-bool AStarSearch_QSearchFinished(layout::AStarSearch_BSPathSmootherPOVNode* object)
-{
-    return object->pLastSearchedNode == 0;
-}
-
-// @f4 0x1424d5b40  bspathfinding/astarsearch.h:210
-struct Obj {
-    char m_pad_0x0[0x118];
-    void* pLastSearchedNode;
-};
-
-bool AStarSearch_QSearchStarted(Obj* self) { return self->pLastSearchedNode != 0; }
 
 // @f4 0x1424d5b50  bspathfinding/bspathsmootherpovdata.h:58
 bool BSPathSmootherPOV_QStart(const BSPathSmootherPOV* value)

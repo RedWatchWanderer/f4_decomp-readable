@@ -276,7 +276,6 @@ static inline void Release(BSPathingRequest* p)
     }
 }
 
-
 struct BSScrapArray_BSPathingNode {
     void* pScrapHeap;
     void* pBuffer;
@@ -618,7 +617,6 @@ extern "C" void BSPathingNode_dtor(void*);
 
 struct RefCounted { void** vtbl; volatile long refCount; };
 
-
 template <class T, class Policy>
 class BSTSmartPointer {
 public:
@@ -639,7 +637,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 
 class CombatPathingRequest {};
-
 
 template <class T>
 class BSScrapArray {
@@ -675,7 +672,6 @@ namespace BSPathManagerUtils {
 
 unsigned char* InitializeFields8And10And19And0(unsigned char* apFields) throw();
 
-
 class CombatRayCastPath {
 public:
     bool GetResult() throw();
@@ -688,7 +684,6 @@ public:
     RAYCASTPATH_RESULT eResult;
     BSTHeapNodeArray PathNodeArray;
 };
-
 
 bool CombatRayCastPath::GetResult() throw()
 {
@@ -799,7 +794,6 @@ struct BSPathingNode
 
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
 };
-
 
 class BSPathingRequest;
 
@@ -925,7 +919,6 @@ public:
     unsigned char gap2[0x54];
     unsigned char waterFlag;
 };
-
 
 static inline void AddRef(CombatPathingRequest* p) {
     if (p) _InterlockedIncrement(&p->refCount);
@@ -1153,7 +1146,6 @@ enum STATE
 {
     kStateFailed = 3
 };
-
 
 class BSPathingSolution;
 class CombatPathBuilder : public IPathBuilder
@@ -1528,7 +1520,6 @@ public:
 
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
-
 
 // 0x20 bytes; only the flags byte at +0x1C is read here.
 class BSPathingActorAttributes {
@@ -2077,7 +2068,6 @@ public:
     }
 };
 
-
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -2091,7 +2081,6 @@ public:
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase {
 };
-
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
@@ -2222,7 +2211,6 @@ struct CombatPathBuilderStandard
     float fGoalRadiusOverride;
 };
 
-
 float CombatPathBuilderStandard_GetGoalRadius(CombatPathBuilderStandard* actor)
 {
     float result = actor->fGoalRadiusOverride;
@@ -2314,8 +2302,6 @@ namespace ns_CombatPathBuilderStandard_ValidateStartAndGoal {
 extern float fCombatPathingStartRayCastPathDistance_uValue_str;
 extern float fCombatPathingGoalRayCastPathDistance_uValue_str;
 
-
-
 struct BSScrapArray_BSNavmeshEdgeLocation
 {
     void* pScrapHeap;
@@ -2324,13 +2310,11 @@ struct BSScrapArray_BSNavmeshEdgeLocation
     uint32_t unk14;
 };
 
-
 struct EdgeArray
 {
     BSScrapArray_BSNavmeshEdgeLocation allocator;
     BSTArrayBase base;
 };
-
 
 struct CombatPathBuilder
 {
@@ -2426,14 +2410,12 @@ void CombatPathBuilderStandard_ValidateStartAndGoal(CombatPathBuilder* builder)
 namespace ns_CombatPathBuilderStandard_BuildStraightPath {
 // src: PDB 1.10.155
 
-
 // src: PDB 1.10.155
 template <class T>
 class BSTSmartPointer {
 public:
     T* pPtr;
 };
-
 
 // src: PDB 1.10.155
 class BSPathingSolution {
@@ -2959,7 +2941,6 @@ public:
     static float CalculatePathingDistanceSquared(NiPoint3 const& arFrom, NiPoint3 const& arTo, float aScale, float aRadius);
 };
 
-
 class CombatPathBuilder {
 public:
     virtual void vf00() = 0;
@@ -3021,7 +3002,6 @@ public:
     uint64_t unk10[9];
     NiPoint3 Goal_Location_Location;
 };
-
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -3153,7 +3133,6 @@ void CombatPathBuilderOpen::CombatPathBuilderOpen_BuildPathStep()
 
 // @f4 0x1411e6440  game/ai/combat/CombatPathBuilder.cpp:1327
 namespace ns_CombatPathBuilderOpen_ValidateStart {
-
 
 struct CombatPathBuilderOpen
 {
@@ -3301,7 +3280,6 @@ struct StackObj20
     void* m0; // +0x0
     void* m8; // +0x8
 };
-
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char CombatNavmeshSearch_vftable[];
@@ -3521,7 +3499,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-
 template <class T>
 class CombatFlagsT
 {
@@ -3549,7 +3526,6 @@ public:
     unsigned char ucGoalIndex;
     CombatFlagsT<char> Flags;
 };
-
 
 class CombatPathingSearchArea
 {
@@ -3836,7 +3812,6 @@ namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatP
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {
@@ -4748,7 +4723,6 @@ typedef BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> DoorPoi
 
 class BSVirtualPathingNode;
 extern void BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode*, const BSNavmeshInfo*, const NiPoint3&, const DoorPointer&) throw();
-
 
 class MovementMessage;
 class BSVirtualPathingNode {
@@ -5859,28 +5833,13 @@ uint32_t SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_B
 }
 }   // namespace ns_SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
-// @f4 0x1411ea280  bspathfinding/astarqueue.h:77
-namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_ctor {
-// Sets the first float to -1 and clears the 0xA0 bytes after it (from +0x8); returns the object.
-char* AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_ctor(char* object)
-{
-    *reinterpret_cast<float*>(object) = -1.0f;
-    memset(object + 8, 0, 0xA0);
-    return object;
-}
-}   // namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_ctor
-
 // @f4 0x1411ea2b0  bspathfinding/astarsearch.h:281
 namespace ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_ctor {
-
-
-
 
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
     unsigned int refCount;
 };
-
 
 template <class T, class Allocator, unsigned int PageCapacity>
 class __declspec(align(16)) BSTObjectArena : public Allocator {
@@ -6349,7 +6308,6 @@ void* BSTSmallArray_ctor_CombatNavmeshSearchNode(void* apArg1)
 namespace ns_BSRayCastPath_ctor {
 extern "C" void* BSTArrayHeapAllocator_ctor(void* aField);
 extern "C" void* BSTArrayBase_ctor(void* aField);
-
 
 BSRayCastPath* BSRayCastPath_ctor(BSRayCastPath* self)
 {
@@ -7017,7 +6975,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-
 struct CombatPathBuilderOpen
 {
 	char pad00[0x80];
@@ -7475,7 +7432,6 @@ namespace ns_CombatRayCastPath_ClearPath {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
@@ -7586,7 +7542,6 @@ class BSNavmeshInfo;
 class BSPathingDoor;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer;
-
 
 struct BSTObjectArenaHeapAlloc
 {
@@ -7706,7 +7661,6 @@ void AStarSearch<const BSNavmeshInfo*, BSTSmartPointer<BSPathingDoor, BSTSmartPo
 namespace ns_AStarSearch_ClearSearchData_CombatNavmeshSearchNode {
 class CombatNavmeshSearchNode;
 struct BSFastNavmeshEdgeHandle;
-
 
 struct BSTObjectArenaHeapAlloc
 {
@@ -7947,7 +7901,6 @@ void BSPathingNodeArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCo
 namespace ns_AStarSearch_GetAStarNode {
 class CombatNavmeshSearchNode;
 struct BSFastNavmeshEdgeHandle;
-
 
 template <class TNode, class TEdge, int N>
 class AStarSearch : public AStarSearchBase {
@@ -8250,7 +8203,6 @@ private:
     uint8_t PerformanceTimer;
     bool bForceImmediate;
 };
-
 
 extern float BSPrecisionTimer_fFrequencyMSRecip;
 

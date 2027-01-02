@@ -249,7 +249,6 @@ public:
     T* pObject;
 };
 
-
 // src: PC_PDB_2019
 class MovementArbiter
 {
@@ -260,7 +259,6 @@ public:
     void* pMovementController;     // 08
     uint32_t uiFlags;              // 10
 };
-
 
 // src: PC_PDB_2019
 class IMovementPathManagerDataTracker
@@ -281,7 +279,6 @@ class BSTSingletonImplicit
 public:
     static T& QInstance() throw();
 };
-
 
 // src: PC_PDB_2019
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState
@@ -593,7 +590,6 @@ void MovementPathManagerArbiter_UpdateLargeDelta(void)
 // @f4 0x1424ff380  bspathfinding/MovementPathManagerArbiter.cpp:694
 namespace ns_MovementPathManagerArbiter_AddAgent {
 // 0x1424ff380
-
 
 struct BSAutoWriteLock {
     BSReadWriteLock* lock;
@@ -1067,8 +1063,6 @@ public:
     T* pPtr;
 };
 
-
-
 class IMovementQueryPathingState {
 public:
     enum REQUEST_QUERY_RESULT {
@@ -1263,7 +1257,6 @@ struct BSPathingStreamRead
     virtual void DoReadPathingSolution(void*);
 };
 
-
 class BSPathingRequest;
 class BSPathingSolution;
 struct MovementPathManagerArbiter
@@ -1386,7 +1379,6 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
 namespace ns_MovementPathManagerArbiter_DidPathingFail {
 class MovementPathManagerArbiter;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -1416,7 +1408,6 @@ bool MovementPathManagerArbiter_DidPathingFail(MovementPathManagerArbiter* objec
 // @f4 0x1425001e0  bspathfinding/MovementPathManagerArbiter.cpp:991
 namespace ns_MovementPathManagerArbiter_IsPathingComplete {
 class MovementPathManagerArbiter;
-
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1520,7 +1511,6 @@ bool MovementPathManagerArbiter_IsPathValid(MovementPathManagerArbiter* self)
 // @f4 0x1425002e0  bspathfinding/MovementPathManagerArbiter.cpp:1012
 namespace ns_MovementPathManagerArbiter_IsWaitingOnPath {
 class MovementPathManagerArbiter;
-
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1934,7 +1924,6 @@ public:
     Handle spMessageQueue;                // 0x60
 };
 
-
 void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(int aeResult, bool* abOutAddFailureLocations)
 {
     *abOutAddFailureLocations = false;
@@ -2283,127 +2272,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter
-
-// @f4 0x142501270  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementPathManagerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementPathManagerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementArbiter>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementPathManagerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementPathManagerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerArbiter
-
-// @f4 0x1425012c0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementPathManagerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementArbiter;
-class MovementPathManagerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementArbiter>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerArbiter
 
 // @f4 0x142501310  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor {
@@ -2756,8 +2624,6 @@ struct MovementPathManagerAgentSecondaryBase {
     virtual ~MovementPathManagerAgentSecondaryBase();
 };
 
-
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -2783,7 +2649,6 @@ public:
     // src: RTTI 0x142501938
     virtual ~MovementPathManagerArbiter();
 };
-
 
 template <class T>
 void InstantiateVtable() {
@@ -2811,7 +2676,6 @@ public:
     virtual ~MovementPathManagerArbiter();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -2828,7 +2692,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2861,7 +2724,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2892,7 +2754,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -3295,50 +3156,6 @@ void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int
   }
 }
 }   // namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear
-
-// @f4 0x1425020a0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Create {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-class MovementPathManagerArbiter;
-
-
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-MovementArbiter* MovementPathManagerArbiter_ctor(void* memory);  // MovementPathManagerArbiter's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementPathManagerArbiter on the
-// engine heap for this creator.
-MovementArbiter* Create(BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter>* creator)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
-    if (memory) {
-        return MovementPathManagerArbiter_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Create
-
-// @f4 0x1425020f0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementArbiter_DESTRUCTOR_DECLARED
-#define MovementArbiter_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
 // @f4 0x142502110  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).

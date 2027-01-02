@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureEscort in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
@@ -9,7 +13,6 @@
 #include "shared/ActorHandle.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/IPackageData.h"
@@ -25,7 +28,6 @@
 #include "shared/Dispatcher.h"
 #include "shared/BGSPackageDataList.h"
 #include "TESForm.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "Actor.h"
 #include "shared/IBSTCreator.h"
@@ -47,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "BSTCreateFactory.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -432,6 +435,7 @@ unsigned char* GetDataAfterPrefix(const void*, const BGSProcessContext* arContex
 
 // @f4 0x1406cd690  shared/ai/BGSProcedureEscort.cpp:117
 namespace ns_BGSProcedureEscort_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureEscort; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1069,6 +1073,13 @@ void BGSProcedureEscortExecState::ClearTarget()
 
 // @f4 0x1406d0320  shared/ai/BGSProcedureEscort.cpp:1364
 namespace ns_BGSProcedureEscortExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1327,6 +1338,13 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
 
 // @f4 0x1406d0620  shared/ai/BGSProcedureEscort.cpp:1399
 namespace ns_BGSProcedureEscortExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -2453,18 +2471,8 @@ void* BGSProcedureEscortExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
 template unsigned int BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x1406d17e0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureEscort;
+template void BSTDerivedCreator<BGSProcedureEscort, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406d1800  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes {

@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureHover in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -8,7 +12,6 @@
 #include "BSTArray.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/IProcedure.h"
@@ -23,7 +26,6 @@
 #include "shared/BGSPackageDataList.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "MemoryManager.h"
 #include "types/TESObjectCELL.h"
@@ -36,6 +38,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 
 struct BSPathingFaceTarget;
 
@@ -489,6 +492,7 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
 
 // @f4 0x1406e5520  shared/ai/BGSProcedureHover.cpp:88
 namespace ns_BGSProcedureHover_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureHover; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -812,6 +816,13 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
 // @f4 0x1406e6140  shared/ai/BGSProcedureHover.cpp:544
 namespace ns_BGSProcedureHoverExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -1662,18 +1673,8 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
 }   // namespace ns_BGSProcedureHoverExecState_scalar_deleting_dtor
 
 // @f4 0x1406e6d60  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureHover_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureHover;
+template void BSTDerivedCreator<BGSProcedureHover, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e6d80  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes {

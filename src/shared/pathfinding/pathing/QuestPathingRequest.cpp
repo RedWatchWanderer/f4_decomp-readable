@@ -189,7 +189,6 @@ public:
 bool QuestPathingRequestBuilder_BuildPathInternal(const QuestPathingRequestBuilder* apBuilder, const ReqPtr& arspRequest, BSPathingLocation& arStart, BSPathingLocation& arEnd, bool abFlag);
 BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* apThis, const BSPathingLocation& arSource);
 
-
 // src: PC_PDB_2019 0x140288ae0
 bool QuestPathingRequestBuilder::BuildPath(const ReqPtr& arspRequest, const SolPtr& arspSolution) const
 {
@@ -235,7 +234,6 @@ public:
 };
 
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> BSPathingCellPtr;
-
 
 class QuestPathingRequest {
 public:
@@ -666,48 +664,6 @@ void BSTScatterTableBase_SetAtImpl_QuestPathingRequest(layout::BSTScatterTableBa
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_QuestPathingRequest
-
-// @f4 0x1402893b0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_QuestPathingRequest {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
-extern const void* const AutoRegisterFactory_vftable_QuestPathingRequest;
-// vtable of AutoRegisterCreator<QuestPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
-extern const void* const AutoRegisterCreator_vftable_QuestPathingRequest;
-
-void* BSTSingletonImplicit_QInstance_BSPathingRequest();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<QuestPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the BSPathingRequest
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_QuestPathingRequest(const void** creator, const unsigned int& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_QuestPathingRequest;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSPathingRequest()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_QuestPathingRequest;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_QuestPathingRequest
-
-// @f4 0x140289400  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_QuestPathingRequest {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
-extern const void* const AutoRegisterFactory_vftable_QuestPathingRequest;
-
-void* BSTSingletonImplicit_QInstance_BSPathingRequest();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<QuestPathingRequest, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
-// (constructor): registers the creator under its key with the BSPathingRequest factory manager.
-const void** AutoRegisterFactory_QuestPathingRequest(const void** creator, const unsigned int& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_QuestPathingRequest;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSPathingRequest()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_QuestPathingRequest
 
 // @f4 0x140289450  bspathfinding/BSPathfind.h:553
 class QuestPathingRequest;
@@ -1360,26 +1316,6 @@ Result1* BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Create()
 }
 }   // namespace ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Create
 
-// @f4 0x14028a1d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy {
-class QuestPathingRequest
-{
-public:
-    virtual ~QuestPathingRequest();
-};
-
-class QuestPathingRequestCreator
-{
-public:
-    void BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy(QuestPathingRequest* item);
-};
-
-void QuestPathingRequestCreator::BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy(QuestPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy
-
 // @f4 0x14028a1f0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSPathingRequest(void* apEntry)
 {
@@ -1629,7 +1565,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IPathBuilderFactoryBase;
 
@@ -1652,7 +1587,6 @@ public:
     Entry staticEntries[(N<=1?1:N<=2?2:N<=4?4:N<=8?8:N<=16?16:N<=32?32:N<=64?64:N<=128?128:N<=256?256:N<=512?512:1024)];             // 20
     Entry* pEntries;                    // 620 (N = 64)
 };
-
 
 typedef BSTFactoryManager<unsigned int, IPathBuilderFactoryBase, 48, BSTSingletonImplicit> FactoryInstance;
 

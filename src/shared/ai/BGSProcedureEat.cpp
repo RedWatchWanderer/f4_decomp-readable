@@ -677,8 +677,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -963,7 +961,6 @@ struct ContainerObject {
     TESForm* pObj;
 };
 
-
 class TESContainer : public BaseFormComponent {
 public:
     ContainerObject** pContainerObjectsA;
@@ -1156,8 +1153,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureEatParamTypes>::BGSProced
 namespace ns_BGSProcedureEat_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureEat)
 
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1349,20 +1344,6 @@ void* BGSProcedureEat::BGSProcedureEat_scalar_deleting_dtor(unsigned int flags)
 	return this;
 }
 }   // namespace ns_BGSProcedureEat_scalar_deleting_dtor
-
-// @f4 0x1406cd210  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureEat_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406cd230  shared/ai/BGSProcedureEat.h:54
 namespace ns_BGSProcedureEat_GetCanSucceed {

@@ -449,7 +449,6 @@ inline void LoadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
     arStream.ReadFloat(arPoint.z);
 }
 
-
 class MovementTweenerAgent
 {
 public:
@@ -731,7 +730,6 @@ public:
     uint64_t field18;
 };
 
-
 struct StateData {
     float PreviousLocation_x;
     float PreviousLocation_y;
@@ -800,91 +798,6 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
     arOutDeltaRotToGoal = arOutDeltaRotToGoal - remainingAnimRotDelta;
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetCorrectionLocations
-
-// @f4 0x142550560  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_MovementTweenerAgentTargetPosAndVel[];
-extern const void* const AutoRegisterCreator_vftable_MovementTweenerAgentTargetPosAndVel[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_MovementTweenerAgentTargetPosAndVel;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_MovementTweenerAgentTargetPosAndVel;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel
-
-// @f4 0x1425505b0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentTargetPosAndVel {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementTweenerAgentTargetPosAndVel;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142550600  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementTweenerAgentTargetPosAndVel {
@@ -956,7 +869,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1064,22 +976,12 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor
 
-// @f4 0x1425508e0  bssystem/bstcreatefactory.h:110
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
 class MovementTweenerAgentTargetPosAndVel;
-
-
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-MovementAgent* MovementTweenerAgentTargetPosAndVel_ctor(void* memory);  // MovementTweenerAgentTargetPosAndVel's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementTweenerAgentTargetPosAndVel on the
-// engine heap for this creator.
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+MovementAgent* MovementTweenerAgentTargetPosAndVel_ctor(void* memory);
 MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>* creator)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1091,20 +993,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, Mov
     }
     return 0;
 }
-
-// @f4 0x142550930  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142550950  bspathfinding/MovementTweenerAgentTargetPosAndVel.h:121
 namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init {
@@ -1162,7 +1050,6 @@ void init_DEG_1_MovementTweenerAgentTargetPosAndVel()
 }   // namespace ns_init_DEG_1_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142b3f3a0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:49
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1238,7 +1125,6 @@ void atexit_autoRegisterMovementTweenerAgentTargetPosAndVel()
 
 // @f4 0x142c03c70
 namespace ns_atexit_bContinueTweeningAfterTweenerEndS {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bContinueTweeningAfterTweenerEndS;

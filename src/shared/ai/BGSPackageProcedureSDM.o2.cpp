@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -31,216 +35,97 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1406be6b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureTravelExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureTravelExecState;
+template void BSTDerivedCreator<BGSProcedureTravelExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be6d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
-#define IProcedureTreeItem_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureTreeProcedure_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeProcedure;
+template void BSTDerivedCreator<BGSProcedureTreeProcedure, IProcedureTreeItem>::Destroy(const IProcedureTreeItem*) const;
 
 // @f4 0x1406be6f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
-#define IProcedureTreeItem_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureTreeRandom_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeRandom;
+template void BSTDerivedCreator<BGSProcedureTreeRandom, IProcedureTreeItem>::Destroy(const IProcedureTreeItem*) const;
 
 // @f4 0x1406be710  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureTreeRandomExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeRandomExecState;
+template void BSTDerivedCreator<BGSProcedureTreeRandomExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be730  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
-#define IProcedureTreeItem_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeSequence;
+template void BSTDerivedCreator<BGSProcedureTreeSequence, IProcedureTreeItem>::Destroy(const IProcedureTreeItem*) const;
 
 // @f4 0x1406be750  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureTreeSequenceExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeSequenceExecState;
+template void BSTDerivedCreator<BGSProcedureTreeSequenceExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be770  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
-#define IProcedureTreeItem_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureTreeSimultaneous(void*, IProcedureTreeItem* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeSimultaneous;
+template void BSTDerivedCreator<BGSProcedureTreeSimultaneous, IProcedureTreeItem>::Destroy(const IProcedureTreeItem*) const;
 
 // @f4 0x1406be790  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureTreeSimultaneousExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeSimultaneousExecState;
+template void BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be7b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
-#define IProcedureTreeItem_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeItem_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeStacked;
+template void BSTDerivedCreator<BGSProcedureTreeStacked, IProcedureTreeItem>::Destroy(const IProcedureTreeItem*) const;
 
 // @f4 0x1406be7d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureTreeStackedExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureTreeStackedExecState;
+template void BSTDerivedCreator<BGSProcedureTreeStackedExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be7f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureUseIdleMarkerExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureUseIdleMarkerExecState;
+template void BSTDerivedCreator<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be810  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureUseMagicExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureUseMagicExecState;
+template void BSTDerivedCreator<BGSProcedureUseMagicExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be830  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureUseWeaponExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureUseWeaponExecState;
+template void BSTDerivedCreator<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be850  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureWaitExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureWaitExecState;
+template void BSTDerivedCreator<BGSProcedureWaitExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be870  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGSProcedureWanderExecState(void*, IProcedureTreeExecState* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+class BGSProcedureWanderExecState;
+template void BSTDerivedCreator<BGSProcedureWanderExecState, IProcedureTreeExecState>::Destroy(const IProcedureTreeExecState*) const;
 
 // @f4 0x1406be890  shared/ai/IProcedureTreeItem.h:78
 namespace ns_BGSProcedureTreeExecStateFactory_DestroySafe {

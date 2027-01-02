@@ -167,7 +167,6 @@ namespace ns_BGSPackageDataBool_Copy {
 // src: RTTI (BGSPackageDataBool : IPackageData). Virtual slot 3: copies the boolean (bit 1 of the data word at +8)
 // from another package data object when it is also a BGSPackageDataBool.
 
-
 // src: RTTI (BGSPackageDataBool)
 class BGSPackageDataBool : public IPackageData
 {
@@ -259,7 +258,6 @@ public:
     void SetFlag(uint64_t mask, bool on) { uint64_t f = flags; if (on) f |= mask; else f &= ~mask; flags = f; }
 };
 
-
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData>
 {
 public:
@@ -349,7 +347,6 @@ private:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 class TESFile;
 
-
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
 public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;
@@ -408,7 +405,6 @@ namespace ns_BGSPackageDataFloat_GetDescription {
 // name: vtable BGSPackageDataFloat slot 10, format "%f"
 
 class BSString;
-
 
 int FormatBSString(BSString* str, const char* format, ...);
 
@@ -482,7 +478,6 @@ void BGSPackageDataFloat::InitLoadGame()
 namespace ns_BGSPackageDataInt_GetDescription {
 class BSString;
 int FormatBSString(BSString* out, const char* format, ...); // src: the import's mangled name
-
 
 // Reasoned: formats the value at 0x10 into a string.
 struct BGSPackageDataInt
@@ -762,7 +757,6 @@ template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
 	unsigned int handle;
 };
-
 
 template <class T> class NiPointer {
 public:
@@ -1171,7 +1165,6 @@ public:
         uint8_t index;
     } u;              // 18
 };
-
 
 class BGSPackageDataLocation
 {
@@ -1661,9 +1654,6 @@ void BGSPackageDataTargetSelector::InitLoadGame()
 namespace ns_BGSPackageDataTargetSelector_InternalLoad {
 class TESFile;
 
-
-
-
 extern "C" uint32_t TESFile_GetTESChunk(TESFile* apFile);
 extern "C" bool TESFile_NextChunk(TESFile* apFile);
 extern "C" bool TESFile_GetChunkData_uint(TESFile* apFile, void* apData, uint32_t auiSize);
@@ -2099,31 +2089,6 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BS
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData
 
-// @f4 0x1406aaba0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataBool;
-// vtable of AutoRegisterCreator<BGSPackageDataBool, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_BGSPackageDataBool;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSPackageDataBool, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSPackageDataBool(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataBool;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSPackageDataBool;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool
-
 // @f4 0x1406aabf0  bssystem/bstcreatefactory.h:124
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataFloat;
@@ -2205,31 +2170,6 @@ Creator* AutoRegisterCreator_ctor_BGSPackageDataLocation(Creator* creator, const
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocation
 
-// @f4 0x1406aace0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocationWrapper {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
-// vtable of AutoRegisterCreator<BGSPackageDataLocationWrapper, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_BGSPackageDataLocationWrapper;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSPackageDataLocationWrapper, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSPackageDataLocationWrapper(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSPackageDataLocationWrapper;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocationWrapper
-
 // @f4 0x1406aad30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRefOLD {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
@@ -2279,27 +2219,6 @@ const void** AutoRegisterCreator_BGSPackageDataTargetSelector(const void** creat
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTargetSelector
-
-// @f4 0x1406aadd0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSPackageDataBool {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataBool;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): registers the creator under its key with the IPackageData factory manager.
-const void** AutoRegisterFactory_BGSPackageDataBool(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataBool;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataBool
 
 // @f4 0x1406aae20  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataFloat {
@@ -2363,27 +2282,6 @@ const void** AutoRegisterFactory_BGSPackageDataLocation(const void** creator, co
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocation
-
-// @f4 0x1406aaf10  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocationWrapper {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): registers the creator under its key with the IPackageData factory manager.
-const void** AutoRegisterFactory_BGSPackageDataLocationWrapper(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocationWrapper
 
 // @f4 0x1406aaf60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataRefOLD {
@@ -2615,7 +2513,6 @@ public:
 
 extern const BSFixedString kPackageDataIntTypeName;
 extern const int iPackageDataIntDefault;
-
 
 template <class T>
 class BGSNamedPackageData : public T
@@ -3355,7 +3252,6 @@ inline void GameHeapFree(void* memory)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
-
 
 // Creator interface of a factory.  src: RTTI
 template <class T>
@@ -4114,7 +4010,6 @@ inline void FreeCreator(void* creator)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
 }
 
-
 template<class Product>
 class IBSTCreator
 {
@@ -4149,7 +4044,6 @@ inline void FreeCreator(void* creator)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
 }
-
 
 template<class Product>
 class IBSTCreator
@@ -4921,7 +4815,6 @@ public:
     void* pData;
 };
 
-
 // src: PC_PDB_2019 (BGSNamedPackageData<T>: the name at 0x8)
 template <class T>
 class BGSNamedPackageData : public T
@@ -4972,7 +4865,6 @@ template class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTyp
 // @f4 0x1406ad100  shared/ai/BGSNamedPackageData.h:488
 namespace ns_BGSPackageDataPointerTemplate_Compare_kPackageDataTargetSelectorTypeName {
 // src: PC_PDB_2019 0x1406ad100
-
 
 // A resolved package target: what the package acts on.
 class PackageTarget
@@ -5325,7 +5217,6 @@ public:
     virtual ~BGSPackageDataBool();
 };
 
-
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -5375,7 +5266,6 @@ private:
     float value;
 };
 
-
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -5424,7 +5314,6 @@ public:
 private:
     int value;
 };
-
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5491,7 +5380,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-
 class BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle {
 public:
     static void* operator new(size_t size) throw()
@@ -5504,7 +5392,6 @@ public:
     virtual ~BGSPackageDataLocationWrapper();
     PackageLocation* location;
 };
-
 
 template <class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5550,7 +5437,6 @@ public:
 private:
     unsigned value;
 };
-
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5633,18 +5519,7 @@ void BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy(const BSF
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy
 
-// @f4 0x1406ad8f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IPackageData_DESTRUCTOR_DECLARED
-#define IPackageData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad910  bssystem/bstcreatefactory.h:111
@@ -5689,18 +5564,7 @@ void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPacka
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad970  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IPackageData_DESTRUCTOR_DECLARED
-#define IPackageData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad990  bssystem/bstcreatefactory.h:111

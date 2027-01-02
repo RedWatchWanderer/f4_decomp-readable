@@ -30,10 +30,6 @@ private:
     unsigned char state[0x10];
 };
 
-
-
-
-
 // BSSpinLock constructed out of line (BSReadWriteLock_ctor).
 struct BSReadWriteLock : BSSpinLock
 {
@@ -109,7 +105,6 @@ struct BSPathingRequest
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementSetPathFollowing_vftable[];
@@ -359,9 +354,6 @@ public:
     virtual void UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta& arUpdateData) = 0;
 };
 
-
-
-
 class BSPathingRequest;
 class BSPathingSolution;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
@@ -417,13 +409,11 @@ struct BSTSmartPointer
     T* pPtr;
 };
 
-
 struct LockHolder { BSReadWriteLock* p; };
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(BSTSmartPointer<BSPathingSolution>* dst, const BSTSmartPointer<BSPathingSolution>* src);
-
 
 struct IMovementState
 {
@@ -450,8 +440,6 @@ struct MovementAgent : BSIntrusiveRefCounted
     IMovementState* pMovementState;
 };
 
-
-
 struct IMovementPathManagerAgent : IPipelineStageInterface
 {
     virtual void GetPathManagerAgentType();
@@ -461,9 +449,6 @@ struct IMovementPathManagerAgent : IPipelineStageInterface
     virtual void AddRestrictionsForRepath();
     virtual void UpdateRestrictions();
 };
-
-
-
 
 struct MovementAgentPathFollowerVirtual : MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing
 {
@@ -696,7 +681,6 @@ void MovementAgentPathFollowerVirtual::ClearPath()
 namespace ns_MovementAgentPathFollowerVirtual_QLastGoalReached {
 class MovementAgentPathFollowerVirtual;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -727,7 +711,6 @@ bool MovementAgentPathFollowerVirtual_QLastGoalReached(MovementAgentPathFollower
 // @f4 0x142542da0  bspathfinding/MovementAgentPathFollowerVirtual.cpp:572
 namespace ns_MovementAgentPathFollowerVirtual_QLastPathInterrupted {
 class MovementAgentPathFollowerVirtual;
-
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -765,7 +748,6 @@ float MovementAgentPathFollowerVirtual_QCurrentPathParameter()
 namespace ns_MovementAgentPathFollowerVirtual_IsPathing {
 class MovementAgentPathFollowerVirtual;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -800,7 +782,6 @@ struct vc0 {
     virtual void s3();
     virtual bool IsPathing();
 };
-
 
 bool MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
@@ -1054,88 +1035,6 @@ void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* sour
     return status;
 }
 
-// @f4 0x142543790  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerVirtual {
-extern const unsigned char AutoRegisterFactory_vftable_MovementAgentPathFollowerVirtual[];
-extern const unsigned char AutoRegisterCreator_vftable_MovementAgentPathFollowerVirtual[];
-
-extern "C" void* BSTSingletonImplicit_QInstance_MovementAgent();
-extern "C" void BSTScatterTableBase_SetAtImpl_MovementAgent(void* table, const void* key, void** value);
-
-// src: PDB 1.10.155
-struct AutoRegisterCreator {
-    const void* vftable;
-};
-
-// src: PDB 1.10.155
-struct FactoryManager {
-    char reserved[8];
-    void* factories;
-};
-
-// AutoRegisterCreator<MovementAgentPathFollowerVirtual,BSTCreateFactoryManager<BSFixedString,MovementAgent,64> > constructor // src: PDB 1.10.155
-AutoRegisterCreator* AutoRegisterCreator_ctor_MovementAgentPathFollowerVirtual(AutoRegisterCreator* thisPtr, const void* arIdentifier)
-{
-    thisPtr->vftable = AutoRegisterFactory_vftable_MovementAgentPathFollowerVirtual;
-    AutoRegisterCreator* thisa = thisPtr;
-    FactoryManager* manager = (FactoryManager*)BSTSingletonImplicit_QInstance_MovementAgent();
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&manager->factories, arIdentifier, (void**)&thisa);
-    thisPtr->vftable = AutoRegisterCreator_vftable_MovementAgentPathFollowerVirtual;
-    return thisPtr;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerVirtual
-
-// @f4 0x1425437e0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerVirtual {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgentPathFollowerVirtual;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerVirtual
-
 // @f4 0x142543830  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual_ctor {
 // Vtables stored into the object during construction.
@@ -1201,7 +1100,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1232,7 +1130,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1308,51 +1205,6 @@ void* MovementAgentPathFollowerVirtual_scalar_deleting_dtor(void* apArg1, int ap
     }
     return apArg1;
 }
-
-// @f4 0x142543ac0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Create {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class MovementAgent;
-
-class MovementAgentPathFollowerVirtual;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-MovementAgent* MovementAgentPathFollowerVirtual_ctor(void* memory);  // MovementAgentPathFollowerVirtual's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementAgentPathFollowerVirtual on the
-// engine heap for this creator.
-MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>* creator)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
-    if (memory) {
-        return MovementAgentPathFollowerVirtual_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Create
-
-// @f4 0x142543b10  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142543b30  bspathfinding/BSPathingRequest.h:227
 struct BSPathingRequest {
