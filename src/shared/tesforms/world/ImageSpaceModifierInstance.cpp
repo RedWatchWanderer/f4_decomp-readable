@@ -10,6 +10,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "NiBound.h"
@@ -960,9 +961,6 @@ namespace ns_ImageSpaceModifierInstanceDOF_Trigger {
 extern __declspec(thread) unsigned etMemContextS;
 
 struct HeapAllocated {
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct NiObject;
 void NiObject_ctor(NiObject *) throw();
@@ -1510,7 +1508,7 @@ void* ImageSpaceModifierInstance_scalar_deleting_dtor(void* object, uint32_t fla
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1526,7 +1524,7 @@ void* ImageSpaceModifierInstanceDOF_scalar_deleting_dtor(void* object, uint32_t 
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1550,7 +1548,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::ImageSpaceModifi
 {
     ImageSpaceModifierInstanceForm_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1566,7 +1564,7 @@ void* ImageSpaceModifierInstanceRB_scalar_deleting_dtor(void* object, uint32_t f
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1587,7 +1585,7 @@ void* ImageSpaceModifierInstanceTemp_scalar_deleting_dtor(void* object, uint32_t
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1649,7 +1647,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(BSSimpleList_NiPo
             }
             else
             {
-                void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance), 0, false);
+                void* storage = operator new(sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance));
                 pkCur->m_pkNext = storage ? new (storage) BSSimpleList_NiPointer_ImageSpaceModifierInstance(item) : 0;
             }
         }
@@ -1781,7 +1779,6 @@ class BSSimpleList
 public:
 	~BSSimpleList();
 	void Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<T>*, void*), void* apArg);
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	T m_item;
 	BSSimpleList<T>* m_pkNext;

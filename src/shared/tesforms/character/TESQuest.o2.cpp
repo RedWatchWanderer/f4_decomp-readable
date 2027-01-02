@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <string.h>
 #include <xmmintrin.h>
@@ -1318,7 +1319,7 @@ int BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call(void* apA
     if (apThing != 0)
     {
         SharedConditionCache_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1333,7 +1334,7 @@ int BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call(void* apA
     if (apThing != 0)
     {
         BGSQuestInstanceText_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1348,7 +1349,7 @@ int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1
     if (apThing != 0)
     {
         BGSQuestObjective_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1365,7 +1366,7 @@ uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner
 {
     if (apThing) {
         TESQuestStage_dtor(apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -2627,7 +2628,7 @@ void* BSTArray_TESGlobal_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TES
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2655,7 +2656,7 @@ void* BSTArray_TESTopic_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TEST
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2672,7 +2673,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2687,7 +2688,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDialogueBranch(OwnedObject* o
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2708,7 +2709,7 @@ BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* BSTScatterTableEntry_scalar_delet
     object->pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2763,7 +2764,7 @@ extern "C" void* BSTSmallArray_scalar_deleting_dtor(BSTSmallArray* pArray, unsig
     BSTArrayBase_dtor(&pArray->iSize);
 
     if (uiFlags & 1) {
-        MemoryManager::Instance().Deallocate(pArray, false);
+        operator delete(pArray);
     }
     return pArray;
 }
@@ -2781,7 +2782,7 @@ void* DeleteConcreteFormFactoryOfTESQuest(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(80);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2799,7 +2800,7 @@ void* DeleteConcreteObjectFormFactoryOfTESQuest(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(80);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2838,11 +2839,6 @@ class Holder
 public:
     void* BGSLocationReferenceIDArray_scalar_deleting_dtor(uint32_t flags);
 
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     void* pLocation;                    // 0x00
     LocalBSTArray<void*> ReferenceIDArray;    // 0x08
 };
@@ -2866,7 +2862,7 @@ void* BGSQuestInstanceText_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSQuestInstanceText_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2882,7 +2878,7 @@ void* BGSQuestObjective_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSQuestObjective_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2899,7 +2895,7 @@ void* CheckRefAgainstConditionsFunc_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2912,7 +2908,7 @@ namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_TESQuest {
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2928,7 +2924,7 @@ void* DeleteQueuedPromoteQuestTask(void* object, uint32_t flags) {
     BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_dtor(static_cast<unsigned char*>(object) + 0x80);
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2944,7 +2940,7 @@ void* SharedConditionCache_scalar_deleting_dtor(void* object, uint32_t flags)
     SharedConditionCache_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2966,7 +2962,7 @@ void* TESQuest::TESQuest_scalar_deleting_dtor(uint32_t flags)
 {
     TESQuest_dtor(this);
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     return this;
 }
 }   // namespace ns_TESQuest_scalar_deleting_dtor
@@ -2981,7 +2977,7 @@ void* TESQuestStage_scalar_deleting_dtor(void* object, uint32_t flags)
     TESQuestStage_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3181,7 +3177,7 @@ void BSSimpleList_TESQuestStageItem_AddHead(ValueChainNode* head, void** item, V
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3224,7 +3220,7 @@ void BSSimpleList_TESQuestStageItem_AddTail(BSSimpleList_TESQuestStageItem_ptr* 
             }
             else
             {
-                void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESQuestStageItem_ptr), 0, false);
+                void* memory = operator new(sizeof(BSSimpleList_TESQuestStageItem_ptr));
                 node->m_pkNext = memory ? new (memory) BSSimpleList_TESQuestStageItem_ptr(value) : 0;
             }
         }
@@ -4543,7 +4539,7 @@ public:
 // Allocates and constructs a new TESQuest.
 TESForm* TESQuestFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x2F0, 0, false);  // sizeof(TESQuest)
+    void* memory = operator new(0x2F0);  // sizeof(TESQuest)
     if (memory) {
         return static_cast<TESQuest*>(memory)->TESQuest_ctor();
     }

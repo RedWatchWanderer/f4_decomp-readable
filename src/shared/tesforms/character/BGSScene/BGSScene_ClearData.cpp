@@ -5,9 +5,7 @@
 #include <string.h>
 #include "shared/BSTArrayIterator.h"
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
-
-inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
+#include "NewOverloads.h"
 
 namespace BSCRC32
 {

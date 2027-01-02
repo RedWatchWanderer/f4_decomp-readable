@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -90,8 +90,6 @@ public:
     struct GlobalValueData;
 
     BGSQuestInstanceText(unsigned int auiID) : uiID(auiID), usJournalStage(0), ucJournalStageItem(0) {}
-
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     static BGSQuestInstanceText* CreateInstanceData(const TESQuest* apQuest, unsigned int auiInstanceID);
     void AddAlias(const BGSBaseAlias* apAlias, const TESQuest* apQuest);
@@ -440,7 +438,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
     if ((apAlias != nullptr) && (bit_8(*(uint32_t *)(apAlias + 0x1c)))) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
-            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x40, 0, false)));
+            this_00 = ((uint8_t *)(operator new(0x40)));
             v2 = 0;
             *(uint64_t *)(self + 0x10) = (this_00 != nullptr ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }
@@ -477,7 +475,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
     if (apGlobal != nullptr) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
-            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x40, 0, false)));
+            this_00 = ((uint8_t *)(operator new(0x40)));
             v2 = 0;
             *(uint64_t *)(self + 0x10) = (this_00 != nullptr ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }

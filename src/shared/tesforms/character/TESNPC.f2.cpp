@@ -6,7 +6,7 @@
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <cmath>
@@ -760,7 +760,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
     if (C9F0Became(apLoadGameBuffer, 11)) {
         void* cache = object->pHeadRelatedData;
         if (cache) {
-            MemoryManager::Instance().Deallocate(cache, false);
+            operator delete(cache);
             object->pHeadRelatedData = NULL;
         }
         cresetFlags |= 8;
@@ -811,8 +811,6 @@ public:
 		static_cast<BSTArrayHeapAllocatorParts*>(static_cast<Allocator*>(this))->BSTArrayHeapAllocator_dtor();
 	}
 
-	void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	void AddDefault(uint32_t auiCount)
 	{
@@ -867,7 +865,7 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 			if (pArray)
 			{
 				pArray->~BSTArray();
-				MemoryManager::Instance().Deallocate(pArray, false);
+				operator delete(pArray);
 			}
 			pMorphRegionSliderValuesA = 0;
 		}

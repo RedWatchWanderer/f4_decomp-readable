@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030a220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -442,7 +443,7 @@ struct ActorLockData {
 extern "C" void ActorLockData_dtor(ActorLockData* self)
 {
     void* p = self->pOtherKeysA;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
     self->pOtherKeysA = nullptr;
 }
 }   // namespace ns_ActorLockData_dtor
@@ -451,8 +452,6 @@ extern "C" void ActorLockData_dtor(ActorLockData* self)
 namespace ns_ActorLockData_operator_assign {
 // One 8-byte entry of the lock data array.
 struct ActorLockEntry {
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint32_t unk00;
     uint32_t unk04;

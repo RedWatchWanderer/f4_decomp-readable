@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -441,10 +442,6 @@ public:
 class ExtraDataList {
 public:
     ExtraDataList() throw();
-    static void* operator new(size_t aiSize) throw()
-    {
-        return MemoryManager::Instance().Allocate(aiSize, 0, false);
-    }
     static void operator delete(void*) {}
     volatile long uiRefCount;
     uint8_t pad[0x24];
@@ -558,7 +555,7 @@ extern bool bAllowPluginPreCalcDataWipe_uValue_str;
 
 inline void DeallocateMemory(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 struct AllocationContextScope
@@ -1699,7 +1696,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool abFlag)
     if (!pExtra) {
         if (!abFlag)
             goto restoreContext;
-        void* storage = MemoryManager::Instance().Allocate(sizeof(CellLoadExtra), 0, false);
+        void* storage = operator new(sizeof(CellLoadExtra));
         pExtra = storage ? ExtraProcessMiddleLow_ctor(storage) : nullptr;
 
         {
@@ -4366,7 +4363,7 @@ void TESObjectCELL::SetNavMeshArray(NavMeshArray* apNavMeshArray)
         void* value = pNavMeshes;
         NavMeshArray_ClearAllMeshes(pNavMeshes);
         BSTArray_dtor_BSTSmartPointer_NavMesh(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         pNavMeshes = apNavMeshArray;
         return;
     }
@@ -4885,7 +4882,7 @@ NiNode* TESObjectCELL::Load3D() {
         root = cellRoot;
         root->local.m_Translate = NiPoint3_ZERO;
         root->local.m_Rotate = NiMatrix3_IDENTITY;
-        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
+        memory = operator new(sizeof(BSMultiBound));
         BSMultiBound* pcmBound = memory ? BSMultiBound_ctor(memory) : 0;
         memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
         BSMultiBoundAABB* pcmbaabb = memory ? BSMultiBoundAABB_ctor(memory) : 0;
@@ -4952,7 +4949,7 @@ NiNode* TESObjectCELL::Load3D() {
             memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
             BSMultiBoundNode* plandnode = memory ? BSMultiBoundNode_ctor(memory) : 0;
             plandnode->cullMode = 1;
-            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
+            memory = operator new(sizeof(BSMultiBound));
             BSMultiBound* pmultibound = memory ? BSMultiBound_ctor(memory) : 0;
             memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
             pmultibound->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
@@ -6769,7 +6766,7 @@ CellData* TESObjectCELL::TESObjectCELL_GetRegionList(bool abCreateIfNotFound) th
     }
     CellData* plist = ExtraDataList_GetRegionList(spExtraList);
     if (!plist && abCreateIfNotFound) {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         plist = memory ? TESRegionList_ctor(memory, 0) : 0;
         ExtraDataList_SetRegionList(spExtraList, plist);
     }
@@ -12502,7 +12499,7 @@ extern void NiMatrix3_ToEulerAnglesXYZ(const float (*)[3], float &, float &, flo
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
 
 static inline ReportFile *openReport(const char *path, unsigned mode) {
-  void *memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+  void *memory = operator new(0x1b0);
   return memory ? BSFile_ctor_char(memory, path, mode, 0x2800, false) : 0;
 }
 
@@ -20757,7 +20754,7 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -20777,7 +20774,7 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }

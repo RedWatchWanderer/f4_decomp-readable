@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSFixedString.h"
@@ -2974,7 +2975,7 @@ void BSTScatterTableBase_KillTable_uint_BGSLocalizedString(HashMap* map, HashMap
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_BGSLocalizedString* block = map->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             map->capacity = 0;
             map->entries = 0;
         }
@@ -2993,8 +2994,6 @@ struct BSTScatterTableDefaultKVStorage {};
 namespace TESObjectACTIDefs {
 // src: PC_PDB_2019
 struct RadioReceiverData {
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
-
     uint64_t unk00;
 };
 }
@@ -3015,7 +3014,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };
@@ -3131,7 +3130,7 @@ void BSTScatterTableBase_KillTable_TESCondition_BSContainer(BSTScatterTableBase*
                     void* data = entry->Value;
                     if (data) {
                         TESCondition_dtor(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -3140,7 +3139,7 @@ void BSTScatterTableBase_KillTable_TESCondition_BSContainer(BSTScatterTableBase*
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3552,7 +3551,7 @@ uint64_t TESForm_DefaultFormIDResolver_TESWaterForm_operator_call(uint64_t self,
 namespace ns_BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs {
 int BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs(void* apArg1, void* apArg2, void* apItem)
 {
-    MemoryManager::Instance().Deallocate(apItem, false);
+    operator delete(apItem);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_TESObjectACTIDefs
@@ -3566,7 +3565,7 @@ int BSContainer_HashMapDeleter_unsigned_int_TESCondition_operator_call(void* apA
     if (apItem != 0)
     {
         TESCondition_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -3806,7 +3805,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectACTIDef
     link->pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(link, false);
+        operator delete(link);
     }
     return link;
 }
@@ -3829,7 +3828,7 @@ BSTScatterTableEntry_unsigned_int_BGSKeyword_ptr* BSTScatterTableEntry_unsigned_
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3852,7 +3851,7 @@ BSTScatterTableEntry_unsigned_int_TESCondition_ptr* BSTScatterTableEntry_unsigne
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3868,7 +3867,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString_BSTScatterTab
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3898,7 +3897,7 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteFormFactory_TESObjectACTI_27_sca
 {
     object->ConcreteFormFactory<TESObjectACTI, 27>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3929,7 +3928,7 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteObjectFormFactory_TESObjectACTI_
 {
     object->ConcreteFormFactory<TESObjectACTI, 27>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3947,7 +3946,7 @@ TESCondition* TESCondition_scalar_deleting_dtor(TESCondition* object, uint32_t f
     TESCondition_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3963,7 +3962,7 @@ TESObjectACTI* TESObjectACTI_scalar_deleting_dtor(TESObjectACTI* activator, uint
 {
     TESObjectACTI_dtor(activator);
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(activator, false);
+        operator delete(activator);
     }
     return activator;
 }
@@ -4017,7 +4016,7 @@ TESObjectACTI* ConcreteFormFactory<TESObjectACTI, static_cast<ENUM_FORM_ID>(27)>
     const int initialized = 2;
 
     const size_t formSize = 0x148;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectACTI_ctor(storage);
     }

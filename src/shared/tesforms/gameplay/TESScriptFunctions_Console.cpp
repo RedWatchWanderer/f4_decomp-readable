@@ -55,6 +55,7 @@
 #include "NiPointer.h"
 #include "shared/TESDataHandler.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -15928,7 +15929,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     ConsoleLog_PrintLine(rcx, rdx);
     void* rbx = details.pString;
     if (rbx != nullptr) {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
     return true;
 }

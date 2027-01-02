@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <string.h>
@@ -191,7 +192,7 @@ void* DeleteConcreteFormFactoryOfBGSVoiceType(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(101);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -208,7 +209,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSVoiceType(void* object, uint32_t flags
     IFormFactory_UnregisterFormFactory(101);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -223,7 +224,7 @@ void* BGSVoiceType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSVoiceType_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -280,7 +281,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1405a1770
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 

@@ -5,6 +5,7 @@
 #include "BaseFormComponent.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSTArray.h"
@@ -39,7 +40,6 @@ class BSFixedStringCS
 public:
     BSFixedStringCS(const BSFixedStringCS& arString);
 
-    void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     void operator delete(void* pMemory);
 
     const char* pString;
@@ -189,8 +189,7 @@ public:
 void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 {
     ClearExistingResult();
-    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
-    unSelectionResult = memory ? new (memory) TESTexture : 0;
+    unSelectionResult = new TESTexture;
     if (apTexture)
     {
         const char* text = apTexture->TextureName.QString();

@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -118,11 +119,6 @@ public:
 
     virtual NiAVObject* GetBoundsObject() const;
     virtual bool Generate(bool abParam, NiPoint3& arParam, NiPoint3& arParam2) = 0;
-
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
 protected:
     BSParticleShaderEmitter(EMITTER_TYPE aeEmitterType);
@@ -690,11 +686,6 @@ public:
     virtual void Update();
     virtual bool SetupGeometry(BSGeometry* apGeometry);   // slot +0x150
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
-
     uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
@@ -833,7 +824,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     NiPoint3* pPositions = static_cast<NiPoint3*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(4000 * sizeof(NiPoint3), 8));
     NiPoint2* pTexCoords = static_cast<NiPoint2*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(4000 * sizeof(NiPoint2), 8));
     NiColorA* pColors = static_cast<NiColorA*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(4000 * sizeof(NiColorA), 8));
-    unsigned short* pIndices = static_cast<unsigned short*>(MemoryManager::Instance().Allocate(6000 * sizeof(unsigned short), 0, false));
+    unsigned short* pIndices = static_cast<unsigned short*>(operator new[](6000 * sizeof(unsigned short)));
 
     const float fcubesize = (float)QDataU(kBoxSize);
     const float fstepscale = fcubesize * (1.0f / 9.0f);

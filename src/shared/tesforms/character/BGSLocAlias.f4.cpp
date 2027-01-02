@@ -8,7 +8,7 @@
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14056a950  shared/tesforms/character/BGSLocAlias.cpp:97
 namespace ns_BGSLocAlias_dtor {
@@ -22,8 +22,6 @@ class TESCondition
 {
 public:
     ~TESCondition();
-
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     TESConditionItem* pHead;
 };

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <emmintrin.h>
@@ -1461,7 +1462,7 @@ int BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call(void* apArg1
     if (apThing != 0)
     {
         TESCondition_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1502,7 +1503,7 @@ void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1518,7 +1519,7 @@ void* StageItemFinishedCallback_scalar_deleting_dtor(void* object, uint32_t flag
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1534,7 +1535,7 @@ void* TESQuestStageItem_scalar_deleting_dtor(void* object, uint32_t flags)
     TESCondition_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1574,9 +1575,6 @@ public:
 struct StageItemFinishedCallback : public IEventCallback {
     uint64_t unk10;
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     StageItemFinishedCallback() {
@@ -2189,7 +2187,7 @@ void atexit_LogEntryS()
     void* object = LogEntryS;
     if (object != NULL)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete[](object);
         LogEntryS = NULL;
     }
 }

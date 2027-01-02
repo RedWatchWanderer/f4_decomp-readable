@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
@@ -597,7 +597,7 @@ ConcreteFormFactory<BGSDamageType, 12>* ConcreteFormFactory_BGSDamageType_12_sca
 {
     object->ConcreteFormFactory<BGSDamageType, 12>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -628,7 +628,7 @@ ConcreteFormFactory<BGSDamageType, 12>* ConcreteObjectFormFactory_BGSDamageType_
 {
     object->ConcreteFormFactory<BGSDamageType, 12>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -653,7 +653,7 @@ void* BGSDamageType::BGSDamageType_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSDamageType::~BGSDamageType();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -678,7 +678,7 @@ void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSDamageType_12_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	TESForm_ctor(r1);

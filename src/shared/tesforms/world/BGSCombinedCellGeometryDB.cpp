@@ -12,6 +12,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <cstring>
 #include <Windows.h>
@@ -1017,7 +1018,7 @@ void Holder::BGSCombinedCellGeometryDB_DBTraits_Destroy()
         }
         BSTScatterTableBase_dtor_NiPointer_NiNode(d->list38);
         BSTScatterTableBase_dtor_BSFadeNode(d->list08);
-        MemoryManager::Instance().Deallocate(d, false);
+        operator delete(d);
     }
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_DBTraits_Destroy
@@ -1962,7 +1963,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2166,7 +2167,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2249,9 +2250,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2463,9 +2461,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -7433,7 +7428,7 @@ extern uint8_t BSTMessageQueue_vftable_PreloadTask[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_PreloadTask(void** self, uint32_t flags) {
@@ -7453,7 +7448,7 @@ extern uint8_t BSTMessageQueue_vftable_ModelDB[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_ModelDB(void** self, uint32_t flags) {
@@ -7477,7 +7472,7 @@ void* BSTMessageQueue_scalar_deleting_dtor_PreloadTask(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7495,7 +7490,7 @@ void* BSTMessageQueue_scalar_deleting_dtor_ModelDB(PolymorphicObject* object, ui
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7532,7 +7527,7 @@ BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* BSTScatterTableEntry_unsigne
 	if (held && _InterlockedDecrement(&held->refCount) == 0)
 		held->DeleteThis();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -7541,7 +7536,7 @@ BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* BSTScatterTableEntry_unsigne
 // @f4 0x140366670
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFadeNode {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFadeNode(void** self, uint32_t flags) {
@@ -7586,7 +7581,7 @@ extern "C" BSTTuple* BSTTuple_scalar_deleting_dtor_BGSCombinedCellGeometryDB(BST
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -7602,7 +7597,7 @@ void* BSResource_EntryDB_scalar_deleting_dtor_BGSCombinedCellGeometryDB(void* ob
     BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7618,7 +7613,7 @@ void* BSResource_EntryDB_scalar_deleting_dtor_ModelDB(void* object, uint32_t fla
     BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7633,7 +7628,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSCombinedCellGeometr
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7693,7 +7688,7 @@ BGSCombinedCellGeometryDB::CDX* BGSCombinedCellGeometryDB::CDX::BGSCombinedCellG
     this->BSTEventSink<BSResource::Archive2::ClearRegistryEvent>::~BSTEventSink();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7705,7 +7700,7 @@ namespace ns_BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Intrusively counted object; DeleteThis runs on the last release.
@@ -7752,7 +7747,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_TESBoundObject(void* apArg1, unsign
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7800,7 +7795,7 @@ void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleE
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -7817,7 +7812,7 @@ void* BGSCombinedCellGeometryDB_LoadTask_scalar_deleting_dtor(void* object, uint
     BGSCombinedCellGeometryDB_LoadTask_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7855,7 +7850,7 @@ PreloadRequest* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_scalar_dele
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(owner, false);
+        operator delete(owner);
     }
     return owner;
 }
@@ -7910,7 +7905,7 @@ BGSCombinedCellGeometryDB::PreloadTask* BGSCombinedCellGeometryDB::PreloadTask::
     requests.BSTMessageQueue<PreloadRequest>::~BSTMessageQueue();
     IOSystemTask_dtor(this);
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7980,7 +7975,7 @@ QueuedHandles* BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_scalar_deleting_d
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -8034,7 +8029,7 @@ void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dto
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8050,7 +8045,7 @@ void* BGSCombinedCellGeometryDB_Unpacker_Thread_scalar_deleting_dtor(void* objec
     BSThread_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8066,7 +8061,7 @@ void* BGSCombinedCellGeometryDB_Unpacker_scalar_deleting_dtor(void* object, uint
     BGSCombinedCellGeometryDB_Unpacker_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10479,7 +10474,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argum
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_Data(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(operator new(sizeof(HeapObject)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
@@ -10508,7 +10503,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(Result1*, unsigned __int64);
 
 Result1* BSResource_REntryCache_Create_ModelDB(void*, unsigned __int64 arID)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x38));
 	if (r1)
 	{
 	BSResource_EntryBase_ctor_BSResourceEntryDB(r1, arID);
@@ -15894,9 +15889,6 @@ namespace BSTextureDB {
 class QueuedHandles : public QueuedFile {
 public:
   unsigned char requestData[0xd0 - 0x38];
-  void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
   void AddRequest(const BSResource::ID &, bool, bool, unsigned, bool, bool,
                   bool);

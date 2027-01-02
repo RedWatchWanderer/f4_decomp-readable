@@ -10,6 +10,7 @@
 #include "types/BGSIdleMarker.h"
 #include "types/TESModel.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140567a00  shared/tesforms/character/BGSIdleMarker.cpp:37
 namespace ns_BGSIdleMarker_ctor {
@@ -319,7 +320,7 @@ BGSIdleMarkerFormFactory* ConcreteObjectFormFactory_BGSIdleMarker_ScalarDeleting
     IFormFactory_UnregisterFormFactory(0x31);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -335,7 +336,7 @@ void* BGSIdleMarker_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSIdleMarker_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -363,7 +364,7 @@ BGSIdleMarker* ConcreteFormFactory<BGSIdleMarker, static_cast<ENUM_FORM_ID>(49)>
     const int initialized = 2;
 
     const size_t objectSize = 0xe8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSIdleMarker_ctor(storage);
     }

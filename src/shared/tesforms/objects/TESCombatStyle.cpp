@@ -21,7 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESCombatStyle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030e920  shared/tesforms/objects/TESCombatStyle.h:196
 // Returns the float stored at offset 0x20 of the object.
@@ -1582,7 +1582,7 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteFormFactory_TESCombatStyle_83_s
 {
     object->ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1613,7 +1613,7 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteObjectFormFactory_TESCombatStyl
 {
     object->ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1638,7 +1638,7 @@ void* TESCombatStyle::TESCombatStyle_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESCombatStyle::~TESCombatStyle();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1666,7 +1666,7 @@ TESCombatStyle* ConcreteFormFactory<TESCombatStyle, static_cast<ENUM_FORM_ID>(83
     const int initialized = 2;
 
     const size_t formSize = 0xe8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESCombatStyle_ctor(storage);
     }

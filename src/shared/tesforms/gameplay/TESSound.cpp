@@ -5,7 +5,7 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <stdint.h>
@@ -1040,7 +1040,7 @@ TESSoundFormFactory* ConcreteObjectFormFactory_TESSound_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x12);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1064,7 +1064,7 @@ void* TESSound::TESSound_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESSound::~TESSound();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1090,7 +1090,7 @@ void TESBoundAnimObject_ctor(Result1*);
 
 Result1* ConcreteFormFactory_TESSound_18_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x80, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x80));
 	if (r1)
 	{
 	TESBoundAnimObject_ctor(r1);

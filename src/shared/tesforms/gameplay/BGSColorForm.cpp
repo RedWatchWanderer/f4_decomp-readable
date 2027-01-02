@@ -3,7 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/IFormFactory.h"
 #include "shared/Member38_Object.h"
@@ -449,7 +449,7 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteFormFactory_BGSColorForm_137_sca
 {
     object->ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -480,7 +480,7 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteObjectFormFactory_BGSColorForm_1
 {
     object->ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -515,7 +515,7 @@ BGSColorForm* BGSColorForm_scalar_deleting_dtor(BGSColorForm* apThis, unsigned i
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -581,7 +581,7 @@ template<>
 // src: PC_PDB_2019 0x1404a8d30
 TESForm* ConcreteFormFactory<BGSColorForm, 137>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSColorForm), 0, false);
+    void* storage = operator new(sizeof(BGSColorForm));
     return new (storage) BGSColorForm;
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_Create

@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
@@ -503,14 +504,14 @@ extern "C" void BGSMessage_ClearButtonList(BGSMessage* self)
             self->ButtonList_m_item = rax2;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
             BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(rbx, nullptr, nullptr);
-            MemoryManager::Instance().Deallocate(rbx, false);
+            operator delete(rbx);
         } else {
             self->ButtonList_m_item = nullptr;
         }
         if (rsi != nullptr) {
             TESCondition_dtor(reinterpret_cast<uint8_t*>(rsi) + 8);
             BSFixedStringCS_dtor(rsi);
-            MemoryManager::Instance().Deallocate(rsi, false);
+            operator delete(rsi);
         }
     }
 }
@@ -519,7 +520,7 @@ extern "C" void BGSMessage_ClearButtonList(BGSMessage* self)
 // @f4 0x1404b55b0  shared/tesforms/gameplay/BGSMessage.cpp:224
 namespace ns_BGSMessage_AddButton {
 
-struct BSSimpleList_MESSAGEBOX_BUTTON_ptr{void* m_item;BSSimpleList_MESSAGEBOX_BUTTON_ptr* m_pkNext;BSSimpleList_MESSAGEBOX_BUTTON_ptr(void* value):m_item(value),m_pkNext(0){}static void* operator new(size_t size) throw(){return MemoryManager::Instance().Allocate(size,0,false);}};
+struct BSSimpleList_MESSAGEBOX_BUTTON_ptr{void* m_item;BSSimpleList_MESSAGEBOX_BUTTON_ptr* m_pkNext;BSSimpleList_MESSAGEBOX_BUTTON_ptr(void* value):m_item(value),m_pkNext(0){}};
 struct BGSMessage{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* strFullName;void* field30;void* field38;void* field40;void* pIcon;void* pOwnerQuest;BSSimpleList_MESSAGEBOX_BUTTON_ptr ButtonList;void BGSMessage_AddButton(void*);};void BGSMessage::BGSMessage_AddButton(void* apItem){if(!apItem)return;BSSimpleList_MESSAGEBOX_BUTTON_ptr* node=&ButtonList;while(node->m_pkNext)node=node->m_pkNext;if(node->m_item)node->m_pkNext=new BSSimpleList_MESSAGEBOX_BUTTON_ptr(apItem);else node->m_item=apItem;}
 }   // namespace ns_BGSMessage_AddButton
 
@@ -531,7 +532,7 @@ typedef BSSimpleList<MESSAGEBOX_BUTTON*> ButtonNode;
 
 static __forceinline ButtonNode* NewButtonNode(MESSAGEBOX_BUTTON* const& arItem)
 {
-    ButtonNode* pNode = static_cast<ButtonNode*>(MemoryManager::Instance().Allocate(sizeof(ButtonNode), 0, false));
+    ButtonNode* pNode = static_cast<ButtonNode*>(operator new(sizeof(ButtonNode)));
     if (pNode) {
         pNode->m_item = arItem;
         pNode->m_pkNext = 0;
@@ -876,7 +877,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_MESSAGEBOX_BUTTON_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -957,7 +958,7 @@ BSSimpleList_MESSAGEBOX_BUTTON * BSSimpleList_MESSAGEBOX_BUTTON_scalar_deleting_
 	BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(thisPtr, 0, 0);
 	if (shouldDeallocate & 1)
 	{
-		MemoryManager::Instance().Deallocate(thisPtr, false);
+		operator delete(thisPtr);
 	}
 	return thisPtr;
 }
@@ -981,7 +982,7 @@ BGSMessageFormFactory* BGSMessageFormFactory_DeletingDestructor(BGSMessageFormFa
     IFormFactory_UnregisterFormFactory(0x6c);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -999,7 +1000,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMessage(void* object, uint32_t flags) 
     IFormFactory_UnregisterFormFactory(108);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1015,7 +1016,7 @@ void* BGSMessage_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMessage_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1032,7 +1033,7 @@ void* MESSAGEBOX_BUTTON_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1056,7 +1057,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_AddHead(ValueChainNode* head, void** item, V
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -1101,7 +1102,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_ptr::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_MESSAGEBOX_BUTTON_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_MESSAGEBOX_BUTTON_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_MESSAGEBOX_BUTTON_ptr(item) : NULL;
         return;
     }
@@ -1132,7 +1133,7 @@ BGSMessage* ConcreteFormFactory<BGSMessage, static_cast<ENUM_FORM_ID>(108)>::DoC
     const int initialized = 2;
 
     const size_t formSize = 0x80;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSMessage_ctor(storage);
     }
@@ -1364,7 +1365,7 @@ struct BSSimpleList_MESSAGEBOX_BUTTON_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(BSSimpleList_MESSAGEBOX_BUTTON_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -1427,7 +1428,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead(ItemList* list, NodeCallback apDe
         else
         {
             BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

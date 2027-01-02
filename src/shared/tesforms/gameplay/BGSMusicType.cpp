@@ -17,7 +17,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/BSIMusicType.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1125,7 +1125,7 @@ ConcreteFormFactory<T, FORM_TYPE>* ConcreteFormFactory<T, FORM_TYPE>::ConcreteFo
 {
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1145,7 +1145,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMusicType(void* object, uint32_t flags
     IFormFactory_UnregisterFormFactory(113);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1164,7 +1164,7 @@ BGSMusicType* BGSMusicType::BGSMusicType_scalar_deleting_dtor(uint32_t flags)
     BGSMusicType_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1180,7 +1180,7 @@ void* BSIMusicType_scalar_deleting_dtor(void* object, uint32_t flags)
     BSIMusicType_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

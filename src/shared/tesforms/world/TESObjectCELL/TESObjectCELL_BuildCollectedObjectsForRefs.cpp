@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -666,7 +667,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
 
     ExtraCombinedRefs* pextra = static_cast<ExtraCombinedRefs*>(spExtraList->GetByType(0xc5));
     if (!pextra) {
-        void* mem = MemoryManager::Instance().Allocate(0x90, 0, false);
+        void* mem = operator new(0x90);
         pextra = mem ? ExtraCombinedRefs_ctor(mem, 0x80, 4) : 0;
         spExtraList->Add(pextra);
     } else {
@@ -733,18 +734,18 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
 
             pcombinedSystemData->m_materials.expandOne() = defaultPhysicsStaticMaterial;
 
-            void* physSysMem = MemoryManager::Instance().Allocate(sizeof(bhkPhysicsSystem), 0, false);
+            void* physSysMem = operator new(sizeof(bhkPhysicsSystem));
             bhkPhysicsSystem* pcombinedSystem = physSysMem ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(physSysMem, *pcombinedSystemData) : 0;
             pcombinedSystemData->removeReference();
 
-            void* colObjMem = MemoryManager::Instance().Allocate(sizeof(bhkNPCollisionObject), 0, false);
+            void* colObjMem = operator new(sizeof(bhkNPCollisionObject));
             NiPointer<NiCollisionObject> spColObj(colObjMem ? bhkNPCollisionObject_ctor(colObjMem, 0, *pcombinedSystem) : 0);
 
             void* nodeMem = MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true);
             NiPointer<NiNode> spNode(nodeMem ? NiNode_ctor(nodeMem, 0) : 0);
             NiAVObject_SetCollisionObject(spNode, spColObj);
 
-            void* flagsMem = MemoryManager::Instance().Allocate(0x20, 0, false);
+            void* flagsMem = operator new(0x20);
             NiObjectNET_AddExtraData(spNode, (flagsMem ? BSXFlags_ctor_int(flagsMem, 2) : 0));
 
             NiPoint3 pos;

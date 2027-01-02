@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "SCRIPT_PARAMETER.h"
@@ -1070,7 +1071,7 @@ bool Script_ReloadPapyrusScript(void* apParameters, const char* apCompiledParams
     kscriptList.state.currentCount = 1;
     kscriptList.state.descriptor = &BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
 
-    kscriptList.state.entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(16, 0, false));
+    kscriptList.state.entries = static_cast<BSTScatterTableEntry*>(ourMalloc(16));
     if (kscriptList.state.entries) {
         uint32_t remaining = kscriptList.state.entryCount;
         if (remaining != 0) {
@@ -9460,7 +9461,7 @@ void UIMessage_ctor(ConsoleData*);
 
 std_unique_ptr_ConsoleData* UIMessageDataFactory_CreateT_ConsoleData(std_unique_ptr_ConsoleData* apThis)
 {
-	ConsoleData* r1 = static_cast<ConsoleData*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	ConsoleData* r1 = static_cast<ConsoleData*>(operator new(0x38));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
@@ -12953,7 +12954,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308
         ++*arFunctor.uistack;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             ExtraDataList_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            operator delete(held);
         }
         pstack = pstack->spNextStack;
     }
@@ -13682,7 +13683,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiObjectNET(Callback aFu
         if (abFreeMemory)
         {
             BSTScatterTableEntry* memory = pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             uiSize = 0;
             pTable = 0;
         }
@@ -15392,7 +15393,7 @@ namespace ns_std_Allocate_Interface3D {
 // Takes a block from the engine heap, constructing the heap manager first if needed.
 inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: reasoned name. A 16-byte element of a standard container that allocates from the engine heap.

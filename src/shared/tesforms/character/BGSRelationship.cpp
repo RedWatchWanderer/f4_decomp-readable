@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -1396,7 +1397,7 @@ void* DeleteConcreteFormFactoryOfBGSRelationship(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(125);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1414,7 +1415,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSRelationship(void* object, uint32_t fl
     IFormFactory_UnregisterFormFactory(125);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1430,7 +1431,7 @@ void* BGSRelationship_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSRelationship_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1466,7 +1467,7 @@ void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x40));
 	if (r1)
 	{
 	TESForm_ctor(r1);

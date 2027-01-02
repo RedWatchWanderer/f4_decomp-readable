@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <string.h>
@@ -1146,7 +1147,7 @@ inline void ShowQuestObjectivesFree(BSStringT_char_1& text)
 {
     char* block = text.pString;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         text.pString = NULL;
     }
 }
@@ -6915,7 +6916,7 @@ struct BSStringT
         char* pText = pString;
         if (pText != nullptr)
         {
-            MemoryManager::Instance().Deallocate(pText, false);
+            operator delete[](pText);
         }
     }
 };

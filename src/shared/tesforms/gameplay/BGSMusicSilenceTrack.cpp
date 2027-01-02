@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <windows.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSIMusicTrack.h"
 #include "enums/BSCRC32.h"
 #include "CHUNK_ID.h"
@@ -303,7 +303,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicSilenceTrack_ScalarDelet
 {
     creator->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -327,7 +327,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_BSTDerivedCreator_BGSMusicSilenc
 {
     object->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -348,7 +348,7 @@ IBSTCreator<BSIMusicTrack>* BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilen
 {
     creator->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     return creator;
 }
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilenceTrack
@@ -363,7 +363,7 @@ void* BGSMusicSilenceTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMusicTrack_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -383,11 +383,6 @@ class BGSMusicSilenceTrack : public BSIMusicTrack_BGSMusicTrack_ctor
 {
 public:
     BGSMusicSilenceTrack() throw() : fDuration(0), uiPlayTime(0), uiPauseTime(0) {}
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual void Dummy0();
 

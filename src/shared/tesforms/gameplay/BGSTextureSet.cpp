@@ -5,7 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include <string.h>
@@ -456,7 +456,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
         }
         case CHUNK_DODT:
             if (!pDecalData) {
-                void* memory = MemoryManager::Instance().Allocate(sizeof(DecalData), 0, false);
+                void* memory = operator new(sizeof(DecalData));
                 pDecalData = memory ? static_cast<DecalData*>(memory)->DecalData_ctor() : 0;
             }
             LoadDecalData(*pDecalData, apFile);
@@ -1217,7 +1217,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteFormFactory_BGSTextureSet_9_scala
 {
     object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1248,7 +1248,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteObjectFormFactory_BGSTextureSet_9
 {
     object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1265,7 +1265,7 @@ void* BGSTextureSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSTextureSet_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1295,7 +1295,7 @@ BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* 
     object->vtable = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1319,7 +1319,7 @@ BSTextureSet* BSTextureSet::BSTextureSet_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1335,7 +1335,7 @@ void* DecalData_scalar_deleting_dtor(void* object, uint32_t flags)
     DecalData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1349,7 +1349,7 @@ AllocatedObject* BGSTextureSet_ctor(void* memory);
 AllocatedObject* ConcreteFormFactory_BGSTextureSet_9_Create()
 {
     const size_t objectSize = 0x350;
-    void* memory = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* memory = operator new(objectSize);
     return memory ? BGSTextureSet_ctor(memory) : 0;
 }
 

@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSIMusicTrack.h"
 #include "shared/CountedList.h"
 #include "shared/InstancePool.h"
@@ -78,10 +79,6 @@ class BGSMusicSingleTrack : public BGSMusicTrack
 public:
     struct LoopData
     {
-        static void operator delete(void* p) throw()
-        {
-            MemoryManager::Instance().Deallocate(p, false);
-        }
         char data[16];
     };
 
@@ -923,7 +920,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicSingleTrack_BSTCreateFac
 {
     object->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -947,7 +944,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_BSTDerivedCreator_BGSMusicSingle
 {
     object->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -967,7 +964,7 @@ MusicTrackCreator* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_scalar_de
     creator->vtable = IBSTCreator_BSIMusicTrack_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -990,7 +987,7 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_dt
 {
     BGSMusicSingleTrack_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1008,7 +1005,7 @@ BGSMusicSingleTrack* BGSMusicSingleTrack_ctor(void* storage);
 
 BGSMusicSingleTrack* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x70, 0, false);
+    void* storage = operator new(0x70);
     return storage ? BGSMusicSingleTrack_ctor(storage) : 0;
 }
 

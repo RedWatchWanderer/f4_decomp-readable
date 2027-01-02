@@ -18,6 +18,7 @@
 #include "shared/ScrapBuffer.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
@@ -1487,7 +1488,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteFormFactory_BGSCameraShot_99_sca
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1518,7 +1519,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteObjectFormFactory_BGSCameraShot_
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1536,7 +1537,7 @@ BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned 
     BGSCameraShot_dtor(shot);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(shot, false);
+        operator delete(shot);
     }
     return shot;
 }
@@ -1565,7 +1566,7 @@ BGSCameraShot* ConcreteFormFactory<BGSCameraShot, static_cast<ENUM_FORM_ID>(99)>
     const int initialized = 2;
 
     const size_t formSize = 0xa8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSCameraShot_ctor(storage);
     }

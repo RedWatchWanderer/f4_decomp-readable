@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -140,8 +141,6 @@ class BSTHashMap {
 public:
     BSTHashMap() {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint64_t unk00;
     BSTScatterTable_BSTScatterTableBase_dtor_BGSStaticCollection<Key, Value> table;
@@ -1385,7 +1384,7 @@ template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::ConcreteObje
 namespace ns_BGSStaticCollection_RootFacade_ctor_uint {
 static inline void* HeapAllocate(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class Collection_BSFadeNode_ctor {

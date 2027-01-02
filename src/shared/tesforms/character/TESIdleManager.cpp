@@ -35,6 +35,7 @@
 #include "shared/TESCondition.h"
 #include "shared/DFALL.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESConditionItem.h"
 #include "types/IDLE_ANIM_ROOT.h"
 #include "types/ScrapHeap.h"
@@ -467,7 +468,7 @@ void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(EntryI
 inline void* AllocateNamedEntry()
 {
     const size_t entrySize = 0x48;
-    return MemoryManager::Instance().Allocate(entrySize, 0, false);
+    return operator new(entrySize);
 }
 
 NamedEntry*TESIdleManager::AddIdleAnimRoot(const char* apBehaviorGraphName)
@@ -3035,7 +3036,7 @@ IdleAnimationMap* BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_scalar_deleting_dto
     NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(map);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(map, false);
+        operator delete(map);
     }
     return map;
 }
@@ -3058,7 +3059,7 @@ void* DeleteNiTMapCharConstIDLE_ANIM_ROOT(void* object, uint32_t flags) {
     NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3075,7 +3076,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemCharConstIDLE_ANIM_ROOTCharConstIDLE_ANIM_R
     NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3091,7 +3092,7 @@ void* NiTStringMap_IDLE_ANIM_ROOT_scalar_deleting_dtor(void* object, uint32_t fl
     NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3107,7 +3108,7 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTMap(void* object, uint32_t fl
     NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3143,7 +3144,7 @@ void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
     NiFree_NiMemoryDefines(value4);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3165,7 +3166,7 @@ template unsigned int BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::AddUninitia
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate {
 void* DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate
 
@@ -3217,7 +3218,7 @@ extern "C" void NiTStringTemplateMap_ClearValue_NiTMap(NiTStringTemplateMap_Clea
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate {
 void DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate
 
@@ -3233,7 +3234,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTMap_char_IDLE_ANIM_ROOT_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_val = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_DeleteItem
 
@@ -3378,7 +3379,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<const char*, IDLE_ANIM_ROOT*>* NiTMap_char_IDLE_ANIM_ROOT_NewItem(NiTMap<const char*, IDLE_ANIM_ROOT*>*)
 {
-    return static_cast<NiTMapItem<const char*, IDLE_ANIM_ROOT*>*>(MemoryManager::Instance().Allocate(sizeof(NiTMapItem<const char*, IDLE_ANIM_ROOT*>), 0, false));
+    return static_cast<NiTMapItem<const char*, IDLE_ANIM_ROOT*>*>(operator new(sizeof(NiTMapItem<const char*, IDLE_ANIM_ROOT*>)));
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem
 

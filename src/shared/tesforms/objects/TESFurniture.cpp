@@ -52,6 +52,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -3298,7 +3299,7 @@ BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* BSTScatterTableEntry_TES
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3328,7 +3329,7 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteBoundObjectFormFactory_TESFurnitu
 {
     object->ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3355,7 +3356,7 @@ FurnitureFormFactory* ConcreteFormFactory_TESFurniture_42_scalar_deleting_dtor(F
     IFormFactory_dtor(factory);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -3385,7 +3386,7 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteObjectFormFactory_TESFurniture_42
 {
     object->ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3401,7 +3402,7 @@ ManagedObject* BSFurnitureMarker_scalar_deleting_dtor(ManagedObject* object, uin
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3418,7 +3419,7 @@ void* ServeJailTimeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3435,7 +3436,7 @@ void* TESFurniture_scalar_deleting_dtor(void* object, uint32_t flags)
     TESFurniture_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3687,7 +3688,7 @@ TESFurniture* ConcreteFormFactory<TESFurniture, static_cast<ENUM_FORM_ID>(42)>::
     const int initialized = 2;
 
     const size_t formSize = 0x1a0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESFurniture_ctor(storage);
     }

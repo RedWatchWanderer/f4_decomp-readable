@@ -11,6 +11,7 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSNavmeshableObject.h"
@@ -289,7 +290,7 @@ void BGSSoundKeywordMapping::ClearData()
             }
         }
         BSTScatterTableEntry* storage = soundKeywords.entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        ourFree(storage);
         soundKeywords.size = 0;
         soundKeywords.entries = nullptr;
     } else {
@@ -307,7 +308,7 @@ void BGSSoundKeywordMapping::ClearData()
             }
         }
         BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* storage = reverbs.entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        ourFree(storage);
         reverbs.entries = nullptr;
         reverbs.size = 0;
     } else {
@@ -1853,7 +1854,7 @@ BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* BSTScatterTableEnt
     object->pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1875,7 +1876,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1905,7 +1906,7 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>* ConcreteFormFactory_BGSSoundKe
 {
     object->ConcreteFormFactory<BGSSoundKeywordMapping, 148>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1936,7 +1937,7 @@ ConcreteFormFactory<BGSSoundKeywordMapping, 148>* ConcreteObjectFormFactory_scal
 {
     object->ConcreteFormFactory<BGSSoundKeywordMapping, 148>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1975,7 +1976,7 @@ BGSSoundKeywordMapping* BGSSoundKeywordMapping_scalar_deleting_dtor(BGSSoundKeyw
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2015,7 +2016,7 @@ BGSSoundKeywordMapping* ConcreteFormFactory<BGSSoundKeywordMapping, static_cast<
     const int initialized = 2;
 
     const size_t formSize = 0xa0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSSoundKeywordMapping_ctor(storage);
     }

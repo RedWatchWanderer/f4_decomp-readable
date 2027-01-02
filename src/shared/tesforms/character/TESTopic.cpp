@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <new>
@@ -1426,7 +1427,7 @@ void TESTopic_KillSDM()
         if (name)
         {
             BSFixedString_dtor(name);
-            MemoryManager::Instance().Deallocate(name, false);
+            operator delete(name);
         }
         ++entry;
     }
@@ -1455,15 +1456,6 @@ class TESTopicInfo;
 struct C0D0Slot {
     void* item;   // 00
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete[](void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 };
 
 // The owner of the list: its slots at +0x50, size at +0x60 and capacity at +0x64.
@@ -2009,7 +2001,7 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESTopic_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -2055,7 +2047,7 @@ ConcreteFormFactory<TESTopic, 78>::~ConcreteFormFactory()
 namespace ns_TESTopic_InfoTree_operator_new {
 void* TESTopic_InfoTree_operator_new(size_t auiSize, uint32_t auiNodeCount)
 {
-    return MemoryManager::Instance().Allocate(auiSize + static_cast<size_t>(auiNodeCount) * 4, 0, false);
+    return ourMalloc(auiSize + static_cast<size_t>(auiNodeCount) * 4);
 }
 }   // namespace ns_TESTopic_InfoTree_operator_new
 
@@ -2063,7 +2055,7 @@ void* TESTopic_InfoTree_operator_new(size_t auiSize, uint32_t auiNodeCount)
 namespace ns_TESTopic_InfoTree_operator_delete {
 void TESTopic_InfoTree_operator_delete(void* apMem)
 {
-    MemoryManager::Instance().Deallocate(apMem, false);
+    ourFree(apMem);
 }
 }   // namespace ns_TESTopic_InfoTree_operator_delete
 
@@ -2105,7 +2097,7 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
     BSSimpleList_TESTopic_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2116,7 +2108,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableD
 struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESTopic_ptr_unsigned_int* self, uint32_t flags) {
@@ -2140,7 +2132,7 @@ void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(78);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2152,7 +2144,7 @@ void* TESTopic_InfoTree_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        ourFree(apArg1);
     }
     return apArg1;
 }
@@ -2168,7 +2160,7 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
     TESTopic_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2198,7 +2190,7 @@ void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -2243,7 +2235,7 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESTopic_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESTopic_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESTopic_ptr(item) : NULL;
         return;
     }
@@ -2329,7 +2321,7 @@ void TESTopic_ctor(void*, int);
 
 void ConcreteFormFactory_TESTopic_78_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(120, 0, false);
+    void* result = operator new(120);
     if (result != 0) {
         TESTopic_ctor(result, DT_PLAYERDIALOGUE);
     }
@@ -2874,7 +2866,7 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(BSSimpleList_TESTopic_ptr* self
             return;
         }
         BSSimpleList_TESTopic_dtor(pkNext);
-        MemoryManager::Instance().Deallocate(pkNext, false);
+        operator delete(pkNext);
         return;
     }
     self->m_item = nullptr;
@@ -3340,7 +3332,7 @@ void atexit_cResult()
     void* rbx = cResult;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         cResult = 0;
     }
 }
@@ -3355,7 +3347,7 @@ void atexit_cSoundFile()
 {
     void* block = cSoundFile;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         cSoundFile = 0;
     }
 }

@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <string.h>
 #include <intrin.h>
@@ -221,18 +222,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase* base);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
 struct HeapObject {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void* p)
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 };
 
 struct BGSCharacterTint {
@@ -1020,7 +1009,7 @@ public:
 
 inline void MemoryManager::GlobalFree(void* apMemory)
 {
-    ::MemoryManager::Instance().Deallocate(apMemory, false);
+    operator delete[](apMemory);
 }
 
 class BGSHeadPart;
@@ -1336,9 +1325,6 @@ struct Count : BSTArrayBase {
 };
 
 struct HeadParts : Allocation, Count {
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 struct BSTScatterTableEntry {
   const TESNPC *Key;
@@ -1472,10 +1458,6 @@ void BSTArrayBase_ctor(BSTArrayBase* apBase);                 // BSTArrayBase's 
 class CreatureSounds
 {
 public:
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     CreatureSounds()
     {

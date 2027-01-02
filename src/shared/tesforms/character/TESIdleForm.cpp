@@ -19,6 +19,7 @@
 #include "BSFixedString.h"
 #include "types/TESIdleForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1405a83a0  shared/tesforms/character/TESIdleForm.cpp:51
 namespace ns_TESIdleForm_ctor {
@@ -1381,7 +1382,6 @@ public:
     }
     virtual ~NiFormArray();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
 
     unsigned int GetSize() const { return m_uiSize; }
@@ -1820,7 +1820,7 @@ void* DeleteConcreteFormFactoryOfTESIdleForm(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(81);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1835,7 +1835,7 @@ void* TESIdleForm_scalar_deleting_dtor(void* object, uint32_t flags)
     TESIdleForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1864,7 +1864,7 @@ TESIdleForm* ConcreteFormFactory<TESIdleForm, static_cast<ENUM_FORM_ID>(81)>::Do
     const int initialized = 2;
 
     const size_t objectSize = 0x70;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESIdleForm_ctor(storage);
     }
@@ -1887,11 +1887,6 @@ public:
 	unsigned int m_uiSize;
 	unsigned int m_uiESize;
 	unsigned int m_uiGrowBy;
-
-	static void* operator new(size_t aSize) throw()
-	{
-		return MemoryManager::Instance().Allocate(aSize, 0, false);
-	}
 
 	static void operator delete(void*) throw() {}
 
