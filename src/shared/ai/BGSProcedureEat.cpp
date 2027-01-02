@@ -1052,8 +1052,8 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<EatCont
 
 // @f4 0x1406cce20  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureEat {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEat, IProcedure>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureEat[];
 extern const void* const AutoRegisterCreator_vftable_BGSProcedureEat[];
 
@@ -1066,14 +1066,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BGSProcedureEat, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BGSProcedureEat(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureEat(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BGSProcedureEat;

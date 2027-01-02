@@ -1076,8 +1076,8 @@ unsigned int BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableCha
 
 // @f4 0x140e950a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MountInteraction {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<MountInteraction, RefrInteraction>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_MountInteraction[];
 extern const void* const AutoRegisterCreator_vftable_MountInteraction[];
 
@@ -1090,14 +1090,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_RefrInteraction();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<MountInteraction, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MountInteraction(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MountInteraction(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MountInteraction;

@@ -2983,8 +2983,8 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* ap3D, Visit
 
 // @f4 0x1409c7b70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PassengerInteraction {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<PassengerInteraction, RefrInteraction>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_PassengerInteraction[];
 extern const void* const AutoRegisterCreator_vftable_PassengerInteraction[];
 
@@ -2997,14 +2997,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_RefrInteraction();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<PassengerInteraction, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_PassengerInteraction(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PassengerInteraction(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PassengerInteraction;

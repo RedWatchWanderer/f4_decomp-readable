@@ -16,8 +16,8 @@
 
 // @f4 0x1409c3110  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentHorseControlsLoadScrapper, MovementAgent>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
 
@@ -30,14 +30,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<MovementPlannerAgentHorseControlsLoadScrapper, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
@@ -50,8 +50,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 
 // @f4 0x1409c3160  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentKeepOffsetLoadScrapper, MovementAgent>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 
@@ -64,14 +64,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<MovementPlannerAgentKeepOffsetLoadScrapper, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;

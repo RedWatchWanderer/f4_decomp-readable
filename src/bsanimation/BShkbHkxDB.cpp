@@ -2359,8 +2359,8 @@ unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBDat
 
 // @f4 0x1414a8df0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ProjectDBData {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BShkbHkxDB::ProjectDBData, BSAnimationDBData>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_ProjectDBData[];
 extern const void* const AutoRegisterCreator_vftable_ProjectDBData[];
 
@@ -2373,14 +2373,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BShkbHkxDB::ProjectDBData, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_ProjectDBData(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ProjectDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_ProjectDBData;
@@ -2393,8 +2393,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pro
 
 // @f4 0x1414a8e40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_hkxDBData {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_hkxDBData[];
 extern const void* const AutoRegisterCreator_vftable_hkxDBData[];
 
@@ -2407,14 +2407,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<BShkbHkxDB::hkxDBData, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_hkxDBData(const FixedString& name);
 };
 
-// Register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_hkxDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_hkxDBData;
