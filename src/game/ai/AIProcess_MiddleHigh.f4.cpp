@@ -4223,8 +4223,6 @@ public:
 
 class TBO_InstanceData;
 
-class TBO_InstanceData;
-
 // src: PDB 1.10.155 (class, base, virtual slots 0 to 73, members, GetFormType and its return, the size, 0x20)
 class TESForm
 {
@@ -4610,8 +4608,6 @@ public:
     TESRace* pRace;
 };
 
-class TESObjectCELL;
-
 // src: PDB 1.10.155 (members, the size, 0xc)
 struct PACKAGE_DATA
 {
@@ -4622,8 +4618,6 @@ struct PACKAGE_DATA
     unsigned short iFOBehaviorFlags;
     unsigned short iPackageSpecificFlags;
 };
-
-class TESPackage;
 
 
 class MiddleLowProcessData;
@@ -7773,8 +7767,6 @@ class TESObjectCELL
 public:
     bool GetOffLimits();
 };
-
-class TESWorldSpace;
 
 // src: PDB 1.10.155 (class, SetPCAnEnemy)
 class TESFaction

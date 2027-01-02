@@ -3122,8 +3122,6 @@ public:
     BGSInventoryList* pInventoryList;
 };
 
-class TESBoundObject;
-
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
 
@@ -5719,8 +5717,6 @@ struct Inventory
     uint8_t pad0[0x78];
     uint8_t lock78;
 };
-
-struct InstanceData;
 
 struct EquipSlot
 {

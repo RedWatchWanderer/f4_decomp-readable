@@ -11371,8 +11371,6 @@ struct Object
     StringNode* node;
 };
 
-struct StringManager;
-
 struct Scaleform_GFx_AS3_StringManager
 {
     uint8_t unk00[0x208];
@@ -11396,8 +11394,6 @@ struct QName
     uint8_t unk00[0x28];
     Scaleform_GFx_AS3_Traits* pTraits;
 };
-
-struct Value;
 
 
 // src: PC_PDB_2019 0x142193320
@@ -20778,8 +20774,6 @@ public:
 }
 
 extern const char Scaleform_GFx_AS3_Instances_fl_XML_vftable[];
-
-class Value;
 
 namespace InstanceTraits {
 namespace fl {

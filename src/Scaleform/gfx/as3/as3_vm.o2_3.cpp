@@ -7598,8 +7598,6 @@ namespace Scaleform
             {
             }
 
-            class Object;
-
             // src: PC_PDB_2019 0x14209c580 (function name, parameter names)
             // @f4-second-body 0x14209c580
             // written after the Scaleform GFx 4.3 source
@@ -7937,8 +7935,6 @@ namespace Scaleform
                 : Index(static_cast<__int64>(ind.Get()) - 1)
             {
             }
-
-            class Object;
 
             // src: PC_PDB_2019 0x14209c580 (function name, parameter names)
             // @f4-second-body 0x14209c580
@@ -9923,8 +9919,6 @@ namespace Scaleform
                 : Index(static_cast<__int64>(ind.Get()) - 1)
             {
             }
-
-            class Object;
 
             // src: PC_PDB_2019 0x14209d960 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source

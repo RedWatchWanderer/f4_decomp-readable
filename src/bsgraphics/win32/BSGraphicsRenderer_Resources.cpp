@@ -1714,7 +1714,6 @@ struct Renderer {
   void Unlock();
 };
 } // namespace BSGraphics
-class BSD3DResourceCreator;
 struct RendererData {
   void *pShadowState;
   BSD3DResourceCreator *D3DResourceCreator;

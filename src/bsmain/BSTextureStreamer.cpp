@@ -6828,8 +6828,6 @@ struct Entry {
 };
 }
 
-class MasterTexture;
-
 } // namespace BSTextureArray
 
 namespace BSGraphics {
@@ -11586,8 +11584,6 @@ struct Entry {
 };
 }
 
-class MasterTexture;
-
 } // namespace BSTextureArray
 
 namespace BSGraphics {
@@ -12716,8 +12712,6 @@ struct Entry {
     __forceinline const Info& GetKey() const { return Key; }
 };
 }
-
-class MasterTexture;
 
 } // namespace BSTextureArray
 

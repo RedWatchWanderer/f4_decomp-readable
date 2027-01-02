@@ -6064,7 +6064,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimple
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2
 
 // @f4 0x140305ba0  VC/functional:516
-class TESBoundObject;
 class BGSStaticCollection {
 public:
     struct REF_COL_DATA;

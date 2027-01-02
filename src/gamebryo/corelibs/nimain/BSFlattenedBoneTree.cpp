@@ -703,8 +703,6 @@ public:
     virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
 };
 
-class FlattenedBone;
-
 // BSFlattenedBoneTree: the bone tree
 class BSFlattenedBoneTree : public NiNode {
 public:

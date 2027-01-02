@@ -498,8 +498,6 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpAabbQuery;
-
 class hknpDecoratorShape : public hknpShape {
 public:
     const hknpShape* m_coreShape;
@@ -653,8 +651,6 @@ struct hknpShapeQueryInfo {
         m_shapeConvexRadius = o.m_shapeConvexRadius;
     }
 };
-
-struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:

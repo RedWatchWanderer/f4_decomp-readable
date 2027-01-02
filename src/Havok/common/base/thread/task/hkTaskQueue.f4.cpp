@@ -514,7 +514,6 @@ public:
     // the target is a member template instance: hkTaskQueue::GetNextTaskResult finishTaskAndGetNextImpl<1>(hkTaskQueue::PrioritizedTask * nextTask, hkTaskQueue::WaitingMode waitingMode, hkHandle<unsigned char,255,hkTaskQueue::GraphIdDiscriminant> groupId, hkTaskQueue::PrioritizedTask const * finishedTask)
     template<int V0> hkTaskQueue::GetNextTaskResult finishTaskAndGetNextImpl(hkTaskQueue::PrioritizedTask * nextTask, hkTaskQueue::WaitingMode waitingMode, hkHandle<unsigned char,255,hkTaskQueue::GraphIdDiscriminant> groupId, hkTaskQueue::PrioritizedTask const * finishedTask);   // the target (member template declaration)
 };
-struct _RTL_CRITICAL_SECTION_DEBUG;
 extern "C" void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore* self);   // hkSemaphore::acquire (PDB 1.10.155; no decorated name in the symbol map, so the call binds by address)
 
 

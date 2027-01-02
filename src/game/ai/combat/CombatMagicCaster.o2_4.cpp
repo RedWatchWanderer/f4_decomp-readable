@@ -1207,7 +1207,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 
 // @f4 0x14107e6f0  bssystem/bstcreatefactory.h:111
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterBoundItem;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1215,7 +1214,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterChameleon;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1223,7 +1221,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterCloak;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1231,7 +1228,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterDisarm;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1239,7 +1235,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterInvisibility;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1247,7 +1242,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterLight;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1255,7 +1249,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterOffensive;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1263,7 +1256,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterParalyze;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1271,7 +1263,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterReanimate;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1279,7 +1270,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterRestore;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1287,7 +1277,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterScript;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1295,7 +1284,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterStagger;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1303,7 +1291,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterSummon;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1311,7 +1298,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterTargetEffect;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1319,7 +1305,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemPotion;
 class CombatMagicCasterWard;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
@@ -1328,127 +1313,96 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPot
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
 class CombatInventoryItemScroll;
-class CombatMagicCasterArmor;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e8f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterBoundItem;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e910  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterChameleon;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e930  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterCloak;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e950  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterDisarm;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e970  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterInvisibility;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e990  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterLight;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e9b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterOffensive;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e9d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterParalyze;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107e9f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterReanimate;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ea10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterRestore;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ea30  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterScript;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ea50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterStagger;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ea70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterSummon;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ea90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterTargetEffect;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eab0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemScroll;
-class CombatMagicCasterWard;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ead0  bssystem/bstcreatefactory.h:111
@@ -1456,119 +1410,90 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScr
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
 class CombatInventoryItemStaff;
-class CombatMagicCasterArmor;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eaf0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterBoundItem;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eb10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterChameleon;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eb30  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterCloak;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eb50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterDisarm;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eb70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterInvisibility;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eb90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterLight;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ebb0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterOffensive;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ebd0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterParalyze;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ebf0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterReanimate;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ec10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterRestore;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ec30  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterScript;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ec50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterStagger;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ec70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterSummon;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ec90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterTargetEffect;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107ecb0  bssystem/bstcreatefactory.h:111
@@ -1607,8 +1532,6 @@ template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemSta
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 template<class T0, class T1> class CombatInventoryItemMagicT;
-class CombatInventoryItemStaff;
-class CombatMagicCasterWard;
 template void BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>::Destroy(const CombatObjectBase*) const;
 
 // @f4 0x14107eed0  bscore/BSTScatterTable.h:211

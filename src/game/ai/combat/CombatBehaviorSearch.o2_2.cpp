@@ -745,8 +745,6 @@ class CombatBehaviorSearchInvestigateDoor;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorTreeNode;
-
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
@@ -777,8 +775,6 @@ class CombatBehaviorSearchLocation;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorTreeNode;
-
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
@@ -808,8 +804,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Validate(Com
 class CombatBehaviorSearchWander;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorTreeNode;
 
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 

@@ -6300,8 +6300,6 @@ namespace Scaleform
 
         class ASString;
 
-        class ASStringManager;
-
         namespace AS3
         {
             class CheckResult

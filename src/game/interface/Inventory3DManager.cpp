@@ -6703,8 +6703,6 @@ extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry* item);         
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // material entry database singleton
 
 
-struct Entry;
-
 // One bucket of the release queue: a lock, its head and its tail link.
 struct EntryQueue {
     char lock[8];

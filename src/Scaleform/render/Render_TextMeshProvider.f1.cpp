@@ -2907,7 +2907,6 @@ class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
-class Image;
 }}
 namespace Scaleform { namespace Render {
 enum TextLayerType

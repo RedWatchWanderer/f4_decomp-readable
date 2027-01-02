@@ -10454,8 +10454,6 @@ public:
   bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
 
-class AIProcess;
-
 class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(Calendar const *self);

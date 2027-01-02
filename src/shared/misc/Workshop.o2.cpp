@@ -1793,7 +1793,6 @@ struct hknpRayCastQuery : public hknpCollisionQuery
 	hkcdRay m_ray;
 	hkFlags<hkcdRayQueryFlags::Enum,unsigned int> m_flags;
 };
-class hknpCollisionFilter;
 // src: PC_PDB_2019 0x140237980
 
 hknpRayCastQuery::hknpRayCastQuery(hkVector4f const & start, hkVector4f const & end)

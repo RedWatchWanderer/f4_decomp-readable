@@ -2695,8 +2695,6 @@ struct CombatPathController : CombatObject
 	virtual void Shutdown(CombatPath*);
 };
 
-class CombatEventSource;
-
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CombatPath::Handle*, NiPointer<Actor>*);
 extern "C" bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(CombatEventSource*, const CombatPathStateChangeEvent&);
 extern "C" BSPathingLocation* BSPathingLocation_ctor_NiPoint3(BSPathingLocation*, const NiPoint3&, const NiPoint3&);

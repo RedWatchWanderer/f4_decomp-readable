@@ -1695,7 +1695,6 @@ public:
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
 };
-struct hkbNodeInfo;
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h:40  (size 0x1b0)
 class hkbBehaviorGraph : public hkbGenerator
 {
@@ -1752,16 +1751,12 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-class hkbGeneratorSyncInfo;
-class hkbEventPayload;
 // Havok/behavior/behavior/utils/hkbcustomidselector.h:18  (size 0x10)
 class hkbCustomIdSelector : public hkReferencedObject
 {
 public:
     // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkbCustomIdSelector member (folded code or pure virtual)
 };
-class hkbTransitionEffect;
-class hkbNodeInternalStateInfo;
 // Havok/behavior/behavior/statemachine/hkbstatelistener.h:25  (size 0x10)
 class hkbStateListener : public hkReferencedObject
 {
@@ -1775,7 +1770,6 @@ class hkbEventProperty : public hkbEventBase
 {
 public:
 };
-class hkbCondition;
 // havok/source/behavior/behavior/context/hkbcontext.h:45  (size 0x60)
 class hkbContext
 {
@@ -2363,7 +2357,6 @@ public:
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
 };
-struct hkbNodeInfo;
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h:40  (size 0x1b0)
 class hkbBehaviorGraph : public hkbGenerator
 {
@@ -2420,16 +2413,12 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-class hkbGeneratorSyncInfo;
-class hkbEventPayload;
 // Havok/behavior/behavior/utils/hkbcustomidselector.h:18  (size 0x10)
 class hkbCustomIdSelector : public hkReferencedObject
 {
 public:
     // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkbCustomIdSelector member (folded code or pure virtual)
 };
-class hkbTransitionEffect;
-class hkbNodeInternalStateInfo;
 // Havok/behavior/behavior/statemachine/hkbstatelistener.h:25  (size 0x10)
 class hkbStateListener : public hkReferencedObject
 {
@@ -2443,7 +2432,6 @@ class hkbEventProperty : public hkbEventBase
 {
 public:
 };
-class hkbCondition;
 // havok/source/behavior/behavior/context/hkbcontext.h:45  (size 0x60)
 class hkbContext
 {

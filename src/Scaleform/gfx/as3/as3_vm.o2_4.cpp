@@ -4768,8 +4768,6 @@ namespace Scaleform
             {
             }
 
-            class Object;
-
             // src: PC_PDB_2019 0x1420a92b0 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source
             GlobalSlotIndex Traits::GetNextPropertyIndex(GlobalSlotIndex ind)
@@ -8677,8 +8675,6 @@ namespace Scaleform
                 : Index(static_cast<__int64>(ind.Get()) - 1)
             {
             }
-
-            class Object;
 
             // src: PC_PDB_2019 0x1420ad240 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source

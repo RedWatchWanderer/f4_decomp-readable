@@ -1205,8 +1205,6 @@ public:
     TESForm* pObjectReference;
 };
 
-class TaskQueueInterface;
-
 class IFadeDoneCallback;
 
 namespace SendUIMessage

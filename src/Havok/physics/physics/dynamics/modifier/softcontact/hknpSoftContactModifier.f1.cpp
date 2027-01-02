@@ -229,7 +229,6 @@ class hknpInplaceTriangleShape
 public:
     unsigned char m_buffer[240];   // 0x0
 };
-class hknpSimulationThreadContext;
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -649,7 +648,6 @@ public:
     unsigned __int64 m_userData;   // 0x40
     hkBool m_isShared;   // 0x48
 };
-class hknpModifierManager;
 class hknpShapeTagCodec : public hkReferencedObject
 {
 public:

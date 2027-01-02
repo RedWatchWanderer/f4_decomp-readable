@@ -629,8 +629,6 @@ uint32_t BSPathSmootherPOVNodeArrayScrap::Add(const BSPathSmootherPOVNode& aValu
 template unsigned int BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d4950  bscore/BSTArray.inl:731
-struct BSPathSmootherPOVNode;
-struct BSPathSmootherPOVLink;
 template unsigned int BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*, BSTSmallArrayHeapAllocator<96>>::AddUninitialized();
 
 // @f4 0x1424d4990  bscore/BSTArray.inl:731

@@ -1533,7 +1533,6 @@ namespace BSGraphics
 }
 
 
-class BSD3DResourceCreator;
 namespace BSGraphics
 {
     class RenderTargetManager

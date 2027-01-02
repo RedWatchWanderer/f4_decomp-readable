@@ -3617,7 +3617,6 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovemen
 // @f4 0x1408725e0  game/ai/combat/CombatBehavior.h:59
 
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 

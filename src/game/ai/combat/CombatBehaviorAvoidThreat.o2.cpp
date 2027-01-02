@@ -388,8 +388,6 @@ class CombatBehaviorAvoidThreatCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorTreeNode;
-
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreatCover>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
@@ -419,8 +417,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate(CombatB
 class CombatBehaviorEvadeThreat;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorTreeNode;
 
 bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 

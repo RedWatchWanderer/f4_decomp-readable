@@ -11749,8 +11749,6 @@ public:
     bool bInstructionsValid;
 };
 
-class IVirtualMachine;
-
 template <class T>
 struct TypeTraits;
 

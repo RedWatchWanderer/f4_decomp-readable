@@ -3780,8 +3780,6 @@ struct MagicItemVtbl
     int(__fastcall *GetDelivery)(const MagicItem *);  // 0x358
 };
 
-class MagicItem;
-
 // src: reasoned
 struct InventoryItemMagicVtbl
 {

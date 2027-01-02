@@ -2776,8 +2776,6 @@ class hkDataClassImpl : public hkDataRefCounted
 public:
 };
 
-class hkDataObjectImpl;
-
 class hkDataWorld : public hkReferencedObject
 {
 };
@@ -2835,8 +2833,6 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
 {
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
-
-class hkDataArrayImpl;
 
 class hkDataClassDict : public hkDataClassImpl
 {

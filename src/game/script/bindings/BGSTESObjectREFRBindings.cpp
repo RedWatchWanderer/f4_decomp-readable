@@ -16578,8 +16578,6 @@ class TESBoundObject;
 
 class TESContainer;
 
-class TESBoundObject;
-
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
 {

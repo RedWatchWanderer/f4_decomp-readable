@@ -7461,8 +7461,6 @@ public:
     NiTFlags<uint64_t, NiAVObject> m_uFlags;
 };
 
-class NiTimeController;
-
 template <class T>
 class NiPointer
 {

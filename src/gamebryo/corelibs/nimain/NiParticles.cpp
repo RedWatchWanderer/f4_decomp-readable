@@ -432,7 +432,6 @@ public:
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
-class NiStream;
 
 // src: RTTI (BSGeometry)
 class BSGeometry : public NiObject

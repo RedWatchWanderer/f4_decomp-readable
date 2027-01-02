@@ -27,7 +27,6 @@ public:
     unsigned int m_endian;   // 0x48
     const hkaSkeleton* m_skeleton;   // 0x50
 };
-class hkaSkeleton;
 
 void hkaQuantizedAnimation::sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const
 {

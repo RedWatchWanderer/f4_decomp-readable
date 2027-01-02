@@ -7996,8 +7996,6 @@ typedef uint64_t code_t(...);
 struct Object;
 struct CombatHandlePtr_Actor;
 
-struct Object;
-
 struct CombatHandlePtr_Actor
 {
     void* spObject; // +0x0

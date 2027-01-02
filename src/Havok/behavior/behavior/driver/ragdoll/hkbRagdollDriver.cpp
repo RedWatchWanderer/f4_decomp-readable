@@ -135,9 +135,6 @@ public:
 	hkBool m_allBonesKeyframed;
 	hkBool m_lastDriveHadPoweredRagdoll;
 };
-class hkbCharacter;
-class hkbRagdollInterface;
-class hkbRagdollController;
 hkbRagdollDriver::hkbRagdollDriver(hkbCharacter * owner, bool autoAddRemoveRagdoll) throw()
     : hkReferencedObject(),
       m_ragdollBlendOutTime(0.0f),

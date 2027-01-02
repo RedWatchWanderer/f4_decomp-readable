@@ -1193,8 +1193,6 @@ public:
     bool IsTimelineObjectFlagSet() const { return (Flags & Mask_TimelineObject) != 0; }
 };
 
-class InteractiveObject;
-
 // src: PDB 1.10.155 (class, the first twelve slots)
 class AvmDisplayObjBase
 {

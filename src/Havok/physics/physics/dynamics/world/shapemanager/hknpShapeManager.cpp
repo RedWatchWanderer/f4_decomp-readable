@@ -349,7 +349,6 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer;
 	struct ScheduledBodyChange
 	{
 		hknpBodyId m_bodyId;
@@ -804,7 +803,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSpaceSplitter;
 namespace hkBlockStreamBase {
 	class Range
 	{

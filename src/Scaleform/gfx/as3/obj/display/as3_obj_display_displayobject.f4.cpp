@@ -21600,8 +21600,6 @@ private:
     VU value;
 };
 
-class StringManager;
-
 
 }
 }

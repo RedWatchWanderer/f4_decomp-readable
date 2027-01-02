@@ -9600,7 +9600,6 @@ namespace BSPlatform {
     class BSUserContent;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b7a350  VC/functional:516

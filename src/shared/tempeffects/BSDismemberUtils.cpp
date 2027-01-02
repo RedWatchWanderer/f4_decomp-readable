@@ -4686,7 +4686,6 @@ NiColorA NiColorA::NiColorA_operator_add(const NiColorA& d) const {
 namespace BSContainer {
     enum ForEachResult : int;
 }
-class BSFlattenedBoneTree;
 template BSContainer::ForEachResult std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(const BSFlattenedBoneTree &, int) const;
 
 // @f4 0x1402a0870
@@ -6342,7 +6341,6 @@ void* std_Func_impl_Get_BSFlattenedBoneTree(UnkObject* self) {
 namespace BSContainer {
     enum ForEachResult : int;
 }
-class BSFlattenedBoneTree;
 template bool std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1402a23a0  VC/functional:239
@@ -6393,7 +6391,6 @@ void* std_Func_impl_Target_type_BSFlattenedBoneTree()
 namespace BSContainer {
     enum ForEachResult : int;
 }
-class BSFlattenedBoneTree;
 template void std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1402a2470  VC/xmemory0:590

@@ -2391,7 +2391,6 @@ class BGSEntryPointFunctionDataActivateChoice;
 template unsigned int BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32>>::Add(BGSEntryPointFunctionDataActivateChoice* const&);
 
 // @f4 0x1405637d0  bscore/BSTArray.inl:731
-class BGSEntryPointFunctionDataActivateChoice;
 template unsigned int BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();
 
 // @f4 0x140563810  shared/tesforms/character/BGSEntryPointFunction.h:179

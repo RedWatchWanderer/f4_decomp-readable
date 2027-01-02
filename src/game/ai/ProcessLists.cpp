@@ -7089,8 +7089,6 @@ public:
 
 class BSClothExtraData;
 
-class AIProcess;
-
 struct ActorDistance
 {
 	Actor* pActor;

@@ -9210,7 +9210,6 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap(void* a, void*
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap
 
 // @f4 0x1427a7360  VC/functional:514
-class BSFixedString;
 template BSFixedString std::_Func_class<BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(void) const;
 
 // @f4 0x1427a7390

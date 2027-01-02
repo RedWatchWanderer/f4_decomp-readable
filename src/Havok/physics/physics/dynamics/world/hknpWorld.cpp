@@ -2050,7 +2050,6 @@ namespace hkBlockStreamBase {
 		int m_numElements;
 	};
 }
-class hknpDeactivationManager;
 struct hknpIslandIdDiscriminant
 {
 };
@@ -4362,8 +4361,6 @@ public:
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
 };
-
-class hknpSolverData;
 
 class hknpWorld
 {
@@ -9312,8 +9309,6 @@ struct hknpCollisionQuery
     hknpQueryFilterData m_filterData;
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
-
-struct hknpClosestPointsQuery;
 
 // src: PDB 1.10.155 (struct hknpShapeCastQuery: base hknpCollisionQuery, m_shape 0x20, m_ray 0x30, m_accuracy 0x60, m_startTolerance 0x64, m_hitTolerance 0x68 and m_body 0x70, the size 0x80, the gaps named by their offset)
 struct hknpShapeCastQuery : hknpCollisionQuery

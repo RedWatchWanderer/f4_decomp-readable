@@ -32,8 +32,6 @@ struct NiColorData;
 void NiObject_LoadBinary(NiColorData* data, NiStream& stream);                       // NiObject::LoadBinary
 void NiColorData_ReplaceAnim(NiColorData* data, void* keys, uint32_t count, int32_t type);     // NiColorData::ReplaceAnim
 
-class NiColorData;
-
 // src: RTTI (slot 27 of NiColorData's vtable) and Gamebryo (NiColorData::LoadBinary): the base object, the key count
 // and, when there are keys, their type and the keys read by that type's loader.
 void LoadBinary(NiColorData* data, NiStream& stream)

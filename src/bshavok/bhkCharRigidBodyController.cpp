@@ -783,8 +783,6 @@ void hknpBSWorld_unmarkForWrite(hknpBSWorld* a_world);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* a_world);
 hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkCharRigidBodyController* a_object);
 
-class hknpBSWorld;
-
 class hknpBSCharacterRigidBody
 {
 public:

@@ -47,6 +47,4 @@ class BSPathingDoor;
 template unsigned int BSTArray<AStarNode<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>*, BSTSmallArrayHeapAllocator<176>>::Add(AStarNode<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>* const&);
 
 // @f4 0x1424fdf10  bscore/BSTArray.inl:731
-class BSNavmeshInfo;
-class BSPathingDoor;
 template unsigned int BSTArray<AStarNode<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>*, BSTSmallArrayHeapAllocator<176>>::AddUninitialized();

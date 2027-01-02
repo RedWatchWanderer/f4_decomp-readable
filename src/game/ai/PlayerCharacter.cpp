@@ -21727,7 +21727,6 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
-class PlayerCharacter;
 
 // src: PDB 1.10.155 (the name). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
@@ -24278,8 +24277,6 @@ enum QUEST_TYPE
     QTYPE_DLC03 = 10,
     QTYPE_COUNT = 11
 };
-
-class TESQuest;
 
 class TESQuest;
 

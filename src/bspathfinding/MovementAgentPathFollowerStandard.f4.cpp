@@ -859,7 +859,6 @@ public:
     virtual bool GetCurrentGoalAndRadius(NiPoint3& arRetGoal, float& arfRetRadius) const;
     virtual bool IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor& arVisitor) const;
 
-    struct INodeVisitor;
 };
 
 struct IMovementSetPathFollowing

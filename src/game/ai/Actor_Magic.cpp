@@ -2530,7 +2530,6 @@ struct ActorVTable {
     MagicCaster* (*GetMagicCaster)(Actor* self, int type);
 };
 
-class MagicCaster;
 struct MagicItem {};
 class TESBoundObject;
 class ExtraAliasInstanceArray;
