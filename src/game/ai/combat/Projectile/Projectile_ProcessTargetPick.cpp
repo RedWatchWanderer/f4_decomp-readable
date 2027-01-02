@@ -104,13 +104,6 @@ class PlayerCharacter : public Actor
 public:
 };
 
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM : int32_t
-{
-    kNone = -1
-};
-} // namespace BGSBodyPartDefs
 
 class CFilter
 {
@@ -711,7 +704,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                         {
                             BGSMaterialType* pmat = apProjectile->GetMaterialAtImpact(
                                 ref, contact, impactCData.filter, impactCData.CollisionBodyId, impactCData.shapeKey, nullptr,
-                                BGSBodyPartDefs::kNone);
+                                BGSBodyPartDefs::LIMB_NONE);
                             uint32_t matId = pmat ? pmat->uiMaterialID : 0;
                             impactCData.bSpellCast = apProjectile->HandleSpellCollision(
                                 ref, contact, normal, (COL_LAYER)(pointFilter.filter & 0x7F), matId);

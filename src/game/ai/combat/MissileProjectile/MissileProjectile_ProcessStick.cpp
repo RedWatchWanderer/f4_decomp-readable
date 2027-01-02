@@ -1,3 +1,4 @@
+#define BSTSMARTPOINTEREXTRADATALIST_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -452,9 +453,7 @@ void MissileProjectile::ProcessStick()
                                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_AMMO_RECOVERY, pPlayer, &fchance);
                             if (static_cast<float>(BSRandom::UnsignedInt(100)) < fchance)
                             {
-                                BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount> spextra;
-                                spextra.pPtr = 0;
-                                pactor->AddObjecttoContainer(reinterpret_cast<TESBoundObject*>(pAmmoSource), &spextra, 1, 0, 0);
+                                pactor->AddObjecttoContainer(reinterpret_cast<TESBoundObject*>(pAmmoSource), BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>(), 1, 0, IRR_NONE);
                             }
                         }
                     }

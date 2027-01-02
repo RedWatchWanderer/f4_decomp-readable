@@ -59,9 +59,6 @@ struct SpawnExplosionData {
       : pExplosionBase(0), pCell(0), pOwnerRef(0), pExplodedRef(0),
         pSpawnRef(0), pSpell(0), pEffect(0), pCaster(0), fScale(1.0f) {}
 };
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LeftFoot = 23, RightFoot = 24 };
-}
 class bhkPickData {
 public:
   char queryAndHitPosition[0x70];
@@ -148,10 +145,10 @@ void BGSImpactManager::DoFootstepFX(const BGSImpactData &arImpactData,
     bhkWorld *pcellBhkWorld = pparentCell->GetHavokWorld();
     NiAVObject *foot;
     if (BSstristr(apFootTag, "left")) {
-      BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LeftFoot;
+      BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_LEFT_FOOT;
       foot = ActorUtils::GetBodyPart3D(arStepper, limb, false, false);
     } else if (BSstristr(apFootTag, "right")) {
-      BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::RightFoot;
+      BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_RIGHT_FOOT;
       foot = ActorUtils::GetBodyPart3D(arStepper, limb, false, false);
     } else {
       foot = Get3D(arStepper);

@@ -20,13 +20,6 @@ inline void operator delete(void* apMemory)
 
 
 
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM
-{
-    LIMB_NONE = -1
-};
-}
 
 
 

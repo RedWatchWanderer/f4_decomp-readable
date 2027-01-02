@@ -293192,7 +293192,7 @@
 },
 {
 "address":"0x1401c8450",
-"symbol":"?AddUninitialized@?$BSTArray@UBGSObjectInstance@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
+"symbol":"?AddUninitialized@?$BSTArray@VBGSObjectInstance@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
 "size":50
 },
 {

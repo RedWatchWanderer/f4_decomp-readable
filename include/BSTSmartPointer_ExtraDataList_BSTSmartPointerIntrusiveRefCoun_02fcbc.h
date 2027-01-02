@@ -12,5 +12,11 @@ template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<> class BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>
 {
 public:
+#if defined(BSTSMARTPOINTEREXTRADATALIST_SPECIAL_MEMBERS)
+    // opt-in, for the files that pass an empty one by value (the function called destroys it)
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& arOther);
+    ~BSTSmartPointer();
+#endif
     ExtraDataList* pPtr;   // 0x0
 };

@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
@@ -14894,12 +14895,6 @@ bool Actor::GetAnimationMoveDelta(NiPoint3 &aMoveDelta) {
 }
 }   // namespace ns_Actor_GetAnimationMoveDelta
 
-// @f4 0x140d7f520  game/ai/Actor.cpp:7979
-enum BSEventNotifyControl
-{
-    Continue,
-    kNotifyStop
-};
 struct AnimationNotification;
 class NotificationReceiver
 {

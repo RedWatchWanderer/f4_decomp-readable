@@ -8679,7 +8679,7 @@ extern "C" bool LoadGameMagicCasterVisitor_operator_call(LoadGameMagicCasterVisi
     if ((self->ucActiveCasters & (1 << aeCastingSource)) != 0) {
         void* p = self->pCastersOwner;
         // Actor::GetMagicCaster takes the casting source in EDX.
-        void* r = reinterpret_cast<TESObjectREFR*>(p)->GetMagicCaster(aeCastingSource);
+        void* r = reinterpret_cast<TESObjectREFR*>(p)->GetMagicCaster(static_cast<MagicSystem::CastingSource>(aeCastingSource));
         void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
         reinterpret_cast<MagicCaster*>(r)->LoadGame(reinterpret_cast<BGSLoadFormBuffer*>(arg));
     }

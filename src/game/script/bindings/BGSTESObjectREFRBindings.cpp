@@ -10239,7 +10239,7 @@ void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
 {
     TESObjectREFR* match = (arRef->cFormType == ACHR_ID) ? arRef : nullptr;
     if (match)
-        return arRef->Set3DUpdateFlag(0x37);
+        return arRef->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(0x37));
 
     arRef->Set3D(0, 1);
 

@@ -126,7 +126,6 @@ public:
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern BSFixedString FixedStrings_strWeaponCharge;
 
-enum BIPED_OBJECT { kWeapon = 41 };
 class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
@@ -258,8 +257,6 @@ inline const BipedPointer& GetBiped(Actor* actor, bool firstPerson)
     return Virtual<const BipedPointer& (*)(Actor*, bool)>(actor, 161)(actor, firstPerson);
 }
 
-// src: PC_PDB_2019 0x140e60860
-enum IO_TASK_PRIORITY { kDefaultPriority, IO_TASK_PRIORITY_INVALID = 7 };
 enum SIT_SLEEP_STATE { SIT_SLEEP_COUNT = 9 };
 unsigned short AIProcess_GetAll3DUpdateFlags(const AIProcess*); // GetAll3DUpdateFlags
 bool AIProcess_QUpdateEditorDeadActorModel(const AIProcess*); // QUpdateEditorDeadActorModel
@@ -326,7 +323,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
             TESNPC* npc = GetBaseNPC(apActor);
             RefHandle result;
             BSFaceGenPendingHeadData_ctor(head, npc, RefHandle(*TESObjectREFR_GetHandle(apActor, &result)), faceFlag, true,
-                allowBackground, kDefaultPriority, NULL);
+                allowBackground, IO_TASK_PRIORITY_CRITICAL, NULL);
             head->updateFlags = flags;
             head->operations = &AIProcess_PendingActorHeadData_vftable;
             _InterlockedIncrement(&head->refCount);
@@ -406,9 +403,9 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                 BipedRef thirdPerson = GetBiped(apActor, false).pPtr;
                 BipedRef firstPerson = GetBiped(apActor, true).pPtr;
                 if (thirdPerson.pPtr)
-                    thirdPerson.pPtr->SetBipObjectGraphVar(kWeapon, FixedStrings_strWeaponCharge, AIProcess_GetCurrentAmmoCount(process, BGSEquipIndex_DEFAULT));
+                    thirdPerson.pPtr->SetBipObjectGraphVar(BO_WEAPON_GUN, FixedStrings_strWeaponCharge, AIProcess_GetCurrentAmmoCount(process, BGSEquipIndex_DEFAULT));
                 if (firstPerson.pPtr)
-                    firstPerson.pPtr->SetBipObjectGraphVar(kWeapon, FixedStrings_strWeaponCharge, AIProcess_GetCurrentAmmoCount(process, BGSEquipIndex_DEFAULT));
+                    firstPerson.pPtr->SetBipObjectGraphVar(BO_WEAPON_GUN, FixedStrings_strWeaponCharge, AIProcess_GetCurrentAmmoCount(process, BGSEquipIndex_DEFAULT));
 
                 if (apActor == TESObjectREFR_pPlayerRefr)
                 {

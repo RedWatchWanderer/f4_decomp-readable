@@ -32,15 +32,7 @@ class TESRace;
 
 // src: PDB 1.10.155
 
-enum COMBAT_WEAPON_TYPE
-{
-    COMBAT_WEAPON_NONE = 7
-};
 
-enum WEAPON_TYPE
-{
-    WEAPON_NONE = -1
-};
 
 
 template <>
@@ -401,7 +393,7 @@ bool GetBestWeaponFunctor::ItemQualifies(const BGSObjectInstance& arObject) cons
             return false;
     }
 
-    if (eCombatWeaponType != COMBAT_WEAPON_NONE &&
+    if (eCombatWeaponType != COMBAT_WEAPON_TYPE_COUNT &&
         static_cast<const TESObjectWEAP*>(arObject.pObject)->GetCombatWeaponType(
             static_cast<const TESObjectWEAP::InstanceData*>(arObject.spInstanceData.pPtr)) != eCombatWeaponType)
         return false;

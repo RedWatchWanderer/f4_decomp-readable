@@ -3,6 +3,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "BSSoundHandle.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -1968,7 +1969,6 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 }   // namespace ns_TESAudio_ScriptedMusicState_ctor
 
 // @f4 0x140c8ef70  game/audio/TESAudio.cpp:1736
-enum BSEventNotifyControl { kContinue = 0, Stop = 1 };
 
 
 
@@ -2037,7 +2037,7 @@ BSEventNotifyControl TESAudio::ScriptedMusicState::ProcessEvent(const TESLoadGam
         BSMusicEvent ev(pType ? pType->musicEvent : 0, 0, "");
         BSMusicEvent::ProcessEvent(ev);
     }
-    return kContinue;
+    return Continue;
 }
 
 // @f4 0x140c8f020  game/audio/TESAudio.cpp:1697

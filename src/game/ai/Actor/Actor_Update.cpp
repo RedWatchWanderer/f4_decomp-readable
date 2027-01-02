@@ -644,22 +644,13 @@ public:
     void EvaluateOutsideActorAction(const TESObjectREFR* apActor, ACTOR_ACTION_TYPE aeAction, bool abValue);
 };
 
-enum BIPED_OBJECT {};
 enum DIALOGUE_SUBTYPE
 {
     DIALOGUE_SUBTYPE_LEAVE_WATER_BREATH = 0x70,
 };
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_INVALID = 7,
-};
 enum ACTOR_SOUND_HANDLE
 {
     ACTOR_SOUND_HANDLE_VOICE = 0,
-};
-enum RESET_3D_FLAGS
-{
-    RESET_3D_MODEL = 1,
 };
 enum ArchetypePendingChangeType : char
 {
@@ -1490,7 +1481,7 @@ void Actor::Update(float afDelta)
                         && static_cast<EquippedReference*>(static_cast<TESObjectREFR*>(this))->TESObjectREFR_GetEquippedObject(
                                static_cast<BIPED_OBJECT>(this->pRace->Data_eShieldObject), static_cast<ENUM_FORM_ID>(FORM_ID_WEAPON)).pObject;
                     if (bweaponEquipped)
-                        AIProcess_Set3DUpdateFlag(this->pCurrentProcess, RESET_3D_MODEL);
+                        AIProcess_Set3DUpdateFlag(this->pCurrentProcess, RESET_MODEL);
                 }
             }
         }

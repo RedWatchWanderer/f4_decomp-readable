@@ -8050,7 +8050,7 @@ void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& arRefr)
     BSTArrayBase_ctor(&keywordA.iSize);
 
     void** vtable = *(void***)&arRefr.keywordSource;
-    reinterpret_cast<IKeywordFormBase*>(&arRefr.keywordSource)->CollectAllKeywords(&keywordA, 0);
+    reinterpret_cast<IKeywordFormBase*>(&arRefr.keywordSource)->CollectAllKeywords(reinterpret_cast<BSScrapArray<BGSKeyword const *>&>(keywordA), 0);
 
     Keyword** begin = (Keyword**)keywordA.pBuffer;
     if (keywordA.iSize == 0)

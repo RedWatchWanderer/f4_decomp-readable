@@ -35560,7 +35560,7 @@
 "?CheckActionFlag@ScriptLocals@ns_Script_OnDestructionStageChangeFunction@@QEAA_NPEAVTESForm@@I@Z":"0x1404e09d0",
 "?CheckActionFlag@ScriptLocals@ns_Script_OnHitWithFunction@@QEAA_NPEAVTESForm@@I@Z":"0x1404e09d0",
 "?CheckForQuestTargetUpdate@PlayerCharacter@ns_Script_RemoveAllItemsFunction@@QEAAXPEAVTESObjectREFR@@@Z":"0x140ea4b10",
-"?ClearAction@TESObjectREFR@@QEAAXH@Z":"0x1403f9230",
+"?ClearAction@TESObjectREFR@@QEAAXW4OBJECT_ACTION@@@Z":"0x1403f9230",
 "?ClearAction@TESObjectREFR@ns_Script_ActivateFunction@@QEAAXI@Z":"0x1403f9230",
 "?ClearHeadParts@TESNPC@ns_Script_SexChange@@QEAAXXZ":"0x1405b97c0",
 "?Cmd_GetPos_Eval@ns_Script_GetPosFunction@@YA_NAEAUConditionCheckParams@1@HPEAXAEAM@Z":"0x1404c7810",
@@ -35981,7 +35981,7 @@
 "?GenericMenu_ShowGenericMenu_uint@ns_Script_ShowGenericMenu@@YAXPEBD00HHPEAVTESObjectREFR@@PEAX_N3@Z":"0x140b33810",
 "?Get3D@TESObjectREFR@ns_Script_ResurrectActorFunction@@QEAAPEAVNiAVObject@2@XZ":"0x140405e50",
 "?Get3D@TESObjectREFR@ns_Script_ResurrectActorFunction@@QEAAPEAVNiAVObject@@XZ":"0x140405e50",
-"?GetAction@TESObjectREFR@@QEBA_NH@Z":"0x1403f9170",
+"?GetAction@TESObjectREFR@@QEBA_NW4OBJECT_ACTION@@@Z":"0x1403f9170",
 "?GetAction@TESObjectREFR@ns_Script_ActivateFunction@@QEAA_NI@Z":"0x1403f9170",
 "?GetAction@TESObjectREFR@ns_Script_LockFunction@@QEAA_NH@Z":"0x1403f9170",
 "?GetActionRef@TESObjectREFR@ns_Script_ActivateFunction@@QEAAPEAV12@XZ":"0x1403f9360",
@@ -36146,7 +36146,7 @@
 "?ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader@ns_Script_PlayMagicShader@@YAXPEAVTESObjectREFR@1@PEAVTESForm@1@MPEAX_N323@Z":"0x140422180",
 "?ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader@ns_Script_PlayMagicShader@@YAXPEAVTESObjectREFR@@PEAVTESForm@@MPEAX_N323@Z":"0x140422180",
 "?RemoveActorFromTempChangeList@ProcessLists@ns_Script_StartCombatFunction@@QEAAXPEAVActor@2@@Z":"0x140f09940",
-"?RemoveAllItems@TESObjectREFR@@QEAAXPEAV1@H@Z":"0x1403fe6d0",
+"?RemoveAllItems@TESObjectREFR@@QEAAXPEAV1@W4ITEM_REMOVE_REASON@@@Z":"0x1403fe6d0",
 "?RemovePlayerCrimeListExtra@ExtraDataList@ns_Script_StopCombatFunction@@QEAAXPEAVActor@2@@Z":"0x140094a60",
 "?RemoveSavedAnimationExtraData@ns_Script_SetOpenStateFunction@@YA_NPEAVExtraDataList@1@@Z":"0x140095c80",
 "?ReplaceInvalidFacePresets@TESNPC@ns_Script_SexChange@@QEAAX_N@Z":"0x1405ba2e0",
@@ -110392,7 +110392,7 @@
 "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z":"0x140151bd0",
 "?RegisterFormFactory@IFormFactory@ns_ConcreteFormFactory_TESObjectSTAT_36_ctor@@SAXEPEAV12@@Z":"0x140151bd0",
 "?STATregister@ns_init_STATregister@@3PAEA":"0x1458e3d50",
-"?SaveGame@TESForm@ns_TESObjectMISC_SaveGame@@QEAAXPEAVBGSSaveFormBuffer@2@@Z":"0x140152a00",
+"?SaveGame@TESForm@@UEAAXPEAVBGSSaveFormBuffer@@@Z":"0x140152a00",
 "?SaveGame@TESForm@ns_TESObjectMISC_SaveGame@@QEAAXPEAVBGSSaveFormBuffer@@@Z":"0x140152a00",
 "?SaveGame@TESValueForm@ns_TESObjectMISC_SaveGame@@QEAAXPEAVBGSSaveFormBuffer@2@@Z":"0x140169cc0",
 "?SaveGame@TESValueForm@ns_TESObjectMISC_SaveGame@@QEAAXPEAVBGSSaveFormBuffer@@@Z":"0x140169cc0",
@@ -147915,7 +147915,7 @@
 },
 {
 "address":"0x1403d89f0",
-"symbol":"?Clear@?$BSTArray@U?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@QEAAX_N@Z",
+"symbol":"?Clear@?$BSTArray@V?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@QEAAX_N@Z",
 "size":118
 },
 {
@@ -148080,7 +148080,7 @@
 },
 {
 "address":"0x1403da060",
-"symbol":"?DestructItems@?$BSTArray@U?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@AEAAXII@Z",
+"symbol":"?DestructItems@?$BSTArray@V?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@AEAAXII@Z",
 "size":73
 },
 {
@@ -163488,7 +163488,7 @@
 },
 {
 "address":"0x140429e30",
-"symbol":"?AddUninitialized@?$BSTArray@U?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@AEAAIXZ",
+"symbol":"?AddUninitialized@?$BSTArray@V?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@AEAAIXZ",
 "size":50
 },
 {
@@ -164878,7 +164878,7 @@
 },
 {
 "address":"0x14042fb70",
-"symbol":"?end@?$BSTArray@U?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@QEAA?AV?$BSTArrayIterator@U?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@@@XZ",
+"symbol":"?end@?$BSTArray@V?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@VBSScrapArrayAllocator@@@@QEAA?AV?$BSTArrayIterator@V?$BSTTuple@V?$NiPointer@VbhkNPCollisionObjectBase@@@@I@@@@XZ",
 "size":33
 },
 {

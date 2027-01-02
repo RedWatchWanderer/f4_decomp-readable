@@ -7456,7 +7456,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
             return;
         if ((!arPart.pData || arPart.pData->eAVType != 5) && !*pbFlag)
             return;
-        if ((*ppActor)->GetDismembered((BGSBodyPartDefs::LIMB_ENUM)arPart.eLimb))
+        if ((*ppActor)->GetDismembered((::BGSBodyPartDefs::LIMB_ENUM)arPart.eLimb))
             return;
         bool bEquipped = arPart.eLimb == 0x11 ?
             (*ppActor)->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)).uiIndex != 0xffffffffu : true;

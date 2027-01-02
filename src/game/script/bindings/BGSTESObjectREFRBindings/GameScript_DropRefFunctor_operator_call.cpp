@@ -115,7 +115,7 @@ namespace BSScript
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
+template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
 public:

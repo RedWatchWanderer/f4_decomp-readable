@@ -65,15 +65,6 @@ class PeriodicUpdateTimer;
 class PlayerCharacter;
 class QueuedPromoteQuestTask;
 
-enum IO_TASK_PRIORITY : int
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5
-};
 
 namespace BSContainer
 {

@@ -87,9 +87,6 @@ public:
   const Methods *methods;
   EffectSetting *GetAVEffect();
 };
-namespace MagicSystem {
-enum CastingSource { LeftHand, RightHand };
-}
 class MagicCaster {
 public:
   char castingData[0x28];
@@ -352,15 +349,15 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
           }
         }
       } else if (spvatsCommand->eAction == 3) {
-        MagicSystem::CastingSource source = MagicSystem::RightHand;
+        MagicSystem::CastingSource source = MagicSystem::RIGHT_HAND;
         bool dual = Actor_GetIsDualCasting(pPlayer);
         MagicItem *spell = 0;
         if (!dual && spvatsCommand->bLeftHandCast)
-          source = MagicSystem::LeftHand;
+          source = MagicSystem::LEFT_HAND;
         MagicItem *selected = pPlayer->pSelectedSpell[source];
         if (selected) {
           if (dual || selected->methods->IsTwoHanded(selected))
-            source = MagicSystem::LeftHand;
+            source = MagicSystem::LEFT_HAND;
           MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer, source);
           if (caster)
             spell = caster->pCurrentSpell;
@@ -379,15 +376,15 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
       break;
     }
     case SpellDeliveryIs: {
-      MagicSystem::CastingSource source = MagicSystem::RightHand;
+      MagicSystem::CastingSource source = MagicSystem::RIGHT_HAND;
       bool dual = Actor_GetIsDualCasting(pPlayer);
       MagicItem *spell = 0;
       if (!dual && spvatsCommand->bLeftHandCast)
-        source = MagicSystem::LeftHand;
+        source = MagicSystem::LEFT_HAND;
       MagicItem *selected = pPlayer->pSelectedSpell[source];
       if (selected) {
         if (dual || selected->methods->IsTwoHanded(selected))
-          source = MagicSystem::LeftHand;
+          source = MagicSystem::LEFT_HAND;
         MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer, source);
         if (caster)
           spell = caster->pCurrentSpell;
@@ -397,15 +394,15 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
       break;
     }
     case SpellCastingTypeIs: {
-      MagicSystem::CastingSource source = MagicSystem::RightHand;
+      MagicSystem::CastingSource source = MagicSystem::RIGHT_HAND;
       bool dual = Actor_GetIsDualCasting(pPlayer);
       MagicItem *spell = 0;
       if (!dual && spvatsCommand->bLeftHandCast)
-        source = MagicSystem::LeftHand;
+        source = MagicSystem::LEFT_HAND;
       MagicItem *selected = pPlayer->pSelectedSpell[source];
       if (selected) {
         if (dual || selected->methods->IsTwoHanded(selected))
-          source = MagicSystem::LeftHand;
+          source = MagicSystem::LEFT_HAND;
         MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer, source);
         if (caster)
           spell = caster->pCurrentSpell;

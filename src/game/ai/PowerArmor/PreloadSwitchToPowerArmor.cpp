@@ -25,10 +25,6 @@ class TESBoundObject;
 class TESRace;
 
 
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0
-};
 
 enum ENUM_LOD_MULT
 {
@@ -36,14 +32,6 @@ enum ENUM_LOD_MULT
 };
 
 
-namespace BGSBodyPartDefs
-{
-    enum LIMB_ENUM
-    {
-        LIMB_TORSO = 0,
-        LIMB_HEAD_1 = 1
-    };
-}
 
 // BSReadWriteLock members (bound by address)
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // BSReadWriteLock::LockForRead

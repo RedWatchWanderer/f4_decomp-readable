@@ -1886,7 +1886,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                 if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess) && AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess)->PackData_cPackType == 1)
                     AIProcess_SetRunOncePackage(pCurrentProcess, 0, this);
             }
-            ActorHandle hme = GetHandle(this);
+            ActorHandle hme = ns_Actor_UpdateSoundCallBack::GetHandle(this);
             if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hLastSpeaker.iBits == hme.iBits)
                 MenuTopicManager_SetLastSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0);
             bool bholddefault = true;

@@ -4723,7 +4723,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
-        apSelf->UnequipArmorFromSlot((unsigned int)arg1, nullptr);
+        apSelf->UnequipArmorFromSlot(static_cast<BIPED_OBJECT>(arg1), nullptr);
     } else {
         char sbuffer[0x400];
         FormatTextBuffer(sbuffer, 0x400, "Slot of %u is out of range", arg1);

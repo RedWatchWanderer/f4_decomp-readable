@@ -105,7 +105,6 @@ public:
   }
 };
 
-enum WEAPON_TYPE {};
 enum STAGGER_MAGNITUDE {};
 enum SOUND_LEVEL {};
 enum WEAPONHITBEHAVIOR {};

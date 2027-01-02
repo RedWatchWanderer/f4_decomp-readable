@@ -19,13 +19,6 @@ inline void* operator new(unsigned __int64 aSize)
 
 
 
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM
-{
-    LIMB_NONE = -1
-};
-}
 
 
 

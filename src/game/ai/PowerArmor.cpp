@@ -4004,7 +4004,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(RemoveItemData::StackData* apAllo
 // src: PDB 1.10.155
 void MoveItemToPlayerInventory(TESObjectREFR* arFromContainerRef, TESBoundObject* arItem, unsigned int auiStackID)
 {
-    TESObjectREFR* arFromContainerRefa;
     ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
 
     InventoryUpdateData_bSuppressInventoryUpdateMessages = true;
@@ -4041,7 +4040,7 @@ void MoveItemToPlayerInventory(TESObjectREFR* arFromContainerRef, TESBoundObject
         }
     }
 
-    arFromContainerRef->RemoveItem(reinterpret_cast<BSPointerHandle*>(&arFromContainerRefa), &data);
+    arFromContainerRef->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&data));
     arItem->HandleRemoveItemFromContainer(arFromContainerRef);
 
     InventoryUpdateData_bSuppressInventoryUpdateMessages = false;

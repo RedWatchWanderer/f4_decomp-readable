@@ -797,7 +797,7 @@ bool Cmd_RemoveAllItems_Execute(const SCRIPT_PARAMETER* apParameters, const char
     if (iownership)
         bowner = 1;
     if (apRefObject) {
-        apRefObject->RemoveAllItems(pMoveToContainer, bowner != 0);
+        apRefObject->RemoveAllItems(pMoveToContainer, bowner ? IRR_STEALING : IRR_NONE);
         pPlayer->CheckForQuestTargetUpdate(apRefObject);
     }
     return true;
