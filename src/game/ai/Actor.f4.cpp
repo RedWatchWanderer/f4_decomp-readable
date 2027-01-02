@@ -1699,7 +1699,7 @@ public:
     virtual void ShouldPerformRevert();
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
-    virtual const BSTSmartPointer_BipedAnim* Unk508(bool first);
+    virtual const BSTSmartPointer_BipedAnim* GetBiped(bool first);
     virtual void Unk510();
     virtual void GetCurrentBiped();
     virtual void SetBiped();
@@ -1850,8 +1850,8 @@ void Actor::Actor_UpdateWeaponState()
         DrawWeaponMagicHands(estate == 1);
     }
     if (pCurrentProcess) {
-        BSTSmartPointer_BipedAnim spbiped1st(*Unk508(true));
-        BSTSmartPointer_BipedAnim spbiped3rd(*Unk508(false));
+        BSTSmartPointer_BipedAnim spbiped1st(*GetBiped(true));
+        BSTSmartPointer_BipedAnim spbiped3rd(*GetBiped(false));
         Unknown_Context context;
         context.__this = this;
         context.spbiped1st = &spbiped1st;
@@ -6281,7 +6281,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -6293,7 +6293,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -6957,7 +6957,7 @@ public:
     virtual TESForm* GetParentCell() const;
     virtual void GetWorldSpace() const;
     virtual void GetOuterBoundRadius() const;
-    virtual float GetLocationRadius() const;
+    virtual float GetRadius() const;
     virtual void IsMobile() const;
     virtual void GetPathingShouldOrientAtEnd() const;
     virtual void GetPreferSoftPathing() const;
@@ -7361,9 +7361,9 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
             loc.SetLocReference(splocRef);
         else
             loc.SetLocObject(apWarnAndAttackLocation->GetParentCell());
-        loc.SetRadius((uint32_t)apWarnAndAttackLocation->GetLocationRadius());
+        loc.SetRadius((uint32_t)apWarnAndAttackLocation->GetRadius());
         PackageTarget* pPackTarg = pPackage->pPackTarg;
-        pPackTarg->SetTargValue((uint32_t)apWarnAndAttackLocation->GetLocationRadius());
+        pPackTarg->SetTargValue((uint32_t)apWarnAndAttackLocation->GetRadius());
     } else {
         loc.SetLocReference(this);
     }
@@ -7688,7 +7688,7 @@ public:
     virtual void Unk00();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementState* QueryInterface(const void* apID);
+    virtual IMovementState* GetInterface(const void* apID);
 };
 
 extern char IMovementQueryDeltas_TypeString;
@@ -7959,7 +7959,7 @@ public:
     bool IsMovingFast() const
     {
         if (spMovementController) {
-            IMovementState* pState = spMovementController->QueryInterface(&IMovementQueryDeltas_TypeString);
+            IMovementState* pState = spMovementController->GetInterface(&IMovementQueryDeltas_TypeString);
             if (pState)
                 return pState->GetSpeed() >= real_40a00000;
         }
@@ -19652,7 +19652,7 @@ namespace ActorUtils
             BSTArrayBase_InitialReserve(&FoundArmorA, functor,
                           kEquippedItemReserve, sizeof(const void*));
         }
-        virtual void Visit(const void* apItem);
+        virtual void ShouldProcess(const void* apItem);
 
         BSTArray<const void*, BSScrapArrayAllocator> FoundArmorA;   // 0x20
     };
@@ -21281,7 +21281,7 @@ public:
   virtual void StateMethod32();
   virtual void StateMethod33();
   virtual void StateMethod34();
-  virtual void SetSitSleepState(int aeState);
+  virtual void DoSetSitSleepState(int aeState);
   unsigned moveMode : 14;
   unsigned flyState : 3;
   unsigned lifeState : 4;
@@ -21352,7 +21352,7 @@ public:
   virtual void ActorMethod258();
   virtual void ActorMethod259();
   virtual void ActorMethod260();
-  virtual void ActorMethod261(void *apArg);
+  virtual void SetLifeState(void *apArg);
   virtual void ActorMethod262();
   virtual void ActorMethod263();
   virtual void ActorMethod264();
@@ -21476,7 +21476,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
   }
   GetProcessLists()->RemoveAliveActor(ActorManager::GetHandle(this));
   if (lifeState == 7) {
-    ActorMethod261(0);
+    SetLifeState(0);
     RestoreFullHealthAndConditions();
     uiFlags &= ~0x40;
     if (pCurrentProcess) {
@@ -21507,7 +21507,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
   int aeCurrentList = GetProcessLevel();
   DispelPermanentMagic(true, true, true, true, true);
   if ((unsigned)aeCurrentList > 1) {
-    this->SetSitSleepState(0);
+    this->DoSetSitSleepState(0);
     uiFlags |= 0x100;
   } else {
     UnloadPermanentMagic();
@@ -26269,7 +26269,7 @@ class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
 	virtual ~BSPathingRequest();
-	virtual unsigned int GetClassType() const;
+	virtual unsigned int GetType() const;
 };
 
 unsigned int PathingRequestFlyAction_GetClassType();
@@ -26323,7 +26323,7 @@ void Actor::ConfigureFlightActionCollision(bool abSetting)
 {
 	BSTSmartPointer<BSPathingRequest> sprequest;
 	GetCurrentActorMover()->GetCurrentRequest(sprequest);
-	if (sprequest && sprequest->GetClassType() == PathingRequestFlyAction_GetClassType())
+	if (sprequest && sprequest->GetType() == PathingRequestFlyAction_GetClassType())
 	{
 		PathingRequestFlyAction* pflyActionRequest = static_cast<PathingRequestFlyAction*>(sprequest.pPtr);
 		unsigned int uigroup;
@@ -27106,7 +27106,7 @@ public:
     virtual ~RefrInteraction();
     virtual void BeginInteractionImpl();
     virtual void EndInteractionImpl();
-    virtual INTERACT_METHOD GetInteractionMethod() const;
+    virtual INTERACT_METHOD QInteractMethod() const;
     static void operator delete(void* object);
 };
 
@@ -27129,7 +27129,7 @@ ActorMover* Actor::GetCurrentActorMover() const
 {
     NiPointer<Actor> spmount;
     BSTSmartPointer<RefrInteraction> spinteraction;
-    if (GetInteraction(spinteraction) && spinteraction && spinteraction->GetInteractionMethod() != RefrInteraction::kPassenger)
+    if (GetInteraction(spinteraction) && spinteraction && spinteraction->QInteractMethod() != RefrInteraction::kPassenger)
         spinteraction->GetTargetAsActor(spmount);
     if (spmount.getPtr() && spmount.getPtr() != this)
         return spmount->GetCurrentActorMover();
@@ -33201,7 +33201,7 @@ public:
   virtual void ShouldBackgroundClone();
   virtual void IsReadyForAttach();
   virtual void v139();
-  virtual NiAVObject *GetCurrent3D() const;
+  virtual NiAVObject *Get3D() const;
   virtual void GetFullyLoaded3D();
   virtual void Is3rdPersonVisible();
   virtual void PopulateGraphProjectsToLoad();
@@ -33394,7 +33394,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
     TESForm *pretrieveTarget = AIProcess_GetCurrentRetrieveTarget(pproc);
     if (pretrieveTarget && pretrieveTarget == apObject) {
       NiAVObject *pobject =
-          BSUtilities_GetObjectByName(GetCurrent3D(), FixedStrings_strDogNose, true, true);
+          BSUtilities_GetObjectByName(Get3D(), FixedStrings_strDogNose, true, true);
       if (pobject) {
         NiNode *pnode = pobject->IsNode();
         if (pnode) {
@@ -33533,7 +33533,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
       Actor_InitLightingPropertyPtr(this, TESObjectREFR_Get3D(this));
       if (Actor_IsRefractive(this))
         SetRefraction(true, ExtraDataList_GetRefractionPropertyExtra(spExtraList.p)->fRefraction);
-      NiAVObject *p3D = GetCurrent3D();
+      NiAVObject *p3D = Get3D();
       NiPointer<NiAVObject> sp3D(p3D);
       if (p3D)
         p3D->uFlags &= ~0x40000000ull;

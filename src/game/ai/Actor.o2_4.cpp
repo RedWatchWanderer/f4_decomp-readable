@@ -7613,7 +7613,7 @@ class bhkCharacterControllerCinfo
 {
 public:
     virtual void Unk000();
-    virtual void Set(const __m128* value); // 0x08
+    virtual void SetPositionImpl(const __m128* value); // 0x08
 
     void bhkCharacterControllerCinfo_SetPosition(const __m128* value);
 };
@@ -7621,7 +7621,7 @@ public:
 void bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetPosition(const __m128* arPos)
 {
     __m128 scaled = _mm_mul_ps(*arPos, vBS2HkScaleSC_Actor);
-    Set(&scaled);
+    SetPositionImpl(&scaled);
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetPosition
 

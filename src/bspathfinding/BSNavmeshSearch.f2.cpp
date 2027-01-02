@@ -9,7 +9,7 @@ struct BSFastNavmeshEdgeHandle;
 class BSNavmesh {
   public:
     virtual ~BSNavmesh();
-    virtual unsigned GetID() const;
+    virtual unsigned QNavmeshID() const;
 };
 struct NiPoint3 {
     float x, y, z;
@@ -35,7 +35,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
         Location.Copy(rhs.Location);
         return *this;
     }
-    unsigned __int64 Key() const { return static_cast<unsigned __int64>(mesh->GetID() << 16) | triangle; }
+    unsigned __int64 Key() const { return static_cast<unsigned __int64>(mesh->QNavmeshID() << 16) | triangle; }
 };
 class ScrapHeap;
 class BSScrapArrayAllocator {

@@ -262,7 +262,7 @@ public:
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
-    virtual MagicTarget* unresolved_vfunc_125();
+    virtual MagicTarget* GetMagicTarget();
 };
 
 template<class T> class NiPointer {
@@ -343,7 +343,7 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int aiArrayIndex) {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CollisionDataA[aiArrayIndex].hRef, spref);
     if (spref) {
-        MagicTarget* pTarget = spref->unresolved_vfunc_125();
+        MagicTarget* pTarget = spref->GetMagicTarget();
         if (pTarget && pSpell) {
             for (unsigned int i = 0; i < pSpell->listOfEffects.size; ++i) {
                 EffectItem* pEffect = pSpell->listOfEffects[i];

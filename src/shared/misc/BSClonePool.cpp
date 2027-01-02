@@ -835,7 +835,7 @@ struct ClonePool;
 struct NiAVObject
 {
     virtual void Destroy();
-    virtual void Delete();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 
@@ -843,7 +843,7 @@ struct NiAVObject
     {
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
         {
-            Delete();
+            DeleteThis();
         }
     }
 };

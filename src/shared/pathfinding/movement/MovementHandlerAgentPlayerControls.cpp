@@ -159,10 +159,10 @@ class MovementHandlerAgentPlayerControls : public HandlerBase_MovementHandlerAge
 public:
     MovementHandlerAgentPlayerControls();
     virtual void Update();
-    virtual void Handle();
+    virtual void GetAgentType();
     virtual void SetControls();
     virtual void QueryDeltas();
-    virtual void Tween();
+    virtual void GetAgentSaveType();
 
 private:
     Slots slots;
@@ -664,7 +664,7 @@ public:
     virtual void  Unk02();
     virtual void  Unk03();
     virtual void  Unk04();
-    virtual void* Get(); // 0x28
+    virtual void* DoGetMovementSpeed(); // 0x28; original: float DoGetMovementSpeed() const
 };
 
 struct MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner;
@@ -684,7 +684,7 @@ struct MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner
 void* MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner::MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed()
 {
     MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer* outer = reinterpret_cast<MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer*>(reinterpret_cast<char*>(this) - 0x18);
-    return outer->target->Get();
+    return outer->target->DoGetMovementSpeed();
 }
 
 // @f4 0x140284720  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:656
@@ -1880,11 +1880,11 @@ namespace ns_atexit_ThirdPersonAngularAccelerationMultSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1909,7 +1909,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1928,11 +1927,11 @@ namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1957,7 +1956,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1987,11 +1985,11 @@ namespace ns_atexit_bDoPlayerControlsPickIdleSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2016,7 +2014,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2035,11 +2032,11 @@ namespace ns_atexit_fDefaultAngleThresholdSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2064,7 +2061,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2083,11 +2079,11 @@ namespace ns_atexit_fDefaultWalkSpeedPercentageThresholdSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2112,7 +2108,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2131,11 +2126,11 @@ namespace ns_atexit_fLockCooldownFromRunTimeSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2160,7 +2155,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2179,11 +2173,11 @@ namespace ns_atexit_fLockToWalkTimeSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2208,7 +2202,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2227,11 +2220,11 @@ namespace ns_atexit_fLockedWalkAccelerationMultSC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2256,7 +2249,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

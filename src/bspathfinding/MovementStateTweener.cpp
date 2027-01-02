@@ -439,8 +439,8 @@ class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface(const BSFixedString& arInterfaceName, IMovementInterface* apInterface) = 0;
+    virtual IMovementInterface* GetInterface(const BSFixedString& arInterfaceName) = 0;
     virtual const IMovementInterface* GetInterface(const BSFixedString& arInterfaceName) const = 0;
-    virtual IMovementInterface* GetMutableInterface(const BSFixedString& arInterfaceName) = 0;
 };
 
 // The movement state as the tweener reads it: GetRotation is a plain member function, DoGetEulerAngles is vtable slot 4
@@ -517,7 +517,7 @@ void MovementStateTweener::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 {
     if (pRegisterInterface) {
         const IMovementQueryTweener* pqueryTweener = static_cast<const IMovementQueryTweener*>(
-            pRegisterInterface->GetMutableInterface(IMovementQueryTweener_TypeString));
+            pRegisterInterface->GetInterface(IMovementQueryTweener_TypeString));
         if (pqueryTweener) {
             NiMatrix3 actorRot;
             pMovementState->GetRotation(actorRot);
@@ -784,13 +784,16 @@ class MovementStateTweener;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

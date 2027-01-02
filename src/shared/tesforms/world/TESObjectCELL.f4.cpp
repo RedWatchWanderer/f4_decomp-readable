@@ -4708,7 +4708,7 @@ public:
     virtual void vfunc_52();
     virtual void vfunc_53();
     virtual void vfunc_54();
-    virtual bool IsSkyCellRef() const; // +0x2a8
+    virtual bool GetFullLODRef() const; // +0x2a8
 
     void IncRefCount() { BSHandleRefObject::IncRefCount(); }
     void DecRefCount() { BSHandleRefObject::DecRefCount(); }
@@ -4795,10 +4795,10 @@ void TESObjectCELL::AssignPersistentRefsToCell(TESObjectCELL* apCell)
                     bool bSkyCell = ((apCell->iFormFlags >> 13) & 1) != 0;
                     if (bSkyCell)
                     {
-                        if (spRef->IsSkyCellRef())
+                        if (spRef->GetFullLODRef())
                             skyCellReferences.Add(spRef);
                     }
-                    else if (!spRef->IsSkyCellRef())
+                    else if (!spRef->GetFullLODRef())
                     {
                         float fX = spRef->data.Location.x;
                         float fFloorX = static_cast<float>(static_cast<int>(fX));
@@ -7410,7 +7410,7 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 class NiAVObject {
 public:
     virtual void VSlot000(); virtual void VSlot001(); virtual void VSlot002(); virtual void VSlot003();
-    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual NiNode* IsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* IsMultiBoundNode();
 };
 
 class TESObjectREFRFormPart {
@@ -7648,6 +7648,8 @@ class hknpCollisionQueryCollector {
 public:
     hknpCollisionQueryCollector() : m_hints(0) { m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0; }
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
+    virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& arHit);
     uint32_t m_hints;
     __m128 m_earlyOutThreshold;
@@ -7706,6 +7708,7 @@ class hknpAnyHitCollector : public hknpCollisionQueryCollectorWithHit {
 public:
     hknpAnyHitCollector() { m_hints = 1; }
     virtual ~hknpAnyHitCollector() {}
+    virtual void reset();
     virtual void addHit(const hknpCollisionResult& arHit);
 };
 
@@ -7819,7 +7822,7 @@ struct ChainInner {
     virtual void VSlot37();
     virtual void VSlot38();
     virtual void VSlot39();
-    virtual int GetType();
+    virtual int QType();
     unsigned char pad_08[0x20];
     float fDepth;
 };
@@ -7899,7 +7902,7 @@ public:
     virtual void VSlot65();
     virtual void VSlot66();
     virtual void VSlot67();
-    virtual bool ContainsPoint(NiPoint3* apPoint);
+    virtual bool QPointWithin(NiPoint3* apPoint);
     unsigned char pad_08[0x138];
     BSMultiBound* spMultiBound;
 };
@@ -7966,7 +7969,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                     NPCollisionPart* pcol = 0;
                     CollisionLambda kLambda = { &pcol };
                     BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(spref->Get3D(), kLambda);
-                    NiNode* pRoot = spref->Get3D()->AsNode();
+                    NiNode* pRoot = spref->Get3D()->IsNode();
                     BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->IsMultiBoundNode();
                     if (pcol && bhkNPCollisionObject_GetBody(pcol)) {
                         hknpAnyHitCollector collector;
@@ -8006,11 +8009,11 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                         }
                     } else if (pChainShape) {
                         ChainInner* pInner = pChainShape->spMultiBound->spShape;
-                        if (pInner->GetType() == 1)
+                        if (pInner->QType() == 1)
                             pt.z = pInner->fDepth;
-                        if (pInner->GetType() == 2)
+                        if (pInner->QType() == 2)
                             pt.z = pInner->fDepth;
-                        if (pChainShape->ContainsPoint(&pt)) {
+                        if (pChainShape->QPointWithin(&pt)) {
                             float fWater = spref->fWaterHeight;
                             if (fWater >= arHeight) {
                                 arHeight = fWater;
@@ -8166,7 +8169,7 @@ public:
     virtual void IsHeadtrackMarker();
     virtual void GetDangerous();
     virtual void QHasCurrents();
-    virtual bool IsNavMeshObstacle() const;
+    virtual bool GetObstacle() const;
     virtual void QIsLODLandObject();
     virtual void GetOnLocalMap();
     virtual void GetMustUpdate();
@@ -8545,7 +8548,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
         TESObjectREFR_Events::SendCellAttachDetach(arspRef, true);
         pLoadedReferenceCollection->AddReference(arspRef);
         BSTSingletonImplicit<BGSObjectVisibilityManager>::QInstance().AddReference(*arspRef);
-        if (arspRef->IsNavMeshObstacle())
+        if (arspRef->GetObstacle())
             BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->AddObstacleForReference(arspRef);
         if (arspRef->pObjectReference->cFormType == 0x20)
         {
@@ -11803,8 +11806,8 @@ class BSShaderProperty {
 class NiObject : public NiRefObject {
   public:
     virtual NiRTTI const *GetRTTI() const;
-    virtual NiNode const *IsNode() const;
     virtual NiNode *IsNode();
+    virtual NiNode const *IsNode() const;
     virtual NiSwitchNode *IsSwitchNode();
     virtual BSFadeNode *IsFadeNode();
     virtual BSMultiBoundNode *IsMultiBoundNode();

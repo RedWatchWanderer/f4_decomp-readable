@@ -2333,7 +2333,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -2366,7 +2366,7 @@ LayoutData18* CombatStaticBlackboard_ctor_CombatBehaviorEquipContext(LayoutData1
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -2584,7 +2584,7 @@ struct CombatStaticBlackboardMemberBase {
     virtual void GetObjectSize();
     virtual void Slot10();
     virtual void Slot18();
-    virtual void Apply(void* apTarget);
+    virtual void DestroyObject(void* apTarget);
     void* Name;
     unsigned int uiOffset;
 };
@@ -2617,7 +2617,7 @@ CombatBehaviorEquipContext::~CombatBehaviorEquipContext()
     if (pArray->MemberArray_iSize != 0) {
         for (unsigned int i = 0; i < pArray->MemberArray_iSize; i++) {
             CombatStaticBlackboardMemberBase* pSink = pArray->MemberArray_pBuffer[i];
-            pSink->Apply(&reinterpret_cast<unsigned char*>(this)[pSink->uiOffset]);
+            pSink->DestroyObject(&reinterpret_cast<unsigned char*>(this)[pSink->uiOffset]);
         }
     }
 }

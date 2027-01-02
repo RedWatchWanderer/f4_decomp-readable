@@ -439,14 +439,14 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void UpdateTarget(BGSProcessContext& arContext);
+    virtual void InitExecState(BGSProcessContext& arContext);
     BSPointerHandle_TESObjectREFR BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext);
 };
 
 BSPointerHandle_TESObjectREFR BGSProcedureFollow::BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext) {
     BGSProcedureFollowExecState* rfollowExecState = arContext.rExecState;
     if (!rfollowExecState->hTarget.IsValid()) {
-        UpdateTarget(arContext);
+        InitExecState(arContext);
     }
     return rfollowExecState->hTarget;
 }
@@ -795,14 +795,14 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void UpdateTarget(BGSProcessContext& arContext);
+    virtual void InitExecState(BGSProcessContext& arContext);
     BSPointerHandle_TESObjectREFR BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext);
 };
 
 BSPointerHandle_TESObjectREFR BGSProcedureFollowTo::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
     BGSProcedureFollowExecState* rfollowExecState = arContext.rExecState;
     if (!rfollowExecState->hTarget.IsValid()) {
-        UpdateTarget(arContext);
+        InitExecState(arContext);
     }
     return rfollowExecState->hTarget;
 }
@@ -2426,13 +2426,16 @@ class IProcedure;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -2497,13 +2500,16 @@ class IProcedure;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

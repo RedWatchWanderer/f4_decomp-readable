@@ -487,7 +487,7 @@ struct NiAVObject
     virtual void Update();
     virtual void Attach();
     virtual void Detach();
-    virtual SceneNode* GetRoot();
+    virtual SceneNode* IsNode();
 
     SceneNode* TESObjectLIGH_GetLightAttachNode();
 };
@@ -518,7 +518,7 @@ SceneNode* NiAVObject::TESObjectLIGH_GetLightAttachNode()
     if (!plightAttachNode)
         plightAttachNode = FindNamedNode(this, FixedStrings_strAttachLight);
     if (!plightAttachNode)
-        return GetRoot();
+        return IsNode();
     return plightAttachNode;
 }
 }   // namespace ns_TESObjectLIGH_GetLightAttachNode
@@ -2740,11 +2740,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_bOutQuadInLin {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2769,7 +2769,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2788,11 +2787,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_eLinearMethod {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2817,7 +2816,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2836,11 +2834,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_eQuadraticMethod {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2865,7 +2863,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2884,11 +2881,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_fConstantValue {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2913,7 +2910,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2932,11 +2928,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_fLinearRadiusMult {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2961,7 +2957,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2980,11 +2975,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_fLinearValue {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3009,7 +3004,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -3028,11 +3022,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_fQuadraticRadiusMult {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3057,7 +3051,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -3076,11 +3069,11 @@ namespace ns_atexit_ATTENUATION_SETTINGS_fQuadraticValue {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3105,7 +3098,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

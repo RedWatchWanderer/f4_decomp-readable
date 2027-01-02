@@ -102,14 +102,14 @@ class BSNavmesh
 {
 public:
     virtual void     Unk00();
-    virtual uint32_t GetHigh(); // 0x08
+    virtual uint32_t QNavmeshID(); // 0x08
 
     uint32_t MakeUniqueID(uint16_t low);
 };
 
 uint32_t BSNavmesh::MakeUniqueID(uint16_t ausTriangle)
 {
-    return (GetHigh() << 16) | ausTriangle;
+    return (QNavmeshID() << 16) | ausTriangle;
 }
 }   // namespace ns_MakeUniqueID
 

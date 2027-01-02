@@ -1844,17 +1844,17 @@ struct BSTSmartPointer_BSPathingRequest {
 };
 
 struct BSPathingStreamWrite {
-    virtual bool DoWriteString(const BSFixedString&) = 0;
-    virtual bool DoWriteFloat(float) = 0;
-    virtual bool DoWriteUInt64(uint64_t) = 0;
-    virtual bool DoWriteInt64(int64_t) = 0;
-    virtual bool DoWriteUInt32(uint32_t) = 0;
-    virtual bool DoWriteInt32(int) = 0;
-    virtual bool DoWriteUInt16(uint16_t) = 0;
-    virtual bool DoWriteInt16(int16_t) = 0;
-    virtual bool DoWriteUInt8(uint8_t) = 0;
-    virtual bool DoWriteChar(char) = 0;
-    virtual bool DoWriteBool(bool) = 0;
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(uint8_t) = 0;
+    virtual bool DoWrite(int16_t) = 0;
+    virtual bool DoWrite(uint16_t) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(int64_t) = 0;
+    virtual bool DoWrite(uint64_t) = 0;
+    virtual bool DoWrite(float) = 0;
+    virtual bool DoWrite(const BSFixedString&) = 0;
     virtual bool DoWriteNumericID(uint32_t) = 0;
     virtual bool DoWritePathingRequest(const BSTSmartPointer_BSPathingRequest&) = 0;
     virtual bool DoWritePathingSolution(BSPathingSolution* const&) = 0;
@@ -1906,7 +1906,7 @@ struct BSNavmeshTriHandle {
         if (pNavMeshInfo)
             id = pNavMeshInfo->NavMeshID;
         stream.DoWriteNumericID(id);
-        stream.DoWriteUInt16(usTriangle);
+        stream.DoWrite(usTriangle);
     }
 };
 
@@ -1915,9 +1915,9 @@ struct BSNavmeshTriLocation : BSNavmeshTriHandle {
 
     void Write(BSPathingStreamWrite& stream) const {
         BSNavmeshTriHandle::Write(stream);
-        stream.DoWriteFloat(Location.x);
-        stream.DoWriteFloat(Location.y);
-        stream.DoWriteFloat(Location.z);
+        stream.DoWrite(Location.x);
+        stream.DoWrite(Location.y);
+        stream.DoWrite(Location.z);
     }
 };
 
@@ -1926,7 +1926,7 @@ struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
 
     void Write(BSPathingStreamWrite& stream) const {
         BSNavmeshTriHandle::Write(stream);
-        stream.DoWriteInt32(iEdgeIndex);
+        stream.DoWrite(iEdgeIndex);
     }
 };
 
@@ -1947,8 +1947,8 @@ struct DebugGoal {
 
     void Write(BSPathingStreamWrite& stream) const {
         triangles.Write(stream);
-        stream.DoWriteUInt8(firstFlag);
-        stream.DoWriteUInt8(secondFlag);
+        stream.DoWrite(firstFlag);
+        stream.DoWrite(secondFlag);
     }
 };
 
@@ -3122,13 +3122,16 @@ class CombatPathingDebugData;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3192,13 +3195,16 @@ class CombatPathingRequestAdapter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3296,13 +3302,16 @@ class CombatPathingRequestStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3366,13 +3375,16 @@ class CombatPathingSearchArea;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3436,13 +3448,16 @@ class CombatPathingDebugData;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3488,13 +3503,16 @@ class CombatPathingRequestAdapter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3540,13 +3558,16 @@ class CombatPathingRequestMultiGoal;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3592,13 +3613,16 @@ class CombatPathingRequestStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3644,13 +3668,16 @@ class CombatPathingSearchArea;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -6859,7 +6886,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
                     NodeArray.Add(NodeArray[0]);
                 }
                 CombatPathingRequest* req = spRequest;
-                float radius = pBuilder->GetActorRadius();
+                float radius = pBuilder->GetGoalRadius();
                 if (req->CheckSearchArea(goalLocation) &&
                     !req->CheckLocationBlocked(goalLocation, radius)) {
                     NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -7101,7 +7128,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
                     NodeArray.Add(NodeArray[0]);
                 }
                 CombatPathingRequest* req = spRequest;
-                float radius = pBuilder->GetActorRadius();
+                float radius = pBuilder->GetGoalRadius();
                 if (req->CheckSearchArea(goalLocation) &&
                     !req->CheckLocationBlocked(goalLocation, radius)) {
                     NodeArray[NodeArray.size - 1].Location = goalLocation;

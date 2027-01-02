@@ -792,7 +792,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -848,12 +848,12 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveFormBuffer* apSaveGa
     bool bhasDialogueExecState = pDialogueExecState != 0;
     apSaveGameBuffer->Write(bhasWaitLocation);
     if (bhasWaitLocation) {
-        apSaveGameBuffer->SaveString(pWaitLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pWaitLocation->QType().QString(), 0);
         pWaitLocation->SaveGame(apSaveGameBuffer);
     }
     apSaveGameBuffer->Write(bhasTargetTriggerLocation);
     if (bhasTargetTriggerLocation) {
-        apSaveGameBuffer->SaveString(pTargetTriggerLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetTriggerLocation->QType().QString(), 0);
         pTargetTriggerLocation->SaveGame(apSaveGameBuffer);
     }
     ActorPointer actor = LookupActor(hActorToSpeakTo);
@@ -1171,13 +1171,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

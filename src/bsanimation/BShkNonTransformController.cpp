@@ -183,7 +183,7 @@ struct LocalBSFixedString
 struct BShkNonTransformController
 {
     virtual void release(int flags) = 0;
-    virtual bool accepts(ConstructionInfo* context) = 0;
+    virtual bool Init(ConstructionInfo* context) = 0;
 };
 
 struct Resolver
@@ -208,7 +208,7 @@ BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(C
     BSFixedString_dtor(&name);
     if (handler != 0)
     {
-        if (!handler->accepts(context))
+        if (!handler->Init(context))
         {
             void** vtable = *(void***)handler;
             ((void(*)(BShkNonTransformController*, int))vtable[0])(handler, 1);

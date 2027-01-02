@@ -702,7 +702,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void unknown010();
-    virtual IMovementSetGoal* QueryInterface(const BSFixedString& arType);
+    virtual IMovementSetGoal* GetInterface(const BSFixedString& arType);
 };
 
 class Actor : public TESObjectREFR, public MagicTargetStandIn, public ActorState
@@ -1534,7 +1534,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                                     else
                                     {
                                         spPathRequest = pathMessage.spRequest;
-                                        IMovementSetGoal* psetGoal = pActor->QMovementControllerNPC()->QueryInterface(IMovementSetGoal::TypeString);
+                                        IMovementSetGoal* psetGoal = pActor->QMovementControllerNPC()->GetInterface(IMovementSetGoal::TypeString);
                                         if (psetGoal)
                                             psetGoal->SetPathingSolution(pathMessage.spSolution, pathMessage.spRequest);
                                         static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetPathRequest(spPathRequest);

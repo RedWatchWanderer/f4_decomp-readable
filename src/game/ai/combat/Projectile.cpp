@@ -1205,7 +1205,7 @@ struct Projectile
     virtual void V37();
     virtual void V38();
     virtual void V39();
-    virtual void Func140(bool b);
+    virtual void SetDelete(bool b);
     virtual void V41();
     virtual void V42();
     virtual void V43();
@@ -1305,7 +1305,7 @@ struct Projectile
     virtual void V137();
     virtual void V138();
     virtual void V139();
-    virtual NiObject* Get460();
+    virtual NiObject* Get3D();
     virtual void V141();
     virtual void V142();
     virtual void V143();
@@ -1341,7 +1341,7 @@ struct Projectile
     virtual void V173();
     virtual void V174();
     virtual void V175();
-    virtual void V580();
+    virtual void Disable();
     virtual void V177();
     virtual void V178();
     virtual void V179();
@@ -1369,7 +1369,7 @@ struct Projectile
     virtual void V201();
     virtual void V202();
     virtual void V203();
-    virtual void Fin660();
+    virtual void OnKill();
     char pad[0x14 - 8];
     uint32_t iFormID;
     char pad18[0x1b0 - 0x18];
@@ -1384,18 +1384,18 @@ void Projectile::Kill()
     if (!b)
     {
         BSSoundHandle_ClearFollowedObject(sub);
-        NiObject* inner = Get460();
+        NiObject* inner = Get3D();
         if (inner)
         {
             Node* n = inner->IsNode();
             if (n && TESObjectREFR_HasAddonFlags(n))
                 TESObjectREFR_RemoveMasterParticleAddonNodes(n);
         }
-        Func140(true);
+        SetDelete(true);
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
-            V580();
+            Disable();
         uiFlags |= 0x2000000;
-        Fin660();
+        OnKill();
     }
 }
 }   // namespace ns_Projectile_Kill
@@ -2484,7 +2484,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual void* Slot140();
+    virtual void* Get3D();
 
     char pad08[0x110 - 0x08];
     ImpactData* ImpactsA_pBuffer;   // 0x110
@@ -2504,7 +2504,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     ImpactData* last = end();
     for (; it != last; ++it)
         Projectile_ImpactData_FinishLoadGame(it, apLoadGameBuffer);
-    if (!Slot140())
+    if (!Get3D())
         uiFlags &= ~0x100ull;
     if (!IsBit16()) {
         Manager* mgr = BSTSingletonSDMBase_pinstanceS_Projectile;
@@ -3562,7 +3562,7 @@ struct Projectile
     virtual void unk448();
     virtual void unk450();
     virtual void unk458();
-    virtual NiNode* unk460();
+    virtual NiNode* Get3D();
     void TurnOffParticles(bool flag);
 };
 
@@ -3581,7 +3581,7 @@ void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* object);
 
 void Projectile::TurnOffParticles(bool abDetach)
 {
-    NiNode* outer = unk460();
+    NiNode* outer = Get3D();
     if (outer)
     {
         NiNode* pnode = outer->IsNode();
@@ -4660,7 +4660,7 @@ public:
     virtual void SetRunsInLow();
     virtual void SetObjectReference();
     virtual void MoveHavok();
-    virtual void GetVelocity(NiPoint3& arVelocity);   // slot 172
+    virtual void GetLinearVelocity(NiPoint3& arVelocity);   // slot 172
 
     void Move(float afDeltaTime);
     void Move(const NiPoint3& arDeltaMove);
@@ -4677,7 +4677,7 @@ void Projectile::Move(float afDeltaTime)
     {
         bool noFlag = !((uiFlags >> 32) & 1);
         NiPoint3 velocity;
-        GetVelocity(velocity);
+        GetLinearVelocity(velocity);
         NiPoint3 rdeltaMove = velocity * afDeltaTime;
         ApplyGravity(rdeltaMove, afDeltaTime);
         if (noFlag)
@@ -7817,7 +7817,7 @@ public:
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual void* GetContext();
+    virtual void* Get3D();
     void DoUpdate_Projectile(RunAnimationsParams* p);
 };
 
@@ -7832,14 +7832,14 @@ void CELLJobs_PostRenderUpdateJob();
 void TESObjectREFR::DoUpdate_Projectile(RunAnimationsParams* p)
 {
     if (p->pAnimJobList) {
-        void* ctx = GetContext();
+        void* ctx = Get3D();
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
         int id = CELLJobs_AddJobData(p->fElapsedTime, a, ctx, true);
         BSJobs_JobList_AddJob(p->pAnimJobList, UpdateJob, id, 0);
         BSJobs_JobList_AddJob(p->pPostRenderJobList, CELLJobs_PostRenderUpdateJob, id, 0);
     } else {
-        void* ctx = GetContext();
+        void* ctx = Get3D();
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
         CELLJobs_AnimatedRefJobData data;

@@ -1191,7 +1191,7 @@ public:
     virtual BSGeometry* AsGeometry();
     virtual NiObject* AsGeometryVariant();
     virtual BSTriShape* AsTriShape();
-    virtual BSDynamicTriShape* AsDynamicTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
     virtual BSMeshLODTriShape* AsMeshLODTriShape();
     virtual NiObject* QueryType13();
     virtual BSSubIndexTriShape* AsSubIndexTriShape();
@@ -1320,7 +1320,7 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
     for (unsigned int i = 0; i < node->GetArrayCount(); ++i) {
         NiAVObject* pchild = node->GetAt(i);
         NiNode* pnode = pchild->AsNode();
-        BSDynamicTriShape* ptrishape = pchild->AsDynamicTriShape();
+        BSDynamicTriShape* ptrishape = pchild->IsDynamicTriShape();
         if (pnode) {
             ConvertBSDynamicTriShapeToBSTriShape(pnode);
         } else if (ptrishape) {
@@ -5136,7 +5136,7 @@ struct NiObject {
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual Sub* GetSub();
+    virtual Sub* IsTriShape();
 };
 struct NiAVObject {
     virtual void v0();
@@ -5158,7 +5158,7 @@ struct NiNode : public NiAVObject {
 struct Functor {
 
     uint32_t operator()(NiObject* g) const {
-        Sub* s = g->GetSub();
+        Sub* s = g->IsTriShape();
         if (s) {
             s->Apply(0);
         }
@@ -5306,7 +5306,7 @@ struct BSGeometry {
     virtual void GetSegmentData();
     virtual void SetSegmentData();
     virtual void GetCustomIndexBuffer();
-    virtual void* Check();
+    virtual void* IsBSCombinedTriShape();
     uint8_t pad08[0x100];
     uint8_t flags;
 };
@@ -5323,7 +5323,7 @@ struct NiObject {
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual BSGeometry* GetSub();
+    virtual BSGeometry* IsTriShape();
 };
 struct NiAVObject {
     virtual void v0();
@@ -5345,8 +5345,8 @@ struct NiNode : public NiAVObject {
 struct Functor {
     void* ashapes;
     uint32_t operator()(NiObject* g) const {
-        BSGeometry* s = g->GetSub();
-        if (s && !s->Check() && (s->flags & 1) == 0) {
+        BSGeometry* s = g->IsTriShape();
+        if (s && !s->IsBSCombinedTriShape() && (s->flags & 1) == 0) {
             void** slot = BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(ashapes);
             if (slot) {
                 *slot = s;

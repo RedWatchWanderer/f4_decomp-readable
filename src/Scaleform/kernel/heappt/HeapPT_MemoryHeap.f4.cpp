@@ -1825,7 +1825,7 @@ struct MemoryHeapPT
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
-    virtual void vf32() throw();
+    virtual void dumpMemoryLeaks() throw();
 
     void Release();
 
@@ -1848,7 +1848,7 @@ void MemoryHeapPT::Release()
         Locker lock2(&Scaleform_HeapPT_GlobalRoot->RootLock);
         if (--RefCount == 0)
         {
-            vf32();
+            dumpMemoryLeaks();
             pPrev->pNext = pNext;
             pNext->pPrev = pPrev;
             Scaleform_HeapPT_HeapRoot_DestroyHeap(Scaleform_HeapPT_GlobalRoot, this);

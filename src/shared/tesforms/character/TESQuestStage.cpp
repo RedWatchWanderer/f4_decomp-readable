@@ -1812,7 +1812,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int write(uint32_t size, void* data);
+    virtual int Write(uint32_t size, void* data);
 
     uint64_t unk08Pad;
     StreamBuffer* upStreamBuffer;
@@ -1839,7 +1839,7 @@ static inline bool writeInline(BSStorage* writer, T& value)
         *(T*)buffer->pHead = value;
         buffer->pHead += size;
     } else {
-        if (writer->write(size, &value) != 0)
+        if (writer->Write(size, &value) != 0)
             return false;
     }
     return true;
@@ -1855,7 +1855,7 @@ bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage
     BGSNumericIDIndex_SetNumericID(&formIDIndex, source->uiQuestFormID);
 
     if (bretVal) {
-        if (arkStorage.write(3, &formIDIndex) != 0)
+        if (arkStorage.Write(3, &formIDIndex) != 0)
             return false;
 
         ValueLocal value;

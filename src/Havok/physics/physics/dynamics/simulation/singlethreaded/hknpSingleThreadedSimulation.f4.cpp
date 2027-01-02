@@ -252,7 +252,7 @@ public:
 class hknpBroadPhase : public hkReferencedObject
 {
 public:
-    virtual void markDirtyBodies(hknpBody* bodies, void* unused) = 0;
+    virtual void update(hknpBody* bodies, void* unused) = 0;
     virtual void virtualFunction5();
     virtual void virtualFunction6();
     virtual void virtualFunction7();
@@ -406,7 +406,7 @@ void hknpSingleThreadedSimulation::collide(hknpSimulationContext& simulationCont
         newPairsStream.initBlockStream(tl->m_tempAllocator);
 
         world->m_bodyManager.prefetchActiveBodies();
-        world->m_broadPhase->markDirtyBodies(world->m_bodyManager.accessBodyBuffer(), 0);
+        world->m_broadPhase->update(world->m_bodyManager.accessBodyBuffer(), 0);
 
         {
             hkBlockStream<hknpBodyIdPair>::Writer pairWriter;

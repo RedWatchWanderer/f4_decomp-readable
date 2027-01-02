@@ -433,7 +433,7 @@ public:
   virtual void GetPotentialNavMeshInfoForLocation();
   virtual void Slot2();
   // slot 3: fills the array with every loaded navmesh info (name not in the PDB facts; the call site fixes the slot)
-  virtual void GetAllLoadedNavMeshInfos(BSScrapArray<const BSNavmeshInfo*>& arInfos);
+  virtual void GetAllLoadedNavmeshes(BSScrapArray<const BSNavmeshInfo*>& arInfos);
 
   bool ComputeApproximatePathingDistance(BSPathingLocation& aStartLocation, BSPathingLocation& aGoalLocation,
                                          BSPathingAvoidNodeArray* apAvoidNodeArray, float* apReturnDistance,
@@ -490,7 +490,7 @@ bool BSPathing::ComputeApproximatePathingDistance(BSPathingLocation& aStartLocat
         BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest(new BSPathingRequest);
         spRequest->Restrictions.spAvoidNodeArray = apAvoidNodeArray;
         BSScrapArray<const BSNavmeshInfo*> allLoadedInfos;
-        GetAllLoadedNavMeshInfos(allLoadedInfos);
+        GetAllLoadedNavmeshes(allLoadedInfos);
         BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
         BSNavmeshSearchFilters filters(*spRequest, allLoadedInfos, ignoreBadNodes);
         BSNavmeshSearch search;
@@ -714,7 +714,7 @@ struct BSFastNavmeshEdgeHandle {
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
   virtual ~BSNavmesh();
-  virtual unsigned int GetNavMeshID() const;
+  virtual unsigned int QNavmeshID() const;
   NavmeshArray<BSNavmeshVertex> Vertices;
   NavmeshArray<BSNavmeshTriangle> Triangles;
 
@@ -813,7 +813,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
     if (pMesh)
       _InterlockedIncrement(reinterpret_cast<long*>(&pMesh->uiRefCount));
     unsigned int itriangleOffset = 0;
-    if (!aspRetMap->GetOffsetForNavMesh(pMesh->GetNavMeshID(), itriangleOffset)) {
+    if (!aspRetMap->GetOffsetForNavMesh(pMesh->QNavmeshID(), itriangleOffset)) {
       if (pMesh->DecRef() == 0)
         delete pMesh;
       continue;
@@ -888,7 +888,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
           if (!potherTriangle || (potherTriangle->cFlags & 0x10) || (potherTriangle->cFlags & 8))
             break;
           if (potherMesh != pcurrentMesh) {
-            if (!aspRetMap->GetOffsetForNavMesh(potherMesh->GetNavMeshID(), icurrentOffset))
+            if (!aspRetMap->GetOffsetForNavMesh(potherMesh->QNavmeshID(), icurrentOffset))
               break;
             BSNavmeshEdgeVertices otherEdgeVerts = potherMesh->GetEdgeVertices(usotherTri, iotherEdge);
             NiPoint2 otherEdgeVert1(otherEdgeVerts.pVertex1->x, otherEdgeVerts.pVertex1->y);

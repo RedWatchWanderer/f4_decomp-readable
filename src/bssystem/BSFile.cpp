@@ -382,7 +382,7 @@ public:
 	virtual void GetBufferInfo();
 	virtual void DoRead();
 	virtual void DoWrite();
-	virtual void V7(unsigned __int64, unsigned int);
+	virtual void Seek(unsigned __int64, unsigned int);
 	char pad08[0x20];
 	unsigned __int64 m_uiCurrentFilePos;
 	char pad30[0x18];
@@ -408,7 +408,7 @@ void BSFile::EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority)
 	{
 	if (!(unsigned char)abEnable)
 	{
-	V7(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
+	Seek(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
 	bReadThroughStreamer = (unsigned char)abEnable;
 	return;
 	}

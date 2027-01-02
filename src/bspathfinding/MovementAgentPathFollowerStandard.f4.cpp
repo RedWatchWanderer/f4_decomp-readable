@@ -1836,7 +1836,7 @@ public:
     virtual void GetDebugString() const;
     virtual void Write() const;
     virtual void Read();
-    virtual IPathFollowerAction* GetPathFollowerAction();
+    virtual IPathFollowerAction* GetPathFollowerActionInterface();
 };
 
 class BSPathingNode {
@@ -1933,7 +1933,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
         const BSPathingNode& node = spPath->GetNode(uiNextNodeWithAction);
         BSTSmartPointer<MovementMessage> spaction;
         if (node.GetActionAtNode(spaction)) {
-            if (IPathFollowerAction* action = spaction->GetPathFollowerAction())
+            if (IPathFollowerAction* action = spaction->GetPathFollowerActionInterface())
                 action->Init(data, static_cast<float>(uiNextNodeWithAction), fhalfwayParameter);
         }
     }

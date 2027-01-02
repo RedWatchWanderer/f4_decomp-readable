@@ -138,7 +138,7 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk00();
-    virtual void Push(const BSFixedString& message);
+    virtual void NotifyAnimationGraphImpl(const BSFixedString& message);
 };
 
 class FullObject
@@ -169,7 +169,7 @@ void GenericMenu_HideGenericMenu()
     }
 
     if (GenericMenu_strAnimClose.pData != BSFixedString_QEmptyString_empty.pData)
-        pPlayer->base.Push(GenericMenu_strAnimClose);
+        pPlayer->base.NotifyAnimationGraphImpl(GenericMenu_strAnimClose);
 
     scope.Leave();
 }

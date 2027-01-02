@@ -42,7 +42,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name guess
+    virtual void DeleteThis();  // name guess
 
     unsigned int uiRefCount;  // +08
 };
@@ -54,7 +54,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -870,14 +870,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement((long*)&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -891,7 +891,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1307,14 +1307,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement((long*)&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -1328,7 +1328,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

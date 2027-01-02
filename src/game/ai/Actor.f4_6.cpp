@@ -847,7 +847,7 @@ public:
     virtual ~AnimationSpeedContour();
     virtual void GetGraphSpeedForRequestedSpeedAndDirectionImpl();
     // the speeds the contour gives for a movement angle (name reasoned)
-    virtual bool GetSpeedsForAngle(float afAngle, BSTArray<float, BSScrapArrayAllocator>& arSpeeds) const;   // 0x10
+    virtual bool GetOptimalSpeedsForDirectionImpl(float afAngle, BSTArray<float, BSScrapArrayAllocator>& arSpeeds) const;   // 0x10
 
     volatile long iRefCount;                                         // 0x08
     BSTArray<AngleSpeed, BSTArrayHeapAllocator> WalkSpeeds;          // 0x10 (name reasoned)
@@ -974,7 +974,7 @@ void Actor::ModifyMovementTypeBasedOnAnimationState(Movement::TypeData& arInOutM
             float fangleC = fDirectionToAngleSC[i];
             float* pfSpeeds = arInOutMovementTypeData.DefaultData.Speeds[i];
             BSTArray<float, BSScrapArrayAllocator> optimalSpeedA(uiMaxExpectedOptimalSpeedsSC);
-            if (spcontour->GetSpeedsForAngle(fangleC, optimalSpeedA) && optimalSpeedA.size)
+            if (spcontour->GetOptimalSpeedsForDirectionImpl(fangleC, optimalSpeedA) && optimalSpeedA.size)
             {
                 pfSpeeds[1] = (!(optimalSpeedA[0] >= pfSpeeds[1]) ? optimalSpeedA[0] : pfSpeeds[1]);
                 pfSpeeds[2] = (!(optimalSpeedA[optimalSpeedA.size - 1] >= pfSpeeds[2]) ? optimalSpeedA[optimalSpeedA.size - 1] : pfSpeeds[2]);

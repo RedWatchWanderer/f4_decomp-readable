@@ -1576,19 +1576,19 @@ bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t aActorTraversalF
 namespace ns_BSPathingLocation_Read {
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
-    virtual bool ReadFloat(float& value);
-    virtual bool ReadDouble(double& value);
-    virtual bool ReadInt64(__int64& value);
-    virtual bool ReadUInt(unsigned int& value);
-    virtual bool ReadInt(int& value);
+    virtual bool DoRead(bool& value);
+    virtual bool DoRead(char& value);
+    virtual bool DoRead(unsigned char& value);
+    virtual bool DoRead(short& value);
     virtual bool DoRead(unsigned short& value);
-    virtual bool ReadShort(short& value);
-    virtual bool ReadByte(unsigned char& value);
-    virtual bool ReadChar(char& value);
-    virtual bool ReadBool(bool& value);
+    virtual bool DoRead(int& value);
+    virtual bool DoRead(unsigned int& value);
+    virtual bool DoRead(__int64& value);
+    virtual bool DoRead(double& value);
+    virtual bool DoRead(float& value);
+    virtual bool DoRead(BSFixedString &) = 0;
+    virtual bool DoReadNumericID(unsigned int& value);
     virtual bool DoReadNumericID(unsigned int& value, bool& resolved);
-    virtual bool ReadNumericID(unsigned int& value);
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1678,22 +1678,22 @@ private:
 // src: PC_PDB_2019 0x14248b130
 void BSPathingLocation::Read(BSPathingStreamRead& aStream)
 {
-    aStream.ReadFloat(Location.x);
-    aStream.ReadFloat(Location.y);
-    aStream.ReadFloat(Location.z);
+    aStream.DoRead(Location.x);
+    aStream.DoRead(Location.y);
+    aStream.DoRead(Location.z);
     BSTPathingFactoryManager<BSPathingCell, BSTSmartPointerIntrusiveRefCount, 64>::Read(aStream, spCell);
     if (spCell.get() && !spCell->QValid())
         spCell.reset();
 
     unsigned int formID = 0;
-    aStream.ReadNumericID(formID);
+    aStream.DoReadNumericID(formID);
     if (formID)
         pNavMesh = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
     else
         pNavMesh = 0;
     aStream.DoRead(usTriangle);
-    aStream.ReadByte(uiFlags);
-    aStream.ReadByte(uiClientData);
+    aStream.DoRead(uiFlags);
+    aStream.DoRead(uiClientData);
 
     if (pNavMesh) {
         pNavMeshes = 0;
@@ -2018,7 +2018,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool GetId(uint32_t* id);       // 0x60
+    virtual bool DoReadNumericID(uint32_t* id);       // 0x60
 
     bool BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** out);
 };
@@ -2026,7 +2026,7 @@ public:
 bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** arRetVal)
 {
     uint32_t id = 0;
-    bool result = GetId(&id);
+    bool result = DoReadNumericID(&id);
     if (id != 0)
         *arRetVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Lookup(id);
     else
@@ -2366,7 +2366,7 @@ struct Connection {
     virtual void Enable();
     virtual void Disable();
     virtual uint32_t GetFlags();
-    virtual void SetFlags(uint32_t);
+    virtual void DoWrite(uint32_t);
 
     bool BSTPathingFactoryManager_Write_BSPathingCell(ConnectionSource* const& source);
 };
@@ -2375,10 +2375,10 @@ bool Connection::BSTPathingFactoryManager_Write_BSPathingCell(ConnectionSource* 
 {
     if (source) {
         const uint32_t flags = source->GetType();
-        SetFlags(flags);
+        DoWrite(flags);
         source->Write(this);
     } else {
-        SetFlags(0);
+        DoWrite(0);
     }
     return true;
 }

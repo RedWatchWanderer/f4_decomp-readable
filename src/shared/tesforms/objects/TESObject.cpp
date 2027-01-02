@@ -366,14 +366,14 @@ public:
     virtual void ReplaceModel();
     virtual void IncRef();
     virtual void DecRef();
-    virtual void* GetTarget(int flags);
+    virtual void* LoadGraphics(int flags);  // original: NiAVObject * LoadGraphics(TESObjectREFR *)
     bool Run();
 };
 
 bool TESObject_ReplaceModel(TESObject* self)
 {
     ContextSave save(100);
-    void* pData3D = self->GetTarget(0);
+    void* pData3D = self->LoadGraphics(0);
     NiUpdateData UpdateData;
     ProcessForwardableRequest(pData3D, &UpdateData);
     save.Restore();
@@ -1189,14 +1189,14 @@ struct AlchemyItem
     virtual void GetWaterType();
     virtual void IsAutoCalc();
     virtual void SetAutoCalc();
-    virtual void* Slot78(void* a, void* b, uint32_t c);
+    virtual void* Clone3D(void* a, void* b, uint32_t c);  // original: void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool)
 
     void TESBoundObject_Clone3D_TESObject(TESObjectREFR* a, void* b);
 };
 
 void AlchemyItem::TESBoundObject_Clone3D_TESObject(TESObjectREFR* apRequester, void* arsp3d)
 {
-    Slot78(apRequester, arsp3d, 0);
+    Clone3D(apRequester, arsp3d, 0);
 }
 }   // namespace ns_TESBoundObject_Clone3D_TESObject
 

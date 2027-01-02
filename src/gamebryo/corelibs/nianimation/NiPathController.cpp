@@ -53,6 +53,25 @@
 #include "layout/NiPointer_NiPosData.h"
 
 // @f4 0x141c402a0  gamebryo/corelibs/nianimation/NiPathController.cpp:580
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 namespace ns_NiPathController_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -100,6 +119,32 @@ private:
 class NiObject : public NiRefObject
 {
 public:
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual NiTriStrips* IsTriStrips();
+    virtual BSTriShape* IsTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
+    virtual NiGeometry* IsNiGeometry();
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();
+    virtual NiTriShape* IsNiTriShape();
+    virtual NiParticles* IsParticlesGeom();
+    virtual NiParticleSystem* IsParticleSystem();
+    virtual BSLines* IsLinesGeom();
+    virtual NiLight* IsLight();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
+    virtual NiObject* CreateClone(NiCloningProcess&);
     static void* operator new(size_t size) throw()
     {
         return MemoryManager::Instance().Allocate(size, 0, false);
@@ -111,6 +156,7 @@ public:
 class NiTimeController : public NiObject
 {
 public:
+    virtual const NiRTTI* GetRTTI() const;
     NiTimeController();
 
 private:
@@ -165,6 +211,7 @@ public:
         *pFlags |= 1;
     }
 
+    virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
 private:
@@ -1534,7 +1581,7 @@ struct Stream
 	virtual void F2();
 	virtual void F3();
 	virtual void F4();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 iPos;
 };
@@ -1542,7 +1589,7 @@ struct Stream
 void NiStreamLoadEnum_NiPathController_BankDir(NiStream* apThis, void* value)
 {
 	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
-	pStream->iPos += pStream->Read(value, 4);
+	pStream->iPos += pStream->DoRead(value, 4);
 }
 
 // @f4 0x141c42500  gamebryo/corelibs/nimain/NiStream.inl:48

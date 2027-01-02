@@ -278,7 +278,7 @@ public:
 class ActorState : public VTablePad<ActorStateBase, 35>
 {
 public:
-    virtual uint32_t GetSitSleepState() const;
+    virtual uint32_t DoGetSitSleepState() const;
 };
 
 class Actor : public VTablePad<TESObjectREFR, 56>
@@ -384,7 +384,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
         return;
     }
 
-    uint32_t esitSleepState = ractor->actorState.GetSitSleepState();
+    uint32_t esitSleepState = ractor->actorState.DoGetSitSleepState();
     if (esitSleepState != 3 && esitSleepState != 7)
     {
         switch (rexecState.eAcquireType)

@@ -7618,14 +7618,14 @@ class EditorKit
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual bool unknown010();
+    virtual bool IsReadOnly();
 public:
     bool HasCursor();
 };
 
 bool EditorKit::HasCursor()
 {
-    return !unknown010();
+    return !IsReadOnly();
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_HasCursor
 
@@ -8811,14 +8811,14 @@ namespace GFx {
 class Translator {
 public:
     virtual void unknown000() const;
-    virtual uint32_t unknown008() const;
+    virtual uint32_t GetCaps() const;
 
     bool NeedStripNewLines() const;
 };
 
 bool Translator::NeedStripNewLines() const
 {
-    return (unknown008() >> 1) & 1;
+    return (GetCaps() >> 1) & 1;
 }
 
 }

@@ -240,8 +240,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -320,7 +320,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             }
             break;
         case 0x444e424f:
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -381,7 +381,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             TESFile_GetChunkData_uint(apFile, &pLoadNIFData->lower, 8);
             break;
         case 0x4e525450:
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(this, apFile);

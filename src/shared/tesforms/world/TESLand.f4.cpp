@@ -393,19 +393,19 @@ extern SettingT<INISettingCollection> iQuadBorderB;
 // Stand-in hierarchy: only the virtual slots and fields this function touches are named.
 class NiObject : public NiRefObject {
 public:
-  virtual void unresolved_vfunc_02(); virtual void unresolved_vfunc_03(); virtual void unresolved_vfunc_04();
-  virtual void unresolved_vfunc_05(); virtual void unresolved_vfunc_06(); virtual void unresolved_vfunc_07();
-  virtual void unresolved_vfunc_08(); virtual void unresolved_vfunc_09(); virtual void unresolved_vfunc_10();
-  virtual void unresolved_vfunc_11(); virtual void unresolved_vfunc_12(); virtual void unresolved_vfunc_13();
-  virtual void unresolved_vfunc_14(); virtual void unresolved_vfunc_15(); virtual void unresolved_vfunc_16();
-  virtual void unresolved_vfunc_17(); virtual void unresolved_vfunc_18(); virtual void unresolved_vfunc_19();
-  virtual void unresolved_vfunc_20(); virtual void unresolved_vfunc_21(); virtual void unresolved_vfunc_22();
-  virtual void unresolved_vfunc_23(); virtual void unresolved_vfunc_24(); virtual void unresolved_vfunc_25();
-  virtual void unresolved_vfunc_26(); virtual void unresolved_vfunc_27(); virtual void unresolved_vfunc_28();
-  virtual void unresolved_vfunc_29(); virtual void unresolved_vfunc_30(); virtual void unresolved_vfunc_31();
-  virtual void unresolved_vfunc_32(); virtual void unresolved_vfunc_33(); virtual void unresolved_vfunc_34();
-  virtual void unresolved_vfunc_35(); virtual void unresolved_vfunc_36(); virtual void unresolved_vfunc_37();
-  virtual void unresolved_vfunc_38(); virtual void unresolved_vfunc_39();
+  virtual void GetRTTI(); virtual void IsNode(); virtual void unresolved_vfunc_04();
+  virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+  virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+  virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+  virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+  virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+  virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject();
+  virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+  virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject();  // original: CreateClone(NiCloningProcess &); original: LoadBinary(NiStream &); original: LinkObject(NiStream &)
+  virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();  // original: RegisterStreamables(NiStream &); original: SaveBinary(NiStream &); original: IsEqual(NiObject *)
+  virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();  // original: ProcessClone(NiCloningProcess &); original: PostLinkObject(NiStream &)
+  virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+  virtual void SetGroup(); virtual void IsNiControllerManager();  // original: SetGroup(NiObjectGroup *)
 };
 
 class NiTimeController;

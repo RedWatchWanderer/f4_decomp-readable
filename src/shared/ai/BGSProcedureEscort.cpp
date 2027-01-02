@@ -625,7 +625,7 @@ public:
   virtual void TargetMethod1();
   virtual void TargetMethod2();
   virtual void TargetMethod3();
-  virtual ObjectHandle GetTarget(const TargetContext &) throw();
+  virtual ObjectHandle GetRefOrContainer(const TargetContext &) throw();
   virtual void TargetMethod5();
   virtual void TargetMethod6();
   virtual void TargetMethod7();
@@ -777,7 +777,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
     BSTArrayIterator<ObjectListItem> iter = list->Begin();
     BSTArrayConstIterator<ObjectListItem> end = list->End();
     for (; iter.pCurrent != end.pCurrent && ifollowersNeeded > 0; ++iter.pCurrent) {
-      ObjectHandle htarget = iter.pCurrent->GetTarget(targContext);
+      ObjectHandle htarget = iter.pCurrent->GetRefOrContainer(targContext);
       BSPointerHandleSmartPointer sptarget(htarget);
       if (!sptarget.m_pObject)
         continue;
@@ -803,7 +803,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
     }
   } else {
     TargetContext targContext2(ractor, arContext.rParams->package);
-    ObjectHandle href = target->GetTarget(targContext2);
+    ObjectHandle href = target->GetRefOrContainer(targContext2);
     BSPointerHandleSmartPointer spref(href);
     if (!spref.m_pObject)
       return;
@@ -1251,7 +1251,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1302,7 +1302,7 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     bool bhasDestination = pDestination != 0;
     apSaveGameBuffer->Write(bhasDestination);
     if (bhasDestination) {
-        apSaveGameBuffer->SaveString(pDestination->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pDestination->QType().QString(), 0);
         pDestination->SaveGame(apSaveGameBuffer);
     }
     const ActorHandleArray* actors = &EscortedActorsA;
@@ -2018,13 +2018,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

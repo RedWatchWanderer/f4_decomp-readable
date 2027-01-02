@@ -578,7 +578,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -597,7 +597,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     self->capAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x30);
+        tls->alloc58->blockFree(self, 0x30);
     }
     return self;
 }

@@ -704,17 +704,17 @@ extern "C"
 
 struct PathingStreamSaveGame  // src: PDB 1.10.155
 {
-    virtual void unknown0() = 0;
-    virtual void unknown1() = 0;
-    virtual void unknown2() = 0;
-    virtual void unknown3() = 0;
-    virtual void unknown4() = 0;
-    virtual void DoWrite_6(int value) = 0;
+    virtual bool DoWrite(bool);
+    virtual bool DoWrite(char);
+    virtual bool DoWrite(unsigned char);
+    virtual bool DoWrite(short);
     virtual void DoWrite(unsigned short value) = 0;
-    virtual void unknown5() = 0;
-    virtual void unknown6() = 0;
-    virtual void unknown7() = 0;
-    virtual void unknown8() = 0;
+    virtual void DoWrite(int value) = 0;
+    virtual bool DoWrite(unsigned int);
+    virtual bool DoWrite(__int64);
+    virtual bool DoWrite(unsigned __int64);
+    virtual bool DoWrite(float);
+    virtual bool DoWrite(const BSFixedString &);
     virtual void DoWriteNumericID(unsigned int id) = 0;
 };
 
@@ -731,7 +731,7 @@ void CombatCoverEdge_SaveGame(CombatCoverEdge* edge, BGSSaveGameBuffer* apSaveGa
         navMeshID = navMesh->NavMeshID;
     ((PathingStreamSaveGame*)stream)->DoWriteNumericID(navMeshID);
     ((PathingStreamSaveGame*)stream)->DoWrite(edge->hEdge.usTriangle);
-    ((PathingStreamSaveGame*)stream)->DoWrite_6(edge->hEdge.iEdgeIndex);
+    ((PathingStreamSaveGame*)stream)->DoWrite(edge->hEdge.iEdgeIndex);
 
     {
         unsigned int coverKey = edge->uiCoverKey;
@@ -2867,7 +2867,7 @@ class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const = 0;
+    virtual uint32_t QNavmeshID() const = 0;
 
     bool GetEdgeVertices(uint16_t triangleIndex, int edgeIndex, NiPoint3* first, NiPoint3* second);
     uint16_t GetCoverIndexForEdge(uint16_t triangleIndex, int edgeIndex) const;
@@ -2908,7 +2908,7 @@ public:
         hEdge.navmesh->GetEdgeVertices(hEdge.triangleIndex, hEdge.iEdgeIndex, &end, &start);
         const uint16_t index = hEdge.navmesh->GetCoverIndexForEdge(hEdge.triangleIndex, hEdge.iEdgeIndex);
         usCoverEdgeIndex = index;
-        uiCoverKey = (hEdge.navmesh->GetNavmeshID() << 16) | index;
+        uiCoverKey = (hEdge.navmesh->QNavmeshID() << 16) | index;
     }
 
 private:
@@ -7689,7 +7689,7 @@ public:
 	virtual void AddGoalNode();
 	virtual void Search();
 	virtual void GetGoalPolicy();
-	virtual CombatPathingSearchPolicy* GetSearchPolicyByType(unsigned type);
+	virtual CombatPathingSearchPolicy* GetSearchPolicy(unsigned type);
 
 	template <class T>
 	T* GetSearchPolicy();
@@ -7699,7 +7699,7 @@ public:
 template <class T>
 T* CombatNavmeshSearch::GetSearchPolicy()
 {
-	return static_cast<T*>(GetSearchPolicyByType(T::GetClassType()));
+	return static_cast<T*>(GetSearchPolicy(T::GetClassType()));
 }
 
 template CombatPathingSearchPolicyStandard* CombatNavmeshSearch::GetSearchPolicy<CombatPathingSearchPolicyStandard>();
@@ -8401,7 +8401,7 @@ struct BSPathingStreamRead
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual uint8_t unknown060(uint32_t* outValue);
+    virtual uint8_t DoReadNumericID(uint32_t* outValue);
     uint8_t Read(void** result);
 };
 
@@ -8417,7 +8417,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStreamRead::Read(void** arRetVal)
 {
     uint32_t value = 0;
-    uint8_t success = unknown060(&value);
+    uint8_t success = DoReadNumericID(&value);
     if (value != 0)
     {
         *arRetVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
@@ -9129,7 +9129,7 @@ public:
 	virtual void V3();
 	virtual void V4();
 	virtual void V5(unsigned int);
-	virtual void V6(unsigned int);
+	virtual void DoWrite(unsigned int);
 	virtual void V7();
 	virtual void V8();
 	virtual void V9();
@@ -9148,7 +9148,7 @@ unsigned char BSPathingStreamWrite::Write(BSNavmeshEdgeHandle* arVal)
 	navMeshID = navMeshInfo->NavMeshID;
 	}
 	DoWriteNumericID(navMeshID);
-	V6(arVal->usTriangle);
+	DoWrite(arVal->usTriangle);
 	V5(arVal->iEdgeIndex);
 	return 1;
 }
@@ -9703,13 +9703,16 @@ class CombatSharedPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9888,13 +9891,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9961,13 +9967,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10031,13 +10040,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10101,13 +10113,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10171,13 +10186,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10241,13 +10259,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10311,13 +10332,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10381,13 +10405,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10460,13 +10487,16 @@ class CombatSharedPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10521,13 +10551,16 @@ class CombatSharedPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10580,13 +10613,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10639,13 +10675,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10694,13 +10733,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10746,13 +10788,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10798,13 +10843,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10850,13 +10898,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10902,13 +10953,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10987,13 +11041,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

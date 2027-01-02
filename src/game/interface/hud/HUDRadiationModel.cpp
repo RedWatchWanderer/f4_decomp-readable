@@ -1849,7 +1849,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -1858,7 +1858,7 @@ void BSTArray_ForEach_lambda_5cc831d3(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_5cc831d3(plist, arFunc);
         --plist->ucIterating;

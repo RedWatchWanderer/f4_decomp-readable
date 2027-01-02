@@ -234,7 +234,7 @@ class AbstractHeap {
 public:
   virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
   virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6();
-  virtual void Lock();
+  virtual void GetName();
   char pad[0x38];
   unsigned int uiPageSize;
 };
@@ -245,7 +245,7 @@ public:
 unsigned long long MemoryHeap::CreateMorePages(void* apMem, unsigned long long aiCurrentSize, unsigned long long aiRequestedBytes)
 {
   unsigned long long size = (aiRequestedBytes - 1 + uiPageSize) & ~(uiPageSize - 1);
-  Lock();
+  GetName();
   if (!VirtualAlloc((char*)apMem + aiCurrentSize, size, 0x1000, 4))
     size = 0;
   return size;

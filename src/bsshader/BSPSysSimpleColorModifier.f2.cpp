@@ -133,7 +133,7 @@ unsigned int field11c;
 unsigned int field120;
 unsigned int field124;
 AlphaTarget** data;};
-struct NiPSysData {virtual void slot0();virtual void DeleteThis();virtual const Type* GetType()const;
+struct NiPSysData {virtual void slot0();virtual void DeleteThis();virtual const Type* GetRTTI()const;
  unsigned int field8,fieldc,field10;unsigned short m_usNumParticles,field16;
 unsigned int field18;
 unsigned int field1c;
@@ -172,7 +172,7 @@ unsigned int fielda4;
 unsigned int fielda8;
 unsigned int fieldac;
 Objects* objects;
- bool IsKindOf(const Type* want)const{for(const Type* t=GetType();t;t=t->base)if(t==want)return true;return false;}
+ bool IsKindOf(const Type* want)const{for(const Type* t=GetRTTI();t;t=t->base)if(t==want)return true;return false;}
 };
 
 struct BSPSysSimpleColorModifierCand {

@@ -9846,7 +9846,7 @@ public:
     virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
     virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
     virtual void ModBaseActorValue(const ActorValueInfo& arInfo, float afDelta);
-    virtual void RestoreActorValue(int aeModifier, const ActorValueInfo& arInfo, float afDelta);
+    virtual void ModActorValue(int aeModifier, const ActorValueInfo& arInfo, float afDelta);
 };
 
 class Actor
@@ -9870,7 +9870,7 @@ struct RestoreSavedValueFunctor
     {
         const float fSaved = fPreModifiedConditionValues.pValues[i];
         if (!(fSaved > 0.0f))
-            arActor->kActorValueOwner.RestoreActorValue(2, arInfo, fSaved - 1.0f);
+            arActor->kActorValueOwner.ModActorValue(2, arInfo, fSaved - 1.0f);
         ++i;
     }
 
@@ -15582,11 +15582,11 @@ namespace ns_atexit_PowerArmor_bPreloadPAEnter {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15611,7 +15611,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15630,11 +15629,11 @@ namespace ns_atexit_PowerArmor_bPreloadPAExit {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15659,7 +15658,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15698,11 +15696,11 @@ namespace ns_atexit_fPowerArmorLimbArmorBase {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15727,7 +15725,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15746,11 +15743,11 @@ namespace ns_atexit_fPowerArmorLimbArmorDmgReductionExp {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15775,7 +15772,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15794,11 +15790,11 @@ namespace ns_atexit_fPowerArmorLimbArmorFactor {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15823,7 +15819,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15842,11 +15837,11 @@ namespace ns_atexit_fPowerArmorLimbDamageBase {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15871,7 +15866,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15890,11 +15884,11 @@ namespace ns_atexit_fPowerArmorLimbDamageFactor {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15919,7 +15913,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15938,11 +15931,11 @@ namespace ns_atexit_fPowerArmorLimbMaxDamageReduction {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15967,7 +15960,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15986,11 +15978,11 @@ namespace ns_atexit_fPowerArmorLimbMinDamageReduction {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -16015,7 +16007,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

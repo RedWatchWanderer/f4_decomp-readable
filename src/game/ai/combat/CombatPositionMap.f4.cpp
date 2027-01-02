@@ -1536,8 +1536,8 @@ public:
     virtual void Update();
     virtual void Queue();
     virtual void Start();
+    virtual bool GetPathDestination(BSPathingLocation* destination);
     virtual void* GetPathDestination(unsigned int index);
-    virtual bool GetPathDestination_2(BSPathingLocation* destination);
     virtual bool GetPathDistance(float* distance);
     virtual bool CheckFinalPathSegment();
     virtual bool CalculatePathLocation(float t, NiPoint3* location);
@@ -1603,7 +1603,7 @@ void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEve
     BSPathingLocation destination;
     CombatPath* ppath = arEvent.pPath;
 
-    if (arEvent.uiNewState == 2 && ppath->GetPathDestination_2(&destination))
+    if (arEvent.uiNewState == 2 && ppath->GetPathDestination(&destination))
     {
         CombatPositionMap::POSITION position;
         unsigned int requestFlags;

@@ -19627,7 +19627,7 @@ namespace Scaleform
                         virtual void vf198();
                         virtual void vf1a0();
                         virtual void vf1a8();
-                        virtual CheckResult GetAttributes(const Multiname& prop_name, XMLList* list);
+                        virtual CheckResult GetProperty(const Multiname& prop_name, XMLList* list);
 
                         VM& GetVM() const { return pTraits->GetVM(); }
                         Pickable<XMLList> MakeXMLListInstance(const Multiname& prop_name);
@@ -19652,7 +19652,7 @@ namespace Scaleform
                     return;
 
                 result = MakeXMLListInstance(prop_name);
-                GetAttributes(prop_name, result.pObject);
+                GetProperty(prop_name, result.pObject);
             }
         }
     }
@@ -32262,7 +32262,7 @@ public:
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual Namespace* GetDefaultNamespace();
+    virtual Namespace* GetCurrNamespace();
     virtual void w35();
     virtual void w36();
     virtual void w37();
@@ -32285,7 +32285,7 @@ void XML::AS3namespace_(Value& result, unsigned int argc, const Value* const arg
 {
     if (argc == 0)
     {
-        result = GetDefaultNamespace();
+        result = GetCurrNamespace();
     }
     else
     {
@@ -45177,13 +45177,13 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Call(const Value& _this, Value& result, unsigned int argc, const Value* const argv);
-    virtual void Execute(const Value& _this, Value& result, unsigned int argc, const Value* const argv) throw();
+    virtual void ExecuteUnsafe(const Value& _this, Value& result, unsigned int argc, const Value* const argv) throw();
 };
 
 void FunctionBase::Call(const Value& _this, Value& result, unsigned int argc, const Value* const argv)
 {
     Value r(Value::GetUndefined());
-    Execute(_this, r, argc, argv);
+    ExecuteUnsafe(_this, r, argc, argv);
     r.Swap(result);
 }
 

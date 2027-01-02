@@ -6974,7 +6974,7 @@ public:
     virtual void V1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual unsigned int GetType();
+    virtual unsigned int getType();
 };
 
 struct hknpQueryFilterData
@@ -7055,8 +7055,8 @@ void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryCo
         if (!query->m_filter->isCollisionEnabled(2, !queryAndTargetSwapped, &infoA, &infoB))
             return;
     }
-    int typeA = queryContext->m_dispatcher[(int)query->m_shape->GetType()];
-    dispatchTable->fns[queryContext->m_dispatcher[(int)targetShape->GetType()] + typeA * 11](queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector, startCollector);
+    int typeA = queryContext->m_dispatcher[(int)query->m_shape->getType()];
+    dispatchTable->fns[queryContext->m_dispatcher[(int)targetShape->getType()] + typeA * 11](queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_dispatchShapeCastQuery_Workshop
 

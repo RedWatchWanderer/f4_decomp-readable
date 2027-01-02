@@ -261,7 +261,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void CreateUniqueSystem();
     virtual void RemoveSubSystemFromWorld();
-    virtual hknpPhysicsSystem* CreateSystemInstance(bhkWorld& arWorld, const hkTransformf& arInitialTransf);
+    virtual hknpPhysicsSystem* CreateInstanceImpl(bhkWorld& arWorld, const hkTransformf& arInitialTransf);
 
     bool CreateInstance(bhkWorld& arWorld, const hkTransformf& arInitialTransf);
     bool ChangeWorld(bhkWorld& arWorld, const hkTransformf& arInitialTransf);
@@ -277,7 +277,7 @@ bool bhkPhysicsSystem::CreateInstance(bhkWorld& arWorld, const hkTransformf& arI
     bool bCreated = false;
     if (!spSystemInstance && spSystemData)
     {
-        spSystemInstance.setAndDontIncrementRefCount(CreateSystemInstance(arWorld, arInitialTransf));
+        spSystemInstance.setAndDontIncrementRefCount(CreateInstanceImpl(arWorld, arInitialTransf));
         bCreated = true;
     }
     else
@@ -1422,7 +1422,7 @@ public:
     virtual void unk00();
     virtual void unk01();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject(); // slot 3
+    virtual void deleteThisReferencedObject(); // slot 3
 
     // Drops a reference: the count is the low 16 bits, decremented atomically; objects with no memory size are not counted.
     void RemoveReference()
@@ -1438,7 +1438,7 @@ public:
             } while (_InterlockedCompareExchange(&countAndSize, next, previous) != previous);
             if (static_cast<uint16_t>(next) == 0)
             {
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
             }
         }
     }

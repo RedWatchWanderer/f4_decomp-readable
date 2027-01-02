@@ -1691,7 +1691,7 @@ public:
     virtual void v10();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void UpdateAimLocation();   // slot 13
+    virtual void Update();   // slot 13
 
     char pad08[0x10];
     NiPoint3 AimLocation;               // 0x18
@@ -1734,7 +1734,7 @@ bool CombatController::GetAimLocation(unsigned int auiOwnerID, NiPoint3& arAimLo
         return false;
     CombatAimController* controller = AimControllerArray_pBuffer[found];
     if (controller->UpdateTimer_fStartTime < AITimer_fTimer)
-        controller->UpdateAimLocation();
+        controller->Update();
     arAimLocation = controller->AimLocation;
     return true;
 }

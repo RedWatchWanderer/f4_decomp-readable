@@ -1258,8 +1258,8 @@ public:
     virtual void UnusedSlot48();
     virtual void UnusedSlot49();
     virtual void UnusedSlot50();
-    virtual void FinishUpdate();
-    virtual void UpdateChildren(NiUpdateData& data);
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData(NiUpdateData& data);
     virtual void NiAVObject_UpdateTransformAndBounds(NiUpdateData& data);
     char reserved[0x100];
     uint64_t flags;   // 0x108
@@ -1270,8 +1270,8 @@ void NiAVObject::NiAVObject_UpdateTransformAndBounds(NiUpdateData& arData)
 {
     if (GetBit2())
     {
-        UpdateChildren(arData);
-        FinishUpdate();
+        UpdateWorldData(arData);
+        UpdateWorldBound();
         if (!GetBit30())
             arData.Flags |= 0x80000;
     }

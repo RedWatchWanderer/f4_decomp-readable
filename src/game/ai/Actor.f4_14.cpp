@@ -169,8 +169,8 @@ public:
     virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
-    virtual bool GetGraphVariableCacheFloat(int aiIndex, float& arValue) const;   // 80
     virtual bool GetGraphVariableImpl(int aiIndex, bool& arValue) const;     // 88
+    virtual bool GetGraphVariableImpl(int aiIndex, float& arValue) const;   // 80
 };
 
 enum FIGHT_REACTION
@@ -298,7 +298,7 @@ void Actor::PrecacheData()
             bool bLooking = true;
             kGraphHolder.GetGraphVariableImpl(0x1f, bAiming);
             kGraphHolder.GetGraphVariableImpl(0x20, bLooking);
-            if (bAiming && bLooking && kGraphHolder.GetGraphVariableCacheFloat(0x1d, ftoleranceCCW) && kGraphHolder.GetGraphVariableCacheFloat(0x1e, ftoleranceCW))
+            if (bAiming && bLooking && kGraphHolder.GetGraphVariableImpl(0x1d, ftoleranceCCW) && kGraphHolder.GetGraphVariableImpl(0x1e, ftoleranceCW))
             {
                 ftoleranceCCW *= DEG_TO_RAD_Actor;
                 ftoleranceCW *= DEG_TO_RAD_Actor;

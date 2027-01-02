@@ -66,8 +66,8 @@ class NiObject : public NiRefObject
 {
 public:
     virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
     virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
     virtual NiSwitchNode* IsSwitchNode();
     virtual BSFadeNode* IsFadeNode();
     virtual BSMultiBoundNode* IsMultiBoundNode();

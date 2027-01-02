@@ -2421,7 +2421,7 @@ struct TextMeshProvider {
     virtual void LocalUnk30();
     virtual void LocalUnk38();
     virtual void LocalUnk40();
-    virtual uint32_t count();
+    virtual uint32_t GetLayerCount();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -2451,7 +2451,7 @@ int TextMeshProvider::GetMeshUseStatus()
     if (PinCount != 0)
         return Scaleform::Render::MUS_Pinned;
 
-    for (uint64_t i = 0; i < count(); ++i)
+    for (uint64_t i = 0; i < GetLayerCount(); ++i)
     {
         TextMeshLayer* element = &Layers_Data_Data[(uint32_t)i];
         if (element->Type > 4)

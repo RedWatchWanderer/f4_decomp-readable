@@ -232,7 +232,7 @@ public:
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType() const;                             // slot 8 (5 = dialogue)
+    virtual uint32_t GetActionType() const;                             // slot 8 (5 = dialogue)
 
     uint8_t pad08[0x20 - 0x08];
 };
@@ -273,7 +273,7 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
         if (apFile->TESFile_GetChunkData_uint(&formID, 4))
             m_onam = (TESTopic*)(uintptr_t)formID;
             bres = true;
-        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_currentform_sFormVersion >= 0x42 || GetType() == 5)) {
+        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_currentform_sFormVersion >= 0x42 || GetActionType() == 5)) {
         const uint32_t count = apFile->m_actualChunkSize >> 2;
         if (count) {
             uint32_t* pids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(count * sizeof(uint32_t), 8);

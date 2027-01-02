@@ -458,8 +458,8 @@ struct TESPackage
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void MarkChanged(uint32_t changeMask);
-    virtual void ClearChanged(uint32_t changeMask);
+    virtual void AddChange(uint32_t changeMask);
+    virtual void RemoveChange(uint32_t changeMask);
 
     uintptr_t SourceFiles;
     uint32_t iFormFlags;
@@ -476,13 +476,13 @@ void TESPackage::TESPackage_SetWaiting(bool abVal)
     {
         PackData_iPackFlags |= 0x10000;
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
-            MarkChanged(0x40000000);
+            AddChange(0x40000000);
     }
     else
     {
         PackData_iPackFlags &= ~0x10000u;
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
-            ClearChanged(0x40000000);
+            RemoveChange(0x40000000);
     }
 }
 }   // namespace ns_TESPackage_SetWaiting
@@ -2385,7 +2385,7 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     // src: reasoned name (slot 4, resolves the idle form IDs for the owner)
-    virtual void InitItem(TESForm* owner);
+    virtual void InitComponent(TESForm* owner);
 };
 
 // src: PC_PDB_2019 (TESPackageData)
@@ -2494,7 +2494,7 @@ void TESPackage::InitItemImpl()
     if (GetConditions())
         GetConditions()->InitItem(this);
     if (pIdleCollection)
-        pIdleCollection->InitItem(this);
+        pIdleCollection->InitComponent(this);
     if (pPackData)
         pPackData->InitItem(this);
     uitempInt = (uint32_t)(uintptr_t)pCombatStyle;

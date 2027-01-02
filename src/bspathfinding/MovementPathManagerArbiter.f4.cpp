@@ -99,13 +99,13 @@ class IMovementSetGoal {
 public:
     virtual ~IMovementSetGoal();
     virtual bool SetGoal(const RequestPtr&) = 0;
-    virtual void SetCurrentRequest(const RequestPtr&) = 0;
+    virtual void SetRequestRestrictions(const RequestPtr&) = 0;
 };
 class IMovementPathManagerDataTracker {
 public:
     virtual ~IMovementPathManagerDataTracker();
     virtual void ProcessAgentUpdate();
-    virtual void SetGoal(const RequestPtr&);
+    virtual void TrackPathingRequest(const RequestPtr&);
 };
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState {
 public:
@@ -129,7 +129,7 @@ bool MovementPathManagerArbiter::SetGoal(const RequestPtr& aspRequest) {
     BSAutoLock<BSReadWriteLock, WriteLockPolicy> guard(Lock);
     bool success = false;
     if (aspRequest.pPtr->IsValid()) {
-        pDataTracker->SetGoal(aspRequest);
+        pDataTracker->TrackPathingRequest(aspRequest);
         spPath = 0;
         switch (eState) {
         case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_BUILDING_PATH:
@@ -140,7 +140,7 @@ bool MovementPathManagerArbiter::SetGoal(const RequestPtr& aspRequest) {
         case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_IDLE:
         case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_COMPLETE:
             spRequest = aspRequest.pPtr;
-            SetCurrentRequest(spRequest);
+            SetRequestRestrictions(spRequest);
             eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_BUILDING_PATH;
             if (!(BSPathManager_QInstance_local_static_guard & 1)) {
                 BSPathManager_QInstance_local_static_guard |= 1;
@@ -481,7 +481,7 @@ class UnknownBaseB
 public:
     virtual void Unk00();
     virtual void GetPipelineStage();
-    virtual void GetArbiterType(BSTSmartPointer_BSPathingRequest* handle);
+    virtual void SetRequestRestrictions(BSTSmartPointer_BSPathingRequest* handle);
     virtual void MovementPathManagerArbiter_ForceRepath();
 };
 
@@ -531,7 +531,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
         }
         case 2: {
             bool accepted = owner->DoUpdatePathingRequest(&spRequest);
-            GetArbiterType(&spRequest);
+            SetRequestRestrictions(&spRequest);
             BSPathingSolution* held = spPath;
             if (held) {
                 spPath = nullptr;
@@ -640,8 +640,8 @@ class IMovementPathManagerDataTracker
 public:
     virtual ~IMovementPathManagerDataTracker();
     virtual void TrackAgentData();
-    virtual void SetRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void SetPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>&);
+    virtual void TrackPathingRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&);
+    virtual void TrackPathingRequestResult(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>&);
 };
 
 class MovementArbiter
@@ -711,8 +711,8 @@ void MovementPathManagerArbiter::SetPath(const BSTSmartPointer<BSPathingSolution
         }
     }
     SetCurrentPath(aspPath);
-    pDataTracker->SetRequest(aspRequest);
-    pDataTracker->SetPath(aspRequest, aspPath);
+    pDataTracker->TrackPathingRequest(aspRequest);
+    pDataTracker->TrackPathingRequestResult(aspRequest, aspPath);
     if (spRequest.pPtr && (bool)((spRequest.pPtr->uiFlags >> 11) & 1))
         SetStaticPathState(true);
 }
@@ -924,7 +924,7 @@ public:
     virtual ~IMovementPathManagerDataTracker();
     virtual void TrackAgentData();
     virtual void TrackPathingRequest();
-    virtual void SetCurrentPath(const BSTSmartPointer<BSPathingRequest>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspPath);
+    virtual void TrackPathingRequestResult(const BSTSmartPointer<BSPathingRequest>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspPath);
 };
 
 template<class T>
@@ -956,7 +956,7 @@ public:
 void MovementPathManagerArbiter::SetCurrentPath(const BSTSmartPointer<BSPathingSolution>& aspNewPath)
 {
     spPath = aspNewPath;
-    pDataTracker->SetCurrentPath(spRequest, aspNewPath);
+    pDataTracker->TrackPathingRequestResult(spRequest, aspNewPath);
     eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_PROCESSING_PATH;
     const unsigned int uiCount = pAgentsA.iSize;
     for (unsigned int i = 0; i < uiCount; ++i)
@@ -1251,7 +1251,7 @@ public:
   virtual ~IMovementPathManagerDataTracker();
   virtual void TrackAgentData();
   virtual void TrackPathingRequest();
-  virtual void SetCurrentPath(const BSTSmartPointer<BSPathingRequest> &aspRequest,
+  virtual void TrackPathingRequestResult(const BSTSmartPointer<BSPathingRequest> &aspRequest,
                               const BSTSmartPointer<BSPathingSolution> &aspPath);
 };
 
@@ -1302,7 +1302,7 @@ void MovementPathManagerArbiter::ClearPath(bool abSendFailureMessage) {
           pmessageInterface->PostMessage(new MovementMessagePathCleared(spRequest, spprevPath));
       }
     }
-    pDataTracker->SetCurrentPath(spRequest, spPath);
+    pDataTracker->TrackPathingRequestResult(spRequest, spPath);
     if (spRequest.pObject && spRequest->ActorAttributes.TestBit(11))
       SetStaticPathState(false);
   }

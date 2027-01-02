@@ -348,7 +348,7 @@ public:
 	virtual bool UnknownVirtual28();
 	virtual bool UnknownVirtual30();
 	virtual bool UnknownVirtual38();
-	virtual bool ReadUChar(unsigned char& aValue);
+	virtual bool DoRead(unsigned char& aValue);
 	virtual bool UnknownVirtual48();
 	virtual bool ReadBool(bool& aValue);
 };
@@ -356,7 +356,7 @@ public:
 namespace BSPathingStream {
 	template <class T> struct Trait;
 	template <> struct Trait<float> { static bool Read(BSPathingStreamRead& aStream, float& aValue) { return aStream.ReadFloat(aValue); } };
-	template <> struct Trait<unsigned char> { static bool Read(BSPathingStreamRead& aStream, unsigned char& aValue) { return aStream.ReadUChar(aValue); } };
+	template <> struct Trait<unsigned char> { static bool Read(BSPathingStreamRead& aStream, unsigned char& aValue) { return aStream.DoRead(aValue); } };
 	template <> struct Trait<bool> { static bool Read(BSPathingStreamRead& aStream, bool& aValue) { return aStream.ReadBool(aValue); } };
 }
 
@@ -694,13 +694,16 @@ class PathingRequestCover;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

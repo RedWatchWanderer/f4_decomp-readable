@@ -4288,7 +4288,7 @@ public:
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteBytes(uint64_t count, const void* data);
+    virtual int Write(uint64_t count, const void* data);
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t count);
 public:
@@ -4305,7 +4305,7 @@ public:
                 stream->pHead += sizeof(T);
             }
         } else {
-            error = WriteBytes(sizeof(T), &code);
+            error = Write(sizeof(T), &code);
         }
         return error;
     }
@@ -4658,7 +4658,7 @@ struct BSStorage
     virtual void GetSize() = 0;
     virtual void GetPosition() = 0;
     virtual void Seek() = 0;
-    virtual uint32_t getValue(uint32_t kind, void* out) = 0;
+    virtual uint32_t Read(uint32_t kind, void* out) = 0;
 };
 
 extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -4679,14 +4679,14 @@ bool LatentCallback_LoadImpl(LatentCallback* object, BSStorage* accessor, Tag)
     }
 
     uint32_t firstValue;
-    uint32_t firstStatus = accessor->getValue(4, &firstValue);
+    uint32_t firstStatus = accessor->Read(4, &firstValue);
     if (firstStatus == 0)
         object->value = firstValue;
 
     uint8_t returnValueFlag = 0;
     uint8_t secondValue;
     bool result;
-    if (firstStatus == 0 && accessor->getValue(1, &secondValue) == 0)
+    if (firstStatus == 0 && accessor->Read(1, &secondValue) == 0)
     {
         returnValueFlag = secondValue;
         result = true;
@@ -15160,7 +15160,7 @@ public:
 	virtual void TryPush();
 	virtual void Pop();
 	virtual void TryPop();
-	virtual bool PushInternal(const void* item);
+	virtual bool DoTryPush(const void* item);
 	bool BSTCommonMessageQueue_Push(const void* item);
 
 	long uiLock;		// 0x08
@@ -15173,7 +15173,7 @@ bool BSTCommonMessageQueue::BSTCommonMessageQueue_Push(const void* aMessage)
 		acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
 	} while (!acquired);
 	_mm_mfence();
-	bool bResult = PushInternal(aMessage);
+	bool bResult = DoTryPush(aMessage);
 	_mm_mfence();
 	_InterlockedCompareExchange(&uiLock, 0, 1);
 	return bResult;

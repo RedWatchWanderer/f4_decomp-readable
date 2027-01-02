@@ -230,7 +230,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void UpdateControllers();
     virtual void PerformOp();
-    virtual void SetProperty(NiObject* apProperty);
+    virtual void AttachProperty(NiObject* apProperty);
 };
 
 // src: PC_PDB_2019 0x141bb09f0
@@ -253,7 +253,7 @@ void BSGeometry::LinkObject(NiStream& kStream)
                 old->DeleteThis();
         }
     }
-    SetProperty(kStream.GetObjectFromLinkID());
+    AttachProperty(kStream.GetObjectFromLinkID());
 }
 }   // namespace ns_BSGeometry_LinkObject
 
@@ -1536,7 +1536,7 @@ public:
     virtual void   Unk02();
     virtual void   Unk03();
     virtual void   Unk04();
-    virtual size_t Write(const void* a_data, uint32_t a_size);  // 28
+    virtual size_t DoRead(const void* a_data, uint32_t a_size);  // 28
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -1665,7 +1665,7 @@ struct Object {
 void Object::NiStreamLoadBinary_unsigned_int64(const void* value)
 {
     Stream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(value, 8);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 8);
 }
 
 // @f4 0x141bb17b0  gamebryo/corelibs/nimain/NiStream.inl:48

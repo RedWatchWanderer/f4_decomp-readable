@@ -840,7 +840,7 @@ public:
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual void Visit(void* context);      // slot 29
+    virtual void RegisterStreamables(void* context);      // slot 29
 };
 
 bool NiObject_RegisterStreamables(void* self);
@@ -865,14 +865,14 @@ bool BSSkin_Instance_RegisterStreamables(Instance* self, void* arStream)
     if (!NiObject_RegisterStreamables(self))
         return false;
     if (self->pRootParent)
-        self->pRootParent->Visit(arStream);
-    self->spBoneData->Visit(arStream);
+        self->pRootParent->RegisterStreamables(arStream);
+    self->spBoneData->RegisterStreamables(arStream);
     Child** it = self->begin();
     Child** last = self->end();
     for (; it != last; ++it)
     {
         if (*it)
-            (*it)->Visit(arStream);
+            (*it)->RegisterStreamables(arStream);
     }
     return true;
 }

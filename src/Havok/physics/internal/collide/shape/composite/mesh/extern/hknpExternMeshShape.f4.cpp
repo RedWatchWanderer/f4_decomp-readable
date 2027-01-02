@@ -515,7 +515,7 @@ struct hknpExternMeshShapeGeometry {
     virtual void u3();
     virtual void u4();
     virtual void u5();
-    virtual unsigned short getMaterialId(unsigned int leafIdx);
+    virtual unsigned short getTriangleShapeTag(unsigned int leafIdx);
 };
 
 struct hknpExternMeshShape {
@@ -543,7 +543,7 @@ struct hknpShapeTagCodec {
     virtual void u2();
     virtual void u3();
     virtual void u4();
-    virtual void filter(unsigned short matId, int queryType, const hknpBody* body, const void* rootShape, const void* leafShape, unsigned int shapeKey, void* unused, hknpQueryFilterData* outData);
+    virtual void decode(unsigned short matId, int queryType, const hknpBody* body, const void* rootShape, const void* leafShape, unsigned int shapeKey, void* unused, hknpQueryFilterData* outData);
 };
 
 struct hknpFilterInput {
@@ -667,8 +667,8 @@ namespace hknpExternMeshShapeInternals {
 
             if (m_queryContext->m_shapeTagCodec != 0) {
                 hknpQueryFilterData fdata = *m_targetShapeFilterData;
-                unsigned short matId = m_targetShape->m_geometry->getMaterialId(leafIdx);
-                m_shapeTagCodec->filter(matId, 5, m_targetShapeInfo->m_body, m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &fdata);
+                unsigned short matId = m_targetShape->m_geometry->getTriangleShapeTag(leafIdx);
+                m_shapeTagCodec->decode(matId, 5, m_targetShapeInfo->m_body, m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &fdata);
 
                 if (m_query->m_filter != 0) {
                     hknpFilterInput inA;

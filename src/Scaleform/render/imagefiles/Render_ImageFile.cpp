@@ -352,17 +352,17 @@ class ImageFileReader
 {
 public:
     virtual void unknown000();
-    virtual uint32_t unknown008();
-    virtual bool unknown010();
+    virtual uint32_t GetFormat();
+    virtual bool IsReader();
 };
 
 ImageFileReader* ImageFileHandlerRegistry::GetReader(ImageFileFormat format)
 {
     for (uint64_t index = 0; index < Handlers_Data_Size; ++index)
     {
-        if (!Handlers_Data_Data[index]->unknown010())
+        if (!Handlers_Data_Data[index]->IsReader())
             continue;
-        if (Handlers_Data_Data[index]->unknown008() == format)
+        if (Handlers_Data_Data[index]->GetFormat() == format)
             return Handlers_Data_Data[index];
     }
     return nullptr;

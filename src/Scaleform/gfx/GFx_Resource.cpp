@@ -3213,7 +3213,7 @@ namespace GFx {
     class ResourceWeakLib {
     public:
         virtual ~ResourceWeakLib();
-        virtual void RemoveResource(Resource* pres);
+        virtual void RemoveResourceOnRelease(Resource* pres);
     };
 
     class Resource {
@@ -3224,7 +3224,7 @@ namespace GFx {
         {
             if (_InterlockedDecrement(&RefCount) == 0) {
                 if (pLib) {
-                    pLib->RemoveResource(this);
+                    pLib->RemoveResourceOnRelease(this);
                     pLib = 0;
                 }
                 delete this;

@@ -20070,7 +20070,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetBody();
+    virtual void* IsbhkNPCollisionObject();
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
@@ -20163,7 +20163,7 @@ uint32_t SetSceneCollisionFilterBit14(NiAVObject* object, CollisionTraversalStat
     if (object) {
         bhkNPCollisionObject* collision = object->m_spCollisionObject;
         if (collision) {
-            if (collision->GetBody()) {
+            if (collision->IsbhkNPCollisionObject()) {
                 CFilter filterInfo = collision->GetCollisionFilterInfo();
                 filterInfo.uiFilter |= (1u << 14);
                 collision->SetFilterInfo(filterInfo.uiFilter);

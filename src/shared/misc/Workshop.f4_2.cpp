@@ -489,6 +489,7 @@ public:
     }
 
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& hit) = 0;
     virtual bool hasHit() const = 0;
@@ -680,6 +681,7 @@ public:
     }
 
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& hit) = 0;
     virtual bool hasHit() const = 0;
@@ -871,6 +873,7 @@ public:
     }
 
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& hit) = 0;
     virtual bool hasHit() const = 0;
@@ -1062,6 +1065,7 @@ public:
     }
 
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& hit) = 0;
     virtual bool hasHit() const = 0;

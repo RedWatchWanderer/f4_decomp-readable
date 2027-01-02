@@ -2314,7 +2314,7 @@ void hkArray_hkDataClass_Cinfo_Member::Clear() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x18);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (uint32_t)(cap & 0x3fffffff) * 0x18);
     }
     m_data = 0;
     m_capacityAndFlags = (int32_t)0x80000000u;

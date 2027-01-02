@@ -482,7 +482,7 @@ class AnimationSpeedContour {
 public:
     virtual ~AnimationSpeedContour();
     virtual void GetGraphSpeedForRequestedSpeedAndDirectionImpl();
-    virtual bool Evaluate(float time, void* context);
+    virtual bool GetOptimalSpeedsForDirectionImpl(float time, void* context);
 };
 
 // src: RTTI (.?AVCollectionAnimationSpeedContour@@); fields from this function
@@ -518,7 +518,7 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float afDirectionC, v
         }
         AnimationSpeedContour* contour = collection->ContourA_pBuffer[ui];
         if (contour) {
-            if (contour->Evaluate(afDirectionC, arOptimalSpeedA) || breturnVal) {
+            if (contour->GetOptimalSpeedsForDirectionImpl(afDirectionC, arOptimalSpeedA) || breturnVal) {
                 breturnVal = true;
             }
         }

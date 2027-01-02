@@ -538,7 +538,7 @@ public:
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void SetChanged(bool abChanged);
+    virtual void SetAltered(bool abChanged);
 
     void AddNavMeshInfo(NavMeshInfo* apNavMeshInfo);
 
@@ -583,7 +583,7 @@ void NavMeshInfoMap::AddNavMeshInfo(NavMeshInfo* apNavMeshInfo)
     InfoMap.table.SetAt(apNavMeshInfo->GetID(), apNavMeshInfo);
     if (bInit)
         AddInfoToCellKeyMap(apNavMeshInfo);
-    SetChanged(true);
+    SetAltered(true);
 }
 }   // namespace ns_NavMeshInfoMap_AddNavMeshInfo
 

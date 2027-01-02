@@ -482,13 +482,17 @@ namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame {
 // handle)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void DoWriteNumericID(); virtual void DoWritePathingRequest();
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0; virtual void DoWriteNumericID(); virtual void DoWritePathingRequest();
     virtual void DoWritePathingSolution(const void* handle);
 };
 
@@ -510,12 +514,12 @@ void BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite* stream, 
 // at +0x40, the floats at +0x44 and +0x48, the bounds at +0x58, the handle at +0x308 and the float at +0x310.
 void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamWrite* arStream)
 {
-    arStream->WriteUInt32(agent->eState);
-    arStream->WriteFloat(agent->fNormalizedDeceleration);
-    arStream->WriteFloat(agent->fTimeSinceLastRequest);
+    arStream->DoWrite(agent->eState);
+    arStream->DoWrite(agent->fNormalizedDeceleration);
+    arStream->DoWrite(agent->fTimeSinceLastRequest);
     BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->CurrentObstacles);
     arStream->DoWritePathingSolution(agent->spPath);
-    arStream->WriteFloat(agent->fNormalizedPathSpeed);
+    arStream->DoWrite(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
 
@@ -525,17 +529,17 @@ namespace ns_MovementPlannerAgentNavmeshBounds_LoadGame {
 // 14 a handle)
 class BSPathingStreamRead {
 public:
-    virtual void v00();
-    virtual void ReadFloat(float* value);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
+    virtual bool DoRead(bool &) = 0;
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float* value);
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void v11();
     virtual void v12();
     virtual void DoReadPathingRequest();
@@ -562,17 +566,17 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
 {
     {
         uint32_t value;
-        arStream.ReadUInt32(&value);
+        arStream.DoRead(&value);
         agent->eState = value;
     }
-    arStream.ReadFloat(&agent->fNormalizedDeceleration);
-    arStream.ReadFloat(&agent->fTimeSinceLastRequest);
+    arStream.DoRead(&agent->fNormalizedDeceleration);
+    arStream.DoRead(&agent->fTimeSinceLastRequest);
     BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->CurrentObstacles);
     arStream.DoReadPathingSolution(agent->spPath);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }
-    arStream.ReadFloat(&agent->fNormalizedPathSpeed);
+    arStream.DoRead(&agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_LoadGame
 
@@ -1146,13 +1150,16 @@ class MovementPlannerAgentNavmeshBounds;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1216,13 +1223,16 @@ class MovementPlannerAgentNavmeshBounds;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

@@ -2442,7 +2442,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess (slot 1, called when the count reaches zero)
+    virtual void DeleteThis();  // name is a guess (slot 1, called when the count reaches zero)
 
     unsigned int uiRefCount;  // +08
 };
@@ -2454,7 +2454,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3895,7 +3895,7 @@ struct BSTSmartPointer_CombatPathingRequest {
 
 struct CombatCoverSearch {
     virtual void V0();
-    virtual void ReleaseThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3910,7 +3910,7 @@ struct SmartPtr2 {
     }
     ~SmartPtr2() {
         if (ptr && _InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
-            ptr->ReleaseThis();
+            ptr->DeleteThis();
         }
     }
 };

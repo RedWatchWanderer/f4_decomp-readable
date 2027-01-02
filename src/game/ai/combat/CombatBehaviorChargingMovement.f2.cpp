@@ -2776,8 +2776,8 @@ struct BSTSmallArray {
 
 struct AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3 {
     virtual void V0() = 0;
-    virtual void GetNeighbors(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n, BSTSmallArray* out) = 0;
-    virtual bool IsGoal(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n) = 0;
+    virtual void GetNodeConnections(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n, BSTSmallArray* out) = 0;
+    virtual bool IsGoalNode(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
@@ -2795,13 +2795,13 @@ extern "C" void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNo
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
 bool AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3::AdvanceSearch() {
-    if (IsGoal(pLastSearchedNode)) {
+    if (IsGoalNode(pLastSearchedNode)) {
         pBestNodeSoFar = pLastSearchedNode;
         pLastSearchedNode = 0;
         return true;
     }
     ConnectedNodes.Clear();
-    GetNeighbors(pLastSearchedNode, &ConnectedNodes);
+    GetNodeConnections(pLastSearchedNode, &ConnectedNodes);
     for (uint32_t i = 0; i < ConnectedNodes.iSize; ++i) {
         AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n = ConnectedNodes.Data()[i];
         float f0 = n->fCost;
@@ -3555,7 +3555,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (frontier.index.find(key, node)) {
@@ -3732,7 +3732,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (frontier.index.find(key, node)) {
@@ -5440,7 +5440,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyTun
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -5701,7 +5701,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCha
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;

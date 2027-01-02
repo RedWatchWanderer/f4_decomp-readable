@@ -1752,11 +1752,11 @@ namespace ns_atexit_bRangingDebugDraw {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1781,7 +1781,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1800,11 +1799,11 @@ namespace ns_atexit_fMinDistToJogC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1829,7 +1828,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1848,11 +1846,11 @@ namespace ns_atexit_fMinDistToRunC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1877,7 +1875,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1896,11 +1893,11 @@ namespace ns_atexit_fMinDistToWalkFastC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1925,7 +1922,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1944,11 +1940,11 @@ namespace ns_atexit_fRangingComfortZoneEndSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1973,7 +1969,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1992,11 +1987,11 @@ namespace ns_atexit_fRangingComfortZoneFalloffDistanceSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2021,7 +2016,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2040,11 +2034,11 @@ namespace ns_atexit_fRangingComfortZoneFarHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2069,7 +2063,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2088,11 +2081,11 @@ namespace ns_atexit_fRangingComfortZoneNearHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2117,7 +2110,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2136,11 +2128,11 @@ namespace ns_atexit_fRangingComfortZoneStartSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2165,7 +2157,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2184,11 +2175,11 @@ namespace ns_atexit_fRangingCompanionFailsAtDistanceRatio {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2213,7 +2204,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2232,11 +2222,11 @@ namespace ns_atexit_fRangingGoalRadiusSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2261,7 +2251,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2280,11 +2269,11 @@ namespace ns_atexit_fRangingLeaderLOSHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2309,7 +2298,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2367,11 +2355,11 @@ namespace ns_atexit_fRangingSearchDistanceSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2396,7 +2384,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2415,11 +2402,11 @@ namespace ns_atexit_fRangingStickyHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2444,7 +2431,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2463,11 +2449,11 @@ namespace ns_atexit_fRangingTargetDirDoesNotCrossLeaderHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2492,7 +2478,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2511,11 +2496,11 @@ namespace ns_atexit_fRangingTargetInCameraFrustumHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2540,7 +2525,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2559,11 +2543,11 @@ namespace ns_atexit_fRangingearchHeightSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2588,7 +2572,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2607,11 +2590,11 @@ namespace ns_atexit_uRangingCompanionFailsBeforeWarpAttempt {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2636,7 +2619,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

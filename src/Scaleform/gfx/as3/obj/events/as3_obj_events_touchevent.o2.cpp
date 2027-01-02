@@ -12796,13 +12796,13 @@ public:
     virtual void v21();
     void clone(SPtr<Event>& result);
 
-    virtual SPtr<Event> CreateEvent();
+    virtual SPtr<Event> Clone();
 };
 
 // src: PC_PDB_2019 0x142226a20
 void StatusEvent::clone(SPtr<Event>& result)
 {
-    result.SetPtr(CreateEvent().pObject);
+    result.SetPtr(Clone().pObject);
 }
 
 } }

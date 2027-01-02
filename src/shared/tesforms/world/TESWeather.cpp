@@ -293,7 +293,7 @@ class TESWeather {
 public:
     virtual ~TESWeather();
 
-    virtual void unimplementedVirtual();  // src: RTTI (TESWeather vtable)
+    virtual void GetFormComponentType();  // src: RTTI (TESWeather vtable)
 
     char beforeSkyStatics[0x20];                    // 0x008
     TESTexture1024 cloudTexture[32];                  // 0x028

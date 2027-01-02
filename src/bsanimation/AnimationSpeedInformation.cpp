@@ -1311,7 +1311,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual int64_t Read(void* buffer, uint64_t size);     // +0x28
+    virtual int64_t DoRead(void* buffer, uint64_t size);     // +0x28
 
     void LoadStringHelper_BSStaticStringT_260(void* out);
 
@@ -1332,7 +1332,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*
 void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
     uint8_t ucsize = 0;
-    m_uiAbsoluteCurrentPos += Read(&ucsize, 1);
+    m_uiAbsoluteCurrentPos += DoRead(&ucsize, 1);
     if (!ucsize)
     {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, "");
@@ -1342,7 +1342,7 @@ void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
     MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, ucsize, 8);
     char* preadString = (char*)stringBuffer.pPtr;
     uint32_t n = ucsize;
-    m_uiAbsoluteCurrentPos += Read(preadString, n);
+    m_uiAbsoluteCurrentPos += DoRead(preadString, n);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, preadString);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
 }
@@ -1459,7 +1459,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* buffer);
@@ -1468,7 +1468,7 @@ struct NiBinaryStream {
 // Reads 1 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 1);
+    m_uiAbsoluteCurrentPos += DoRead(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream
 
@@ -1508,7 +1508,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* buffer);
@@ -1517,7 +1517,7 @@ struct NiBinaryStream {
 // Reads 1 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 1);
+    m_uiAbsoluteCurrentPos += DoWrite(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream
 

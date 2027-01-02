@@ -107,7 +107,7 @@ struct HUDActionPointMeter {
     virtual void UpdateDisplayObject();
     virtual void UpdateHUDMode();
     virtual void SetColor();
-    virtual uint8_t ReadMeterState();
+    virtual uint8_t CanBeVisible();
 
     char unknown[0xc0];
     MeterControl control;
@@ -119,7 +119,7 @@ struct HUDActionPointMeter {
 void HUDActionPointMeter::HUDComponentBase_UpdateHUDMode()
 {
     HUDModes_OnHUDModesChanged(&control);
-    const uint8_t bvisible = ReadMeterState();
+    const uint8_t bvisible = CanBeVisible();
     const float newAlpha = bvisible ? 100.0f : 0.0f;
     {
         MeterUpdate_BSGFxDisplayObjectScopedUpdate_dtor update;
@@ -355,7 +355,7 @@ struct Object
     virtual void unk03();
     virtual void unk04();
     virtual void unk05();
-    virtual void Update(); // slot 6
+    virtual void SetColor(); // slot 6
 
     void HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor);
 
@@ -369,7 +369,7 @@ void Object::HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor)
     if (DisplayWarningColor != aDisplayWarningColor)
     {
         DisplayWarningColor = aDisplayWarningColor;
-        Update();
+        SetColor();
     }
 }
 

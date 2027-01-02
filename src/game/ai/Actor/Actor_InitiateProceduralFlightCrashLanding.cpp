@@ -93,7 +93,7 @@ struct SmartPtrRef {
 class BSPathingRequest {
 public:
     virtual void Release(int flags);
-    virtual uint32_t GetKind();
+    virtual uint32_t GetType();
     long refCount; // 0x08
     uint32_t pad0C;
     BSPathingLocation locStart; // 0x10..0x40
@@ -268,7 +268,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
                 reinterpret_cast<Actor*>(this)->PutCreatedPackage(reinterpret_cast< ::TESPackage*>(package), true, true, false);
                 SmartPtrRef<BSPathingRequest> currReq;
                 ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(this), &currReq);
-                if (currReq.pPtr && currReq.pPtr->GetKind() == PathingRequestFlyLand_GetClassType())
+                if (currReq.pPtr && currReq.pPtr->GetType() == PathingRequestFlyLand_GetClassType())
                     Actor_ClearPath(this);
             } else {
                 Actor_StopFlight(this, true);

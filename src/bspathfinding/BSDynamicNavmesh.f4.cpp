@@ -1474,7 +1474,7 @@ struct BSNavmeshExternalConnection {
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 
     uint32_t uiRefCount;          // +0x08 (NavMesh +0x30)
     uint8_t pad0c[0x34];          // +0x0c..+0x3f
@@ -1639,7 +1639,7 @@ void DynamicNavmesh::BuildThread::Finish() {
                         if (uiAdjID) {
                             BSNavmeshInfo* pAdj = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(uiAdjID);
                             if (pAdj)
-                                pAdj->RemoveAdjacentDynamicMesh(spprevNavmesh->GetNavmeshID());
+                                pAdj->RemoveAdjacentDynamicMesh(spprevNavmesh->QNavmeshID());
                         }
                     }
                 }
@@ -1698,7 +1698,7 @@ void DynamicNavmesh::BuildThread::Finish() {
         for (BSTArrayIter<uint32_t> pAdjIt(adjNavmeshes.begin()), pAdjEnd(adjNavmeshes.end()); pAdjIt != pAdjEnd; ++pAdjIt) {
             BSNavmeshInfo* pAdj = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(*pAdjIt);
             if (pAdj)
-                pAdj->DynamicAdjA.AddUnique(rIt.spNavmesh->GetNavmeshID());
+                pAdj->DynamicAdjA.AddUnique(rIt.spNavmesh->QNavmeshID());
         }
     }
 

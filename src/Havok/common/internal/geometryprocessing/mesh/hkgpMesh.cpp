@@ -15105,7 +15105,7 @@ void hkArray::hkArray_clearAndDeallocate_hkgpMesh()
     m_size = 0;
     if (m_capacityAndFlags >= 0)
     {
-        GetAllocator().Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 0x20);
+        GetAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 0x20);
     }
     m_data = NULL;
     m_capacityAndFlags = 0x80000000;

@@ -773,7 +773,7 @@ class ActorValueOwner
 public:
     virtual void slot0();
     virtual float GetValue(const LocalActorValueInfo* akInfo) const;
-    virtual float GetBaseValue(const LocalActorValueInfo* akInfo) const;
+    virtual float GetPermanentActorValue(const LocalActorValueInfo* akInfo) const;
 };
 
 class ActorBase
@@ -807,7 +807,7 @@ float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const LocalActor
     {
         const LocalActorValueInfo* pAV = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
         const LocalActorValueInfo* pClamp = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
-        float fendurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetBaseValue(pAV));
+        float fendurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetPermanentActorValue(pAV));
         int iLevel = Actor_GetLevel(pActor) - 1;
         int iBonus = iLevel > 0 ? iLevel : 0;
         fHealth = (fHealthEnduranceMult_uValue_str * fendurance + fHealthEnduranceOffset_uValue_str) * (float)iBonus + fAVDHealthStartEndMult_uValue_str * fendurance;
@@ -1074,7 +1074,7 @@ public:
     virtual void GetFormDetailedString();
     virtual void GetKnown();
     virtual void GetRandomAnim();
-    virtual bool Check(int arg);        // 0xe8
+    virtual bool GetPlayable(int arg);        // 0xe8; original: bool GetPlayable(const TBO_InstanceData *) const
 };
 
 class Actor
@@ -1097,7 +1097,7 @@ bool AVDeriveRegenRate_CheckException(const Actor& arActor, const ActorValueInfo
     if (&arInfo == BSTSingletonImplicit<ActorValue>::QInstance().pTarget
         && bHealthRegenFromRacePlayerOnly_uValue_str
         && &arActor != TESObjectREFR_pPlayerRefr
-        && arActor.pRace->Check(0)
+        && arActor.pRace->GetPlayable(0)
         && !arActor.GetEssential(true))
         return true;
     return false;
@@ -2089,11 +2089,11 @@ namespace ns_atexit_bHealthRegenFromRacePlayerOnly {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2118,7 +2118,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

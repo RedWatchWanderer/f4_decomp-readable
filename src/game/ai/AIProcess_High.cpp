@@ -3254,9 +3254,9 @@ protected:
 
 public:
     virtual ~ActionInput() throw();
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -3285,9 +3285,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
     TESActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target,
@@ -17902,11 +17902,11 @@ public:
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
     virtual void DoGetEulerAngles();
-    virtual float GetMovementSpeed() const;
+    virtual float DoGetMovementSpeed() const;
     virtual void DoGetAnimationSpeed();
     virtual void DoGetCurrentSpeed();
-    virtual void GetDesiredLocation(NiPoint3& arLocation) const;
-    virtual void GetEulerAngles(NiPoint3& arAngles) const;
+    virtual void DoGetRotationSpeed(NiPoint3& arLocation) const;
+    virtual void DoGetMovementRotation(NiPoint3& arAngles) const;
 };
 
 class ActorBase {
@@ -17950,17 +17950,17 @@ void AIProcess::SetDesiredPathingDataFromMovementController(const Actor& arActor
             arActor.QMovementControllerNPC()->GetInterface(&IMovementQueryDesiredDeltas_TypeString));
         if (pqueryDeltas) {
             NiPoint3 movementEuler;
-            arActor.GetEulerAngles(movementEuler);
+            arActor.DoGetMovementRotation(movementEuler);
             MovementUtils::ComputeDirectionFromEulerAngles(movementEuler, pHigh->PathingCurrentMovementSpeed);
-            pHigh->PathingCurrentMovementSpeed *= arActor.GetMovementSpeed();
-            arActor.GetDesiredLocation(pHigh->PathingCurrentRotationSpeed);
+            pHigh->PathingCurrentMovementSpeed *= arActor.DoGetMovementSpeed();
+            arActor.DoGetRotationSpeed(pHigh->PathingCurrentRotationSpeed);
             pHigh->PathingDesiredPosition = NiPoint3_ZERO;
             pqueryDeltas->GetLocation(pHigh->PathingDesiredOrientation);
             NiPoint3 desiredMovementAngle;
             pqueryDeltas->GetDesiredAngles(desiredMovementAngle);
             MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementAngle - pHigh->PathingDesiredOrientation, pHigh->PathingDesiredMovementSpeed);
             pHigh->PathingDesiredMovementSpeed *= pqueryDeltas->GetSpeed();
-            arActor.GetDesiredLocation(pHigh->PathingDesiredRotationSpeed);
+            arActor.DoGetRotationSpeed(pHigh->PathingDesiredRotationSpeed);
             pHigh->bPathingRequestQuickTurn = false;
         }
     }
@@ -19668,9 +19668,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -19699,9 +19699,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, Actor *source, BGSAction *action,

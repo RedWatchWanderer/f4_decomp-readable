@@ -56,7 +56,7 @@ void NiSwitchStringExtraData::NiSwitchStringExtraData_CopyMembers(NiSwitchString
 // @f4 0x141bd55a0  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:136
 namespace ns_NiSwitchStringExtraData_LoadBinary {
 // Reference: FNV niswitchstringextradata.cpp counted link-array load; target uses x64 virtual stream Read and position accounting.
-struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);m_uiAbsoluteCurrentPos+=read;return read;}};
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 DoRead(void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=DoRead(p,bytes);m_uiAbsoluteCurrentPos+=read;return read;}};
 template<class T>inline void Load(NiBinaryStream* stream,T* value,unsigned int n){stream->BinaryRead(value,n*sizeof(T));}
 class NiSearchPath;
 class BSFixedString;

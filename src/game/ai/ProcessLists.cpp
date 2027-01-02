@@ -6793,7 +6793,7 @@ public:
     virtual void Unk_89();
     virtual void Unk_8A();
     virtual void Unk_8B();
-    virtual ProcessData* GetProcessData();
+    virtual ProcessData* Get3D();
 
     BSHandleRefObject handleRefObject;
     uint8_t unk30[0xb8 - 0x30];
@@ -6911,7 +6911,7 @@ uint32_t ProcessLists_lambda_8375d86d_operator_call(ActorCollector* collector, T
     Actor* actor = form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
     if (actor->pParentCell && actor->pParentCell->cCellState == 8 && !actor->IsDeleted() &&
         !actor->IsDisabled() && actor != TESObjectREFR_pPlayerRefr && Actor_ShouldAIProcessActor(actor) &&
-        actor->GetProcessData() && actor->GetProcessData()->target) {
+        actor->Get3D() && actor->Get3D()->target) {
         collector->Collect(actor);
     }
     return BSContainer::Continue;
@@ -15383,11 +15383,11 @@ namespace ns_atexit_bTaskletActorSceneGraphUpdates {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15412,7 +15412,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15431,11 +15430,11 @@ namespace ns_atexit_fClothLODDistanceSqr {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15460,7 +15459,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -15479,11 +15477,11 @@ namespace ns_atexit_fClothTimingBudget {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -15508,7 +15506,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

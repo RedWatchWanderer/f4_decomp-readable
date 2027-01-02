@@ -636,7 +636,7 @@ struct BGSInventoryItem
 	struct CheckStackIDFunctor : StackDataCompareFunctor
 	{
 		CheckStackIDFunctor(uint32_t a_id) : stackID(a_id) {}
-		virtual bool Compare(void* a_stack) const;
+		virtual bool CompareData(void* a_stack) const;
 
 		uint32_t stackID;
 	};
@@ -651,7 +651,7 @@ struct BGSInventoryItem
 struct SetTimeLeftFunctor : StackDataWriteFunctor
 {
 	SetTimeLeftFunctor(float a_time) : timeLeft(a_time) {}
-	virtual void Write(void* a_owner, void* a_stack);
+	virtual void WriteDataImpl(void* a_owner, void* a_stack);
 
 	float timeLeft;
 };

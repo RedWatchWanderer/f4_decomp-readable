@@ -1143,7 +1143,7 @@ public:
     virtual void Unk139();
     virtual void Unk140();
     virtual void Unk141();
-    virtual bool IsInThirdPerson() const;   // 142
+    virtual bool Is3rdPersonVisible() const;   // 142
     virtual void Unk143();
     virtual void Unk144();
     virtual void Unk145();
@@ -1172,7 +1172,7 @@ bool LocalPlayerCharacter::PlayerCharacter_GetBehaviorRootData(bool abOnlyCollec
         BehaviorRootArray::iterator iter(arBehaviorRootA, 0);
         while (abOnlyCollectActiveRoots && iter != BehaviorRootArray::iterator(arBehaviorRootA, arBehaviorRootA.uiSize))
         {
-            if (iter->bFirstPerson != !IsInThirdPerson())
+            if (iter->bFirstPerson != !Is3rdPersonVisible())
             {
                 uint32_t uiIndex = (uint32_t)(iter.pItem - arBehaviorRootA.pData);
                 arBehaviorRootA.BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Remove(uiIndex, 1);
@@ -10962,7 +10962,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10971,7 +10971,7 @@ void BSTArray_ForEach_lambda_247a5d98(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_247a5d98(plist, arFunc);
         --plist->ucIterating;

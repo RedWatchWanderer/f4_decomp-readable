@@ -3216,7 +3216,7 @@ public:
 class NiRefObject {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess (slot 1, called when the count reaches zero)
+    virtual void DeleteThis();  // name is a guess (slot 1, called when the count reaches zero)
     long uiRefCount;
 };
 
@@ -3225,7 +3225,7 @@ public:
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount() {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

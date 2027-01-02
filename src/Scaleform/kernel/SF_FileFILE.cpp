@@ -206,9 +206,9 @@ public:
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual int64_t GetPosition();      // +0x28
+    virtual int64_t LTell();      // +0x28
     virtual void v06();
-    virtual int64_t GetEnd();           // +0x38
+    virtual int64_t LGetLength();           // +0x38
 
     int64_t Scaleform_FILEFile_BytesAvailable();
 
@@ -218,8 +218,8 @@ public:
 
 int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
 {
-    int64_t start = GetPosition();
-    int64_t end = GetEnd();
+    int64_t start = LTell();
+    int64_t end = LGetLength();
     int code;
     if (start != -1 && end != -1)
     {

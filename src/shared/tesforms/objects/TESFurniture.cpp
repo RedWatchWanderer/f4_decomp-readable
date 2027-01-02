@@ -1577,7 +1577,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual void* GetObjectTemplateData();
+    virtual void* GetObjectTemplate();
 
     void* GetComponentsFURN(uint32_t type);
 
@@ -1593,7 +1593,7 @@ void* RecordedForm::GetComponentsFURN(uint32_t auiType)
 {
     void* pcomp = 0;
     if (auiType == 0x544a424f)  // 'OBJT'
-        pcomp = GetObjectTemplateData();
+        pcomp = GetObjectTemplate();
     else if (auiType == 0x41505041)  // 'APPA'
         pcomp = appearanceData;
     else if (auiType == 0x544e4343)  // 'CCNT'

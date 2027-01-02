@@ -11170,7 +11170,7 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData() {}
-    virtual bool Differs(const BSExtraData* other) const;
+    virtual bool CompareImpl(const BSExtraData* other) const;
 };
 
 class ExtraLevCreaModifier : public BSExtraData

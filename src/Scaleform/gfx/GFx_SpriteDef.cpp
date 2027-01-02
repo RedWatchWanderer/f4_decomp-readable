@@ -1213,7 +1213,7 @@ struct PlaceObjectVtblBase {
     virtual void tag4() {}
     virtual void tag5() {}
     virtual void tag6() {}
-    virtual void tag7(void* arg) {}
+    virtual void Trace(void* arg) {}
     void* basePad;
 };
 
@@ -1266,7 +1266,7 @@ public:
 
 void GFxPlaceObjectUnpacked::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, unsigned int frame)
 {
-    tag7("\n");
+    Trace("\n");
 
     const __int32 key = Pos.Depth;
     __int64 count = psnapshot->SnapshotSortedArray_Data_Size;

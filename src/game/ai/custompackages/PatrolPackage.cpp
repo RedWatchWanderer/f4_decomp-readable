@@ -981,11 +981,11 @@ namespace ns_PatrolActorPackageData_StartAtNearestPoint {
 class ExtraDataList;
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void deleteThis();
+  virtual void DeleteThis();
   long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      deleteThis();
+      DeleteThis();
   }
 };
 class TESObjectREFR {

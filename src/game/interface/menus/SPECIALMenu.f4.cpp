@@ -307,7 +307,7 @@ public:
 class __declspec(novtable) GameMenuBase : public IMenu {
 public:
     __forceinline virtual ~GameMenuBase() {}
-    virtual void UpdateButtons();
+    virtual void MapCodeObjectFunctions();
 };
 
 class SPECIALMenu : public GameMenuBase {

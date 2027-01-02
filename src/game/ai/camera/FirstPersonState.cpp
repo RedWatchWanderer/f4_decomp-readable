@@ -1212,7 +1212,7 @@ public:
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetSitSleepState() const;   // slot 36 (+0x120)
+    virtual int DoGetSitSleepState() const;   // slot 36 (+0x120)
 };
 
 class PlayerCharacter : public TESObjectREFR, public MagicTarget, public ActorState {
@@ -1225,7 +1225,7 @@ extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // Player
 // src: PC_PDB_2019 0x1412447c0
 void FirstPersonState::Set3rdPersonSittingValues()
 {
-    if (pPlayer->GetSitSleepState() == 3) {
+    if (pPlayer->DoGetSitSleepState() == 3) {
         PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         if (pCamera->IsInThirdPerson()) {
             const float fRotation = pPlayer->GetHeading() + fSittingRotation;

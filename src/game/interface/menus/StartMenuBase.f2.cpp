@@ -138,7 +138,7 @@ public:
     virtual void InitMainList();
     virtual void GetIsMenuReady();
     virtual void SaveSettings_Derived();
-    virtual void OnMenuReady();
+    virtual void SetMenuColor();
 
     void StartMenuBase_InitializeMovie();
 
@@ -286,7 +286,7 @@ void MainMenu::StartMenuBase_InitializeMovie()
     ShaderFXObjectsA.PushBack(pMotD);
 
     GameMenuBase_SetUpButtonBar(this, buttonHintBar.bar, "ButtonHintBar_mc", PLAYER_SET_COLOR);
-    OnMenuReady();
+    SetMenuColor();
     Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.object, 0, "InitMenu", 0, 0, MenuObj.IsDisplayObject());
     ReleaseValue(&dataVersionVal);
 }

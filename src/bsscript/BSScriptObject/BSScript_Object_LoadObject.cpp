@@ -18,7 +18,7 @@ class BSStorage {
     virtual size_t getPosition() const = 0;
     virtual int seek(size_t, int) const = 0;
     // Each read tests the 32-bit status for zero.
-    virtual int read(size_t, void*) const = 0;
+    virtual int Read(size_t, void*) const = 0;
 };
 
 extern int BSsprintf_char_uint64(char* apBuffer, size_t auiSize, const char* apFormat, ...);
@@ -67,7 +67,7 @@ extern __declspec(thread) unsigned etMemContextS;
 
 template <class T> static inline bool Read(const BSStorage& storage, T& value) {
     T read;
-    const int status = storage.read(sizeof(T), &read);
+    const int status = storage.Read(sizeof(T), &read);
     if (!status)
         value = read;
     return !status;
@@ -260,7 +260,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
 
     unsigned int uiNumVars;
     bool bresult;
-    if (bsuccess && arkStorage.read(sizeof(uiNumVars), &uiNumVars) == 0) {
+    if (bsuccess && arkStorage.Read(sizeof(uiNumVars), &uiNumVars) == 0) {
         bresult = true;
         BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> kvarIndexArray;
         bool bindexValid = false;

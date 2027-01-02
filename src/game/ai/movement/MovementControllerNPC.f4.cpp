@@ -436,7 +436,7 @@ public:
   virtual bool WriteFloat(float afValue);
   virtual void Reserved02();
   virtual void Reserved03();
-  virtual bool WriteUInt(unsigned auiValue);
+  virtual bool DoWrite(unsigned auiValue);
   virtual void Reserved05();
   virtual void Reserved06();
   virtual void Reserved07();
@@ -458,7 +458,7 @@ template <> struct Trait<bool> {
 };
 template <> struct Trait<unsigned> {
   static bool Write(BSPathingStreamWrite &arStream, const unsigned &arValue) {
-    return arStream.WriteUInt(arValue);
+    return arStream.DoWrite(arValue);
   }
 };
 template <> struct Trait<NiPoint3> {
@@ -482,7 +482,7 @@ public:
   virtual ~MovementMessage();
   virtual unsigned GetMessageType() const;
   virtual unsigned GetClassType() const;
-  virtual void Save(BSPathingStreamWrite &arStream) const;
+  virtual void Write(BSPathingStreamWrite &arStream) const;
 };
 class MovementMessagePlayIdle : public MovementMessage {};
 
@@ -605,7 +605,7 @@ __forceinline void SaveMessages(BSPathingStreamWrite &arStream, const MessageArr
     const BSTSmartPointer<MovementMessage> &rspMessage = arMessages[i];
     if (rspMessage) {
       arStream.Write(rspMessage->GetClassType());
-      rspMessage->Save(arStream);
+      rspMessage->Write(arStream);
     } else {
       arStream.Write(0u);
     }
@@ -700,7 +700,7 @@ void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
     saveStream.Write(true);
     if (spIdleMessage) {
       saveStream.Write(true);
-      spIdleMessage->Save(saveStream);
+      spIdleMessage->Write(saveStream);
     } else {
       saveStream.Write(false);
     }

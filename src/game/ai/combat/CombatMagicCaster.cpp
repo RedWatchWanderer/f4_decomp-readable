@@ -1695,7 +1695,7 @@ public:
     virtual void CheckStopCast();
     virtual void CalcCastMagicChance();
     virtual void CalcMagicHoldTime();
-    virtual CombatTargetRef GetTarget(void* context);
+    virtual CombatTargetRef GetMagicTarget(void* context);
 
     uint32_t m_uiRefCount;
     CombatInventoryItemMagic* spMagicItem_m_pObject;
@@ -1707,7 +1707,7 @@ public:
 // Resolves the current target (by handle when one is set) and tests it against the caster's actor.
 bool CombatMagicCaster::CheckAlreadyCast(void* apCombatController)
 {
-    CombatHandlePtr_Actor sptarget(GetTarget(apCombatController));
+    CombatHandlePtr_Actor sptarget(GetMagicTarget(apCombatController));
     TESObjectREFR* held = sptarget.spObject.m_pObject;
     bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, actor);
     if (held)
@@ -2630,7 +2630,7 @@ public:
     virtual void CalcCastMagicChance();                                                       // 40
     virtual void CalcMagicHoldTime();                                                       // 48
     // src: reasoned name (the actor the caster aims its spell at)
-    virtual CombatHandlePtr<Actor> GetTarget(const CombatController* apCombatController) const;   // 50
+    virtual CombatHandlePtr<Actor> GetMagicTarget(const CombatController* apCombatController) const;   // 50
 
 protected:
     bool CheckCost(const CombatController* apCombatController) const;          // src: PC_PDB_2019 0x141054cc0
@@ -2673,7 +2673,7 @@ bool CombatMagicCasterRestore::CheckStartCast(const CombatController* apCombatCo
     {
         // Q14: the target is read through a pointer to the returned value; read from a named copy, the handle
         // and the cached pointer are addressed through the stack and the code is 5 bytes longer.
-        const CombatHandlePtr<Actor>* pTargetPtr = AddressOf(GetTarget(apCombatController));
+        const CombatHandlePtr<Actor>* pTargetPtr = AddressOf(GetMagicTarget(apCombatController));
         // The target is looked up by its handle when it has one, else the cached pointer is used.
         // Q14: the looked-up pointer is also kept in a plain local that is released by hand; released through the
         // proxy's own pointer, that pointer is zeroed and reloaded through the stack.

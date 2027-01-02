@@ -6,5 +6,5 @@ struct HeapAlloc {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };

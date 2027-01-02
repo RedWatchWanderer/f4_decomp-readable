@@ -1143,7 +1143,7 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const = 0;
+    virtual unsigned int GetArraySize() const = 0;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const;
 
@@ -1154,7 +1154,7 @@ public:
 // src: PC_PDB_2019 0x1422c89b0
 AbsoluteIndex ArrayBase::GetNextArrayIndex(AbsoluteIndex ind) const
 {
-    const unsigned int size = GetSize();
+    const unsigned int size = GetArraySize();
     if (!ind.IsValid())
     {
         if (size > 0)
@@ -1188,11 +1188,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1247,11 +1247,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1306,11 +1306,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1365,11 +1365,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1424,11 +1424,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)

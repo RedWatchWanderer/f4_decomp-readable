@@ -2490,7 +2490,7 @@ namespace ns_ExtraRadius_scalar_deleting_dtor {
 struct BSExtraData
 {
     virtual ~BSExtraData() {}
-    virtual uint32_t GetType() const;
+    virtual uint32_t CompareImpl() const;  // original: CompareImpl(const BSExtraData &) const
 
     BSExtraData* next;
 };

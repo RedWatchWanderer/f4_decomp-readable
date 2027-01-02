@@ -15890,7 +15890,7 @@ public:
     virtual void f9();
     virtual void f10();
     virtual void f11();
-    virtual void Release(RefCount*);
+    virtual void Free(RefCount*);
 };
 extern "C" {
     namespace Scaleform { class MemoryHeap; }
@@ -15920,7 +15920,7 @@ public:
             if (isRef) {
                 RefCount* ref = reinterpret_cast<RefCount*>(Bonus);
                 if (--ref->count == 0)
-                    reinterpret_cast<IRelease*>(Scaleform_Memory_pGlobalHeap)->Release(ref);
+                    reinterpret_cast<IRelease*>(Scaleform_Memory_pGlobalHeap)->Free(ref);
                 unsigned __int64 z = 0;
                 Flags &= 0xfffffde0;
                 Bonus = z;
@@ -16422,7 +16422,7 @@ struct Traits {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void InitOnDemand();
     char unk08pad[0x88 - 0x08];
     void* pConstructor;
     void* GetClass();
@@ -16431,7 +16431,7 @@ struct Traits {
 void* Traits::GetClass()
 {
     if (pConstructor == 0)
-        unk50();
+        InitOnDemand();
     return pConstructor;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetClass_AS3_All
@@ -16449,7 +16449,7 @@ struct Traits {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void buildCache();
+    virtual void InitOnDemand();
     char unk08pad[0x88 - 0x08];
     void* pConstructor;
     void* GetClass();
@@ -16458,7 +16458,7 @@ struct Traits {
 void* Traits::GetClass()
 {
     if (pConstructor == 0)
-        buildCache();
+        InitOnDemand();
     return pConstructor;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetClass_AS3_All_2
@@ -19203,7 +19203,7 @@ struct Traits {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void buildCache();
+    virtual void InitOnDemand();
     char unk08pad[0x88 - 0x08];
     void* pConstructor;
     void* GetConstructor();
@@ -19212,7 +19212,7 @@ struct Traits {
 void* Traits::GetConstructor()
 {
     if (pConstructor == 0)
-        buildCache();
+        InitOnDemand();
     return pConstructor;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All
@@ -19230,7 +19230,7 @@ struct Traits {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void buildCache();
+    virtual void InitOnDemand();
     char unk08pad[0x88 - 0x08];
     void* pConstructor;
     void* GetConstructor();
@@ -19239,7 +19239,7 @@ struct Traits {
 void* Traits::GetConstructor()
 {
     if (pConstructor == 0)
-        buildCache();
+        InitOnDemand();
     return pConstructor;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2

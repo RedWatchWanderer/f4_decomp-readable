@@ -8496,7 +8496,7 @@ struct BSPackedTaskQueue
     virtual void Push();
     virtual void TryPush();
     virtual void Pop();
-    virtual bool Umbra_StreamReader_readLineAppend(char* buffer); // slot 4
+    virtual bool TryPop(char* buffer); // slot 4
 
     void BSPackedTaskQueue_dtor(); // skip to the end
 };
@@ -8506,7 +8506,7 @@ void BSPackedTaskQueue::BSPackedTaskQueue_dtor()
     {
         char buffer[0x80];
         memset_2(buffer, 0, sizeof(buffer));
-        while (Umbra_StreamReader_readLineAppend(buffer))
+        while (TryPop(buffer))
         {
         }
     }

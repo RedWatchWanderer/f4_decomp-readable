@@ -9,6 +9,25 @@
 #include "types/NiPosData.h"
 
 // @f4 0x141c428b0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:230
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 namespace ns_NiPoint3Interpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -68,6 +87,31 @@ class NiObject : public NiRefObject
 {
 public:
 
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual NiTriStrips* IsTriStrips();
+    virtual BSTriShape* IsTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
+    virtual NiGeometry* IsNiGeometry();
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();
+    virtual NiTriShape* IsNiTriShape();
+    virtual NiParticles* IsParticlesGeom();
+    virtual NiParticleSystem* IsParticleSystem();
+    virtual BSLines* IsLinesGeom();
+    virtual NiLight* IsLight();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
+    virtual NiObject* CreateClone(NiCloningProcess&);
     static void operator delete(void* memory);
 };
 
@@ -99,6 +143,7 @@ private:
 
 class NiKeyBasedInterpolator : public NiObject
 {
+    virtual const NiRTTI* GetRTTI() const;
 protected:
     __declspec(nothrow) NiKeyBasedInterpolator();
 
@@ -127,6 +172,7 @@ public:
         (&m_uiLastIdx)[0] = 0;
     }
 
+    virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
 private:

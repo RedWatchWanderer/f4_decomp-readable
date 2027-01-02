@@ -2126,7 +2126,7 @@ public:
     virtual ~RefrInteraction() {}
     virtual void QSlot1() = 0;
     virtual void QSlot2() = 0;
-    virtual int QInteractionKind() const = 0;
+    virtual int QInteractMethod() const = 0;
     virtual void QSlot4() = 0;
     virtual void QSlot5() = 0;
 
@@ -2165,7 +2165,7 @@ bool Actor::GetControllingActor(NiPointer<Actor>& arspActor)
     BSTSmartPointerRefrInteraction spInteraction;
     if (!TESObjectREFR_GetInteraction::QGetInteraction(this, spInteraction))
         arspActor = this;
-    else if (!spInteraction || spInteraction->QInteractionKind() == 1)
+    else if (!spInteraction || spInteraction->QInteractMethod() == 1)
         arspActor = this;
     else
         spInteraction->GetTargetAsActor(arspActor);
@@ -2751,7 +2751,7 @@ public:
     };
 
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTargetActorHandle() const;   // +0x10
-    virtual INTERACT_METHOD GetInteractMethod() const;                                               // +0x18
+    virtual INTERACT_METHOD QInteractMethod() const;                                               // +0x18
 };
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount: the reference policy of the smart pointer below; only its
@@ -2796,7 +2796,7 @@ struct lambda_7d2858143696d6319ecb06ce2ba626af
     {
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (spInteraction) {
-            if (spInteraction->GetInteractMethod() == RefrInteraction::kPassenger)
+            if (spInteraction->QInteractMethod() == RefrInteraction::kPassenger)
                 result = Actor_Interaction_lambda_1947092a_operator_call(pCheck, spInteraction.pObject);
         }
         return result;

@@ -408,7 +408,7 @@ public:
 class IMovementSetStaticAvoider {
 public:
   virtual ~IMovementSetStaticAvoider();
-  virtual void UpdateAvoidance();
+  virtual void ResetErrorTracker();
 };
 class IMovementControllerRegisterInterface;
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent,
@@ -450,13 +450,13 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
         fErrorDistanceThreshold = fminDistanceThreshold;
       if (fTotalTimeThresholdC_uValue_str > fErrorTimeThreshold)
         fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
-      UpdateAvoidance();
+      ResetErrorTracker();
       return;
     }
   }
   fErrorDistanceThreshold = fminDistanceThreshold;
   fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
-  UpdateAvoidance();
+  ResetErrorTracker();
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_SetNewPath
 
@@ -588,13 +588,17 @@ namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame {
 // handle)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void DoWriteNumericID();
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0; virtual void DoWriteNumericID();
     virtual void DoWritePathingRequest(const void* handle);
 };
 
@@ -619,9 +623,9 @@ void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStat
     MovementErrorTracker_Write(agent->unk40, arStream);
     BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->AvoidNodes);
     arStream->DoWritePathingRequest(agent->spRequest);
-    arStream->WriteFloat(agent->fErrorDistanceThreshold);
-    arStream->WriteFloat(agent->fErrorTimeThreshold);
-    arStream->WriteUInt32(agent->eState);
+    arStream->DoWrite(agent->fErrorDistanceThreshold);
+    arStream->DoWrite(agent->fErrorTimeThreshold);
+    arStream->DoWrite(agent->eState);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame
 
@@ -631,17 +635,17 @@ namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame {
 // 13 a handle)
 class BSPathingStreamRead {
 public:
-    virtual void v00();
-    virtual void ReadFloat(float* value);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
+    virtual bool DoRead(bool &) = 0;
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float* value);
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void v11();
     virtual void v12();
     virtual void DoReadPathingRequest(void* handle);
@@ -669,10 +673,10 @@ void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStat
     MovementErrorTracker_Read(agent->unk40, &arStream);
     BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->AvoidNodes);
     arStream.DoReadPathingRequest(agent->spRequest);
-    arStream.ReadFloat(&agent->fErrorDistanceThreshold);
-    arStream.ReadFloat(&agent->fErrorTimeThreshold);
+    arStream.DoRead(&agent->fErrorDistanceThreshold);
+    arStream.DoRead(&agent->fErrorTimeThreshold);
     uint32_t value;
-    arStream.ReadUInt32(&value);
+    arStream.DoRead(&value);
     agent->eState = value;
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame
@@ -709,13 +713,16 @@ class MovementPathManagerAgentStaticAvoider;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -779,13 +786,16 @@ class MovementPathManagerAgentStaticAvoider;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1392,7 +1402,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void Reserve(uint32_t count);   // 0x20
+    virtual void DoWrite(uint32_t count);   // 0x20
 
     bool BSPathingStream_Trait_Write_BSPathingAvoidNode(void* array);
 };
@@ -1414,7 +1424,7 @@ bool BSPathingStreamWrite::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* 
 {
     SmallArray_14252f6d0* array = (SmallArray_14252f6d0*)arVal;
     uint32_t isize = array->size;
-    Reserve(isize);
+    DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i) {
         void* base = array->isLocal ? (void*)&array->external : array->external;
         BSPathingAvoidNode_Write(&((Element_14252f6d0*)base)[i], this);

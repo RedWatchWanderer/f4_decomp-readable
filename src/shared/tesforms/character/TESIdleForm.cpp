@@ -540,7 +540,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -647,7 +647,7 @@ bool TESIdleForm::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -765,7 +765,7 @@ public:
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType();
-    virtual const char* Describe(char* buffer, uint32_t size);  // 26
+    virtual const char* GetFormDetailedString(char* buffer, uint32_t size);  // 26
 
     char unk08[0x08];        // 08
     uint32_t iFormFlags;          // 10 (bit 3: deleted)
@@ -810,7 +810,7 @@ void TESIdleForm::InitItemImpl()
         TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
         if (!idle) {
             char tempstring[0x200];
-            Describe(tempstring, sizeof(tempstring));
+            GetFormDetailedString(tempstring, sizeof(tempstring));
         }
         pParentIdle = idle;
     }
@@ -820,7 +820,7 @@ void TESIdleForm::InitItemImpl()
         TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
         if (!idle) {
             char tempstring[0x200];
-            Describe(tempstring, sizeof(tempstring));
+            GetFormDetailedString(tempstring, sizeof(tempstring));
         }
         pPrevIdle = idle;
         BSFixedString_QLength(unk48);

@@ -116,11 +116,11 @@ public:
   virtual void NotifyAnimationGraphImpl();
   virtual void EventSuccessfullyProcessed();
   virtual void ModifyInitialAnimationStateImpl();
-  virtual bool GetAnimationGraphManager(ManagerPtr &arManager);
+  virtual bool GetAnimationGraphManagerImpl(ManagerPtr &arManager);
   bool HasAnimationGraphManager() const throw();
-  bool GetManager(ManagerPtr &m) throw() { return GetAnimationGraphManager(m); }
+  bool GetManager(ManagerPtr &m) throw() { return GetAnimationGraphManagerImpl(m); }
 };
-inline ManagerPtr::ManagerPtr(IAnimationGraphManagerHolder &h, bool &found) throw() : ptr(0) { found = h.GetAnimationGraphManager(*this); }
+inline ManagerPtr::ManagerPtr(IAnimationGraphManagerHolder &h, bool &found) throw() : ptr(0) { found = h.GetAnimationGraphManagerImpl(*this); }
 class TESObjectREFR {
 public:
   virtual NiAVObject *Get3D() const throw();

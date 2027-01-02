@@ -274,6 +274,7 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent() throw() {}
+    virtual unsigned int GetFormComponentType() const;
     virtual void InitializeDataComponent();
 };
 
@@ -294,6 +295,7 @@ class TESFullName : public BaseFormComponent
 {
 public:
 
+    virtual void InitializeDataComponent();
     BSFixedStringCS fullName;
 };
 

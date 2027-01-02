@@ -3,5 +3,5 @@
 
 struct NavMeshInfo {
   virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
+  virtual unsigned QNavmeshID() const;
 };

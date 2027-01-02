@@ -1344,13 +1344,16 @@ class BSTSmartPointerPathingFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1413,13 +1416,16 @@ class BSTSmartPointerPathingFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -2566,7 +2572,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void SetID(uint32_t id);
+    virtual void DoWrite(uint32_t id);
 
     bool BSTPathingFactoryManager_Write_IMovementParameters(Source** source);
 };
@@ -2575,10 +2581,10 @@ public:
 bool Listener::BSTPathingFactoryManager_Write_IMovementParameters(Source** source) {
     if (*source) {
         uint32_t id = (*source)->GetID();
-        SetID(id);
+        DoWrite(id);
         (*source)->Attach(this);
     } else {
-        SetID(0);
+        DoWrite(0);
     }
     return true;
 }

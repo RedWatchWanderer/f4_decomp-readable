@@ -887,8 +887,8 @@ public:
     virtual void SetLimit(unsigned __int64 limit);
     virtual void AddRef();
     virtual void Release();
+    virtual void* Alloc(unsigned __int64 size, const void* info);
     virtual void* Alloc(unsigned __int64 size, unsigned __int64 align, const void* info);
-    virtual void* Alloc_2(unsigned __int64 size, const void* info);
     virtual void* Realloc(void* ptr, unsigned __int64 size);
     virtual void Free(void* ptr);
 };
@@ -932,7 +932,7 @@ Scaleform::Scaleform_StringDH_ctor_MemoryHeap_char_SF_String_2::Scaleform_String
         _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
         pdesc = (StringDataDesc*)Scaleform_String_NullData;
     } else {
-        pdesc = (StringDataDesc*)pheap->Alloc_2(size + 16, nullptr);
+        pdesc = (StringDataDesc*)pheap->Alloc(size + 16, nullptr);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size;

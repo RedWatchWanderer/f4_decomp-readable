@@ -7624,14 +7624,14 @@ public:
     virtual void Unk_11();
     virtual void Unk_12();
     virtual void Unk_13();
-    virtual AngleData* GetData();
+    virtual AngleData* GetBevelFilterData();
 
     void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleGet(double* a_degrees);
 };
 
 void BevelFilter::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleGet(double* result)
 {
-    *result = static_cast<double>(GetData()->angle) * 180.0 / 3.141592653589793;
+    *result = static_cast<double>(GetBevelFilterData()->angle) * 180.0 / 3.141592653589793;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleGet
 
@@ -9805,14 +9805,14 @@ struct BevelFilter
 	virtual void Slot17();
 	virtual void Slot18();
 	virtual void Slot19();
-	virtual ColorRecord* GetRecord();
+	virtual ColorRecord* GetBevelFilterData();
     void highlightAlphaGet(double* a_result);
 };
 
 // Hands back the alpha of the owner's second colour as a fraction of 255.
 void BevelFilter::highlightAlphaGet(double* result)
 {
-	*result = GetRecord()->m_color38.a / 255.0;
+	*result = GetBevelFilterData()->m_color38.a / 255.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightAlphaGet
 
@@ -11330,14 +11330,14 @@ struct BevelFilter
 	virtual void GetNextPropertyValue();
 	virtual void FindDynamicSlot();
 	virtual void InitializeOnDemand();
-	virtual ColorRecord* GetRecord();
+	virtual ColorRecord* GetBevelFilterData();
     void shadowAlphaGet(double* a_result);
 };
 
 // Hands back the alpha of the owner's first colour as a fraction of 255.
 void BevelFilter::shadowAlphaGet(double* result)
 {
-	*result = GetRecord()->m_color34.a / 255.0;
+	*result = GetBevelFilterData()->m_color34.a / 255.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowAlphaGet
 
@@ -11365,7 +11365,7 @@ public:
     virtual void* Slot17() = 0;
     virtual void* Slot18() = 0;
     virtual void* Slot19() = 0;
-    virtual void* Slot20() = 0;
+    virtual void* GetBevelFilterData() = 0;
 public:
     void shadowAlphaSet(int32_t, double aValue);
 };
@@ -11373,7 +11373,7 @@ public:
 void BevelFilter::shadowAlphaSet(int32_t, double value)
 {
     int64_t scaled = static_cast<int64_t>(value * 255.0);
-    uint8_t* target = reinterpret_cast<uint8_t*>(Slot20());
+    uint8_t* target = reinterpret_cast<uint8_t*>(GetBevelFilterData());
     target[0x37] = static_cast<uint8_t>(scaled);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowAlphaSet

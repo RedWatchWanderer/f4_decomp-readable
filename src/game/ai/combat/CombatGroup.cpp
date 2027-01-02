@@ -5498,7 +5498,7 @@ public:
     virtual ~BSPathingLOSGridMap();
     virtual void Read();
     // src: reasoned name (slot 2, writes the map to a pathing stream)
-    virtual void SaveGame(BSPathingStreamWrite& arStream) const;
+    virtual void Write(BSPathingStreamWrite& arStream) const;
 };
 
 // src: PC_PDB_2019 (CombatBlackboard)
@@ -5606,7 +5606,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
         if (hasGridMap) {
             PathingStreamSaveGame saveGameStream;
             saveGameStream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
-            spPathingLOSGridMap.pPtr->SaveGame(saveGameStream);
+            spPathingLOSGridMap.pPtr->Write(saveGameStream);
             saveGameStream.PathingStreamSaveGame_dtor();
         }
     }

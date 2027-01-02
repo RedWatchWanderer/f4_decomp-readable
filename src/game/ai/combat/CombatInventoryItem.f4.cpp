@@ -483,7 +483,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     unsigned int uiRefCount;  // +08 (name is a guess)
 };
@@ -495,7 +495,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2619,7 +2619,7 @@ class EffectItem;
 class CombatInventoryItemMagic : public CombatInventoryItem {
 public:
     // vtable slot 22 (call [rax + 0xb0]); the other slots are placeholders
-    virtual const MagicItem* GetMagicItem() const;
+    virtual const MagicItem* GetMagic() const;
     virtual bool GetResource(CombatController* apCombatController, CombatInventoryItemResource& arResource) const;
     EffectItem* pEffect;
     float fDuration, fMagnitude, fCost;
@@ -2631,7 +2631,7 @@ bool CombatInventoryItemMagic::GetResource(CombatController* apCombatController,
     if (!(fCost <= 0.0f)) {
         CombatHandlePtr_Actor spattacker(ActorSource(apCombatController->spCachedAttacker, apCombatController->hAttacker));
         MagicSystem::CastingSource source = Actor_GetMagicCastingSource_BGSEquipSlot(spattacker.pObject, pEquipSlot);
-        arResource = CombatInventoryItemResource(MagicUtilities::GetAssociatedResource(GetMagicItem(), source), fCost);
+        arResource = CombatInventoryItemResource(MagicUtilities::GetAssociatedResource(GetMagic(), source), fCost);
         bResult = true;
     }
     return bResult;

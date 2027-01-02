@@ -135,7 +135,7 @@ namespace BSResource
     public:
         virtual ~Stream();
         virtual void unknown008();
-        virtual void unknown010();
+        virtual void DoClose();
 
         void AddRef()
         {
@@ -172,7 +172,7 @@ namespace BSResource
                 current = static_cast<long>(uiFlags);
                 next = current & 0xfffffff1;
             } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), next, current) != current);
-            unknown010();
+            DoClose();
         }
 
         unsigned int uiTotalSize;   // 0x8
@@ -695,7 +695,7 @@ namespace BSResource
     public:
         virtual ~Stream();
         virtual void unknown008();
-        virtual void unknown010();
+        virtual void DoClose();
 
         void AddRef()
         {
@@ -732,7 +732,7 @@ namespace BSResource
                 current = static_cast<long>(uiFlags);
                 next = current & 0xfffffff1;
             } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), next, current) != current);
-            unknown010();
+            DoClose();
         }
 
         unsigned int uiTotalSize;   // 0x8

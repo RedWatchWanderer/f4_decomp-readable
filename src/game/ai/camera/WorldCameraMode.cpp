@@ -728,7 +728,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetEnabled(bool enabled);  // 2D (reasoned name)
+    virtual void SetAppCulled(bool enabled);  // 2D (reasoned name)
 
     char unk008[0x100];
     uint8_t disabled : 1;  // 108
@@ -740,7 +740,7 @@ extern NiAVObject* WorldCameraMode_spCloudLayer;  // the settings object, when i
 void WorldCameraMode_SetCloudsVisible(bool abVisible)
 {
     if (WorldCameraMode_spCloudLayer) {
-        WorldCameraMode_spCloudLayer->SetEnabled(!abVisible);
+        WorldCameraMode_spCloudLayer->SetAppCulled(!abVisible);
     }
 }
 }   // namespace ns_WorldCameraMode_SetCloudsVisible

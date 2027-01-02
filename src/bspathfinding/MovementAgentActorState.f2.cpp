@@ -17,7 +17,7 @@ namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
 extern float fBackPedalAngle_uValue_str, DEG_TO_RAD_MovementAgentActorState;
 extern unsigned char IMovementQueryPathFollowing_TypeString;
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };
-class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual const BSPathingFaceTarget& GetFaceTarget() const=0; virtual bool CanIgnoreFaceTarget() const=0; };
+class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual const BSPathingFaceTarget& QFaceTarget() const=0; virtual bool CanIgnoreFaceTarget() const=0; };
 class PathQuery;
 struct PathMethods { void* queryMethods[26]; bool (*GetPathTangent)(PathQuery*,NiPoint3&); };
 class PathQuery { public: PathMethods* methods; };
@@ -44,7 +44,7 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
     float fpathAngleDelta=fpathAngle-targetAngle.z;
     BSWrap(fpathAngleDelta, -3.1415927f, 3.1415927f);
     float fbackPedalAngleC=DEG_TO_RAD_MovementAgentActorState*fBackPedalAngle_uValue_str;
-    return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<fbackPedalAngleC || !state->CanMoveBackwards()));
+    return !QFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<fbackPedalAngleC || !state->CanMoveBackwards()));
 }
 }   // namespace ns_MovementAgentActorState_CanIgnoreFaceTarget
 
@@ -56,11 +56,11 @@ namespace ns_MovementAgentActorState_LoadGame {
 
 struct BSPathingStreamRead // src: PDB 1.10.155
 {
+    virtual bool DoRead(unsigned int* puiValue);
+    virtual bool DoRead(__int64* pllValue);
+    virtual bool DoRead(unsigned __int64* pullValue);
+    virtual bool DoRead(float* pfValue);
     virtual bool DoRead(void* pString);
-    virtual bool DoRead_2(float* pfValue);
-    virtual bool DoRead_3(unsigned __int64* pullValue);
-    virtual bool DoRead_4(__int64* pllValue);
-    virtual bool DoRead_5(unsigned int* puiValue);
 };
 
 extern "C" void BSPathingFaceTarget_Read(BSPathingFaceTarget* pTarget, BSPathingStreamRead* arStream);
@@ -97,9 +97,9 @@ void MovementAgentActorState_LoadGame(MovementAgentActorState* thisPtr, BSPathin
     BSPathingFaceTarget_Read(&thisPtr->CurrentFaceTarget, &arStream);
 
     MovementParameters* pPtr = thisPtr->spParameters;
-    arStream.DoRead_2(&pPtr->MaxRotationSpeedMult.x);
-    arStream.DoRead_2(&pPtr->MaxRotationSpeedMult.y);
-    arStream.DoRead_2(&pPtr->MaxRotationSpeedMult.z);
+    arStream.DoRead(&pPtr->MaxRotationSpeedMult.x);
+    arStream.DoRead(&pPtr->MaxRotationSpeedMult.y);
+    arStream.DoRead(&pPtr->MaxRotationSpeedMult.z);
 
     pPtr = thisPtr->spParameters;
     float x = pPtr->MaxRotationSpeedMult.x;
@@ -123,12 +123,12 @@ void MovementAgentActorState_LoadGame(MovementAgentActorState* thisPtr, BSPathin
         pPtr->MaxRotationSpeedMult.z = 0.0f;
 
     pPtr = thisPtr->spParameters;
-    arStream.DoRead_2(&pPtr->fAngleAcceleration);
+    arStream.DoRead(&pPtr->fAngleAcceleration);
 
     unsigned int uiValue;
-    arStream.DoRead_5(&uiValue);
+    arStream.DoRead(&uiValue);
     thisPtr->eState = (MovementAgentActorState::STATE)uiValue;
-    arStream.DoRead_5(&uiValue);
+    arStream.DoRead(&uiValue);
     thisPtr->ePriority = (MovementAgentActorState::FACE_TARGET_PRIORITY)uiValue;
 }
 }   // namespace ns_MovementAgentActorState_LoadGame

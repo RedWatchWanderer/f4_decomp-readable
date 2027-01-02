@@ -429,14 +429,14 @@ public:
   virtual void PathMethod14();
   virtual void PathMethod15();
   virtual void PathMethod16();
-  virtual CombatPathParameters *GetParametersImpl();
+  virtual CombatPathParameters *GetRequest();
   long references;
   unsigned flags, hActor, eState;
   void Update() throw() { UpdateImpl(); }
   void Start() throw() { StartImpl(); }
   void Delete() throw() { DeleteThis(); }
   CombatPathParameters *GetParameters() throw() {
-    CombatPathParameters *pParameters = GetParametersImpl();
+    CombatPathParameters *pParameters = GetRequest();
     return pParameters;
   }
   bool Running() const { return eState >= 1 && eState <= 4; }

@@ -223,7 +223,7 @@ public:
     virtual void Slot24();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27(CulledObject* object);  // slot 27
+    virtual void AppendVirtual(CulledObject* object);  // slot 27
 
     void BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object);
 
@@ -237,7 +237,7 @@ void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(Culled
 {
     CulledObject* pgeom = object->IsGeometry();
     if (pgeom) {
-        Slot27(pgeom);
+        AppendVirtual(pgeom);
         return;
     }
     pObjectA.PushBack(object);

@@ -8065,7 +8065,7 @@ public:
   virtual ~IAnimationGraphManagerHolder();
   virtual bool NotifyAnimationGraphImpl(const BSFixedString &arEventName);
   virtual void EventSuccessfullyProcessed();
-  virtual void ModifyInitialAnimationState(bool abState);
+  virtual void ModifyInitialAnimationStateImpl(bool abState);
 
   bool NotifyAnimationGraph(const BSFixedString &arEventName) throw() {
     bool bResult = NotifyAnimationGraphImpl(arEventName);
@@ -8256,7 +8256,7 @@ extern TESIdleManager *BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 // src: PC_PDB_2019 0x140405c60
 void TESObjectREFR::PostAttach(bool abAnimCallback) {
   if (abAnimCallback) {
-    ModifyInitialAnimationState(false);
+    ModifyInitialAnimationStateImpl(false);
   }
   if (IsFurniture() &&
       HasKeyword(PowerArmor_GetFurnitureKeyword())) {
@@ -11395,7 +11395,7 @@ public:
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Notify(uint32_t flags);      // 0x68
+    virtual void AddChange(uint32_t flags);      // 0x68
 
     char pad[0x100 - 8];
     Registry* spExtraList;             // 0x100
@@ -11413,7 +11413,7 @@ uint8_t TESObjectREFR::TESObjectREFR_SetBoneCulled(void* arBoneNameC, bool abCul
         if (abCull)
         {
             ExtraDataList_AddCulledBone(spExtraList, arBoneNameC, &parentBone);
-            Notify(0x80000000);
+            AddChange(0x80000000);
         }
         else
             ExtraDataList_RemoveCulledBone(spExtraList, arBoneNameC);

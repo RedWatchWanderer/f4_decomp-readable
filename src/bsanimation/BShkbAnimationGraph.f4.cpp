@@ -474,7 +474,7 @@ struct BShkbAnimationGraph
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
-    virtual unsigned char vf19();
+    virtual unsigned char IsPhysicsDrivenImpl();
     void BShkbAnimationGraph_GenerateHavokBones();
     uint8_t pad8[0x1c0];
     unsigned char m1c8;
@@ -531,7 +531,7 @@ void BShkbAnimationGraph::BShkbAnimationGraph_GenerateHavokBones()
     pOutput->m_tracks->m38 = 0x3f800000;
     BShkbAnimationGraph_SyncNonTransControllers(this, pOutput);
     BShkbAnimationGraph_InterpPose(this, usNumBones, 0);
-    unsigned char result6 = vf19();
+    unsigned char result6 = IsPhysicsDrivenImpl();
     if (result6 == 0 && usNumBones != 0)
     {
         BShkbUtils_SyncSceneGraphs((uint8_t*)CharacterInstance_m_generatorOutput->m_tracks + CharacterInstance_m_generatorOutput->m_tracks->m34, &m2a0, usNumBones, &m360);
@@ -4409,7 +4409,7 @@ public:
     virtual bool RemoveRagdollFromPhysicsWorldImpl();   // slot 4 (+0x20)
     VSLOT(05) VSLOT(06) VSLOT(07) VSLOT(08) VSLOT(09)
     VSLOT(10) VSLOT(11)
-    virtual void VirtualSlot12(bool abEnable);          // slot 12 (+0x60)
+    virtual void SetRagdollTargetSyncImpl(bool abEnable);          // slot 12 (+0x60)
 
     uint8_t pad008[0x1c8 - 0x8];
     hkbCharacter CharacterInstance;                     // 1C8
@@ -4426,7 +4426,7 @@ bool BShkbAnimationGraph::RemoveRagdollFromPhysicsWorldImpl()
         bhkWorldLock lock(pPhysicsWorld, bhkWorldLock::kWrite);
         if (CharacterInstance.m_ragdollInterface->isInWorld())
             CharacterInstance.m_ragdollInterface->removeFromWorld();
-        VirtualSlot12(false);
+        SetRagdollTargetSyncImpl(false);
     }
     return pragdollInterface && !pragdollInterface->isInWorld();
 }
@@ -4631,7 +4631,7 @@ public:
     virtual bool AddRagdollToPhysicsWorldImpl() = 0;   // 03
     virtual bool RemoveRagdollFromPhysicsWorldImpl() = 0;   // 04
     virtual void VirtualSlot05();                      // 05
-    virtual void VirtualSlot06() = 0;                  // 06: unnamed; the graph's override resets the ragdoll driver
+    virtual void ResetRagdollImpl() = 0;                  // 06: unnamed; the graph's override resets the ragdoll driver
     virtual void InitRagdollImpl() = 0;                // 07
 };
 
@@ -4664,7 +4664,7 @@ public:
 private:
     virtual bool AddRagdollToPhysicsWorldImpl();
     virtual bool RemoveRagdollFromPhysicsWorldImpl();
-    virtual void VirtualSlot06();
+    virtual void ResetRagdollImpl();
     virtual void InitRagdollImpl();
 
 public:
@@ -4703,7 +4703,7 @@ public:
 // src: PC_PDB_2019 0x1416271b0
 void BShkbAnimationGraph::InitRagdollImpl() {
     if (CharacterInstance.m_ragdollDriver && CharacterInstance.m_setup) {
-        VirtualSlot06();
+        ResetRagdollImpl();
         BShkbAutoScrapTracks tracks(&CharacterInstance, sphkbBehaviorGraph, 0);
         hkbGeneratorOutput temp(tracks.pScrapTracks);
         const hkVector4f* sourceWorldFromModel = CharacterInstance.m_generatorOutput->getWorldFromModel();

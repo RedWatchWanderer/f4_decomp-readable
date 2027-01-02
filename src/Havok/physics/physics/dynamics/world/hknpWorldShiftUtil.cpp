@@ -109,7 +109,7 @@ class hknpBroadPhase {
     virtual void addBodies();
     virtual void removeBodies();
     virtual void updateBodies();
-    virtual void markAllBodiesDirty(const hknpBody *, int);
+    virtual void update(const hknpBody *, int);
 };
 struct hknpBodyQualityLibrary {
     char m_refAndSettings[32];
@@ -280,7 +280,7 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
         _mm_store_si128(reinterpret_cast<__m128i *>(&body.m_aabb),
                         _mm_load_si128(reinterpret_cast<const __m128i *>(&bounds)));
     }
-    world->m_broadPhase->markAllBodiesDirty(manager.m_bodies.begin(), 1);
+    world->m_broadPhase->update(manager.m_bodies.begin(), 1);
     hkMonitorStream::getInstance().timer("Et");
 }
 }   // namespace ns_hknpWorldShiftUtil_shiftBroadPhase

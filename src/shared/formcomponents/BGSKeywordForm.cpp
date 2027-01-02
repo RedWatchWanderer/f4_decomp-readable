@@ -746,7 +746,7 @@ public:
     virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual VisitedForm* GetExtra();
+    virtual VisitedForm* GetDefaultKeyword();
 
     void BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* context);
 
@@ -763,7 +763,7 @@ void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext*
             BGSKeywordForm_AddKeyword(arFunc->pkeywords->visitor, form);
         }
     }
-    VisitedForm* pdef = GetExtra();
+    VisitedForm* pdef = GetDefaultKeyword();
     if (pdef) {
         BGSKeywordForm_AddKeyword(arFunc->pkeywords->visitor, pdef);
     }

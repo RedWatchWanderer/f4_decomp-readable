@@ -411,13 +411,13 @@ class BSCompanionConnection
 {
 public:
     virtual void Unk00();
-    virtual bool IsRunning();
-    virtual void OnTimeout();
+    virtual bool IsConnected();
+    virtual void Disconnect();
     virtual void RegisterOnDisconnect();
     virtual void UnregisterOnDisconnect();
     virtual void SendCore();
     virtual void ReceiveCore();
-    virtual bool IsConnected();
+    virtual bool RequiresKeepAlive();
 
     void ReceiveRoutine();
 
@@ -437,7 +437,7 @@ void BSCompanionConnection::ReceiveRoutine()
     KeepAliveReceiveTimer_iStartTime = BSPrecisionTimer::GetTimer();
     KeepAliveReceiveTimer_iTargetTime = static_cast<long long>(BSPrecisionTimer_fFrequencyMS * scale);
     BSSafeSleep sleeper = { 0 };
-    while (IsRunning())
+    while (IsConnected())
     {
         Receive();
         if (sleeper.uiCounter < 10000)
@@ -447,10 +447,10 @@ void BSCompanionConnection::ReceiveRoutine()
         }
         else
             Sleep(1);
-        if (IsConnected())
+        if (RequiresKeepAlive())
         {
             if (BSPrecisionTimer::GetTimer() - KeepAliveReceiveTimer_iStartTime > KeepAliveReceiveTimer_iTargetTime)
-                OnTimeout();
+                Disconnect();
         }
     }
 }
@@ -486,13 +486,13 @@ struct SpinCounter { uint32_t value; };
 class BSCompanionConnection {
 public:
     virtual ~BSCompanionConnection();
-    virtual bool HasWork();
+    virtual bool IsConnected();
     virtual void Disconnect();
     virtual void RegisterOnDisconnect();
     virtual void UnregisterOnDisconnect();
-    virtual void Post(unsigned char* data, uint64_t size);
+    virtual void SendCore(unsigned char* data, uint64_t size);
     virtual void ReceiveCore();
-    virtual bool Ready();
+    virtual bool RequiresKeepAlive();
     void SendRoutine() throw();
 
 private:
@@ -508,7 +508,7 @@ private:
 
 void BSCompanionConnection::SendRoutine() throw()
 {
-    while (HasWork())
+    while (IsConnected())
     {
         Send();
 
@@ -517,7 +517,7 @@ void BSCompanionConnection::SendRoutine() throw()
             timeout = static_cast<uint32_t>(iKeepAliveSendDelayMs_uValue_str);
         ((WaitForSingleObject_fn)imp_WaitForSingleObject)(SendSemaphore, timeout);
 
-        if (Ready())
+        if (RequiresKeepAlive())
         {
             uint32_t threadId = ((GetCurrentThreadId_fn)imp_GetCurrentThreadId)();
             if (SendQueueLock.owningThread == threadId)
@@ -558,7 +558,7 @@ void BSCompanionConnection::SendRoutine() throw()
                 data[4] = 0;
                 { uint32_t zero = 0;
                   ((memcpy_s_fn)imp_memcpy_s)(data, 5, &zero, 4); }
-                Post(data, 5);
+                SendCore(data, 5);
             }
         }
     }

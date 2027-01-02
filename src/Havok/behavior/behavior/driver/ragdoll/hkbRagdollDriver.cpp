@@ -286,7 +286,7 @@ public:
     virtual void isAnyRigidBodyDisabled();
     virtual void isBoneDisabled();
     virtual void addRagdollToWorld();
-    virtual void setNumBones(int numBones);
+    virtual void setDisabledRigidBodiesSize(int numBones);
 };
 
 class hkbCharacter;
@@ -365,7 +365,7 @@ void hkbRagdollDriver::setRagdollInterface(hkbRagdollInterface* ragdollInterface
         {
             hkMapBase_clear_uint64(m_attachedRigidBodyToIndexMap);
             const hkbRagdollSkeleton* skeleton = m_ragdollInterface->getSkeleton();
-            m_ragdollInterface->setNumBones(skeleton->m_numBones);
+            m_ragdollInterface->setDisabledRigidBodiesSize(skeleton->m_numBones);
         }
     }
 }

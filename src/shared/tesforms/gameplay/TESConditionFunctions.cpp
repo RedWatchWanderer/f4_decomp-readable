@@ -994,7 +994,7 @@ public:
     virtual void GetActorWidthOrRefDiameter();
     virtual void GetActorHeightOrRefBound();
     virtual void GetStartingAngle();
-    virtual NiPoint3 GetStartingPosition();
+    virtual NiPoint3 GetStartingLocation();
 };
 
 
@@ -1016,7 +1016,7 @@ bool GetStartingPos(ConditionCheckParams* arData, void* apParam1, void* apParam2
     TESObjectREFR* reference = arData->pActionRef;
     int32_t axis = static_cast<int32_t>(reinterpret_cast<intptr_t>(apParam1));
     if (reference) {
-        NiPoint3 pos = reference->GetStartingPosition();
+        NiPoint3 pos = reference->GetStartingLocation();
         switch (axis) {
         case 'X':
             *afReturnValue = pos.x;
@@ -10653,7 +10653,7 @@ public:
     virtual void CheckCast();
     virtual void CheckTempModifiers();
     virtual void SetLastRiddenMount();
-    virtual BSPointerHandle_TESObjectREFR* GetTargetHandle(BSPointerHandle_TESObjectREFR* a_out);
+    virtual BSPointerHandle_TESObjectREFR* QLastRiddenMount(BSPointerHandle_TESObjectREFR* a_out);  // original: BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > QLastRiddenMount() const
 };
 
 extern PlayerCharacter* pPlayer;
@@ -10668,7 +10668,7 @@ bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** a_subje
     ConditionSubject** subject = a_subject;
     *result = 0.0f;
     BSPointerHandle_TESObjectREFR targetHandle;
-    BSPointerHandle_TESObjectREFR* target = pPlayer->GetTargetHandle(&targetHandle);
+    BSPointerHandle_TESObjectREFR* target = pPlayer->QLastRiddenMount(&targetHandle);
     BSPointerHandle_TESObjectREFR subjectHandle;
     if (TESObjectREFR_GetHandle(*subject, &subjectHandle)->iBits == target->iBits) {
         *result = 1.0f;
@@ -16097,7 +16097,7 @@ public:
     virtual void SetCrimeGoldValue();
     virtual void ModCrimeGoldValue();
     virtual void RemoveCrimeGoldValue();
-    virtual uint32_t GetCrimeGold(TESFaction* faction);
+    virtual uint32_t GetCrimeGoldValue(TESFaction* faction);
 
     uint32_t TESObjectREFR_GetGoldAmount();
 };
@@ -16124,7 +16124,7 @@ bool CanPayCrimeGold(TESObjectREFR** arData, void* apParam1, void* apParam2, Con
         uint32_t igold = pPlayer->TESObjectREFR_GetGoldAmount();
         if (!pfaction)
             pfaction = pactor->Actor_GetCrimeTrackingFaction();
-        if (igold >= pPlayer->GetCrimeGold(pfaction))
+        if (igold >= pPlayer->GetCrimeGoldValue(pfaction))
             afReturnValue->value = 1.0f;
     }
     if (Script_m_bSystemOutput)

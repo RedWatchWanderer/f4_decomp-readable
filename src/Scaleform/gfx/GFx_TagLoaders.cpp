@@ -1901,7 +1901,7 @@ struct MemoryHeap
 struct LoadTaskData
 {
     virtual void unk00();
-    virtual void dispatch(Handle* handle, void* extra);
+    virtual void AddFrameName(Handle* handle, void* extra);
     uint8_t unk08[0x30];
     void* unk38;
 };
@@ -1936,7 +1936,7 @@ struct TimelineIODef
     virtual void unk70();
     virtual void unk78();
     virtual void unk80();
-    virtual void dispatch(Handle* handle, void* extra);
+    virtual void AddFrameName(Handle* handle, void* extra);
 };
 
 struct LoadProcess
@@ -1973,9 +1973,9 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::Ta
     LoadStates* holder = p->pLoadStates;
     void* extra = holder->unk18;
     if (p->unk3b8 == 1)
-        p->pTimelineDef->dispatch(&name, extra);
+        p->pTimelineDef->AddFrameName(&name, extra);
     else
-        p->pLoadData->dispatch(&name, extra);
+        p->pLoadData->AddFrameName(&name, extra);
 
     RefObject* memberOwner = untag(name.object);
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->unk20, "  Frame label: \"%s\"\n", &memberOwner->unk0c);

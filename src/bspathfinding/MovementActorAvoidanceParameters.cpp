@@ -186,8 +186,8 @@ public:
     virtual ~IMovementAvoidanceManager();
     virtual void Update();
     virtual void GetNClosestActorsWithinRangeOfPoint();
-    virtual void GetAvoidancePriority();
-    virtual bool CanActorDetectActorForAvoidance(unsigned int aiActorID, unsigned int aiOtherActorID) const;
+    virtual void GetActorPriority();
+    virtual bool CanAvoidActor(unsigned int aiActorID, unsigned int aiOtherActorID) const;
 };
 
 // BSTSingletonExplicit<IMovementAvoidanceManager>::pInstanceS
@@ -246,7 +246,7 @@ public:
 // src: PC_PDB_2019 0x1425626d0
 bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActorID, const MovementAvoidancePriority& arThisActorPriority, unsigned int aiOtherActorID, const MovementAvoidancePriority& arOtherActorPriority) const
 {
-    bool bret = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanActorDetectActorForAvoidance(aiThisActorID, aiOtherActorID);
+    bool bret = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanAvoidActor(aiThisActorID, aiOtherActorID);
     if (bret)
     {
         switch (GetActorAvoidanceType())
@@ -527,7 +527,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void ReadCount(uint32_t* count);
+    virtual void DoRead(uint32_t* count);
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
@@ -535,7 +535,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void ReadValue(uint32_t* value);
+    virtual void DoReadNumericID(uint32_t* value);
 
     bool BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(SmallIdArray* array);
 };
@@ -544,12 +544,12 @@ public:
 bool BSPathingStreamRead::BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(SmallIdArray* arRetArray)
 {
     uint32_t isize;
-    ReadCount(&isize);
+    DoRead(&isize);
     arRetArray->BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
         uint32_t* items = (arRetArray->capacity & 0x80000000) ? arRetArray->local : arRetArray->heap;
-        ReadValue(&items[i]);
+        DoReadNumericID(&items[i]);
     }
     return true;
 }

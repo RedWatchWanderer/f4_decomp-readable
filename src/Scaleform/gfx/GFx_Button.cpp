@@ -3818,7 +3818,7 @@ public:
     virtual void v065();
     virtual void v066();
     virtual void v067();
-    virtual void ParentVisibilityChanged();   // 0x340
+    virtual void PropagateNoAdvanceGlobalFlag();   // 0x340
     template <class T> void ModifyOptimizedPlayListLocal();
 
     bool IsNoAdvanceLocal() const { return (Flags >> 3) & 1; }
@@ -3857,7 +3857,7 @@ void Button::SetVisible(bool visible)
             SetNoAdvanceLocal(noAdvance);
             ModifyOptimizedPlayListLocal<Button>();
             if (pParent && !pParent->IsNoAdvanceLocal())
-                ParentVisibilityChanged();
+                PropagateNoAdvanceGlobalFlag();
         }
     }
 }

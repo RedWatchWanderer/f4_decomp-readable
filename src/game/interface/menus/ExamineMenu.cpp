@@ -490,7 +490,7 @@ protected:
 public:
     virtual void NextItemPart();
     virtual void PreviousItemPart();
-    virtual void UpdateModList(bool abFlag);
+    virtual void AttachModToPreview(bool abFlag);
 
     uint64_t pad08[0x59]; // +0x08..+0x2CF
     BSTArrayHeapAllocator modSlotAlloc; // +0x2D0
@@ -507,7 +507,7 @@ void ExamineMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList) {
     if (aiIndex >= 0 || aiIndex < static_cast<int>(modSlotBase.size)) {
         uiModChoiceIndex = aiIndex;
     }
-    UpdateModList(true);
+    AttachModToPreview(true);
 
     SwitchModLambda lambda;
     lambda.aEntryList = &aEntryList;

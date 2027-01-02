@@ -472,7 +472,7 @@ class SandboxExecHandler {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Release(void* object);  // 2
+    virtual void Destroy(void* object);  // 2
 };
 
 // A reference-counted object (count at +0x08; slot 0 deletes it).
@@ -571,7 +571,7 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
     if (procedureObject) {
         SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), procedureObject->QType());
         if (handler) {
-            handler->Release(procedureObject);
+            handler->Destroy(procedureObject);
         }
     }
     IAIWorldLocation* object = state->pLocation;
@@ -579,7 +579,7 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
     if (object) {
         SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->QType());
         if (handler) {
-            handler->Release(object);
+            handler->Destroy(object);
         }
     }
     state->pLocation = NULL;
@@ -1294,7 +1294,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1315,7 +1315,7 @@ public:
     virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation();
     // src: reasoned name (slot 5, the type name saved before the state)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
 };
 
@@ -1459,11 +1459,11 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     if (pProcedureExecState) {
-        apSaveGameBuffer->SaveString(pProcedureExecState->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pProcedureExecState->QType().QString(), 0);
         pProcedureExecState->SaveGame(apSaveGameBuffer, apCustomData);
     } else {
         apSaveGameBuffer->SaveString("", 0);
@@ -2201,13 +2201,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

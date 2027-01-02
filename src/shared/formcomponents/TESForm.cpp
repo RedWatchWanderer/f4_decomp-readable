@@ -816,7 +816,7 @@ public:
 	virtual void LoadPartial();
 	virtual void LoadEdit();
 	virtual void CreateDuplicateForm();
-	virtual void SetDelete(uint32_t a_deleted);  // 68
+	virtual void AddChange(uint32_t a_deleted);  // 68
 	virtual void RemoveChange();
 	virtual void FindInFileFast();
 	virtual void CheckSaveGame();
@@ -854,7 +854,7 @@ public:
 	virtual void IsMagicItem();
 	virtual void IsWater();
 	virtual void Unk32();
-	virtual void* Get3D() const;  // 198
+	virtual void* IsReference() const;  // 198
 
 	void TESForm_LoadGame(BGSLoadFormBuffer* a_buffer);
 
@@ -874,13 +874,13 @@ void TESForm::TESForm_LoadGame(BGSLoadFormBuffer* a_buffer)
 		uint16_t ustempInGameFormFlags = 0;
 		a_buffer->BGSLoadGameBuffer_LoadDataEndian(&ustempInGameFormFlags, 2, 2);
 		sInGameFormFlags = (sInGameFormFlags & 0xFFC0) | (ustempInGameFormFlags & 0x3F);
-		if (Get3D()) {
+		if (IsReference()) {
 			bool wasDisabled = IsInitiallyDisabled();
 			iFormFlags = (iFormFlags & ~0xD12860) | (itempFormFlags & 0xD12860);
 			if (wasDisabled && !IsInitiallyDisabled()) {
 				iFormFlags |= 0x400000;
-				if (Get3D())
-					SetDelete(1);
+				if (IsReference())
+					AddChange(1);
 			}
 		} else {
 			iFormFlags = (iFormFlags & ~0x10860) | (itempFormFlags & 0x10860);
@@ -2136,7 +2136,7 @@ struct TESForm
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Update(int now); // slot 13
+    virtual void AddChange(int now); // slot 13
 
     void TESForm_SetHasSpokenFlag(bool value); // set flag bit 6
 
@@ -2157,7 +2157,7 @@ void TESForm::TESForm_SetHasSpokenFlag(bool abSpoke)
         {
             iFormFlags = f & ~0x40;
         }
-        Update(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetHasSpokenFlag
@@ -2234,7 +2234,7 @@ struct TESForm
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Update(int now); // slot 13
+    virtual void AddChange(int now); // slot 13
 
     void TESForm_SetInPlaceableWater(bool value); // set flag bit 6
 
@@ -2255,7 +2255,7 @@ void TESForm::TESForm_SetInPlaceableWater(bool abVal)
         {
             iFormFlags = f & ~0x40;
         }
-        Update(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetInPlaceableWater
@@ -2341,7 +2341,7 @@ struct TESForm
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Changed(uint32_t flags); // slot 13
+    virtual void AddChange(uint32_t flags); // slot 13
     virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
@@ -2379,7 +2379,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk32();
-    virtual void* GetData(); // slot 51
+    virtual void* IsReference(); // slot 51
 
     void TESForm_SetFormRetainsID(bool value);
 
@@ -2402,9 +2402,9 @@ void TESForm::TESForm_SetFormRetainsID(bool aVal)
             f &= ~(1u << 22);
         }
         iFormFlags = f;
-        if (GetData())
+        if (IsReference())
         {
-            Changed(1);
+            AddChange(1);
         }
     }
 }
@@ -2583,7 +2583,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void Unk0D(uint32_t changed);
+    virtual void AddChange(uint32_t changed);
 
     uint64_t SourceFiles;
     uint32_t iFormFlags;
@@ -2605,7 +2605,7 @@ void FlaggedObject::TESForm_SetKnownFlag(bool abKnown)
             iFormFlags |= 0x40;
         else
             iFormFlags &= ~0x40;
-        Unk0D(1);
+        AddChange(1);
     }
 }
 

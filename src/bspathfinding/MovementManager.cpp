@@ -485,7 +485,7 @@ class Iter
 public:
     virtual void Dummy00();
     virtual bool First(WeightedModifier_NiPoint3* out);
-    virtual bool Next(WeightedModifier_NiPoint3* out);
+    virtual bool GetNext(WeightedModifier_NiPoint3* out);
 
     bool MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* best);
 };
@@ -501,7 +501,7 @@ bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* arRetValu
         arRetValue->x = modifier.x;
         arRetValue->y = modifier.y;
         arRetValue->z = modifier.z;
-        while (Next(&modifier)) {
+        while (GetNext(&modifier)) {
             if (modifier.fWeight > fmaxWeight) {
                 fmaxWeight = modifier.fWeight;
                 arRetValue->x = modifier.x;

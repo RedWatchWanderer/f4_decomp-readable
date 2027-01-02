@@ -429,7 +429,7 @@ class IProcedure
 {
 public:
     virtual ~IProcedure();
-    virtual void CopyFrom(const IProcedure* other);
+    virtual void Copy(const IProcedure* other);
     virtual void Compare();
     virtual void Save();
     virtual void Load();
@@ -505,7 +505,7 @@ void BGSProcedureTreeProcedure::Copy(const BGSProcedureTreeProcedure* apCopy, TE
     if (apCopy) {
         pProcedure = apCopy->pProcedure ? CreateProcedureItem(apCopy->pProcedure->GetTypeName()) : 0;
         if (pProcedure)
-            pProcedure->CopyFrom(apCopy->pProcedure);
+            pProcedure->Copy(apCopy->pProcedure);
     }
 }
 }   // namespace ns_BGSProcedureTreeProcedure_Copy
@@ -813,7 +813,7 @@ struct IProcedure {
     virtual void GetAllowPreferredSpeed();
     virtual void GetFlagOverrides();
     virtual void SetFlagOverrides();
-    virtual void Handle(BGSPackageDataList* arg) = 0;  // vtable +0xf0
+    virtual void SetParameterListToPointerMode(BGSPackageDataList* arg) = 0;  // vtable +0xf0; original: void SetParameterListToPointerMode(const BGSPackageDataList &, bool)
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -828,7 +828,7 @@ struct BGSProcedureTreeProcedure {
 void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetParameterListToPointerMode(BGSPackageDataList* aPackageDataList)
 {
     if (part)
-        part->Handle(aPackageDataList);
+        part->SetParameterListToPointerMode(aPackageDataList);
 }
 }   // namespace ns_BGSProcedureTreeProcedure_SetParameterListToPointerMode
 
@@ -1294,8 +1294,8 @@ public:
     virtual void GetAllowPreferredSpeed();
     virtual void ReceiveVisitor();
     virtual const BranchData* GetFlagOverrides() const;
-    virtual void SetData(BranchData* apData);
-    virtual bool HasData() const;
+    virtual void SetFlagOverrides(BranchData* apData);
+    virtual bool CanHaveFlagOverrides() const;
 };
 
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
@@ -1360,7 +1360,7 @@ void BGSProcedureTreeBranch::Copy(const IProcedureTreeItem* apCopy, TESForm* apO
         IProcedureTreeItem* pItem = pChildren->Data()[i];
         pItem->Copy(pCopy->ChildrenA.Data()[i], apOwner);
     }
-    if (HasData()) {
+    if (CanHaveFlagOverrides()) {
         BranchData* pData = 0;
         if (pCopy->GetFlagOverrides()) {
             MemoryContext context(0x70);
@@ -1368,7 +1368,7 @@ void BGSProcedureTreeBranch::Copy(const IProcedureTreeItem* apCopy, TESForm* apO
             *pData = *pCopy->GetFlagOverrides();
             context.restore();
         }
-        SetData(pData);
+        SetFlagOverrides(pData);
     }
 }
 }   // namespace ns_BGSProcedureTreeBranch_Copy
@@ -1606,7 +1606,7 @@ public:
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
     virtual void VirtualSlot05();
-    virtual const ProcedureTreeTypeKey& GetExecStateType() const = 0;
+    virtual const ProcedureTreeTypeKey& QType() const = 0;
     virtual void VirtualSlot07();
     virtual void VirtualSlot08();
     virtual void VirtualSlot09();
@@ -1634,7 +1634,7 @@ public:
 };
 
 bool BGSProcedureTreeBranch::BGSProcedureTreeBranch_ValidateExecState(const IProcedureTreeExecState& arState) const {
-    bool bresult = GetExecStateType() == arState.QType();
+    bool bresult = QType() == arState.QType();
     if (bresult) {
         const BGSProcedureTreeOneChildExecState& rState = static_cast<const BGSProcedureTreeOneChildExecState&>(arState);
         IProcedureTreeExecState* pChildState = rState.pChildState;
@@ -1967,7 +1967,7 @@ public:
     virtual bool GetSuccessCompletesPackage() const;
     virtual void vi09();
     // src: reasoned name (slot 10, whether the item can run in this context)
-    virtual bool CanProcess(BGSProcessContext& arContext) const;
+    virtual bool Validate(BGSProcessContext& arContext) const;
 
     TESCondition Conditions;                // 08
 };
@@ -2046,7 +2046,7 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
         uint32_t iindex = rExecState.GetCurrentChildIndex();
         while (uiRemaining) {
             IProcedureTreeItem* pItem = Children[iindex];
-            if (pItem->CanProcess(arContext) && pItem->Conditions.IsTrue(conditionParams)) {
+            if (pItem->Validate(arContext) && pItem->Conditions.IsTrue(conditionParams)) {
                 pChild = pItem;
                 rExecState.uiIndex = iindex;
                 break;
@@ -3434,7 +3434,7 @@ public:
     virtual bool GetSuccessCompletesPackage() const;
     virtual void vi09();
     // src: reasoned name (slot 10, whether the item can run in this context)
-    virtual bool CanProcess(BGSProcessContext& arContext) const;
+    virtual bool Validate(BGSProcessContext& arContext) const;
 
     TESCondition Conditions;                // 08
 };
@@ -3481,7 +3481,7 @@ void BGSProcedureTreeRandom::Process(BGSProcessContext& arContext) const
         pChild = 0;
         while (rExecState.uiIndex < rExecState.Permutation.size) {
             IProcedureTreeItem* pItem = Children[rExecState.GetCurrentChildIndex()];
-            if (pItem->CanProcess(arContext) && pItem->Conditions.IsTrue(conditionParams)) {
+            if (pItem->Validate(arContext) && pItem->Conditions.IsTrue(conditionParams)) {
                 pChild = pItem;
                 break;
             }
@@ -3576,7 +3576,7 @@ public:
     virtual void VirtualFunction03();
     virtual void VirtualFunction04();
     virtual void VirtualFunction05();
-    virtual const BSFixedString& GetExecStateType() const;
+    virtual const BSFixedString& QType() const;
     virtual IProcedureTreeExecState* CreateExecState() const;
 
     uint8_t unk08[0x20 - 0x08];
@@ -3588,7 +3588,7 @@ public:
 // src: PC_PDB_2019 0x140707be0
 IProcedureTreeExecState* BGSProcedureTreeRandom::CreateExecState() const
 {
-    const BSFixedString& kType = GetExecStateType();
+    const BSFixedString& kType = QType();
     ProcedureTreeRandomExecState* pState = nullptr;
     IBSTCreatorExecState* pCreator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), kType);
     if (pCreator) {

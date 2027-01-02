@@ -861,7 +861,7 @@ class NiObject : public NiRefObject {
 public:
     virtual const void* GetRTTI() const;
     virtual NiAVObject* IsNiAVObject();
-    virtual NiNode* IsNiNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -983,7 +983,7 @@ BSVisitControl TraverseScenegraphNPCollision(
         if (econtrol == SkipChildren) {
             econtrol = continueTraversal;
         } else {
-            NiNode* pnode = apAVObject->IsNiNode();
+            NiNode* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->m_kChildren.GetSize();
                 for (unsigned int i = 0; i < icount && econtrol != Stop; ++i) {

@@ -394,7 +394,7 @@ public:
     virtual void DoRead();
     virtual void DoWrite();
     virtual void v7();
-    virtual unsigned __int64 GetDefaultBufferSize();
+    virtual unsigned __int64 GetFileSize();
     unsigned __int64 DiskRead(void* apBuffer, unsigned __int64 auiBytes);
 
     char pad08[8];
@@ -426,7 +426,7 @@ void BSFile::CheckIsGood()
             ScopedMemoryContext memoryContext(0xb);
             bool bloadCompleteFile = m_uiBufferAllocSize == 0xffffffff;
             if (bloadCompleteFile)
-                m_uiBufferAllocSize = GetDefaultBufferSize();
+                m_uiBufferAllocSize = GetFileSize();
             AllocateBuffer(m_uiBufferAllocSize);
             if (bloadCompleteFile) {
                 m_uiBufferReadSize = m_uiBufferAllocSize;

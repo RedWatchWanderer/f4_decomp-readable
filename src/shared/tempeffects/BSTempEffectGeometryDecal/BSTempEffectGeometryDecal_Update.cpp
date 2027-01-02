@@ -127,7 +127,7 @@ public:
     virtual void Attach();
     virtual void Detach();
     virtual void Update();
-    virtual NiObject* GetNode();
+    virtual NiObject* Get3D();
 
     bool BSTempEffectGeometryDecal_Update();
     bool BSTempEffect_Update();
@@ -151,8 +151,8 @@ bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_Update() {
         return false;
     }
     if (bFading) {
-        if (GetNode()) {
-            FadeGeometry* pgeom = GetNode()->IsGeometry();
+        if (Get3D()) {
+            FadeGeometry* pgeom = Get3D()->IsGeometry();
             if (pgeom && pgeom->target) {
                 float alpha = 1.0f - fAge / fLifetime;
                 float clamped = 0.0f;

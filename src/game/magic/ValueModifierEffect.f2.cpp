@@ -255,7 +255,7 @@ public:
     virtual void v26();
     virtual void v27();
     virtual void v28();
-    virtual bool IsCustomSkillUse();
+    virtual bool ShouldModifyOnUpdate();
 
     // ActiveEffect::GetMagnitude
     float ActiveEffect_GetMagnitude() const;
@@ -287,7 +287,7 @@ float LocalValueModifierEffect::ValueModifierEffect_GetCustomSkillUseMagnitudeMu
     if (fLastAVDelta != 0.0f)
     {
         float fmagnitudeBasis = ActiveEffect_GetMagnitude();
-        if (IsCustomSkillUse())
+        if (ShouldModifyOnUpdate())
             fmagnitudeBasis *= afSecondsElapsed;
 
         if (fmagnitudeBasis != 0.0f)

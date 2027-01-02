@@ -468,7 +468,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -490,19 +490,19 @@ void BGSProcedureHoldPositionExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBu
     bool bhasHoldLocation = pHoldLocation != 0;
     apSaveGameBuffer->Write(bhasHoldLocation);
     if (bhasHoldLocation) {
-        apSaveGameBuffer->SaveString(pHoldLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldLocation->QType().QString(), 0);
         pHoldLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasHoldPreferredLocation = pHoldPreferredLocation != 0;
     apSaveGameBuffer->Write(bhasHoldPreferredLocation);
     if (bhasHoldPreferredLocation) {
-        apSaveGameBuffer->SaveString(pHoldPreferredLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldPreferredLocation->QType().QString(), 0);
         pHoldPreferredLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasHoldUntilEngagedLocation = pHoldUntilEngagedLocation != 0;
     apSaveGameBuffer->Write(bhasHoldUntilEngagedLocation);
     if (bhasHoldUntilEngagedLocation) {
-        apSaveGameBuffer->SaveString(pHoldUntilEngagedLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldUntilEngagedLocation->QType().QString(), 0);
         pHoldUntilEngagedLocation->SaveGame(apSaveGameBuffer);
     }
 }
@@ -1019,13 +1019,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

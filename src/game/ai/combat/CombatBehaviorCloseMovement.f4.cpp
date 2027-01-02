@@ -634,13 +634,13 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     long DecRefCount()
     {
         long count = _InterlockedDecrement(&uiRefCount);
         if (!count)
-            DeleteSelf();
+            DeleteThis();
         return count;
     }
     long uiRefCount;
@@ -653,7 +653,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1504,7 +1504,7 @@ public:
   virtual void Queue();
   virtual void Start();
   virtual void Slot8();
-  virtual bool GetDestination(BSPathingLocation &);
+  virtual bool GetPathDestination(BSPathingLocation &);
   unsigned hActor, eState;
 };
 class CombatBehavior {
@@ -1555,7 +1555,7 @@ void CombatBehaviorFallback::Update() {
     }
     if (CheckPathTimer.Expired()) {
       BSPathingLocation destination;
-      if (spPath->GetDestination(destination)) {
+      if (spPath->GetPathDestination(destination)) {
         CombatController *controller = Controller();
         CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, controller->GetAttackerHandle()));
         controller = Controller();
@@ -1727,7 +1727,7 @@ public:
   virtual void End();
   virtual void StartPath();
   virtual void Pause();
-  virtual bool GetDestination(BSPathingLocation &);
+  virtual bool GetPathDestination(BSPathingLocation &);
   enum State { kFirstActive = 1, kLastActive = 4, kFailed = 6 };
   unsigned hActor;
   State eState;
@@ -1771,7 +1771,7 @@ void CombatBehaviorFallbackToRanged::Update() {
   } else if (spPath->Active() && !CheckTargetChanged()) {
     if (CheckPathTimer.Expired()) {
       BSPathingLocation destination;
-      if (spPath->GetDestination(destination)) {
+      if (spPath->GetPathDestination(destination)) {
         CombatController *controller = Controller();
         CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                         controller->GetAttackerHandle()));

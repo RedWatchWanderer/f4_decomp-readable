@@ -5363,8 +5363,8 @@ public:
     virtual void v0a();
     virtual void v0b();
     virtual void v0c();
-    virtual void SetFlags(uint32_t flags);
-    virtual void ClearFlags(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
+    virtual void RemoveChange(uint32_t flags);
 
     void TESObjectCELL_SetDetachTime_uint(uint32_t flags, bool force);
 
@@ -5384,20 +5384,20 @@ void TESObjectCELL::TESObjectCELL_SetDetachTime_uint(uint32_t aiTime, bool abFor
         ExtraDataList_SetDetachTime(spExtraList, aiTime);
     }
     if (aiTime) {
-        SetFlags(0x40000000);
+        AddChange(0x40000000);
         if (!(stateFlags & 1)) {
             EXTERIOR_DATA* point = pCellData;
             if (point) {
                 EXTERIOR_DATA copy(*point);
                 if (!FitsInByte(copy.x) || !FitsInByte(copy.y)) {
-                    SetFlags(0x10000000);
+                    AddChange(0x10000000);
                     return;
                 }
             }
-            SetFlags(0x20000000);
+            AddChange(0x20000000);
         }
     } else {
-        ClearFlags(0x70000000);
+        RemoveChange(0x70000000);
     }
 }
 }   // namespace ns_TESObjectCELL_SetDetachTime_uint
@@ -5423,7 +5423,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void AddChange(unsigned int);
 	char pad08[0x40];
 	unsigned __int64 spExtraList;
 public:
@@ -5435,7 +5435,7 @@ void ExtraDataList_SetOwnership(unsigned __int64, unsigned __int64, unsigned int
 void TESObjectCELL::SetCellOwnership(unsigned __int64 pform)
 {
 	ExtraDataList_SetOwnership(spExtraList, pform, 0);
-	V13(8);
+	AddChange(8);
 }
 }   // namespace ns_TESObjectCELL_SetCellOwnership
 
@@ -7821,7 +7821,7 @@ struct TESForm
     virtual void unknown050();
     virtual void unknown058();
     virtual void unknown060();
-    virtual void unknown068(int value);
+    virtual void AddChange(int value);
 };
 
 struct TESObjectCELL : TESForm
@@ -7837,7 +7837,7 @@ void TESObjectCELL::SetPublic(bool abVal)
         sCellFlags |= 0x20;
     else
         sCellFlags &= 0xffdf;
-    unknown068(2);
+    AddChange(2);
 }
 }   // namespace ns_TESObjectCELL_SetPublic
 
@@ -7911,7 +7911,7 @@ public:
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(int mode);
+    virtual void AddChange(int mode);
 
     uint8_t field08[56];
     uint16_t sCellFlags;
@@ -7925,7 +7925,7 @@ void TESObjectCELL::SetWarnToLeave(bool abVal)
         sCellFlags |= 0x200;
     else
         sCellFlags &= 0xfdff;
-    unk68(2);
+    AddChange(2);
 }
 }   // namespace ns_TESObjectCELL_SetWarnToLeave
 
@@ -12971,7 +12971,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual void V14(unsigned int);
+	virtual void RemoveChange(unsigned int);
 	char pad08[0x3a];
 	unsigned short sCellGameFlags;
 	char pad44[0x4];
@@ -12986,7 +12986,7 @@ void TESObjectCELL::ClearSeenData()
 {
 	ExtraDataList_SetSeenData(spExtraList, 0);
 	sCellGameFlags &= 0xfffe;
-	V14(0x80000000);
+	RemoveChange(0x80000000);
 }
 }   // namespace ns_TESObjectCELL_ClearSeenData
 

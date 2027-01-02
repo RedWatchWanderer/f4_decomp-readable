@@ -442,7 +442,7 @@ public:
     virtual void v0f();
     virtual void v10();
     virtual void v11();
-    virtual int32_t Decrease(int32_t from, int32_t to);
+    virtual int32_t DoOnRequeue(int32_t from, int32_t to);
     virtual int32_t Refresh(int32_t level);
 
     bool BSQueuedResourceCollectionBase_RunRequeueOrPoll();
@@ -459,7 +459,7 @@ bool LODController::BSQueuedResourceCollectionBase_RunRequeueOrPoll() {
     int32_t ecurrPriority = targetLevel;
     int32_t current = ePreviousPriority;
     if (ecurrPriority < current) {
-        uiBusyCount = Decrease(current, ecurrPriority);
+        uiBusyCount = DoOnRequeue(current, ecurrPriority);
         ePreviousPriority = ecurrPriority;
     } else {
         uiBusyCount = Refresh(current);

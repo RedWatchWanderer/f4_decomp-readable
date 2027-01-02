@@ -392,7 +392,7 @@ public:
 
 private:
     virtual void v00();
-    virtual void v01(LogMessageId& messageType, const char* pfmt, va_list args);
+    virtual void LogMessageVarg(LogMessageId& messageType, const char* pfmt, va_list args);
 
     void* reserved[4];
 };
@@ -403,7 +403,7 @@ void LogState::LogMessageByType(LogMessageId messageType, const char* pfmt, ...)
     va_start(args, pfmt);
 
     LogMessageId copy = messageType;
-    v01(copy, pfmt, args);
+    LogMessageVarg(copy, pfmt, args);
 }
 
 } // namespace GFx

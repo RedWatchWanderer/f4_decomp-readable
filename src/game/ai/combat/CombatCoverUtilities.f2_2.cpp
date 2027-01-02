@@ -1502,7 +1502,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
@@ -1680,7 +1680,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {

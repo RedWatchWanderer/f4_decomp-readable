@@ -484,7 +484,7 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-    virtual float GetValue(ActorValueInfo* apInfo);
+    virtual float GetActorValue(ActorValueInfo* apInfo);
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSinkA, public BSTEventSinkB,
@@ -547,7 +547,7 @@ void BGSEntryPointFunction::MultiplyActorValueMultFunction(TESObjectREFR* apPerk
     ActorValueInfo* pinfo = pEntry->pActorValueInfo;
     if (pActor && pinfo)
     {
-        *pvalue = pActor->GetValue(pinfo) * fmult * *pvalue;
+        *pvalue = pActor->GetActorValue(pinfo) * fmult * *pvalue;
         SendPerkEntryRun(pEntry, 0, apPerkOwner);
     }
 }
@@ -887,7 +887,7 @@ struct BGSEntryPointFunctionData
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual bool Load(void* stream);
+    virtual bool LoadImpl(void* stream);
 
     char pad[8];
     uint16_t ID;
@@ -899,7 +899,7 @@ bool BGSEntryPointFunctionData::BGSEntryPointFunctionData_Load(TESFile* apFile)
 {
     bool result = true;
     if (TESFile_GetTESChunk(apFile) != EPFB_ID)
-        result = Load(apFile);
+        result = LoadImpl(apFile);
     else
         TESFile_GetChunkData_uint(apFile, &ID, 2);
     return result;

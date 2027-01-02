@@ -1591,7 +1591,7 @@ public:
     virtual void Slot08();
     virtual void IsTriStrips();
     virtual void IsTriShape();
-    virtual NiAVObject* IsGeometry();
+    virtual NiAVObject* IsDynamicTriShape();
 };
 
 class BSGeometry : public NiAVObject {
@@ -1691,7 +1691,7 @@ struct ScaleFaceBonesFunctor {
     TESNPC*& rpNPC;
     BSVisit::BSVisitControl operator()(NiAVObject* apChild) const
     {
-        if (apChild->IsGeometry() && static_cast<BSGeometry*>(apChild)->spSkinInstance)
+        if (apChild->IsDynamicTriShape() && static_cast<BSGeometry*>(apChild)->spSkinInstance)
             rpNPC->ScaleFaceBones(static_cast<BSGeometry*>(apChild)->spSkinInstance);
         return BSVisit::kContinue;
     }

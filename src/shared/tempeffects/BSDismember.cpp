@@ -5198,7 +5198,7 @@ public:
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual BSGeometrySegmentData* GetGeometry();
+    virtual BSGeometrySegmentData* GetSegmentData();
 };
 
 extern void* FixedStrings_strLimbNodeName;
@@ -5214,7 +5214,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry* Get3D();
+    virtual BSGeometry* IsGeometry();
 
     unsigned int BSDismember_lambda_ff083842_helper_func_cdecl();
 
@@ -5227,9 +5227,9 @@ unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
     if (m_kName == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
-    BSGeometry* loaded = Get3D();
+    BSGeometry* loaded = IsGeometry();
     if (loaded) {
-        BSGeometrySegmentData* geometry = loaded->GetGeometry();
+        BSGeometrySegmentData* geometry = loaded->GetSegmentData();
         if (geometry) {
             BSGeometrySegmentData_DisableAllSegments(geometry);
         }
@@ -8677,7 +8677,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetWorldObject();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 // The functor run on every collision object of the tree.
@@ -8726,7 +8726,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_96b1420a(NiAVObject* apAVObject
     int econtrol = kVisitContinue;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->GetCollisionObject();
-        if (pcolObj && pcolObj->GetWorldObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
             econtrol = visitor.BSDismember_lambda_96b1420a_operator_call(pcolObj);
         if (econtrol == kVisitSkipChildren)
             econtrol = kVisitContinue;
@@ -8788,7 +8788,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetBody();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 hknpBody* bhkNPCollisionObject_AccessBody(NiCollisionObject* object);
@@ -8828,7 +8828,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_8108fa60(NiAVObject* apAVObject
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->GetCollisionObject();
-        if (pcolObj && pcolObj->GetBody())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
         {
             hknpBody* body = bhkNPCollisionObject_AccessBody(pcolObj);
             if (body && body->layer != *visitor->headGroup)
@@ -12422,11 +12422,11 @@ namespace ns_atexit_BGSDismembermentManager_bDisplayCutPlanes {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -12451,7 +12451,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -12470,11 +12469,11 @@ namespace ns_atexit_BGSDismembermentManager_iNumSteps {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -12499,7 +12498,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -12538,11 +12536,11 @@ namespace ns_atexit_BSDismember_bDebugDismemberments {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -12567,7 +12565,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

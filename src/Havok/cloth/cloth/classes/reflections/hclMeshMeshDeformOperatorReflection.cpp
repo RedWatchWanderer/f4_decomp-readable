@@ -93,7 +93,7 @@ void hkArray_hclMeshMeshDeformOperator_TriangleVertexPair::hkArray_dtor_hclMeshM
     m_size = 0;
     if (m_capacityAndFlags >= 0)
     {
-        GetAllocator().Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 0x30);
+        GetAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 0x30);
     }
     m_data = NULL;
     m_capacityAndFlags = 0x80000000;

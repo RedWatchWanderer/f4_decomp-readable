@@ -127,7 +127,7 @@ public:
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual size_t Write(const void* data, uint32_t size);
+    virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;                // 0x08
 };
@@ -185,9 +185,9 @@ void NiSwitchNode_NiNode_SaveBinary::NiSwitchNode_SaveBinary(Stream_141ba7400* k
 {
     NiNode_SaveBinary(kStream);
     BinaryStream_141ba7400* out = kStream->m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&m_uFlags, 2);
+    out->m_uiAbsoluteCurrentPos += out->DoWrite(&m_uFlags, 2);
     out = kStream->m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&m_iIndex, 4);
+    out->m_uiAbsoluteCurrentPos += out->DoWrite(&m_iIndex, 4);
 }
 
 // @f4 0x141ba7480  gamebryo/corelibs/nimain/NiSwitchNode.cpp:425
@@ -707,7 +707,7 @@ public:
     virtual void Unk37();
     virtual void Unk38();
     virtual void Unk39();
-    virtual void OnVisible(SwitchCullingProcess& culler);
+    virtual void UpdateControllers(SwitchCullingProcess& culler);
 };
 
 // src: reasoned. One entry of the node's controller list (next at +0x40); vtable slot 42 is told about visibility.
@@ -824,7 +824,7 @@ void OnVisible(NiSwitchNodeView* node, SwitchCullingProcess& culler)
             }
             SwitchChild* pkChild = node->m_kChildren_m_pBase[(uint32_t)node->m_iIndex];
             if (pkChild) {
-                pkChild->OnVisible(culler);
+                pkChild->UpdateControllers(culler);
             }
         }
     } else {

@@ -298,7 +298,7 @@ public:
 		virtual void VirtualSlot31();
 		virtual void VirtualSlot32();
 		virtual void VirtualSlot33();
-		virtual void SetPoseState(unsigned int auiState);
+		virtual void SetWeaponState(unsigned int auiState);
 
 	unsigned int uiFlags1;            // 08
 	unsigned int bFlag0 : 1;          // 0C
@@ -597,11 +597,11 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 		if (pactorPack && pactorPack->IsPackageFlagSet(23))
 		{
 			const unsigned int eoriginalWeaponState = apActor->uiPoseState;
-			apActor->SetPoseState(2);
+			apActor->SetWeaponState(2);
 			BGSAnimationSystemUtils::InitializeActorInstant(*apActor, true);
 			if (apActor->uiPoseState != 3)
 			{
-				apActor->SetPoseState(eoriginalWeaponState);
+				apActor->SetWeaponState(eoriginalWeaponState);
 			}
 		}
 	}
@@ -2145,7 +2145,7 @@ struct TESForm {
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
     virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
-    virtual bool UsesHeading();
+    virtual bool IsHeadingMarker();
 };
 struct BSSimpleList_ObjectstoAcquire_ptr {
     void* m_item; BSSimpleList_ObjectstoAcquire_ptr* m_pkNext;
@@ -2240,7 +2240,7 @@ static bool AtDestination(TESPackage* package,Actor* actor) {
 }
 static bool UsesHeading(Reference* target) {
     if (!target) return false;
-    return Field<TESForm*>(target,0xe0)->UsesHeading();
+    return Field<TESForm*>(target,0xe0)->IsHeadingMarker();
 }
 static bool HasLocationType3(TESPackage* package) {
     void* location=Field<void*>(package,0x38);

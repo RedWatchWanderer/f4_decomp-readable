@@ -376,7 +376,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *);
+  virtual void LoadObjectBound(TESFile *);
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *);
   virtual void IsBoundObject();
@@ -456,7 +456,7 @@ void TESObjectACTI::LoadActivatorData(TESFile *apFile) {
     LoadVMData(apFile);
     break;
   case CHUNK_OBND:
-    LoadBoundObjectData(apFile);
+    LoadObjectBound(apFile);
     break;
   case CHUNK_EDID: {
     MemoryContext context(0x62);

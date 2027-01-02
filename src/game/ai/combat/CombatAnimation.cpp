@@ -140,7 +140,7 @@ public:
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual unsigned char V5();
+	virtual unsigned char DoIt();
 	TESObjectREFR* ActionData_spRef;
 	char pad10[0x38];
 	unsigned __int64 ActionData_pAnimObjIdle;
@@ -374,7 +374,7 @@ unsigned char CombatAnimation::ExecuteTween(unsigned __int64 arLocation)
 	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, arLocation, &kLocalm18);
 	if (setupTweenerForNextIdleTargetLocAndOrient)
 	{
-	unsigned char r2 = V5();
+	unsigned char r2 = DoIt();
 	unsigned int v2 = r2;
 	if (!r2)
 	{

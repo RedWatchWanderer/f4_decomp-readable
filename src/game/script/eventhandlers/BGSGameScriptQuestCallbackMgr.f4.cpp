@@ -1785,7 +1785,7 @@ public:
   virtual size_t getPosition() const = 0;
   virtual int seek(size_t, int) const = 0;
   virtual int read(size_t, unsigned char *) const = 0;
-  virtual int write(size_t, const unsigned char *) = 0;
+  virtual int Write(size_t, const unsigned char *) = 0;
   struct Buffer {
     size_t Capacity;
     char *start;
@@ -1807,7 +1807,7 @@ public:
       }
     } else
       result =
-          write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
+          Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
     return result;
   }
 };

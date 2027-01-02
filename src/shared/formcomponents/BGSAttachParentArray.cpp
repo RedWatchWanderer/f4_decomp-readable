@@ -472,7 +472,7 @@ class BaseFormComponent
 {
 public:
     virtual void v00();
-    virtual int GetComponentType();
+    virtual int GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
@@ -505,7 +505,7 @@ void BGSAttachParentArray::CopyComponent(BaseFormComponent* apCopyFC, TESForm* a
     if (!apCopyFC)
         return;
 
-    if (apCopyFC->GetComponentType() != GetComponentType())
+    if (apCopyFC->GetFormComponentType() != GetFormComponentType())
         return;
 
     BGSAttachParentArray* pCopy = static_cast<BGSAttachParentArray*>(apCopyFC);

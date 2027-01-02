@@ -353,7 +353,7 @@ public:
   virtual ~BGSProcedureBase();
   virtual void procVf1(); virtual void procVf2(); virtual void procVf3(); virtual void procVf4(); virtual void procVf5();
   virtual void procVf6(); virtual void procVf7(); virtual void procVf8();
-  virtual void StartProcedure(BGSProcessContext &arContext) const;
+  virtual void InitExecState(BGSProcessContext &arContext) const;
   ParameterArray Params;
 };
 extern float fAIPatrolHysteresisWidth_uValue_str;
@@ -426,7 +426,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
     }
   } else {
     if (ppatrolData->eState == ::PatrolActorPackageData::PATROL_STATE_INIT) {
-      StartProcedure(arContext);
+      InitExecState(arContext);
       if (rexecState->pPatrolData->QHasPatrolPoints())
         ppatrolData->eState = PatrolActorPackageData::kTravelToRef;
     }
@@ -2265,7 +2265,7 @@ class IProcedureTreeExecState {
 public:
     virtual ~IProcedureTreeExecState();
     virtual void unresolved_08();
-    virtual void unresolved_10();
+    virtual void RecycleChildren();
     virtual void unresolved_18();
     virtual void unresolved_20();
     virtual void unresolved_28();
@@ -2411,7 +2411,7 @@ public:
 void BGSProcedurePatrolExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     AutoMemContext memContext(MEM_CONTEXT_UNRESOLVED_70, false, nullptr, 0);
-    unresolved_10();
+    RecycleChildren();
 
     apLoadGameBuffer->LoadDataEndian(&fStandardPatrolPointRadius, 4, 4);
     pPatrolData = new PatrolActorPackageData;

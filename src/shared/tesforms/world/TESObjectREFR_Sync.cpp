@@ -81,12 +81,12 @@ namespace ns_TESObjectREFRSync_Add_BSPointerHandle {
 struct NiRefObject
 {
     virtual ~NiRefObject() throw();
-    virtual void deleteThis() throw();
+    virtual void DeleteThis() throw();
     long m_uiRefCount;                  // 0x08
     void release()
     {
         if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-            deleteThis();
+            DeleteThis();
     }
 };
 

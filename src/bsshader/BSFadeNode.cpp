@@ -326,7 +326,7 @@ class BSFadeNode
 public:
     virtual void v00();
     virtual void v01();
-    virtual void* GetType();             // 0x10
+    virtual void* GetRTTI();             // 0x10
 
     char pad08[0xb4];
     float level;                         // 0xbc
@@ -344,7 +344,7 @@ void BSFadeNode::BSFadeNode_GetMeshLODFadeDistances(float* afL1Dist, float* afL2
     if ((uint8_t)(m_uFlags >> 32) & 1)
         fscale = powf(BSFadeNode_fMeshLODFadePercent, logf(level / BSFadeNode_fMeshLODFadeBound) * fInvLog2);
     uint32_t index;
-    if (eMultType == 4 && GetType() == &BSTreeNode_ms_RTTI)
+    if (eMultType == 4 && GetRTTI() == &BSTreeNode_ms_RTTI)
         index = 4;
     else
         index = 1;
@@ -516,7 +516,7 @@ public:
     virtual void Unk02F();
     virtual void Unk030();
     virtual void Unk031();
-    virtual void Unk032();    virtual void Update(); // 0x198
+    virtual void Unk032();    virtual void UpdateWorldBound(); // 0x198
 
     void BSFadeNode_UpdateUpwardPass();
     bool HasFlag() const { return flag ? true : false; }
@@ -530,7 +530,7 @@ public:
 void BSFadeNode_UpdateUpwardPass_Object::BSFadeNode_UpdateUpwardPass()
 {
     if (HasFlag())
-        Update();
+        UpdateWorldBound();
     else
         NiNode_UpdateUpwardPass(this);
 }

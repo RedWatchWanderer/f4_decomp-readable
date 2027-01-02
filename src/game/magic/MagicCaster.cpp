@@ -399,7 +399,7 @@ public:
   virtual void vpadA0();
   virtual void vpadA1();
   virtual void vpadA2();
-  virtual void StartCast();
+  virtual void RequestCastImpl();
   virtual void vpadB0();
   virtual void vpadB1();
   virtual void vpadB2();
@@ -489,7 +489,7 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
   SetCurrentSpell(apSpell);
   SetDesiredTarget(apDesiredTarget);
   eState = STATE_START;
-  StartCast();
+  RequestCastImpl();
   if (pCurrentSpell) {
     Actor *pcasterActor = GetCasterAsActor();
     if (pcasterActor && !pcasterActor->IsInActiveCombat()) {
@@ -967,11 +967,11 @@ public:
     virtual void GetCasterObjectReference();
     virtual void GetMagicNode();
     virtual void ClearMagicNode();
-    virtual void PrepareSpell(MagicItem* apSpell);
+    virtual void SetCurrentSpellImpl(MagicItem* apSpell);
     virtual void SelectSpellImpl();
     virtual void DeselectSpellImpl();
     virtual void SetSkipCheckCast();
-    virtual void ResetCastValues();
+    virtual void SetCastingTimerForCharge();
     virtual void CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObjectREFR* apDesiredTarget, float afEffectivenessMult,
         bool abAdjustOnlyHostileEffectiveness, float afMagnitudeOverride, Actor*);
 
@@ -995,7 +995,7 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
         SetDesiredTarget(apDesiredTarget);
     pCurrentSpell = apSpell;
     if (apSpell)
-        ResetCastValues();
+        SetCastingTimerForCharge();
     else
     {
         fNextTargetUpdate = 0;
@@ -1003,7 +1003,7 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
         fCurrentSpellCost = 1.0f;
     }
     eState = 0;
-    PrepareSpell(apSpell);
+    SetCurrentSpellImpl(apSpell);
     fMagnitudeOverride = afMagnitudeOverride;
     unsigned int& uitargetCount = reinterpret_cast<unsigned int&>(afMagnitudeOverride);
     uitargetCount = 0;
@@ -2815,7 +2815,7 @@ public:
 	virtual void InterruptCastImpl();
 	virtual void SpellCast();
 	virtual void CheckCast();
-	virtual TESObjectREFR* GetCasterRefr();
+	virtual TESObjectREFR* GetCasterStatsObject();
 	virtual void PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell);
 
 	BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;   // +8
@@ -2832,7 +2832,7 @@ void MagicCaster::PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell)
 	BSSoundHandle& handle = hSounds[aeID];
 	handle.Release(true);
 
-	TESObjectREFR* pcasterStatsObject = GetCasterRefr();
+	TESObjectREFR* pcasterStatsObject = GetCasterStatsObject();
 	if (psound && pcasterStatsObject)
 	{
 		float fdist = BSAudioManager_QInstance()->GetListenerDistance(PositionOf(pcasterStatsObject));
@@ -4123,7 +4123,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -4132,7 +4132,7 @@ void BSTArray_ForEach_lambda_6aec5a6b(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_6aec5a6b(plist, arFunc);
         --plist->ucIterating;

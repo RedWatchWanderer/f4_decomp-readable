@@ -36,7 +36,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetChangeFlag(uint32_t auiFlag);
+    virtual void AddChange(uint32_t auiFlag);
 
     uint8_t pad08[0x18];
     TESTopic* pParentTopic;
@@ -68,7 +68,7 @@ void TESTopicInfo::SetAllSaidTrackingData()
 
     if ((static_cast<uint8_t>(usFlags >> 4) & 1) == 0) {
         bSaidOnce = 1;
-        SetChangeFlag(0x80000000);
+        AddChange(0x80000000);
     }
 
     if (static_cast<float>(m_Data_usTimeUntilReset) * (1.0f / 65535.0f) != 0.0f || pResetGlobal != 0) {

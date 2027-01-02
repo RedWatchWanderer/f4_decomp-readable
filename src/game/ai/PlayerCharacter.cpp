@@ -4774,8 +4774,8 @@ public:
     virtual void InitiateGetUpPackage();
     virtual void PutCreatedPackage();
     virtual void  UpdateAlpha();      // slot 251
-    virtual void  SetValue(float value); // slot 252
-    virtual float GetValue();            // slot 253
+    virtual void  SetAlpha(float value); // slot 252
+    virtual float GetAlpha();            // slot 253
 
     uint8_t unk008[0x2F8];
     AIProcess*   pCurrentProcess; // 0x300
@@ -4787,10 +4787,10 @@ void PlayerCharacter::UpdateAlpha()
     Actor_UpdateAlpha(this);
     if (AIProcess_GetFadeState(pCurrentProcess) == ::AIProcess::FADE_NORMAL)
     {
-        float fupdatedAlpha = GetValue();
+        float fupdatedAlpha = GetAlpha();
         if (!(fupdatedAlpha >= fMagicPlayerMinimumInvisibility_uValue_str))
             fupdatedAlpha = fMagicPlayerMinimumInvisibility_uValue_str;
-        SetValue(fupdatedAlpha);
+        SetAlpha(fupdatedAlpha);
     }
 }
 }   // namespace ns_PlayerCharacter_UpdateAlpha
@@ -5752,7 +5752,7 @@ public:
     virtual void v137();
     virtual void v138();
     // Get3D
-    virtual NiAVObject_140ea0650* v139(bool abFirstPerson) const;
+    virtual NiAVObject_140ea0650* Get3D(bool abFirstPerson) const;
 
     char pad_0008[0xF8];
     ExtraDataList_140ea0650* extraList;      // 0x100
@@ -5771,8 +5771,8 @@ void PlayerCharacter_140ea0650::PlayerCharacter_SetRefraction(bool abEnable, flo
     bool bEnable = abEnable;
     if (abEnable && !(fpower > 0.0f))
         bEnable = false;
-    BSLightingShaderProperty_SetRefractionRecurse(v139(true), bEnable, fpower, true);
-    BSLightingShaderProperty_SetRefractionRecurse(v139(false), bEnable, fpower, true);
+    BSLightingShaderProperty_SetRefractionRecurse(Get3D(true), bEnable, fpower, true);
+    BSLightingShaderProperty_SetRefractionRecurse(Get3D(false), bEnable, fpower, true);
     extraList->ExtraDataList_SetRefractionPropertyExtra(bEnable, afRefractionPower);
     if (BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_QPipboyActive())
         BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_RefreshPipboyRenderSurface();
@@ -6885,7 +6885,7 @@ public:
     virtual void VirtualSlot197();
     virtual void VirtualSlot198();
     virtual void VirtualSlot199();
-    virtual void VirtualSlot200(bool enable);
+    virtual void SetAvoidanceDisabled(bool enable);
     virtual void VirtualSlot201();
     virtual void VirtualSlot202();
     virtual void VirtualSlot203();
@@ -6959,7 +6959,7 @@ void PlayerCharacter::InitiateGetUpPackage() // src: PC_PDB_2019 0x140ea17a0
     pPlayer->IsPathingComplete();
     StateBitsDFE() |= 1;
     ActorFlags() &= ~0x10000u;
-    VirtualSlot200(((StateBitsDFE() & 1) || (StateBitsDFD() & 0x80) || (StateBitsDFE() & 2)) ? false : true);
+    SetAvoidanceDisabled(((StateBitsDFE() & 1) || (StateBitsDFD() & 0x80) || (StateBitsDFE() & 2)) ? false : true);
     Actor::InitiateGetUpPackage();
 }
 }   // namespace ns_PlayerCharacter_InitiateGetUpPackage
@@ -12889,7 +12889,7 @@ public:
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual BipedAnim* GetBiped(bool abFirstPerson) const;   // slot 139 (+0x458)
+    virtual BipedAnim* Get3D(bool abFirstPerson) const;   // slot 139 (+0x458)
 
     void EnableTorchLight();
     SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(uiSitSleepState); }
@@ -12911,7 +12911,7 @@ public:
 // src: PC_PDB_2019 0x140eb0f60
 void PlayerCharacter::EnableTorchLight()
 {
-    bool b1stperson = GetBiped(false)->ucFlags & 1;
+    bool b1stperson = Get3D(false)->ucFlags & 1;
     if (sp1stPersonLight || sp3rdPersonLight)
     {
         TorchLightFunctor kFunctor = { this, &b1stperson };
@@ -15006,13 +15006,13 @@ public:
 class BSHandleRefObject {
 public:
     virtual void FirstVirtual() {}
-    virtual void DecRefCountImpl() {}
+    virtual void DeleteThis() {}
 
     void DecRefCount() {
         long previous = _InterlockedExchangeAdd((long*)&uiRefCount, -1L);
         long remaining = previous - 1;
         if ((remaining & 0x3ff) == 0)
-            DecRefCountImpl();
+            DeleteThis();
     }
 
     volatile unsigned long uiRefCount;
@@ -19182,7 +19182,7 @@ public:
     virtual void engineSlot140() = 0;
     virtual void engineSlot141() = 0;
     // Query that decides whether the fallback offset is used.
-    virtual bool useFallbackOffset() = 0;
+    virtual bool Is3rdPersonVisible() = 0;
 
     NiPoint3* ComputeAttachmentOffset(NiPoint3* aResult);
 };
@@ -19204,7 +19204,7 @@ NiPoint3* PlayerCharacter::ComputeAttachmentOffset(NiPoint3* aResult)
     aResult->y = NiPoint3_ZERO_y;
     aResult->z = NiPoint3_ZERO_z;
 
-    if (!useFallbackOffset())
+    if (!Is3rdPersonVisible())
     {
         if (PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, aResult, true))
         {
@@ -23306,7 +23306,7 @@ struct PlayerCharacter {
     virtual void ShouldPerformRevert() = 0;
     virtual void UpdateAnimation() = 0;
     virtual void CollectPickNodes() = 0;
-    virtual Container* unk508(bool flag) = 0;
+    virtual Container* GetBiped(bool flag) = 0;
     void UpdatePipboyRadNeedle();
 };
 
@@ -23336,15 +23336,15 @@ void PlayerCharacter::UpdatePipboyRadNeedle()
         atexit_atonexit(&atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar);
     }
     float frads = nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();
-    Container* r1stPBiped = unk508(true);
+    Container* r1stPBiped = GetBiped(true);
     if (r1stPBiped->data != 0) {
-        Container* second = unk508(true);
+        Container* second = GetBiped(true);
         Element* element = second->data->element + epipboyObject;
         if (element != 0 && element->spObjectGraphManager != 0) {
             IAnimationGraphManagerHolder_SetGraphVariable_float(element->spObjectGraphManager, &strRadLevelVar, frads);
         }
     }
-    Container* r3rdPBiped = unk508(false);
+    Container* r3rdPBiped = GetBiped(false);
     if (r3rdPBiped->data != 0) {
         Element* element = r3rdPBiped->data->element + epipboyObject;
         if (element != 0 && element->spObjectGraphManager != 0) {
@@ -25591,7 +25591,7 @@ public:
     virtual void ShouldPerformRevert();
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
-    virtual HandData* GetHandData(bool leftHand);   // slot 161 (+0x508)
+    virtual HandData* GetBiped(bool leftHand);   // slot 161 (+0x508)
 
     void DoReparentWeapon(void* target, BGSEquipIndex value, bool flag);
     void Actor_ReparentWeaponHelper(void* target, BGSEquipIndex value, bool flag, HandData* hand);
@@ -25599,8 +25599,8 @@ public:
 
 void PlayerCharacter::DoReparentWeapon(void* apWeapon, BGSEquipIndex aEquipIndex, bool abWeaponDrawn)
 {
-    Actor_ReparentWeaponHelper(apWeapon, aEquipIndex, abWeaponDrawn, GetHandData(false));
-    Actor_ReparentWeaponHelper(apWeapon, aEquipIndex, abWeaponDrawn, GetHandData(true));
+    Actor_ReparentWeaponHelper(apWeapon, aEquipIndex, abWeaponDrawn, GetBiped(false));
+    Actor_ReparentWeaponHelper(apWeapon, aEquipIndex, abWeaponDrawn, GetBiped(true));
 }
 }   // namespace ns_PlayerCharacter_DoReparentWeapon
 

@@ -1018,7 +1018,7 @@ public:
     virtual void VirtualSlot24();
     // The selected modification, if any.  src: reasoned (it returns the entry of ModChoiceArray at
     // uiModChoiceIndex)
-    virtual ModChoiceData* GetCurrentModChoiceData();
+    virtual ModChoiceData* QCurrentModChoiceData();
 
     // src: PC_PDB_2019 (bound names)
     bool GenerateBestRecipe(RecipeComponentArray* requiredItems, const BGSInventoryList& inventory,
@@ -1053,15 +1053,15 @@ protected:
 void ExamineMenu::ConsumeSelectedItems(bool abAutobuild, const BGSSoundDescriptorForm* apConsumeSound)
 {
     BSScrapArray<BSTTuple<TESBoundObject*, unsigned int> > itemsToUse;
-    GenerateBestRecipe(GetCurrentModChoiceData()->requiredItems, OptimizedAutoBuildInv, itemsToUse);
+    GenerateBestRecipe(QCurrentModChoiceData()->requiredItems, OptimizedAutoBuildInv, itemsToUse);
     TESObjectREFR* container = spWorkbenchContainerRef ? spWorkbenchContainerRef : pPlayer;
-    nsWorkbenchUtils::GiveSpareChangeToPlayer(GetCurrentModChoiceData()->requiredItems, itemsToUse, *container, false);
+    nsWorkbenchUtils::GiveSpareChangeToPlayer(QCurrentModChoiceData()->requiredItems, itemsToUse, *container, false);
     BSTTuple<TESBoundObject*, unsigned int>* it = itemsToUse.begin();
     BSTTuple<TESBoundObject*, unsigned int>* last = itemsToUse.end();
     for (; it != last; ++it) {
         RemoveItemFromWorkshopContainers(it->first, it->second);
     }
-    RecipeComponentArray* components = GetCurrentModChoiceData()->requiredItems;
+    RecipeComponentArray* components = QCurrentModChoiceData()->requiredItems;
     if (components) {
         BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>* it = components->begin();
         BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>* end = components->end();
@@ -1289,11 +1289,11 @@ public:
     virtual void PreviousItemPart();
     virtual void AttachModToPreview();
     virtual void GetInitialObjectInstanceExtra();
-    virtual const void* GetCurrentObjectExtra();
+    virtual const void* GetObjectInstanceExtra();
     virtual void GetItemExtraDataList();
     virtual void HighlightWeaponPart();
     virtual void ResetHighlight();
-    virtual void UpdateModdedInventoryItem();
+    virtual void CreateModdedInventoryItem();
 
 protected:
     virtual void UpdateItemCard(bool abCompare);
@@ -1305,7 +1305,7 @@ protected:
     const BGSInventoryItem* GetModdedInventoryItem()
     {
         if (!ModdedInventoryItem.pObject)
-            UpdateModdedInventoryItem();
+            CreateModdedInventoryItem();
         return ModdedInventoryItem.pObject ? &ModdedInventoryItem : 0;
     }
 
@@ -1343,7 +1343,7 @@ void ExamineMenu::UpdateItemCard(bool abCompare)
     const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pEntry->hInvHandle);
     bool bcurrentMod = GetCurrentModSelected();
     BSTInstanceDataPointer<TBO_InstanceData> spcurrentExtra;
-    const void* pExtra = GetCurrentObjectExtra();
+    const void* pExtra = GetObjectInstanceExtra();
     const BGSInventoryItem* pModded = GetModdedInventoryItem();
     if (pExtra && pModded)
         BGSObjectInstanceExtra_CreateBaseInstanceData(pExtra, pModded->pObject, &spcurrentExtra);

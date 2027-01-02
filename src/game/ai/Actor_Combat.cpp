@@ -1014,7 +1014,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetHidden(bool hidden);
+    virtual void SetAppCulled(bool hidden);
     virtual NiNode* GetObjectByName(const StringHandle& name);
 };
 
@@ -1056,7 +1056,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* as
         return;
     NiNode* base = pquiver->GetObjectByName(FixedStrings_strArrow0);
     if (base)
-        base->SetHidden(false);
+        base->SetAppCulled(false);
     for (int n = 1; n < iMaxArrowsInQuiver_uValue_str; n++) {
         BSStringT_char_1 arrowName;
         FormatBSString(&arrowName, "%s%d", BSFixedString_QString(&FixedStrings_strArrow), n);
@@ -1066,7 +1066,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* as
         NiNode* part = pquiver->GetObjectByName(*BSFixedString_ctor_char(&handle, text));
         BSFixedString_dtor(&handle);
         if (part)
-            part->SetHidden(n >= icount);
+            part->SetAppCulled(n >= icount);
         if (buffer) {
             operator delete[](buffer);
             arrowName.pString = 0;
@@ -6002,7 +6002,7 @@ public:
     virtual void Unk101();
     virtual void Unk102();
     virtual void Unk103();
-    virtual void Unk104();    virtual void Update(void* arg); // 0x828
+    virtual void Unk104();    virtual void SetLifeState(void* arg); // 0x828
 
     void Actor_UpdateBleedout();
 
@@ -6015,7 +6015,7 @@ public:
 void Actor_UpdateBleedout_Object::Actor_UpdateBleedout()
 {
     if (state == 8)
-        Update(NULL);
+        SetLifeState(NULL);
 }
 
 // @f4 0x140e07860  game/ai/Actor_Combat.cpp:581

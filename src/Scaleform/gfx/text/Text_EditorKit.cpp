@@ -2302,7 +2302,7 @@ struct EditorKit
 struct CompositionString
 {
     virtual void unk00() = 0;
-    virtual uint64_t unk08() = 0;
+    virtual uint64_t GetPosition() = 0;
 
     uint8_t unk10[0x10];
     EditorKit* pEditorKit;
@@ -2319,7 +2319,7 @@ void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* lookup, Scalefor
 
 void* CompositionString::GetSourceParagraph()
 {
-    uint64_t key = unk08();
+    uint64_t key = GetPosition();
     Scaleform_ArrayBase_Iterator it;
     Scaleform_Render_Text_StyledText_GetParagraphByIndex(pEditorKit->pDocView->pDocument, &it, key, 0);
 
@@ -4480,7 +4480,7 @@ class CompositionString
 {
 public:
     virtual void Dummy0();
-    virtual void* GetKey();
+    virtual void* GetPosition();
     char pad08[0x18 - 0x8];
     EditorKit* pEditorKit;         // 0x18
 
@@ -4492,7 +4492,7 @@ void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* context, Scalefo
 void CompositionString::Scaleform_GFx_Text_CompositionString_Reformat()
 {
     Scaleform_ArrayBase_Iterator result;
-    void* key = GetKey();
+    void* key = GetPosition();
     DocView* inner = pEditorKit->pDocView;
     Scaleform_Render_Text_StyledText_GetParagraphByIndex(inner->pDocument, &result, key, 0);
     if (result.pArray && result.CurIndex >= 0 && result.CurIndex < result.pArray->size)
@@ -5056,7 +5056,7 @@ void Scaleform_GFx_Text_EditorKit_ScrollToPosition(EditorKit* t, int64_t pos, in
 struct CompositionString
 {
     virtual void v0();
-    virtual int64_t GetBase();
+    virtual int64_t GetPosition();
     char pad[0x18 - 8];
     EditorKit* pEditorKit;
     char pad2[0x70 - 0x20];
@@ -5075,7 +5075,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
         t->flags &= 0xfff7;
     t->CursorTimer = 0;
     uint8_t f = pEditorKit->flagBytes[1] & 1;
-    Scaleform_GFx_Text_EditorKit_ScrollToPosition(pEditorKit, CursorPos + GetBase(), 0, f);
+    Scaleform_GFx_Text_EditorKit_ScrollToPosition(pEditorKit, CursorPos + GetPosition(), 0, f);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetCursorPosition
 
@@ -5211,7 +5211,7 @@ class EditorKit
 public:
     virtual void v00();
     virtual void v01();
-    virtual bool Query();               // 0x10
+    virtual bool IsReadOnly();               // 0x10
 
     void Scaleform_GFx_Text_EditorKit_SetSelection(void* a, void* b);
     bool Flag() const { return (Flags >> 1) & 1; }
@@ -5227,7 +5227,7 @@ void Scaleform_Render_Text_DocView_SetSelection(Target* target, void* a, void* b
 
 void EditorKit::Scaleform_GFx_Text_EditorKit_SetSelection(void* startPos, void* endPos)
 {
-    if (!Query() || Flag())
+    if (!IsReadOnly() || Flag())
         Scaleform_GFx_Text_EditorKit_SetCursorPos(this, endPos, Flag());
     Scaleform_Render_Text_DocView_SetSelection(pDocView, startPos, endPos, Flag());
 }

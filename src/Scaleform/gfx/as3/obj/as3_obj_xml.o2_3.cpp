@@ -1143,7 +1143,7 @@ public:
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual unsigned int GetFirstOwnSlotNumber() const;   // slot 6
+    virtual unsigned int GetFixedMemSize() const;   // slot 6
 
     CheckResult AddSlots(const Abc::HasTraits& traits, VMAbcFile& file, unsigned int firstSlot);
 
@@ -1167,7 +1167,7 @@ public:
 // src: PC_PDB_2019 0x14219b080
 CheckResult UserDefined::RegisterSlots()
 {
-    if (!AddSlots(class_info.GetStaticInfo(), *File, GetFirstOwnSlotNumber()).Result)
+    if (!AddSlots(class_info.GetStaticInfo(), *File, GetFixedMemSize()).Result)
         return CheckResult(false);
     return CheckResult(true);
 }

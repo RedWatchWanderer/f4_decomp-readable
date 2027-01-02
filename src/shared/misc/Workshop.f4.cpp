@@ -777,7 +777,7 @@ class BSTArray : public A, public BSTArrayBase {
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner() {}
-    virtual float GetValue(const ActorValueInfo& arInfo) const;
+    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
 };
 
 
@@ -860,7 +860,7 @@ extern "C" void BSTArray_ForEach_lambda_a51ed7bf(BSTArray<void*>* apArray, Works
 Workshop::AssignmentCategory Workshop::GetAssignmentCategoryForActor(TESObjectREFR& arActor)
 {
     AssignmentCategory category = UNASSIGNED;
-    if (Workshop_WorkshopResourceProvisionerAVObject_pForm && arActor.GetValue(*Workshop_WorkshopResourceProvisionerAVObject_pForm) > 0.0f) {
+    if (Workshop_WorkshopResourceProvisionerAVObject_pForm && arActor.GetActorValue(*Workshop_WorkshopResourceProvisionerAVObject_pForm) > 0.0f) {
         category = PROVISIONER;
     } else if (TESObjectREFR* pworkbench = arActor.spExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true)) {
         if (WorkshopExtraData* pchildrenExtra = static_cast<WorkshopExtraData*>(pworkbench->spExtraList->GetByType(0x51))) {

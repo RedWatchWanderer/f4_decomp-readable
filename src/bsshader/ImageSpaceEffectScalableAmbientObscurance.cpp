@@ -31,9 +31,9 @@ public:
     virtual void ReturnTextures();
     virtual void UpdateComputeShaderParam();
     virtual void IsActive();
-    virtual void SetRenderStates(ImageSpaceEffectParam* apParam);
-    virtual void SetShaderParam(ImageSpaceShaderParam* apParam);
-    virtual void RestoreShaderParam(ImageSpaceShaderParam* apParam);
+    virtual void UpdateParams(ImageSpaceEffectParam* apParam);
+    virtual void SetRenderStates(ImageSpaceShaderParam* apParam);
+    virtual void RestoreRenderStates(ImageSpaceShaderParam* apParam);
 
     void AcquireRenderTargets();
     void ReleaseRenderTargets();
@@ -85,11 +85,11 @@ void ImageSpaceEffectScalableAmbientObscurance::Render(BSTriShape* apGeometry, I
             continue;
         }
         ApplyEffectTextures(i);
-        SetRenderStates(apParam);
+        UpdateParams(apParam);
         ImageSpaceShaderParam* param = kEffectParams.m_pBase[i];
-        SetShaderParam(param);
+        SetRenderStates(param);
         kEffects.m_pBase[i]->Render(apGeometry, param);
-        RestoreShaderParam(param);
+        RestoreRenderStates(param);
     }
     ReleaseRenderTargets();
     ReturnTextures();

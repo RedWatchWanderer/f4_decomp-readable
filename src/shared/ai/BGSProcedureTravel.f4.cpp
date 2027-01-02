@@ -162,7 +162,7 @@ public:
   virtual void GetRefDistanceSqFrom();
   virtual void IsRefAt();
   virtual float GetOrientation() const;
-  virtual const NiPoint3 &GetPosition() const;
+  virtual const NiPoint3 &GetLocationCoord() const;
   virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
   virtual void GetOuterBoundRadius();
@@ -173,7 +173,7 @@ public:
   virtual void GetPathingOrientAtEndTolerance();
   virtual void GetWorldLocation();
   virtual void IsSpherical();
-  virtual ObjectHandle GetRef() const;
+  virtual ObjectHandle GetAsRef() const;
 };
 class BSPathingRequest {
 public:
@@ -266,10 +266,10 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
   if (spRequest.ptr && spRequest.ptr == spcurRequest.ptr) {
     if (Actor_IsPathingComplete(ractor)) {
       if (!bTriggeredLandingProcedure) {
-        NiPointer<TESObjectREFR> spdestRef(pDestination->GetRef());
+        NiPointer<TESObjectREFR> spdestRef(pDestination->GetAsRef());
         if (!spdestRef.pObject || !TESObjectREFR_IsSkyMarker(spdestRef.pObject)) {
           bTriggeredLandingProcedure = true;
-          Actor_WarpActorAndFollowers_NiPoint3(ractor, pDestination->GetPosition(), pDestination->GetOrientation(), 0.0f,
+          Actor_WarpActorAndFollowers_NiPoint3(ractor, pDestination->GetLocationCoord(), pDestination->GetOrientation(), 0.0f,
                         pDestination->GetParentCell(), pDestination->GetWorldSpace(), false, false, true);
           Actor_StopFlight(ractor, true);
         }
@@ -280,13 +280,13 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
     Actor_StartFlight(ractor, FLY_STATE_CRUISING);
     RequestPtr<PathingRequestFlyLand> landing(new PathingRequestFlyLand);
     landing.ptr->hRef = ractor->GetHandle().iBits;
-    ObjectHandle hrefDestination = pDestination->GetRef();
+    ObjectHandle hrefDestination = pDestination->GetAsRef();
     NiPointer<TESObjectREFR> sprefDestination;
     RefHandles::GetSmartPointer(hrefDestination, sprefDestination);
     {
       RequestPtr<BSPathingRequest> request(landing);
       const IAIWorldLocation *dest = pDestination;
-      Actor_BuildRequest_TESObjectCELL(ractor, request, dest->GetPosition(), dest->GetParentCell(), dest->GetWorldSpace(), -1.0f, 0,
+      Actor_BuildRequest_TESObjectCELL(ractor, request, dest->GetLocationCoord(), dest->GetParentCell(), dest->GetWorldSpace(), -1.0f, 0,
                     false);
     }
     if (pDestination->GetPathingShouldOrientAtEnd()) {
@@ -449,7 +449,7 @@ public:
     VF1(1060) VF1(1061) VF1(1062) VF1(1063) VF1(1064) VF1(1065) VF1(1066) VF1(1067) VF1(1068) VF1(1069) VF1(1070) VF1(1071)
     VF1(1072) VF1(1073) VF1(1074) VF1(1075) VF1(1076) VF1(1077) VF1(1078) VF1(1079) VF1(1080) VF1(1081) VF1(1082) VF1(1083)
     VF1(1084) VF1(1085) VF1(1086) VF1(1087) VF1(1088)
-    virtual bool vf2d0();
+    virtual bool DoesFloat();  // original: bool DoesFloat() const
     VF1(2000) VF1(2001) VF1(2002) VF1(2003) VF1(2004) VF1(2005) VF1(2006) VF1(2007) VF1(2008) VF1(2009) VF1(2010) VF1(2011)
     VF1(2012) VF1(2013) VF1(2014) VF1(2015) VF1(2016) VF1(2017) VF1(2018) VF1(2019) VF1(2020) VF1(2021) VF1(2022) VF1(2023)
     VF1(2024) VF1(2025) VF1(2026) VF1(2027) VF1(2028) VF1(2029) VF1(2030) VF1(2031) VF1(2032) VF1(2033) VF1(2034) VF1(2035)
@@ -562,7 +562,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
                 ScopedMemoryTag tag;
                 spRequest = new PathingRequest;
                 pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
-                if (pActor->vf2d0() && pDestination->IsAirborne())
+                if (pActor->DoesFloat() && pDestination->IsAirborne())
                     spRequest.ptr->flags83 |= 0x10;
                 PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;
                 if (!pActor->SetPathfindingGoal(spRequest))
@@ -601,7 +601,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
                     spRequest = new PathingRequest;
                     pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
                     pproc->SetLastSeenLocation(destCurrentLocation);
-                    if (pActor->vf2d0() && pDestination->IsAirborne())
+                    if (pActor->DoesFloat() && pDestination->IsAirborne())
                         spRequest.ptr->flags83 |= 0x10;
                     PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;
                     pActor->SetPathfindingGoal(spRequest);

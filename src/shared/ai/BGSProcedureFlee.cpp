@@ -386,7 +386,7 @@ public:
   virtual void TargetMethod1();
   virtual void TargetMethod2();
   virtual void TargetMethod3();
-  virtual ObjectHandle GetTarget(const TargetContext &);
+  virtual ObjectHandle GetRefOrContainer(const TargetContext &);
   virtual void TargetMethod5();
   virtual void TargetMethod6();
   virtual void TargetMethod7();
@@ -545,9 +545,9 @@ void BGSProcedureFlee::UpdateExecState(BGSProcessContext &arContext) const {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
         BSTArrayConstIterator<ObjectListItem> end = pList->End();
         for (; iter.pCurrent != end.pCurrent; ++iter.pCurrent)
-          pState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
+          pState->AddAvoidedRef(iter.pCurrent->GetRefOrContainer(targContext));
       } else {
-        pState->AddAvoidedRef(pTarget->GetTarget(targContext));
+        pState->AddAvoidedRef(pTarget->GetRefOrContainer(targContext));
       }
     }
   }
@@ -1635,7 +1635,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1703,7 +1703,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, Cu
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     bool btravelExecState = pTravelExecState != 0;

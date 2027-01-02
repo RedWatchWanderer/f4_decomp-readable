@@ -1449,7 +1449,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteRaw(uint32_t size, const void* data);
+    virtual int Write(uint32_t size, const void* data);
     uint64_t f08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -1464,7 +1464,7 @@ struct BSStorage {
             b->pHead += 4;
             return true;
         }
-        return WriteRaw(4, &v) == 0;
+        return Write(4, &v) == 0;
     }
 };
 
@@ -1547,7 +1547,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteRaw(uint32_t size, const void* data);
+    virtual int Write(uint32_t size, const void* data);
     uint64_t f08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -1562,7 +1562,7 @@ struct BSStorage {
             b->pHead += 4;
             return true;
         }
-        return WriteRaw(4, &v) == 0;
+        return Write(4, &v) == 0;
     }
 };
 
@@ -1645,7 +1645,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteRaw(uint32_t size, const void* data);
+    virtual int Write(uint32_t size, const void* data);
     uint64_t f08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -1660,7 +1660,7 @@ struct BSStorage {
             b->pHead += 4;
             return true;
         }
-        return WriteRaw(4, &v) == 0;
+        return Write(4, &v) == 0;
     }
 };
 
@@ -1743,7 +1743,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteRaw(uint32_t size, const void* data);
+    virtual int Write(uint32_t size, const void* data);
     uint64_t f08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -1758,7 +1758,7 @@ struct BSStorage {
             b->pHead += 4;
             return true;
         }
-        return WriteRaw(4, &v) == 0;
+        return Write(4, &v) == 0;
     }
 };
 

@@ -304,7 +304,7 @@ public:
     virtual void unk5e8();
     virtual void unk5f0();
     virtual void unk5f8();
-    virtual bool unk600(bool abArg);
+    virtual bool IsDead(bool abArg);
 
     unsigned int GetInventoryObjectCount(const TESBoundObject* apObject) const;
     bool ActivateRef(TESObjectREFR* apActivator, TESBoundObject* apObjectToGet, int aiCount, bool abDefaultProcessingOnly, bool abFromScript, bool abLooping);
@@ -475,7 +475,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                     int iNum = iNumToActivate;
                     if (iCount < iNum)
                         iNum = iCount;
-                    bool blootingCorpse = sptarget->unk600(false);
+                    bool blootingCorpse = sptarget->IsDead(false);
                     Actor* pTargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
                     if (pTargetActor) {
                         if (ractor == pTargetActor && pActivateItem->GetAcquireType() == 0) {
@@ -803,7 +803,7 @@ public:
 class IAITarget : public IAIWorldLocationHandle, public IPackageData
 {
 public:
-    virtual ObjectRefHandle GetRef(AITargetContext&) const = 0;
+    virtual ObjectRefHandle GetRefOrContainer(AITargetContext&) const = 0;
     virtual TESBoundObject* GetObjectA(AITargetContext&) const = 0;
     virtual int GetTargetType() const = 0;
     virtual bool IsValidTarget(AITargetContext&, const TESObjectREFR&) const = 0;
@@ -840,7 +840,7 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
         AITargetContext targContext = { ractor, quest };
         pActivateItem->AdvanceToNextTarget();
         pActivateObject = pActivateItem->GetObjectA(targContext);
-        pproc->SetTarget(&ractor, pActivateItem->GetRef(targContext));
+        pproc->SetTarget(&ractor, pActivateItem->GetRefOrContainer(targContext));
         SetLocationFromTarget(arContext);
     } else {
         bActivateAnim = false;

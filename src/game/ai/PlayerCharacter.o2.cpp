@@ -2218,7 +2218,7 @@ class BSAnimationGraphChannel : public BSAnimationGraphChannelData {
 public:
     BSAnimationGraphChannel(const BSFixedString& name) : ChannelName(name), iValue(0) {}
     virtual void ChannelVirtual();
-    virtual void SmoothedVirtual();
+    virtual void SmoothedVirtual() = 0;
 
     BSFixedString ChannelName;
     uint32_t iValue;

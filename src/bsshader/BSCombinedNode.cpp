@@ -455,7 +455,7 @@ struct BSGeometry {
     virtual void UpdateDownwardPass();
     virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
-    virtual void VisitAction();
+    virtual void UpdateWorldBound();
 };
 struct NiAVObject {
     virtual void v0();
@@ -477,7 +477,7 @@ struct NiNode : public NiAVObject {
 struct Functor {
 
     uint32_t operator()(BSGeometry* g) const {
-        g->VisitAction();
+        g->UpdateWorldBound();
         return 0;
     }
 };
@@ -560,7 +560,7 @@ struct BSGeometry {
     virtual void UpdateDownwardPass();
     virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
-    virtual void VisitAction();
+    virtual void UpdateWorldBound();
 };
 struct NiAVObject {
     virtual void v0();
@@ -582,7 +582,7 @@ struct NiNode : public NiAVObject {
 struct Functor {
 
     uint32_t operator()(BSGeometry* g) const {
-        g->VisitAction();
+        g->UpdateWorldBound();
         return 0;
     }
 };
@@ -665,7 +665,7 @@ struct BSGeometry {
     virtual void UpdateDownwardPass();
     virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
-    virtual void VisitAction();
+    virtual void UpdateWorldBound();
 };
 struct NiAVObject {
     virtual void v0();
@@ -687,7 +687,7 @@ struct NiNode : public NiAVObject {
 struct Functor {
 
     uint32_t operator()(BSGeometry* g) const {
-        g->VisitAction();
+        g->UpdateWorldBound();
         return 0;
     }
 };

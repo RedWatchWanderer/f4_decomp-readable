@@ -1307,7 +1307,7 @@ struct InteractiveObject {
     virtual void Unknown111();
     virtual void Unknown112();
     virtual void Unknown113();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x390
+    virtual void SetPlayState(Arg* arg) = 0;  // vtable +0x390
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
@@ -1322,7 +1322,7 @@ struct MovieImpl {
 void MovieImpl::Scaleform_GFx_MovieImpl_SetPlayState(Arg* s)
 {
     if (pMainMovie)
-        pMainMovie->Handle(s);
+        pMainMovie->SetPlayState(s);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetPlayState
 
@@ -1865,7 +1865,7 @@ public:
     virtual void slot48();
     virtual void slot50();
     virtual void slot58();
-    virtual void takeSnapshot(const Snapshot& snapshot);
+    virtual void SetViewport(const Snapshot& snapshot);
     void SetViewAlignment(uint32_t value);
 
     uint8_t padding[0x98];
@@ -1881,7 +1881,7 @@ void SnapshotSource::SetViewAlignment(uint32_t value)
     Snapshot copy;
     copy = mViewport;
     ++mViewport.Flags;
-    takeSnapshot(copy);
+    SetViewport(copy);
 }
 
 // @f4 0x14210a330  Scaleform/gfx/GFx_PlayerImpl.cpp:1281

@@ -2417,7 +2417,7 @@ inline long AtomicDecrement(volatile long* value)
 
 struct bhkPhysicsSystem {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -2447,7 +2447,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
                 bhkPhysicsSystem* r = pentry->Item;
                 pentry->pNext = 0;
                 if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
-                    r->Destroy();
+                    r->DeleteThis();
             }
             ++pentry;
         }
@@ -2513,7 +2513,7 @@ public:
 	virtual void IsBhkBlendCollisionObject();
 	virtual void IsBhkRigidBody();
 	virtual void IsBhkLimitedHingeConstraint();
-	virtual void* GetBody();  // C8
+	virtual void* IsbhkNPCollisionObject();  // C8
 
 	const uint32_t* bhkNPCollisionObject_GetBodyId(uint32_t& a_out);
 	void* bhkNPCollisionObject_AccessWorld();
@@ -2528,7 +2528,7 @@ public:
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void Unk03();
-	virtual SceneNode* AsNode();  // 20
+	virtual SceneNode* IsNode();  // 20
 
 	uint8_t          unk008[0xF8];
 	NiCollisionObject* m_spCollisionObject;  // 100
@@ -2550,13 +2550,13 @@ uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* a_obj
 	uint32_t result = 0;
 	if (a_object) {
 		NiCollisionObject* collision = a_object->m_spCollisionObject;
-		if (collision && collision->GetBody()) {
+		if (collision && collision->IsbhkNPCollisionObject()) {
 			uint32_t value;
 			const uint32_t* id = collision->bhkNPCollisionObject_GetBodyId(value);
 			UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(*id, collision->bhkNPCollisionObject_AccessWorld(), true);
 			result = 0;
 		}
-		SceneNode* node = a_object->AsNode();
+		SceneNode* node = a_object->IsNode();
 		if (node) {
 			uint32_t count = node->childCount;
 			for (uint32_t i = 0; i < count && result != 1; ++i)
@@ -2708,7 +2708,7 @@ struct hkMemoryAllocator
     virtual void slot0();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* AllocateBufferWithSize(int& bytes);
+    virtual void* bufAlloc(int& bytes);
     Element* hkMemoryAllocator_bufAlloc_unsigned_int(int& count);
 };
 
@@ -2717,7 +2717,7 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_int(int& reqNumI
 {
     const int stride = sizeof(Element);
     int n = reqNumInOut * stride;
-    void* p = AllocateBufferWithSize(n);
+    void* p = bufAlloc(n);
     reqNumInOut = n / stride;
     return static_cast<Element*>(p);
 }

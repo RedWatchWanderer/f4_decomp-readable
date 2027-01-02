@@ -6997,7 +6997,7 @@ struct IObjectHandlePolicy {
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                       // 30
-    virtual void* Find(void* key, void* value);   // 38
+    virtual void* GetHandleForObject(void* key, void* value);   // 38; original: unsigned __int64 GetHandleForObject(unsigned int, const void *) const
 };
 
 struct Registry {
@@ -7041,7 +7041,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptCombatEventHandler(BSTSm
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = akHandlePolicy->Find(0, akCObj);
+        void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
@@ -13185,7 +13185,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -13204,7 +13204,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -13281,7 +13281,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -13300,7 +13300,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -13377,7 +13377,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -13396,7 +13396,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -13437,7 +13437,7 @@ struct BSStorage {
   virtual StorageSize getPosition() const = 0;
   virtual StorageError seek(StorageSize, unsigned) const = 0;
   virtual StorageError read(StorageSize, void *) const = 0;
-  virtual StorageError write(StorageSize, const void *) = 0;
+  virtual StorageError Write(StorageSize, const void *) = 0;
   unsigned uiRefCount;
   unsigned char alignment[4];
   StreamBuffer *upStreamBuffer;
@@ -13452,7 +13452,7 @@ struct BSStorage {
         active->pHead += sizeof(T);
       }
     } else {
-      error = write(sizeof(T), &value);
+      error = Write(sizeof(T), &value);
     }
     return error;
   }
@@ -13463,7 +13463,7 @@ inline StorageError flush(BSStorage *output) {
   if (output->upStreamBuffer->used()) {
     output->UseStreamBuffer = false;
     error =
-        output->write(output->upStreamBuffer->used(), output->upStreamBuffer->Buffer.data());
+        output->Write(output->upStreamBuffer->used(), output->upStreamBuffer->Buffer.data());
     output->UseStreamBuffer = true;
     output->upStreamBuffer->rewind();
   }
@@ -13487,7 +13487,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual unsigned __int64 GetSaveID(const Object* apObject) const;
+    virtual unsigned __int64 GetSaveHandleForObject(const Object* apObject) const;
 };
 }
 
@@ -13588,7 +13588,7 @@ struct lambda_d3ac920323600563096ad98bae52a445
 
     __forceinline bool operator()(const ObjectPtr& aspObject) const
     {
-        unsigned __int64 uiSaveID = paSaveLoadInterface->GetSaveID(aspObject.pPtr);
+        unsigned __int64 uiSaveID = paSaveLoadInterface->GetSaveHandleForObject(aspObject.pPtr);
         BSStorage* output = parStorage;
         auto reserve = [output](StorageSize count) -> StorageError {
             StorageError error = Written;
@@ -13609,7 +13609,7 @@ struct lambda_d3ac920323600563096ad98bae52a445
                 active->pHead += sizeof(uiSaveID);
             }
         } else {
-            error = output->write(sizeof(uiSaveID), &uiSaveID);
+            error = output->Write(sizeof(uiSaveID), &uiSaveID);
         }
         return error == Written;
     }
@@ -13698,7 +13698,7 @@ struct BSStorage {
   virtual StorageSize getPosition() const = 0;
   virtual StorageError seek(StorageSize, unsigned) const = 0;
   virtual StorageError read(StorageSize, void *) const = 0;
-  virtual StorageError write(StorageSize, const void *) = 0;
+  virtual StorageError Write(StorageSize, const void *) = 0;
   unsigned uiRefCount;
   unsigned char alignment[4];
   StreamBuffer *upStreamBuffer;
@@ -13713,7 +13713,7 @@ struct BSStorage {
         active->pHead += sizeof(T);
       }
     } else {
-      error = write(sizeof(T), &value);
+      error = Write(sizeof(T), &value);
     }
     return error;
   }
@@ -13724,7 +13724,7 @@ inline StorageError flush(BSStorage *output) {
   if (output->upStreamBuffer->used()) {
     output->UseStreamBuffer = false;
     error =
-        output->write(output->upStreamBuffer->used(), output->upStreamBuffer->Buffer.data());
+        output->Write(output->upStreamBuffer->used(), output->upStreamBuffer->Buffer.data());
     output->UseStreamBuffer = true;
     output->upStreamBuffer->rewind();
   }
@@ -13748,7 +13748,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual unsigned __int64 GetSaveID(const Object* apObject) const;
+    virtual unsigned __int64 GetSaveHandleForObject(const Object* apObject) const;
 };
 }
 
@@ -13849,7 +13849,7 @@ struct lambda_a93e9d24ccf3292806f50092f1fb0717
 
     __forceinline bool operator()(const ObjectPtr& aspObject) const
     {
-        unsigned __int64 uiSaveID = paSaveLoadInterface->GetSaveID(aspObject.pPtr);
+        unsigned __int64 uiSaveID = paSaveLoadInterface->GetSaveHandleForObject(aspObject.pPtr);
         BSStorage* output = parStorage;
         auto reserve = [output](StorageSize count) -> StorageError {
             StorageError error = Written;
@@ -13870,7 +13870,7 @@ struct lambda_a93e9d24ccf3292806f50092f1fb0717
                 active->pHead += sizeof(uiSaveID);
             }
         } else {
-            error = output->write(sizeof(uiSaveID), &uiSaveID);
+            error = output->Write(sizeof(uiSaveID), &uiSaveID);
         }
         return error == Written;
     }
@@ -14563,7 +14563,7 @@ struct BSStorage
 	virtual void GetPosition();
 	virtual void Seek();
 	virtual void Read();
-	virtual int WriteRaw(uint32_t a_size, const void* a_data);
+	virtual int Write(uint32_t a_size, const void* a_data);
 
 	void* unk08;
 	StreamBuffer* upStreamBuffer;
@@ -14591,7 +14591,7 @@ int BSStorage::Write(const T& a_value)
 	}
 	else
 	{
-		result = WriteRaw(sizeof(T), &a_value);
+		result = Write(sizeof(T), &a_value);
 	}
 	return result;
 }
@@ -16958,7 +16958,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& GetAliasType() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -16998,7 +16998,7 @@ namespace GameScript {
     BSContainer::ForEachResult DispatchAndClean<Internal::HitRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
         HandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
             uiHandle = HandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = HandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
@@ -17025,7 +17025,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& GetAliasType() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17065,7 +17065,7 @@ namespace GameScript {
     BSContainer::ForEachResult DispatchAndClean<Internal::MagicEffectApplyRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
         HandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
             uiHandle = HandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = HandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
@@ -17092,7 +17092,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& GetAliasType() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17132,7 +17132,7 @@ namespace GameScript {
     BSContainer::ForEachResult DispatchAndClean<Internal::RadiationDamageRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
         HandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
             uiHandle = HandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = HandlePolicy->GetHandleForObject(0xA1, &arRefAlias);

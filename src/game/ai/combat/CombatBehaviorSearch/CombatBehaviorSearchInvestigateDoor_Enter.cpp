@@ -543,7 +543,7 @@ public:
     virtual void Unknown70();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual CombatPathingRequest* GetPathingRequest();    // slot 17 (+0x88)
+    virtual CombatPathingRequest* GetRequest();    // slot 17 (+0x88)
 
     __forceinline void SetGoalHeading(float afHeading, float afTolerance)
     {
@@ -551,7 +551,7 @@ public:
         if (!(afHeading >= 0.0f))
             afHeading += NiMathConst::DEG_360_CombatBehaviorSearch;
         afTolerance *= DEG_1_CombatBehaviorSearch;
-        GetPathingRequest()->SetGoalHeading(afHeading, afTolerance);
+        GetRequest()->SetGoalHeading(afHeading, afTolerance);
     }
 };
 

@@ -6663,7 +6663,7 @@ public:
 	virtual bool GetGraphVariableIntByID(uint32_t auiVariableID, int& arValue) const;
 	virtual bool GetGraphVariableFloat(const BSFixedString& arVariable, float& arValue) const;
 	virtual bool GetGraphVariableBool(const BSFixedString& arVariable, bool& arValue) const;
-	virtual bool GetGraphVariableInt(const BSFixedString& arVariable, int& arValue) const;
+	virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, int& arValue) const;
 };
 
 class TESObjectREFR : public TESForm,
@@ -6702,7 +6702,7 @@ namespace GameScript
 	                                                const BSFixedString& arg1)
 	{
 		int iret = 0;
-		if (!apSelf->GetGraphVariableInt(arg1, iret))
+		if (!apSelf->GetGraphVariableImpl(arg1, iret))
 		{
 			char smessageBuffer[1024];
 			FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "cannot fetch variable named %s of type int, returning 0",
@@ -19409,7 +19409,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -19428,7 +19428,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

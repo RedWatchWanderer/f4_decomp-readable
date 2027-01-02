@@ -172,13 +172,13 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void Read();
-    virtual size_t Write(const void* source, size_t size);
+    virtual size_t DoWrite(const void* source, size_t size);
 
     size_t m_uiAbsoluteCurrentPos;
 
     void WriteField(const void* source, size_t size)
     {
-        m_uiAbsoluteCurrentPos += Write(source, size);
+        m_uiAbsoluteCurrentPos += DoWrite(source, size);
     }
 };
 

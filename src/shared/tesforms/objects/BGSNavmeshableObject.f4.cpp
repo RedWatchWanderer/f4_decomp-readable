@@ -100,6 +100,15 @@ public:
     virtual ~BSPathingStreamRead() {}
 
 private:
+    virtual bool DoRead(bool&) = 0;
+    virtual bool DoRead(char&) = 0;
+    virtual bool DoRead(unsigned char&) = 0;
+    virtual bool DoRead(short&) = 0;
+    virtual bool DoRead(unsigned short&) = 0;
+    virtual bool DoRead(int&) = 0;
+    virtual bool DoRead(unsigned int&) = 0;
+    virtual bool DoRead(__int64&) = 0;
+    virtual bool DoRead(unsigned __int64&) = 0;
     virtual bool DoReadNumericID(uint32_t& value, bool& valid) = 0;
     virtual bool DoRead(BSFixedString& value) = 0;
 };
@@ -111,6 +120,15 @@ public:
 
 private:
     // src: PC_PDB_2019 0x14077c1f0
+    virtual bool DoRead(bool&);
+    virtual bool DoRead(char&);
+    virtual bool DoRead(unsigned char&);
+    virtual bool DoRead(short&);
+    virtual bool DoRead(unsigned short&);
+    virtual bool DoRead(int&);
+    virtual bool DoRead(unsigned int&);
+    virtual bool DoRead(__int64&);
+    virtual bool DoRead(unsigned __int64&);
     virtual bool DoReadNumericID(uint32_t& value, bool& valid);
     // src: PC_PDB_2019 0x14077c200
     virtual bool DoRead(BSFixedString& value);

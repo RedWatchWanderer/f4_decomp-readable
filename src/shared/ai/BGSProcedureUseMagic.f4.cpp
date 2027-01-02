@@ -85,7 +85,7 @@ public:
     virtual void R012(); virtual void R013(); virtual void R014(); virtual void R015(); virtual void R016(); virtual void R017(); virtual void R018(); virtual void R019(); virtual void R020(); virtual void R021(); virtual void R022(); virtual void R023();
     virtual void R024(); virtual void R025(); virtual void R026(); virtual void R027(); virtual void R028(); virtual void R029(); virtual void R030(); virtual void R031(); virtual void R032(); virtual void R033(); virtual void R034(); virtual void R035();
     virtual void R036(); virtual void R037(); virtual void R038(); virtual void R039(); virtual void R040(); virtual void R041(); virtual void R042(); virtual void R043(); virtual void R044(); virtual void R045(); virtual void R046(); virtual void R047();
-    virtual bool IsUsable();
+    virtual bool IsMagicItem();
     virtual void R049(); virtual void R050(); virtual void R051(); virtual void R052(); virtual void R053(); virtual void R054(); virtual void R055(); virtual void R056(); virtual void R057(); virtual void R058(); virtual void R059(); virtual void R060();
     virtual void R061(); virtual void R062(); virtual void R063(); virtual void R064(); virtual void R065(); virtual void R066(); virtual void R067(); virtual void R068(); virtual void R069(); virtual void R070(); virtual void R071(); virtual void R072();
     virtual void R073(); virtual void R074(); virtual void R075(); virtual void R076(); virtual void R077(); virtual void R078(); virtual void R079(); virtual void R080(); virtual void R081(); virtual void R082(); virtual void R083(); virtual void R084();
@@ -115,7 +115,7 @@ public:
     virtual void R012(); virtual void R013(); virtual void R014(); virtual void R015(); virtual void R016(); virtual void R017(); virtual void R018(); virtual void R019(); virtual void R020(); virtual void R021(); virtual void R022(); virtual void R023();
     virtual void R024(); virtual void R025(); virtual void R026(); virtual void R027(); virtual void R028(); virtual void R029(); virtual void R030(); virtual void R031(); virtual void R032(); virtual void R033(); virtual void R034(); virtual void R035();
     virtual void R036(); virtual void R037(); virtual void R038(); virtual void R039(); virtual void R040(); virtual void R041(); virtual void R042(); virtual void R043(); virtual void R044(); virtual void R045(); virtual void R046(); virtual void R047();
-    virtual bool IsUsable();
+    virtual bool IsMagicItem();
     virtual void R049(); virtual void R050(); virtual void R051(); virtual void R052(); virtual void R053(); virtual void R054(); virtual void R055(); virtual void R056(); virtual void R057(); virtual void R058(); virtual void R059(); virtual void R060();
     virtual void R061(); virtual void R062(); virtual void R063(); virtual void R064(); virtual void R065(); virtual void R066(); virtual void R067(); virtual void R068(); virtual void R069(); virtual void R070(); virtual void R071(); virtual void R072();
     virtual void R073(); virtual void R074(); virtual void R075(); virtual void R076(); virtual void R077(); virtual void R078(); virtual void R079(); virtual void R080(); virtual void R081(); virtual void R082(); virtual void R083(); virtual void R084();
@@ -584,7 +584,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 switch (PackageTarget_GetTargType(ptargetMagic)) {
                 case PTT_OBJECT: {
                     MagicItem* p = PackageTarget_GetTargObject(ptargetMagic);
-                    if (p && p->IsUsable())
+                    if (p && p->IsMagicItem())
                         item = p;
                     else
                         goto picked;
@@ -602,7 +602,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, spRef);
                     if (spRef) {
                         TESObjectREFR* r = spRef;
-                        if (r->IsUsable())
+                        if (r->IsMagicItem())
                             item = r->baseObject;
                     }
                     break;
@@ -714,7 +714,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     }
                 }
                 MagicItem* found = findObj.pFoundObj;
-                if (found && found->IsUsable()) {
+                if (found && found->IsMagicItem()) {
                     pExecState->item = found;
                 } else {
                     int ereason = MagicSystem::NOCAST_OK;

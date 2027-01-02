@@ -218,9 +218,9 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBounds(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file);
+    virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
     virtual void IsObject();
     virtual void IsMagicItem();
@@ -279,7 +279,7 @@ public:
     virtual void OnCopyReference();
     virtual void OnFinishScale();
     virtual void SaveImpl();
-    virtual void LoadUnknownChunk(TESFile* file, int32_t chunk);
+    virtual void LoadImpl(TESFile* file, int32_t chunk);
 
     uint64_t unk08[12];
 };
@@ -409,7 +409,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             }
             break;
         case 0x444e424f:
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -441,7 +441,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 0x4e525450:
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 0x4f43494d:
             BGSMessageIcon_LoadMessageIcon(this, apFile);
@@ -472,7 +472,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             BGSKeywordForm_Load(keywords, apFile);
             break;
         default:
-            LoadUnknownChunk(apFile, chunkid);
+            LoadImpl(apFile, chunkid);
             break;
         }
         if (!TESFile_NextChunk(apFile))

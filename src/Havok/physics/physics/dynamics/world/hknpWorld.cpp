@@ -11889,7 +11889,7 @@ void hkArray_hkMassElement::Clear() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
     }
     m_data = 0;
     m_capacityAndFlags = (int32_t)0x80000000u;
@@ -12107,7 +12107,7 @@ void hkInplaceArray_hkMassElement_2::Clear() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
     }
     m_data = 0;
     m_capacityAndFlags = (int32_t)0x80000000u;
@@ -12435,7 +12435,7 @@ struct hknpBodyQualityLibrary
     virtual void Destroy();
     virtual void GetClassType();
     virtual void CalculateContentStatistics();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     ReferenceState state;
 
@@ -12454,7 +12454,7 @@ struct hknpBodyQualityLibrary
         while (_InterlockedCompareExchange(&state.atomic, next, previous) != previous);
 
         if (static_cast<uint16_t>(next) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 
@@ -15527,7 +15527,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThisReferencedObject(); // slot 3
+    virtual void deleteThisReferencedObject(); // slot 3
 
     void AddReference()
     {
@@ -15552,7 +15552,7 @@ public:
                 updated = ((old - 1) ^ old) & 0xFFFF ^ old;
             } while (_InterlockedCompareExchange(&countAndSize, updated, old) != old);
             if ((uint16_t)updated == 0)
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
         }
     }
 
@@ -15676,7 +15676,7 @@ struct hkReferencedObject
     virtual void Destroy();
     virtual void GetClassType();
     virtual void CalculateContentStatistics();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     ReferenceState state;
 
@@ -15710,7 +15710,7 @@ struct hkReferencedObject
         while (_InterlockedCompareExchange(&state.atomic, next, previous) != previous);
 
         if (static_cast<uint16_t>(next) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 
@@ -15890,7 +15890,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -15913,7 +15913,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };

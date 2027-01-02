@@ -450,7 +450,7 @@ public:
     virtual void unk28();
     virtual void unk30();
     // slot 7: the loaded navmeshes within a radius of a point
-    virtual void GetNavmeshesInRadius(const NiPoint3& arCenter, float afRadius,
+    virtual void FindConnectedNavmeshesForLocation(const NiPoint3& arCenter, float afRadius,
                                       BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32>& arNavmeshes);
 };
 
@@ -490,7 +490,7 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
     float fsquaredMaxDistance = aspRequest->fSearchRadius * aspRequest->fSearchRadius;
 
     BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32> navmeshes;
-    GetNavmeshesInRadius(aspRequest->kStart.Location, aspRequest->fSearchRadius, navmeshes);
+    FindConnectedNavmeshesForLocation(aspRequest->kStart.Location, aspRequest->fSearchRadius, navmeshes);
 
     bool bcanCrouch = aspRequest->bUseStandHeight;
     bool bhideCover = aspRequest->bRequireLean;

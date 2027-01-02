@@ -3217,8 +3217,8 @@ public:
     virtual void DoIsHovering();
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
-    virtual bool SetSitSleepState(SIT_SLEEP_STATE aeState);    // slot 35 (0x118)
-    virtual SIT_SLEEP_STATE GetSitSleepState() const;         // slot 36 (0x120)
+    virtual bool DoSetSitSleepState(SIT_SLEEP_STATE aeState);    // slot 35 (0x118)
+    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;         // slot 36 (0x120)
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -3246,7 +3246,7 @@ protected:
 // src: PC_PDB_2019 0x140f6c190
 bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
-    SIT_SLEEP_STATE estate = arActor.GetSitSleepState();
+    SIT_SLEEP_STATE estate = arActor.DoGetSitSleepState();
     if (estate >= SIT_SLEEP_WANT_TO_SLEEP && estate <= SIT_SLEEP_WANT_TO_WAKE)
     {
         bool bResult = true;
@@ -3254,7 +3254,7 @@ bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString
         if (pProcess && Actor_GetProcessLevel(&arActor) <= 1)
             pProcess->SetSitSleepState(&arActor, SIT_SLEEP_NORMAL);
         else
-            bResult = arActor.SetSitSleepState(SIT_SLEEP_NORMAL);
+            bResult = arActor.DoSetSitSleepState(SIT_SLEEP_NORMAL);
         return bResult;
     }
     return false;
@@ -4303,7 +4303,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
     virtual void VirtualSlot163();
     virtual void VirtualSlot164();
     virtual void VirtualSlot165();
@@ -4397,7 +4397,7 @@ bool ArrowAttachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 {
     BGSEquipIndex equipIndex = arPayload.QLength() == 0 ? arActor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0))
                                                         : BGSEquipIndex(atoi(arPayload.QString()));
-    arActor.AttachArrow(arActor.Actor_GetBiped(), equipIndex);
+    arActor.AttachArrow(arActor.GetBiped(), equipIndex);
     arActor.SetAttackState(equipIndex, ATTACK_STATE_BOW_ATTACHED);
     return true;
 }
@@ -4660,7 +4660,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
     virtual void VirtualSlot163();
     virtual void VirtualSlot164();
     virtual void VirtualSlot165();
@@ -4758,7 +4758,7 @@ bool ArrowDetachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
                                                         : BGSEquipIndex(atoi(arPayload.QString()));
     if (arActor.GetAttackState(equipIndex) >= ATTACK_STATE_BOW_ATTACHED)
     {
-        arActor.DetachArrow(arActor.Actor_GetBiped(), equipIndex);
+        arActor.DetachArrow(arActor.GetBiped(), equipIndex);
         arActor.SetAttackState(equipIndex, ATTACK_STATE_NONE);
     }
     return true;
@@ -9279,13 +9279,13 @@ public:
     virtual void AdjustItemWeight();
     virtual void AddObjecttoContainer();
     virtual void GetLookingAtLocation();
-    virtual MagicCaster* Lookup(uint32_t id);
+    virtual MagicCaster* GetMagicCaster(uint32_t id);
     bool MagicEventHelper_StartCastForActor(const uint32_t* id);
 };
 
 bool Actor::MagicEventHelper_StartCastForActor(const uint32_t* areSource)
 {
-    MagicCaster* pcaster = Lookup(*areSource);
+    MagicCaster* pcaster = GetMagicCaster(*areSource);
     if (pcaster && pcaster->eState == 1) {
         MagicCaster_StartCharge(pcaster);
         return pcaster->pCurrentSpell != 0 ? true : false;
@@ -10069,7 +10069,7 @@ public:
     virtual void QLastRiddenMount();
     virtual void CalculateCachedOwnerIsUndead();
     virtual void CalculateCachedOwnerIsNPC();
-    virtual void SetFlag(bool value);   // 0x900
+    virtual void SetSneaking(bool value);   // 0x900
 
     void HandleSneakingEvent(LocalId* id);
 };
@@ -10077,9 +10077,9 @@ public:
 void Actor::HandleSneakingEvent(LocalId* arPayload)
 {
     if (arPayload->pData == BSAnimationGraphEventUtils_QStateEnterPayload()->pData)
-        SetFlag(true);
+        SetSneaking(true);
     else if (arPayload->pData == BSAnimationGraphEventUtils_QStateExitPayload()->pData)
-        SetFlag(false);
+        SetSneaking(false);
 }
 }   // namespace ns_HandleSneakingEvent
 

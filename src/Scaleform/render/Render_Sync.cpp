@@ -1041,7 +1041,7 @@ public:
     virtual void Unk001();
     virtual void Unk002();
     virtual void Unk003();
-    virtual bool Handle(void* value, void* extra, void* active); // 0x20
+    virtual bool IsPending(void* value, void* extra, void* active); // 0x20
 };
 
 // Reasoned: forwards a value (with the extra at 0x10) to the target at 0x00 while active (0x08).
@@ -1058,7 +1058,7 @@ bool Scaleform_Render_FenceImpl_IsPending_Owner::Scaleform_Render_FenceImpl_IsPe
 {
     if (!Parent)
         return false;
-    return RSContext->Handle(value, APIHandle, Parent);
+    return RSContext->IsPending(value, APIHandle, Parent);
 }
 
 // @f4 0x142327110  Scaleform/kernel/sf_array.h:66
@@ -1427,7 +1427,7 @@ public:
     virtual void Unk001();
     virtual void Unk002();
     virtual void Unk003();
-    virtual void Unk004();    virtual void Handle(void* value, void* extra, void* active); // 0x28
+    virtual void Unk004();    virtual void WaitFence(void* value, void* extra, void* active); // 0x28
 };
 
 // Reasoned: forwards a value (with the extra at 0x10) to the target at 0x00 while active (0x08).
@@ -1443,7 +1443,7 @@ struct Scaleform_Render_FenceImpl_WaitFence_Owner
 void Scaleform_Render_FenceImpl_WaitFence_Owner::Scaleform_Render_FenceImpl_WaitFence(void* value)
 {
     if (Parent)
-        RSContext->Handle(value, APIHandle, Parent);
+        RSContext->WaitFence(value, APIHandle, Parent);
 }
 
 // @f4 0x142327500  Scaleform/kernel/sf_listalloc.h:156
@@ -1486,7 +1486,7 @@ struct MemoryHeap
     virtual void unk11() = 0;
     virtual void unk12() = 0;
     virtual void unk13() = 0;
-    virtual void* allocate(void* tag, uint32_t size, uint32_t* flags) = 0;
+    virtual void* AllocAutoHeap(void* tag, uint32_t size, uint32_t* flags) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1518,7 +1518,7 @@ void* AcquireSlot(Scaleform_ListAllocBase* self)
         return &self->LastPage->slots[self->NumElementsInPage++];
 
     uint32_t flags = 2;
-    PoolChunk* chunk = static_cast<PoolChunk*>(Scaleform_Memory_pGlobalHeap->allocate(self->pHeapOrPtr, 0x7f8, &flags));
+    PoolChunk* chunk = static_cast<PoolChunk*>(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(self->pHeapOrPtr, 0x7f8, &flags));
     chunk->nextChunk = 0;
 
     PoolChunk* previous = self->LastPage;

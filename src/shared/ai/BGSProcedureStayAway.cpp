@@ -258,7 +258,7 @@ public:
   virtual void TargetMethod1();
   virtual void TargetMethod2();
   virtual void TargetMethod3();
-  virtual ObjectHandle GetTarget(const TargetContext &) throw();
+  virtual ObjectHandle GetRefOrContainer(const TargetContext &) throw();
   virtual void TargetMethod5();
   virtual void TargetMethod6();
   virtual void TargetMethod7();
@@ -374,9 +374,9 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
         BSTArrayConstIterator<ObjectListItem> end = pList->End();
         for (; iter.pCurrent != end.pCurrent; ++iter.pCurrent)
-          rexecState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
+          rexecState->AddAvoidedRef(iter.pCurrent->GetRefOrContainer(targContext));
       } else {
-        rexecState->AddAvoidedRef(pTarget->GetTarget(targContext));
+        rexecState->AddAvoidedRef(pTarget->GetRefOrContainer(targContext));
       }
     }
   }

@@ -3061,7 +3061,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteRaw(size_t size, const void* data);
+    virtual int Write(size_t size, const void* data);
     uint64_t f08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -3076,7 +3076,7 @@ struct BSStorage {
             b->pHead += 8;
             return true;
         }
-        return WriteRaw(8, &v) == 0;
+        return Write(8, &v) == 0;
     }
 };
 
@@ -3760,7 +3760,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -3779,7 +3779,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

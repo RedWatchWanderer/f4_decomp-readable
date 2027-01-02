@@ -178,7 +178,7 @@ int PathingRequestFlyLand_GetClassType()
 class BSPathingStreamWrite {
 public:
     virtual void v00();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
     virtual void v02();
     virtual void v03();
     virtual void WriteUInt32(uint32_t value);
@@ -212,12 +212,12 @@ struct PackageData {
 // Saves the package data including the target's form ID.
 void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     PathingRequestFly_Write(stream);
-    stream->WriteFloat(x);
-    stream->WriteFloat(y);
-    stream->WriteFloat(z);
+    stream->DoWrite(x);
+    stream->DoWrite(y);
+    stream->DoWrite(z);
     stream->WriteUInt32(eLandingType);
-    stream->WriteFloat(SearchRadius);
-    stream->WriteFloat(SphereRadius);
+    stream->DoWrite(SearchRadius);
+    stream->DoWrite(SphereRadius);
     stream->WriteUInt16(flags);
     stream->WriteUInt8(bSearchOverrideGoalAngle);
     TESObjectREFR* target = 0;
@@ -357,13 +357,16 @@ class PathingRequestFlyLand;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -427,13 +430,16 @@ class PathingRequestFlyLand;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

@@ -443,7 +443,7 @@ struct DataStream {
     virtual bool Seek(size_t position);
     virtual size_t GetLength() const;
     virtual void Flush();
-    virtual size_t Read(void* buffer, uint32_t bytes);
+    virtual size_t DoRead(void* buffer, uint32_t bytes);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -458,7 +458,7 @@ struct DataReader {
 void DataReader::NiStreamLoadEnum_NiPSysBombModifier_DecayType(uint32_t* value)
 {
     DataStream* input = m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(value, sizeof(*value));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(value, sizeof(*value));
 }
 
 // @f4 0x141c6b440  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -469,7 +469,7 @@ struct Stream {
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -485,7 +485,7 @@ struct Reader {
 void Reader::NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value)
 {
     Stream* source = m_pkIstr;
-    source->m_uiAbsoluteCurrentPos += source->Read(value, 4);
+    source->m_uiAbsoluteCurrentPos += source->DoRead(value, 4);
 }
 
 // @f4 0x141c6b470  gamebryo/corelibs/nimain/NiStream.inl:69

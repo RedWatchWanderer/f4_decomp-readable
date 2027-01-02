@@ -2839,7 +2839,7 @@ public:
     virtual void LoadGame() = 0;
     virtual void SaveGame() = 0;
     virtual void Revert() = 0;
-    virtual void visit(BGSScene* scene, void* arg) = 0;
+    virtual void InitLoadGame(BGSScene* scene, void* arg) = 0;
 };
 
 class SceneArg;
@@ -2858,7 +2858,7 @@ private:
 void BGSScene::broadcast(void* apLoadGameBuffer)
 {
     for (unsigned int i = 0; i < ActionsA_iSize; ++i) {
-        ActionsA_pBuffer[i]->visit(this, apLoadGameBuffer);
+        ActionsA_pBuffer[i]->InitLoadGame(this, apLoadGameBuffer);
     }
 }
 }   // namespace ns_BGSScene_InitLoadGame
@@ -3019,7 +3019,7 @@ public:
     virtual void OnDelete();
     virtual void ClearData();
     virtual void Copy();
-    virtual bool IsComplete();   // slot 6
+    virtual bool QIsLooping();   // slot 6
 
     uint8_t pad08[6];
     uint16_t usPhase;            // 0x0e
@@ -3066,7 +3066,7 @@ void BGSScene::BGSScene_CompleteAllActions(uint32_t auiPhase)
         BGSSceneAction* action = *it;
         if (action && action->usPhase < auiPhase)
         {
-            if (!action->IsComplete())
+            if (!action->QIsLooping())
                 action->ucFlags |= 2;
             action->ucFlags &= ~1;
         }
@@ -3310,7 +3310,7 @@ struct BGSSceneAction {
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType();
+    virtual uint32_t GetActionType();
 
     uint32_t uiAliasID;                         // 0x08
     uint8_t pad0c[8];
@@ -3354,7 +3354,7 @@ struct SetSoundFunctor {
     uint32_t uiID;
     void operator()(BGSSceneAction* pAction) const
     {
-        if (pAction && pAction->GetType() == 6 && (pAction->ucFlags & 1) && !(pAction->ucFlags & 2)) {
+        if (pAction && pAction->GetActionType() == 6 && (pAction->ucFlags & 1) && !(pAction->ucFlags & 2)) {
             uint32_t uiAlias = pAction->uiAliasID;
             TESQuest* pQuest = pScene->pParentQuest;
             if (pQuest->TESQuest_GetAliasedRef(uiAlias) == pRef->TESObjectREFR_GetHandle()) {
@@ -3392,7 +3392,7 @@ public:
     virtual void VirtualSlot06();
     virtual void VirtualSlot07();
     virtual void VirtualSlot08();
-    virtual bool IsDisabled() const;
+    virtual bool QActionCanEnd() const;
 
     uint32_t uiActorID;
     uint16_t usIndex;
@@ -3446,7 +3446,7 @@ bool BGSScene::GetOnlyStartSceneActionActiveInPhase(BGSSceneActionStartScene* ap
     bool bOnlyAction = true;
     for (BGSSceneAction* action : ActionsA)
     {
-        if (action && action != apAction && !action->IsDisabled() && !(action->uiFlags & 2))
+        if (action && action != apAction && !action->QActionCanEnd() && !(action->uiFlags & 2))
         {
             if (apAction->usStartPhase == action->usStartPhase)
                 bOnlyAction = false;
@@ -3632,7 +3632,7 @@ public:
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType();
+    virtual uint32_t GetActionType();
 
     bool GetInPhaseRange(uint32_t auiPhase);
 
@@ -3715,7 +3715,7 @@ bool BGSScene::DisplayPlayerSpeechChallenge()
     uint32_t uiPhase = iCurrentActivePhase;
     for (BGSSceneAction* pAction : ActionsA)
     {
-        if (pAction && pAction->GetType() == 3)
+        if (pAction && pAction->GetActionType() == 3)
         {
             bool bFound = false;
             while (!bFound && uiPhase < PhasesA.size())
@@ -4020,7 +4020,7 @@ public:
     virtual void Unidentified5();
     virtual void Unidentified6();
     virtual void Unidentified7();
-    virtual ActionType GetType() const;
+    virtual ActionType GetActionType() const;
     virtual void Unidentified9();
     virtual void Unidentified10();
     virtual void Unidentified11();
@@ -4106,11 +4106,11 @@ void BGSScene::RestartAllCurrentPhaseActions()
             continue;
         if (stateFlags & BGSSceneAction::kComplete)
             continue;
-        if (action->GetType() == BGSSceneAction::kDialogue)
+        if (action->GetActionType() == BGSSceneAction::kDialogue)
             continue;
-        if (action->GetType() == BGSSceneAction::kPlayerDialogue)
+        if (action->GetActionType() == BGSSceneAction::kPlayerDialogue)
             continue;
-        if (action->GetType() == BGSSceneAction::kNPCResponseDialogue)
+        if (action->GetActionType() == BGSSceneAction::kNPCResponseDialogue)
             continue;
         action->StartAction(this);
     }

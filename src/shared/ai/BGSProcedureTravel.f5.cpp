@@ -173,27 +173,27 @@ class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
   VF1(l1) VF1(l2) VF1(l3) VF1(l4)
-  virtual bool IsAtLocation(TESObjectREFR *apRef) const;
-  virtual float GetAngle() const;
-  virtual const NiPoint3 *GetLocation() const;
-  virtual TESObjectCELL *GetCell() const;
+  virtual bool IsRefAt(TESObjectREFR *apRef) const;
+  virtual float GetOrientation() const;
+  virtual const NiPoint3 *GetLocationCoord() const;
+  virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
   VF1(l10)
   virtual float GetRadius() const;
   virtual bool IsMobile() const;
   virtual bool GetPathingShouldOrientAtEnd() const;
   VF1(l14)
-  virtual float GetAngleTolerance() const;
+  virtual float GetPathingOrientAtEndTolerance() const;  // original: float GetPathingOrientAtEndTolerance() const
   VF1(l16) VF1(l17)
-  virtual ObjectRefHandle GetTargetHandle() const;
+  virtual ObjectRefHandle GetAsRef() const;  // original: BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetAsRef() const
   VF1(l19)
-  virtual bool unresolved_vfunc_l20() const;
+  virtual bool IsAirborne() const;  // original: bool IsAirborne() const
 };
 class IPackageDataAIWorldLocationHandle {
 public:
   virtual ~IPackageDataAIWorldLocationHandle();
   VF1(h1)
-  virtual const PackageLocation *GetPackageLocation() const;
+  virtual const PackageLocation *GetAsPackageLocation() const;  // original: const PackageLocation * GetAsPackageLocation() const
 };
 
 #undef VF1
@@ -374,10 +374,10 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   bool bpathing = false;
   bool bpathComplete = true;
   const int esitSleepState = QueryTravelState(pactor);
-  DestinationReference spdestRef(pDestination->GetTargetHandle());
+  DestinationReference spdestRef(pDestination->GetAsRef());
   const bool bself = spdestRef && spdestRef == pactor;
   if (Actor_IsImmobile(pactor) ||
-      (bAtDestination && (Actor_IsAnimationDriven(pactor) || pDestination->IsAtLocation(pactor) || bself)))
+      (bAtDestination && (Actor_IsAnimationDriven(pactor) || pDestination->IsRefAt(pactor) || bself)))
     bdone = true;
   else
     bdone = false;
@@ -396,7 +396,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
     bool brequestIsCurrent = false;
     if (spRequest && spRequest.pPtr == spactorCurrentRequest.pPtr) {
       const bool bdestIsActor = spdestRef && AsActor(spdestRef);
-      const NiPoint3 diff = spRequest->GoalLocation - *pDestination->GetLocation();
+      const NiPoint3 diff = spRequest->GoalLocation - *pDestination->GetLocationCoord();
       const float flimit = bdestIsActor ? fAIMoveDistanceToRecalcTravelToActor_uValue_str : fAIMoveDistanceToRecalcTravelPath_uValue_str;
       brequestIsCurrent = flimit * flimit > SqrLength(diff);
     }
@@ -434,7 +434,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
               }
             }
           } else if (pPackLocData) {
-            Actor_InitiateLandingPackageAtLocation(pactor, pPackLocData->GetPackageLocation(), false, bSearchForLandingSite, false);
+            Actor_InitiateLandingPackageAtLocation(pactor, pPackLocData->GetAsPackageLocation(), false, bSearchForLandingSite, false);
           }
           return;
         }
@@ -445,20 +445,20 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
               MemoryTagScope tag(0x4a);
               UpdateActorSpeed(arContext, fradius);
               spRequest = new PathingRequest;
-              Actor_BuildRequest_TESObjectCELL(pactor, spRequest, *pDestination->GetLocation(), pDestination->GetCell(),
+              Actor_BuildRequest_TESObjectCELL(pactor, spRequest, *pDestination->GetLocationCoord(), pDestination->GetParentCell(),
                             pDestination->GetWorldSpace(), fradius, 0, false);
             }
             if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading) {
-              const float fangle = pDestination->GetAngle();
-              spRequest->SetAngleToFace(fangle, pDestination->GetAngleTolerance());
+              const float fangle = pDestination->GetOrientation();
+              spRequest->SetAngleToFace(fangle, pDestination->GetPathingOrientAtEndTolerance());
             }
             spRequest->SetGoalType(GetUseSoftRadius());
             spRequest->SetPreferPreferredPath(pstate->bPreferPreferredPath);
-            if (TravelMethods(pactor)->query90(pactor) && pDestination->unresolved_vfunc_l20())
+            if (TravelMethods(pactor)->query90(pactor) && pDestination->IsAirborne())
               spRequest->ucGoalClientData |= 0x10;
             if (!Actor_SetPathfindingGoal_BSTSmartPointer(pactor, spRequest))
               return;
-            AIProcess_SetLastSeenLocation(pprocess, *pDestination->GetLocation());
+            AIProcess_SetLastSeenLocation(pprocess, *pDestination->GetLocationCoord());
             bpathFailed = Actor_DidPathingFail(pactor);
             bpathComplete = Actor_IsPathingComplete(pactor);
             bdone = (bpathComplete || pactor == TESObjectREFR_pPlayerRefr) && bAtDestination;
@@ -473,7 +473,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
         const bool bdestIsActor = spdestRef && AsActor(spdestRef);
         const NiPoint3 last = *plast;
         NiPoint3 diff = last;
-        diff -= *pDestination->GetLocation();
+        diff -= *pDestination->GetLocationCoord();
         const float flimit = bdestIsActor ? fAIMoveDistanceToRecalcTravelToActor_uValue_str : fAIMoveDistanceToRecalcTravelPath_uValue_str;
         if (SqrLength(diff) > flimit * flimit || (!bAtDestination && bpathComplete)) {
           if (!BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse)) {
@@ -481,17 +481,17 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
             BGSAIOperationsMeter_LogPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter);
             UpdateActorSpeed(arContext, fradius);
             spRequest = new PathingRequest;
-            Actor_BuildRequest_TESObjectCELL(pactor, spRequest, *pDestination->GetLocation(), pDestination->GetCell(),
+            Actor_BuildRequest_TESObjectCELL(pactor, spRequest, *pDestination->GetLocationCoord(), pDestination->GetParentCell(),
                           pDestination->GetWorldSpace(), fradius, 0, false);
             spRequest->SetGoalType(GetUseSoftRadius());
             spRequest->SetPreferPreferredPath(bPreferPreferredPath);
             if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading)
-              spRequest->SetAngleToFace(pDestination->GetAngle(), pDestination->GetAngleTolerance());
-            if (TravelMethods(pactor)->query90(pactor) && pDestination->unresolved_vfunc_l20())
+              spRequest->SetAngleToFace(pDestination->GetOrientation(), pDestination->GetPathingOrientAtEndTolerance());
+            if (TravelMethods(pactor)->query90(pactor) && pDestination->IsAirborne())
               spRequest->ucGoalClientData |= 0x10;
             if (!Actor_SetPathfindingGoal_BSTSmartPointer(pactor, spRequest))
               return;
-            AIProcess_SetLastSeenLocation(pprocess, *pDestination->GetLocation());
+            AIProcess_SetLastSeenLocation(pprocess, *pDestination->GetLocationCoord());
             bpathFailed = Actor_DidPathingFail(pactor);
             bpathComplete = Actor_IsPathingComplete(pactor);
           }
@@ -515,7 +515,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
     AIProcess_ResetPackageIdleTimer(pprocess);
   if (GetActorFlag22(pactor) && !bIgnoreHeading && pDestination->GetPathingShouldOrientAtEnd() && esitSleepState == 0 &&
       !AIProcess_GetForceRotate(pprocess) && AIProcess_GetCurrentHeadTrackType(pactor->pCurrentProcess) == AIProcess::HEAD_TRACK_TYPE_DEFAULT) {
-    Actor_RequestRotate(pactor, pDestination->GetAngle(), pDestination->GetAngleTolerance());
+    Actor_RequestRotate(pactor, pDestination->GetOrientation(), pDestination->GetPathingOrientAtEndTolerance());
   }
   if (ppack->GetPackFlag1() && !TESPackage_GetOncePerDay(ppack))
     AIProcess_SetEvalTimer(pprocess, 0.0f);

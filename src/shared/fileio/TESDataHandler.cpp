@@ -11046,7 +11046,7 @@ struct FirstBase {
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
 
     long volatile refCount;    // 0x08
 
@@ -11054,7 +11054,7 @@ struct NiRefObject {
     {
         if ((_InterlockedDecrement(&this->refCount) & 0x3ff) != 0)
             return;
-        release();
+        DeleteThis();
     }
 };
 

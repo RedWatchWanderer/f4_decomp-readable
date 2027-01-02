@@ -10275,13 +10275,13 @@ class BSHandleRefObject
 {
 public:
     virtual ~BSHandleRefObject();
-    virtual void DeleteSelf();
+    virtual void DeleteThis();
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 
     long uiRefCount;
@@ -10939,7 +10939,7 @@ public:
     virtual void Detach();
     virtual void Update();
     virtual void Get3D();
-    virtual bool GetLoaded();
+    virtual bool GetManagerHandlesSaveLoad();
     virtual void GetClearWhenCellIsUnloaded();
     virtual void GetType();
     virtual void SaveGame();
@@ -10965,7 +10965,7 @@ struct FinishLoadFunctor
     __forceinline FinishLoadFunctor(TempEffectArrayT::iterator& arIter) : rIter(arIter) {}
     __forceinline void operator()(BGSLoadGameBuffer* apLoadGameBuffer) const
     {
-        if ((*rIter)->GetLoaded())
+        if ((*rIter)->GetManagerHandlesSaveLoad())
             (*rIter)->FinishLoadGame(apLoadGameBuffer);
     }
     TempEffectArrayT::iterator& rIter;

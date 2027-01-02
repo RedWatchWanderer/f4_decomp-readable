@@ -1975,7 +1975,7 @@ struct Clipboard {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(const char* str, uint64_t length);
+    virtual void OnTextStore(const char* str, uint64_t length);
     uint64_t field08;
     uint64_t field10;
     void* PlainText_pText;
@@ -2002,7 +2002,7 @@ void Clipboard::SetText(Scaleform::String* arg)
     Scaleform_UTF8Util_DecodeString(PlainText_pText, (char*)src + 0xc, len);
 
     const char* str = PlainText_pText ? (const char*)PlainText_pText : str_empty_69;
-    unk38(str, PlainText_Length);
+    OnTextStore(str, PlainText_Length);
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetText_String
 

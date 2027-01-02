@@ -4256,7 +4256,7 @@ namespace ns_NiTArray_AddLastEmpty {
 class NiControllerSequence {
 public:
     virtual void Unk0();
-    virtual void Delete();
+    virtual void DeleteThis();
 
     volatile long m_uiRefCount;
 };
@@ -4318,7 +4318,7 @@ unsigned int NiTArray<T, Alloc>::AddLastEmpty(const T& element)
                 {
                     long count0 = _InterlockedDecrement(&oldObject->m_uiRefCount);
                     if (count0 == 0)
-                        oldObject->Delete();
+                        oldObject->DeleteThis();
                 }
             }
             ++m_usESize;

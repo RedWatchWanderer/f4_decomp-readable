@@ -2257,13 +2257,16 @@ class CombatMovementRequestFollowActor;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -2652,7 +2655,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -2685,7 +2688,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(La
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -3065,7 +3068,7 @@ public:
     virtual void GetObjectSize();
     virtual void V02();
     virtual void V03();
-    virtual void Apply(void* target);
+    virtual void DestroyObject(void* target);
 
     uint64_t Name_pData;
     uint32_t uiOffset;
@@ -3102,7 +3105,7 @@ CombatBehaviorContextMovementRequest::~CombatBehaviorContextMovementRequest()
         while (i < array->MemberArray_iSize) {
             {
                 CombatStaticBlackboardMemberBase* l = array->MemberArray_pBuffer[i];
-                l->Apply((uint8_t*)self + l->uiOffset);
+                l->DestroyObject((uint8_t*)self + l->uiOffset);
                 ++i;
             }
         }

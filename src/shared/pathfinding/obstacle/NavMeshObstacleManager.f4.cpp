@@ -5404,7 +5404,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool IsDynamic(bool abCheck);
+    virtual bool IsDead(bool abCheck);
 
     uint64_t unk20[6];
     IKeywordFormBase keywords;
@@ -5470,11 +5470,11 @@ BSContainer::ForEachResult AddObstaclesFunctor::NavMeshObstacleManager_lambda_70
     } else if (pref->Get3D()) {
         BSNavmeshObstacleData tempData;
         if (pref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0)
-            || (!pref->IsDynamic(false) && pref->keywords.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)))
+            || (!pref->IsDead(false) && pref->keywords.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)))
             tempData.bExternallyControlled = true;
         else {
             tempData.bExternallyControlled = false;
-            tempData.bExternallyControlled = TESForm_IsCreated(pref) && !pref->IsDynamic(false);
+            tempData.bExternallyControlled = TESForm_IsCreated(pref) && !pref->IsDead(false);
         }
         NiAVObject* p3D = pref->Get3D();
         BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(p3D, CollisionVisitor(tempData));

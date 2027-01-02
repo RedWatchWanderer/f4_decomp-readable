@@ -76,7 +76,7 @@ public:
     virtual void UnmappedSlot8() = 0;
     virtual void UnmappedSlot9() = 0;
     virtual bool DoWrite(bool value) = 0;
-    virtual bool WriteNumericID(uint32_t formID) = 0;
+    virtual bool DoWriteNumericID(uint32_t formID) = 0;
 
     template <class FormPointer>
     void WriteForm(const FormPointer& form)
@@ -84,7 +84,7 @@ public:
         const bool hasForm = form != nullptr;
         DoWrite(hasForm);
         if (hasForm)
-            WriteNumericID(form->iFormID);
+            DoWriteNumericID(form->iFormID);
     }
 };
 

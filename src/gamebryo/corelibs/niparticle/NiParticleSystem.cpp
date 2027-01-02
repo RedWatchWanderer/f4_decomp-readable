@@ -1903,7 +1903,7 @@ public:
     virtual void Unk25();
     virtual void Unk26();
     virtual void Unk27();
-    virtual void SetTarget(UpdateTarget* target);
+    virtual void SetActiveVertexCount(UpdateTarget* target);  // original: void SetActiveVertexCount(unsigned short)
 
     void NiPSysData_ClearAllParticles();
 
@@ -1915,7 +1915,7 @@ public:
 // Clears the target and the pending count and flags.
 void ResettableObject::NiPSysData_ClearAllParticles()
 {
-    SetTarget(0);
+    SetActiveVertexCount(0);
     pendingCount = 0;
     pendingFlags = 0;
 }

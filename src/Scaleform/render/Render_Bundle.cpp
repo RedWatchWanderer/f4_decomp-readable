@@ -753,7 +753,7 @@ class Container
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void RemoveAt(size_t index, size_t count);   // slot 2
+    virtual void RemoveEntries(size_t index, size_t count);   // slot 2
 
     void Remove(Item* item);
 
@@ -776,7 +776,7 @@ void Container::Remove(Item* item)
         }
         item->IndexHint = (uint16_t)index;
     }
-    RemoveAt(index, 1);
+    RemoveEntries(index, 1);
 }
 
 // @f4 0x14239c290  Scaleform/kernel/sf_array.h:558

@@ -583,7 +583,7 @@ struct BSVirtualKeyboardDevice {
     virtual void IsConnected();
     virtual void V4();
     virtual void ClearInputState();
-    virtual void Send(LoginRequest* request);
+    virtual void Start(LoginRequest* request);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -799,7 +799,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
             request.size = 0x40;
             request.callback = LoginFunctions_VirtualKeyboardDone;
             request.id = 0x15e;
-            BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Send(&request);
+            BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Start(&request);
         }
         break;
     case 49:

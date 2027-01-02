@@ -49,6 +49,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "enums/BSContainer.h"
 #include "shared/bscoremath.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140b09790  game/interface/menus/ContainerMenuBase.cpp:94
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -335,6 +336,7 @@ void DisableHeavyItemsFunc::FindEncumbrance(BSPointerHandle<TESObjectREFR> arCon
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+class UIMessage;
 namespace ns_ContainerMenuBase_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -536,6 +538,9 @@ public:
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage&);
+    virtual void AdvanceMovie(float, unsigned __int64);
+    virtual void PreDisplay();
     virtual void PostDisplay();
 
     char unknown0020[0x40 - 0x20];
@@ -899,6 +904,10 @@ public:
 
     virtual BSEventNotifyControl ProcessEvent(const InvInterfaceStateChangeEvent& aEvent, BSTEventSource<InvInterfaceStateChangeEvent>* apSource);
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent& aEvent, BSTEventSource<MenuOpenCloseEvent>* apSource);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params&);
+    virtual void MapCodeObjectFunctions();
+    virtual void AdvanceMovie(float, unsigned __int64);
+    virtual void PreDisplay();
 
     class ItemSorter {
     public:
@@ -1828,7 +1837,7 @@ protected:
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     // The entry at an index of the container's or the player's list.  src: reasoned
-    virtual const InventoryUserUIInterfaceEntry* GetEntry(bool container, unsigned int index);
+    virtual const InventoryUserUIInterfaceEntry* GetInventoryItemByListIndex(bool container, unsigned int index);
     virtual void VirtualSlot28();
     // src: PC_PDB_2019 (vtable entry name)
     virtual void SetMenuSuppressed(bool suppressed);
@@ -1850,7 +1859,7 @@ void ContainerMenuBase::InspectItem()
     Scaleform::GFx::Value selectedIndex;
     menuObj.GetMember("containerIsSelected", &inContainer);
     menuObj.GetMember("selectedIndex", &selectedIndex);
-    const InventoryUserUIInterfaceEntry* entry = GetEntry(inContainer.GetBool(), selectedIndex.GetUInt());
+    const InventoryUserUIInterfaceEntry* entry = GetInventoryItemByListIndex(inContainer.GetBool(), selectedIndex.GetUInt());
     if (entry) {
         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle.uiID);
         if (pitem) {

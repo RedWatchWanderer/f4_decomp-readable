@@ -1764,7 +1764,7 @@ template <class Event>
 class BSTEventSink {
 public:
     virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const Event* event, void* source);
+    virtual int ProcessEvent(const Event* event, void* source) = 0;
 };
 
 void BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(void* source, void* sink) throw();

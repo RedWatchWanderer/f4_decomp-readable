@@ -60,7 +60,7 @@ void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* pDes
 // @f4 0x141bd4cf0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:157
 namespace ns_NiStringsExtraData_LoadBinary {
 // Reference: saved FNV nistringsextradata.cpp nullable string-array load; stream ABI helper from task-0930; target uses x64 virtual stream Read and position accounting.
-struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);m_uiAbsoluteCurrentPos+=read;return read;}};
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 DoRead(void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=DoRead(p,bytes);m_uiAbsoluteCurrentPos+=read;return read;}};
 template<class T>inline void Load(NiBinaryStream* stream,T* value,unsigned int n){stream->BinaryRead(value,n*sizeof(T));}
 class NiSearchPath;
 class BSFixedString;
@@ -211,7 +211,7 @@ struct SaveStream {
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual int64_t Write(const void* data, uint32_t length);
+    virtual int64_t DoWrite(const void* data, uint32_t length);
 
     int64_t m_uiAbsoluteCurrentPos;
 };
@@ -238,7 +238,7 @@ void ObjectList::SaveBinary(SaveContext* context)
 {
     NiExtraData_SaveBinary(this, context);
     SaveStream* stream = context->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&count, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&count, 4);
     for (uint32_t i = 0; i < count; ++i)
         NiStream_SaveCString(context, objects[i]);
 }

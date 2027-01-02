@@ -98,7 +98,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual bool Begin(SmartPointer<RefCounted>* package);
+    virtual bool GetAnimationGraphManagerImpl(SmartPointer<RefCounted>* package);
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
@@ -108,7 +108,7 @@ public:
     virtual void Unk0b();
     virtual void Unk0c();
     virtual void Unk0d();
-    virtual bool IsReady();
+    virtual bool ShouldUpdateAnimation();
     virtual void Unk0f();
     virtual void Unk10();
     virtual void Unk11();
@@ -116,8 +116,8 @@ public:
     virtual void Unk13();
     virtual void Unk14();
     virtual void Unk15();
-    virtual void Prepare(SmartPointer<RefCounted>* package);
-    virtual void Finish(SmartPointer<RefCounted>* package);
+    virtual void PreUpdateAnimationGraphManager(SmartPointer<RefCounted>* package);
+    virtual void PostUpdateAnimationGraphManager(SmartPointer<RefCounted>* package);
 
     bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* form);
 };
@@ -126,10 +126,10 @@ public:
 bool PackageBuilder::IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* form) {
     bool result = false;
     SmartPointer<RefCounted> package;
-    if ((form->bForceUpdate != 0 || IsReady()) && Begin(&package)) {
-        Prepare(&package);
+    if ((form->bForceUpdate != 0 || ShouldUpdateAnimation()) && GetAnimationGraphManagerImpl(&package)) {
+        PreUpdateAnimationGraphManager(&package);
         BSAnimationGraphManager_Update(package.object, form);
-        Finish(&package);
+        PostUpdateAnimationGraphManager(&package);
         result = true;
     }
     return result;
@@ -435,11 +435,11 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void v00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
-    virtual void Get(ObjectRef* out);                                  // 0x20
-    virtual bool Check(BSTSmartPointer_BSAnimationGraphManager* target);                                // 0x28
+    virtual void GetAnimationGraphManagerImpl(ObjectRef* out);                                  // 0x20
+    virtual bool SetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager* target);                                // 0x28
     virtual void PopulateGraphNodesToTarget(); virtual void ConstructAnimationGraph(); virtual void InitializeAnimationGraphVariables(); virtual void SetupAnimEventSinks();
     virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels(); virtual void PostCreateAnimationGraphManager();
-    virtual void Apply(BSTSmartPointer_BSAnimationGraphManager* target, ObjectRef* ref);     // 0x68
+    virtual void PostChangeAnimationManager(BSTSmartPointer_BSAnimationGraphManager* target, ObjectRef* ref);     // 0x68
 
     bool IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* target);
 };
@@ -451,7 +451,7 @@ void IAnimationGraphManagerHolder_InitializeGraphManager(IAnimationGraphManagerH
 bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* target)
 {
     ObjectRef spoldManager;
-    Get(&spoldManager);
+    GetAnimationGraphManagerImpl(&spoldManager);
     if (target->pPtr)
     {
         BSAnimationGraphManager_Deactivate(target->pPtr);
@@ -459,9 +459,9 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAndReinitiali
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(target->pPtr, &self);
         IAnimationGraphManagerHolder_InitializeGraphManager(this, target);
     }
-    bool bretVal = Check(target);
+    bool bretVal = SetAnimationGraphManagerImpl(target);
     if (bretVal && target->pPtr != spoldManager.pPtr)
-        Apply(target, &spoldManager);
+        PostChangeAnimationManager(target, &spoldManager);
     return bretVal;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_SetAndReinitializeGraphManager
@@ -671,8 +671,8 @@ public:
     virtual void Unk98();
     virtual void UnkA0();
     virtual void UnkA8();
-    virtual IAnimationGraphManagerHolder* UnkB0();
-    virtual void UnkB8();
+    virtual IAnimationGraphManagerHolder* GetGraphManagerToLoad();
+    virtual void ReportTaskFinished();
 
     uint64_t iKey;
     Unknown_IOTask* pLeft;
@@ -749,7 +749,7 @@ public:
 bool IAnimationGraphManagerLoadingTask::Process()
 {
     if (uiState == 1 && _InterlockedCompareExchange(reinterpret_cast<long*>(&uiState), 2, 1) == 1) {
-        IAnimationGraphManagerHolder* holder = UnkB0();
+        IAnimationGraphManagerHolder* holder = GetGraphManagerToLoad();
         BSScrapArray<BSStaticStringT<260> > projectA;
         projectA.InitialReserve(2);
         for (uint32_t i = 0; i < 2; ++i) {
@@ -765,7 +765,7 @@ bool IAnimationGraphManagerLoadingTask::Process()
             }
         }
         holder->CreateAnimationGraphManager(projectA);
-        UnkB8();
+        ReportTaskFinished();
         uiState = 3;
     }
     return false;
@@ -1216,7 +1216,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetGraph(GraphPointer& out);
+    virtual bool GetAnimationGraphManagerImpl(GraphPointer& out);
 
     bool IAnimationGraphManagerHolder_SetGraphVariableHelper_float(const BSFixedString& name, const float& value);
 };
@@ -1225,7 +1225,7 @@ public:
 bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetGraphVariableHelper_float(const BSFixedString& arVariable, const float& arValue) {
     bool result = false;
     GraphPointer spmanager;
-    if (GetGraph(spmanager)) {
+    if (GetAnimationGraphManagerImpl(spmanager)) {
         AnimationSystemUtils_SetGraphVariableFunctor_float setFunctor(arVariable, arValue);
         BSAnimationGraphManager_ForEachAnimationGraph_float(spmanager.object, setFunctor);
         result = setFunctor.bSuccessful;

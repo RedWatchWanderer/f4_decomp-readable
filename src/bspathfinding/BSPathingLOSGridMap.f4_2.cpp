@@ -149,7 +149,7 @@ public:
     }
 
     virtual void Slot0();
-    virtual void Initialize(void* owner);
+    virtual void Read(void* owner);
 
     BSPathingLOSGridArray LOSGridCells;
     BSNavmeshInfo* pNavMeshInfo;
@@ -160,7 +160,7 @@ bool BSPathingStream_Trait_BSPathingLOSGrid_Read(void* arStream, BSPathingLOSGri
 {
     BSPathingLOSGrid* grid = new BSPathingLOSGrid;
     *arpRetGrid = grid;
-    grid->Initialize(arStream);
+    grid->Read(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Read

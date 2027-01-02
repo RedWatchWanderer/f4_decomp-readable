@@ -34,7 +34,7 @@ struct HandleRef {
 class ActionInput {
 public:
     virtual ~ActionInput() throw();
-    virtual void Execute() throw();
+    virtual void GetActorState() throw();
     HandleRef actor;      // 0x08
     HandleRef target;     // 0x10
     BGSAction* action;

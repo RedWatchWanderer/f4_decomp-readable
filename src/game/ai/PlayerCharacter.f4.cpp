@@ -832,7 +832,7 @@ public:
     virtual void Unk_0DF();
     virtual void Unk_0E0();
     virtual void Unk_0E1();
-    virtual void Unk_0E2(bool abValue);
+    virtual void SetVampireFeed(bool abValue);
     virtual void InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR* apFurniture);
     virtual void Unk_0E4();
     virtual void Unk_0E5();
@@ -921,7 +921,7 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR*
         ppack->GetPackageTarget()->SetTargReference(ahTarget);
         ppack->GetPackageTarget()->SetTargValue(0);
         pCurrentProcess->ComputeLastTimeProcessed();
-        Unk_0E2(true);
+        SetVampireFeed(true);
         pCurrentProcess->SetFurniture(*this, RefHandleManager::GetHandle(apFurniture));
         uint32_t uiMarkerID = AIProcess_GetFurnitureMarkerID(apTarget->pCurrentProcess);
         pCurrentProcess->SetFurnitureMarkerID(uiMarkerID);
@@ -9475,7 +9475,7 @@ public:
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
-    virtual bool ShouldProcessInSpecialCamera() const;
+    virtual bool Is3rdPersonVisible() const;
     RESERVED_32(ActorVirtual, 0)
     RESERVED_16(ActorVirtual, 10)
     RESERVED_SLOT(ActorVirtual, 110)
@@ -9759,7 +9759,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float afDelta) {
     if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(5)) {
         const PlayerCamera* const camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         const bool specialCamera = camera->QCameraAtLeast(8) || camera->QCameraEquals(7);
-        if (!specialCamera || ShouldProcessInSpecialCamera()) {
+        if (!specialCamera || Is3rdPersonVisible()) {
             Process(afDelta);
         }
     }

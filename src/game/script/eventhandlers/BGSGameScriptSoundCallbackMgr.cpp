@@ -144,7 +144,7 @@ struct BSStorage {
   virtual StorageSize getPosition() const = 0;
   virtual StorageError seek(StorageSize, unsigned) const = 0;
   virtual StorageError read(StorageSize, void *) const = 0;
-  virtual StorageError write(StorageSize, const void *) = 0;
+  virtual StorageError Write(StorageSize, const void *) = 0;
   unsigned refs, flags;
   StreamBuffer *buffer;
   bool buffered;
@@ -158,7 +158,7 @@ struct BSStorage {
         active->pHead += sizeof(T);
       }
     } else {
-      error = write(sizeof(T), &value);
+      error = Write(sizeof(T), &value);
     }
     return error;
   }
@@ -244,7 +244,7 @@ inline StorageError flush(BSStorage *output) {
   if (output->buffer->used()) {
     output->buffered = false;
     error =
-        output->write(output->buffer->used(), output->buffer->Buffer.data());
+        output->Write(output->buffer->used(), output->buffer->Buffer.data());
     output->buffered = true;
     output->buffer->rewind();
   }
@@ -283,7 +283,7 @@ bool SoundCallbackMgr::SaveGame(BSStorage& output) {
             active->pHead += sizeof(value);
           }
         } else
-          error = output.write(sizeof(value), &value);
+          error = output.Write(sizeof(value), &value);
         entryWritten = error == Written && current->value &&
                        GameScript_SaveSuspendedScriptArray(&output, &current->value->payload);
       } else

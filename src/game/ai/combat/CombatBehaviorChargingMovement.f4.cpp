@@ -9168,7 +9168,7 @@ public:
   virtual void requestSlot2();
   virtual void requestSlot3();
   virtual void requestSlot4();
-  virtual void Update();
+  virtual void Start();
   int Flags;
   int requestType() const { return (Flags >> 29) & 7; }
   void cancel() {
@@ -9231,7 +9231,7 @@ template <> void CombatSharedPathT<CombatCoveredPath>::UpdatePath() {
           if (partnerLock.spActor.pObject && partnerLock.spPartner.pObject &&
               spMovementRequest->GetRefCount() >= 2 &&
               spMovementRequest->requestType() - 2u > 1) {
-            spMovementRequest->Update();
+            spMovementRequest->Start();
           } else {
             spMovementRequest->cancel();
           }
@@ -9342,7 +9342,7 @@ public:
   virtual void requestSlot2();
   virtual void requestSlot3();
   virtual void requestSlot4();
-  virtual void Update();
+  virtual void Start();
   int Flags;
   int requestType() const { return (Flags >> 29) & 7; }
   void cancel() {
@@ -9405,7 +9405,7 @@ template <> void CombatSharedPathT<CombatPath>::UpdatePath() {
           if (partnerLock.spActor.pObject && partnerLock.spPartner.pObject &&
               spMovementRequest->GetRefCount() >= 2 &&
               spMovementRequest->requestType() - 2u > 1) {
-            spMovementRequest->Update();
+            spMovementRequest->Start();
           } else {
             spMovementRequest->cancel();
           }

@@ -1187,8 +1187,8 @@ public:
     virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void Slot190();
     virtual void Slot198(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
     virtual void CreateGroupData();
-    virtual int HasName();             // 0x1c8
-    virtual const char* GetName();     // 0x1d0
+    virtual int GetFormEditorIDLength();             // 0x1c8
+    virtual const char* GetFormEditorID();     // 0x1d0
 
     char unk08[0x1c];
     uint32_t m_header_refObjectCount;            // 0x24
@@ -1205,9 +1205,9 @@ public:
 // Returns true when the description differs from the record.
 bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
 {
-    if (HasName() && apCompileData->cScriptName.GetLength()) {
+    if (GetFormEditorIDLength() && apCompileData->cScriptName.GetLength()) {
         const char* name = apCompileData->cScriptName.c_str();
-        if (_stricmp(GetName(), name) != 0)
+        if (_stricmp(GetFormEditorID(), name) != 0)
             return true;
     }
     if (m_header_dataSize != apCompileData->header_dataSize)
@@ -1404,8 +1404,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -1450,7 +1450,7 @@ bool Script::Load(TESFile* pFile)
         {
             switch (chunkid) {
             case 'DNBO':
-                LoadBounds(pFile);
+                LoadObjectBound(pFile);
                 break;
             case 'DIDE':
                 {
@@ -1531,7 +1531,7 @@ bool Script::Load(TESFile* pFile)
                 }
                 break;
             case 'NRTP':
-                LoadPattern(pFile);
+                LoadPreviewTransform(pFile);
                 break;
             case 'ORCS':
             case 'VRCS':

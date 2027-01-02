@@ -813,7 +813,7 @@ public:
 	virtual void V37();
 	virtual void V38();
 	virtual void V39();
-	virtual unsigned int V40(unsigned char);
+	virtual unsigned int SetDelete(unsigned char);
 	char pad08[0x8];
 	unsigned int iFormFlags;
 public:
@@ -828,7 +828,7 @@ void Explosion::Kill()
 	if (!((unsigned char)(iFormFlags >> 5) & 1))
 	{
 	TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, this);
-	V40(1);
+	SetDelete(1);
 	return;
 
 	}
@@ -1005,7 +1005,7 @@ public:
 	virtual void V137();
 	virtual void V138();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 public:
     void AttachDistant();
 };
@@ -1082,7 +1082,7 @@ unsigned __int64 TESWorldSpace_GetTerrainManager(unsigned __int64, unsigned int)
 
 void Explosion::AttachDistant()
 {
-	unsigned __int64 r0 = V140();
+	unsigned __int64 r0 = Get3D();
 	if (r0)
 	{
 	unsigned __int64 worldSpace = TES_GetWorldSpace(tes);

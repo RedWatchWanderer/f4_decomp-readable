@@ -1314,11 +1314,11 @@ public:
       DeleteThis();
   }
   virtual void ObjectSlot003();
-  virtual NiNode *AsNode();
+  virtual NiNode *IsNode();
   virtual void ObjectSlot005();
   virtual void ObjectSlot006();
   virtual void ObjectSlot007();
-  virtual BSGeometry *AsGeometry();
+  virtual BSGeometry *IsGeometry();
   virtual void ObjectSlot009();
   virtual void ObjectSlot010();
   virtual void ObjectSlot011();
@@ -1453,8 +1453,8 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
                                  NiNode *apParentNode, bool abShowWarnings) {
   if (!apSkin)
     return;
-  NiNode *node = apSkin->AsNode();
-  if (apSkin->AsGeometry()) {
+  NiNode *node = apSkin->IsNode();
+  if (apSkin->IsGeometry()) {
     Instance *pskin = static_cast<BSGeometry *>(apSkin)->skinInstance;
     if (pskin) {
       unsigned m = 0;
@@ -1490,12 +1490,12 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
     NiAVObject *pobj = node->children.GetAt(i);
     if (!pobj)
       continue;
-    NiNode *childNode = pobj->AsNode();
+    NiNode *childNode = pobj->IsNode();
     if (node->IsKindOf(&BSFadeNode_ms_RTTI) && childNode) {
       AttachToSkeleton(apSkeleton, pobj, apParentNode, true);
       continue;
     }
-    if (!pobj->AsGeometry()) {
+    if (!pobj->IsGeometry()) {
       if (!warned && childNode && static_cast<NiNode *>(pobj)->children.m_usESize)
         warned = true;
       Functor alloc = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &TempBoneArray};
@@ -3744,7 +3744,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* GetTarget();
+    virtual void* IsNode();
 };
 
 struct NiNode {
@@ -3776,7 +3776,7 @@ int NiNode_ForEachChild_lambda_8a2b0c07(NiNode* owner, Closure* aFunctor)
             NiObject* child = owner->m_kChildren_m_pBase[i];
             if (child)
             {
-                void* target = child->GetTarget();
+                void* target = child->IsNode();
                 if (target)
                     *aFunctor->pskinObj = BipedAnim_AttachSkinnedObject(aFunctor->__this, target, 0, *aFunctor->aeBipedObject, *aFunctor->abFirstPerson);
             }
@@ -5912,12 +5912,12 @@ struct NiObject
 {
     virtual void slot0();
     virtual void DeleteThis();
-    virtual const NiRTTI* GetType() const;
+    virtual const NiRTTI* GetRTTI() const;
     NiObject* NiObject_DynamicCast_BipedAnim(const NiRTTI* wanted);
 
     bool IsKindOfType(const NiRTTI* wanted) const
     {
-        for (const NiRTTI* type = GetType(); type; type = type->m_pkBaseRTTI)
+        for (const NiRTTI* type = GetRTTI(); type; type = type->m_pkBaseRTTI)
             if (type == wanted)
                 return true;
         return false;
@@ -6441,11 +6441,11 @@ namespace ns_atexit_bLoadHelmetsInBackground {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -6470,7 +6470,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

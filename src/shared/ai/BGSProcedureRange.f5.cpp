@@ -650,7 +650,7 @@ class IMovementState {
 public:
     virtual ~IMovementState();
     virtual void DoGetNumericID() const;
-    virtual void GetPathingCurrentLocation(BSPathingLocation& arLocation) const = 0;
+    virtual void DoGetPathingLocation(BSPathingLocation& arLocation) const = 0;
 };
 
 class ActorState : public IMovementState {
@@ -671,7 +671,7 @@ bool IsStraightPathToPointClearForActor(const Actor* const apActor, const NiPoin
 {
     bool bClear = false;
     BSPathingLocation startLocation;
-    apActor->GetPathingCurrentLocation(startLocation);
+    apActor->DoGetPathingLocation(startLocation);
     NiPoint3 kDirection(arTargetPosition.x - startLocation.Location.x, arTargetPosition.y - startLocation.Location.y, 0.0f);
     float fLength = sqrtf(kDirection.y * kDirection.y + kDirection.x * kDirection.x + kDirection.z * kDirection.z);
     if (fLength > 1e-06f) {

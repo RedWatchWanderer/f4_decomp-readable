@@ -85,7 +85,7 @@ class TlsAllocator {
 public:
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 class hkMemoryAllocator {
@@ -141,7 +141,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
     if (critical != 0) {
         DeleteCriticalSection(critical);
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator->Free(critical, 0x28);
+        tls->allocator->blockFree(critical, 0x28);
     }
 
     hkReferencedObject* tok = m_physicsInterface;

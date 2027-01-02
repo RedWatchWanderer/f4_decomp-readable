@@ -120,7 +120,7 @@ public:
     virtual void unresolved_vfunc_5();
     virtual void unresolved_vfunc_6();
     virtual void unresolved_vfunc_7();
-    virtual unsigned GetType() const;
+    virtual unsigned GetActionType() const;
     virtual void unresolved_vfunc_9();
     virtual void unresolved_vfunc_10();
     virtual void unresolved_vfunc_11();
@@ -148,7 +148,7 @@ void BGSScene::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     unsigned uisize = ActionsA.size;
     apSaveGameBuffer->SaveData(&uisize, sizeof(uisize));
     for (unsigned i = 0; i < uisize; ++i) {
-        unsigned uiloadtype = ActionsA[i]->GetType();
+        unsigned uiloadtype = ActionsA[i]->GetActionType();
         apSaveGameBuffer->SaveData(&uiloadtype, sizeof(uiloadtype));
         ActionsA[i]->SaveGame(apSaveGameBuffer);
     }

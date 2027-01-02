@@ -215,9 +215,9 @@ public:
     virtual void writeHeader();
     virtual bool readHeader(void* buffer, uint32_t a, uint32_t b);
     virtual void write();
-    virtual bool Read(void* buffer, uint32_t flag, uint32_t size);
+    virtual bool read(void* buffer, uint32_t flag, uint32_t size);
     virtual void seek();
-    virtual void Fail();
+    virtual void close();
 
     char fileName[0x50 - 0x8];   // 0x08
     BSResourceNiBinaryStream* pStream;       // 0x50
@@ -227,7 +227,7 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
 {
     if (pStream)
     {
-        bool bresult = Read(apData, 1, auiSize * auiNum);
+        bool bresult = read(apData, 1, auiSize * auiNum);
         if (!bresult)
         {
             std_basic_string_char s;
@@ -236,7 +236,7 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
             s._Bx[0] = bresult;
             std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&s, fileName, 0, (uint64_t)-1);
             futSetLastError(FUTERR_FILE_CORRUPT, &s);
-            Fail();
+            close();
         }
         return bresult;
     }

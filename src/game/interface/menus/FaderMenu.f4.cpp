@@ -258,7 +258,7 @@ public:
 class IFadeDoneCallback {
 public:
     virtual ~IFadeDoneCallback();
-    virtual void Run();
+    virtual void OnFadeComplete();
     volatile long refCount;           // +08
 };
 
@@ -306,10 +306,10 @@ public:
     class FadeCallbackAccessor : public BSTSmartPointer<IFadeDoneCallback> {
     public:
         // Runs the callback, if any.  src: reasoned
-        void Run()
+        void OnFadeComplete()
         {
             if (pointer) {
-                pointer->Run();
+                pointer->OnFadeComplete();
             }
         }
     };
@@ -339,7 +339,7 @@ void FaderMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
             queue->AddMessage(InterfaceStrings::QFaderMenu(), kMessage_Hide);
         }
         bFadeIsActive = false;
-        m_FadeCallback.Run();
+        m_FadeCallback.OnFadeComplete();
         m_FadeCallback.reset();
     }
 }

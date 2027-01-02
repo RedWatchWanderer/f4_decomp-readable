@@ -1219,7 +1219,7 @@ struct Object
     virtual void vf7() throw();
     virtual void vf8() throw();
     virtual void vf9() throw();
-    virtual Object2* vf10(size_t, uint32_t) throw();
+    virtual Object2* Alloc(size_t, uint32_t) throw();  // original: void * Alloc(unsigned __int64, const Scaleform::AllocInfo *)
 };
 
 struct Object2
@@ -1249,7 +1249,7 @@ struct ContextGuard {
 Object2* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu()
 {
     ContextGuard guard(0x42);
-    Object2* result = Scaleform_Memory_pGlobalHeap->vf10(0x850, 0);
+    Object2* result = Scaleform_Memory_pGlobalHeap->Alloc(0x850, 0);
     if (result)
     {
         ExamineMenu_ctor_WorkbenchMenuBase(result, WorkbenchMenuBase::Highlight_World);

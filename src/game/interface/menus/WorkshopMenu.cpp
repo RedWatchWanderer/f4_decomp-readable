@@ -5058,7 +5058,7 @@ namespace ns_BGSKeywordForm_ForEachKeyword_lambda_000af948 {
 struct Subobject
 {
     virtual void unk00() {}
-    virtual bool GetFormComponentType(void* item, int flags) { return false; }
+    virtual bool HasKeyword(void* item, int flags) { return false; }  // original: bool HasKeyword(const BGSKeyword *, const TBO_InstanceData *) const
 };
 
 struct Middle
@@ -5156,7 +5156,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_000af948(BGSKeywordForm* container, Co
     for (uint32_t i = 0; i < container->uiNumKeywords; )
     {
         Element* item = container->pKeywordsA[i];
-        if (arFunc->partObj->middle->sub.GetFormComponentType(item, 0))
+        if (arFunc->partObj->middle->sub.HasKeyword(item, 0))
         {
             if (*arFunc->biconSpecialCase != 0)
             {
@@ -5354,7 +5354,7 @@ namespace ns_BGSKeywordForm_ForEachKeyword_lambda_e9665da7 {
 struct SubObject
 {
     virtual void unk00(void* item, uint32_t flags);
-    virtual bool GetFormComponentType(void* item, uint32_t flags);
+    virtual bool HasKeyword(void* item, uint32_t flags);  // original: bool HasKeyword(const BGSKeyword *, const TBO_InstanceData *) const
 };
 
 struct BGSArtObject
@@ -5443,7 +5443,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(BGSKeywordForm* owner, Contex
     {
         void* item = owner->pKeywordsA[i];
         BGSArtObject* wrapper = *arFunc->partObj;
-        if (wrapper->subObject.GetFormComponentType(item, 0))
+        if (wrapper->subObject.HasKeyword(item, 0))
         {
             if (*arFunc->biconSpecialCase)
             {

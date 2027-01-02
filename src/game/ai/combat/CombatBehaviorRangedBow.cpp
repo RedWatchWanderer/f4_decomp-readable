@@ -1470,7 +1470,7 @@ struct CombatStaticBlackboardMemberBase {
     virtual void fn0() {}
     virtual void GetObjectSize() {}
     virtual void fn2() {}
-    virtual void apply(void* base) {}
+    virtual void CreateObject(void* base) {}
     uint64_t Name_pData;
     uint32_t uiOffset;
 };
@@ -1491,7 +1491,7 @@ Target* CombatStaticBlackboard_ctor_CombatBehaviorContextBow(Target* self)
         memset(&self->buffer, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = static_cast<CombatStaticBlackboardMemberBase*>(memberArray->MemberArray_pBuffer[i]);
-            pmember->apply(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + pmember->uiOffset));
+            pmember->CreateObject(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + pmember->uiOffset));
         }
     }
     return self;

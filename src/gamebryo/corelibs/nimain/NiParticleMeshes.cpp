@@ -11,6 +11,25 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141bd40b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:128
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 namespace ns_NiParticleMeshes_CreateClone {
 enum MEM_CONTEXT : int { kCamera = 0x3b };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -25,6 +44,32 @@ public:
 class NiObject : public NiRefObject
 {
 public:
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual void IsTriStrips();  // original: NiTriStrips* IsTriStrips()
+    virtual void IsTriShape();  // original: BSTriShape* IsTriShape()
+    virtual BSDynamicTriShape* IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();  // original: BSSegmentedTriShape* IsSegmentedTriShape()
+    virtual void IsSubIndexTriShape();  // original: BSSubIndexTriShape* IsSubIndexTriShape()
+    virtual NiGeometry* IsNiGeometry();
+    virtual void IsNiTriBasedGeom();  // original: NiTriBasedGeom* IsNiTriBasedGeom()
+    virtual void IsNiTriShape();  // original: NiTriShape* IsNiTriShape()
+    virtual void IsParticlesGeom();  // original: NiParticles* IsParticlesGeom()
+    virtual NiParticleSystem* IsParticleSystem();
+    virtual BSLines* IsLinesGeom();
+    virtual NiLight* IsLight();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
+    virtual NiObject* CreateClone(NiCloningProcess&);
     static void* operator new(size_t size) throw()
     {
         return MemoryManager::Instance().Allocate(size, 16, true);
@@ -42,6 +87,10 @@ protected:
     __declspec(nothrow) NiParticles();
 
 public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual BSGeometry* IsGeometry();
+    virtual void IsParticlesGeom();  // original: NiParticles* IsParticlesGeom()
+    virtual NiObject* CreateClone(NiCloningProcess&);
     void CopyMembers(NiParticles* clone, NiCloningProcess& kCloning);
 
 protected:
@@ -57,6 +106,7 @@ class NiParticleMeshes : public NiParticles, public TimeBase
 {
 public:
     NiParticleMeshes() : m_bUpdateControllers(true) { m_fTime = 0.0f; }
+    virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
     bool m_bUpdateControllers;
     char tailPad[8];

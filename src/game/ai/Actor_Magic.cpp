@@ -5342,7 +5342,7 @@ struct Actor
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
     virtual void vf161();
-    virtual Object2* vf162();
+    virtual Object2* GetBiped();
     virtual void GetCurrentBiped();
     virtual void SetBiped();
     virtual void AttachWeapon();
@@ -5548,7 +5548,7 @@ void Actor::PostReanimate()
         {
             Actor_SetReanimated(this, 1);
             (&m134)[0] &= 0xfffffffe;
-            Object2* result3 = vf162();
+            Object2* result3 = GetBiped();
             Object3* value6 = result3->m0;
             if (result3->m0 != 0)
             {

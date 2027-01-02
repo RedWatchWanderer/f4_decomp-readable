@@ -916,7 +916,7 @@ public:
     virtual void CheckStopCast();
     virtual void CalcCastMagicChance();
     virtual void CalcMagicHoldTime();
-    virtual CombatHandlePtrProxy<Actor> GetTarget(const CombatController* controller) const;  // 50
+    virtual CombatHandlePtrProxy<Actor> GetMagicTarget(const CombatController* controller) const;  // 50
     virtual void NotifyStartCast(const CombatController* controller);                        // 58
 
     long refCount;  // 08
@@ -951,7 +951,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 {
     bool bresult = false;
     if (pMagicCaster->eState == 0) {
-        CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
+        CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetMagicTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
         CombatHandlePtr<Actor> sptarget(targetProxy);
         if (abDualCast) {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
@@ -1927,7 +1927,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     long uiRefCount;
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
@@ -1935,7 +1935,7 @@ public:
     {
         long count = _InterlockedDecrement(&uiRefCount);
         if (!count)
-            DeleteSelf();
+            DeleteThis();
         return count;
     }
 };
@@ -1947,7 +1947,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2444,7 +2444,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     unsigned int uiRefCount;  // +08
 };
@@ -2456,7 +2456,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

@@ -71,9 +71,9 @@ public:
     virtual void ReturnTextures();
     virtual void UpdateComputeShaderParam();
     virtual void IsActive();
-    virtual void SetRenderStates(ImageSpaceEffectParam* apParam);
-    virtual void SetShaderParam(ImageSpaceShaderParam* apParam);
-    virtual void RestoreShaderParam(ImageSpaceShaderParam* apParam);
+    virtual void UpdateParams(ImageSpaceEffectParam* apParam);
+    virtual void SetRenderStates(ImageSpaceShaderParam* apParam);
+    virtual void RestoreRenderStates(ImageSpaceShaderParam* apParam);
 
     void AcquireRenderTargets();
     void ReleaseRenderTargets();
@@ -144,9 +144,9 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
     const uint32_t currentEffect = BSGraphics_gState_iCurrentFrameOffset + uiTechnique;
 
     ApplyEffectTextures(currentEffect);
-    SetRenderStates(apParam);
+    UpdateParams(apParam);
     ImageSpaceShaderParam* param = kEffectParams.m_pBase[currentEffect];
-    SetShaderParam(param);
+    SetRenderStates(param);
     ImageSpaceEffect* peffect = kEffects.m_pBase[currentEffect];
 
     // Under SLI, tell the driver the depth target is rendered this frame.
@@ -172,7 +172,7 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
         pTAATexture->Release();
     }
 
-    RestoreShaderParam(param);
+    RestoreRenderStates(param);
     ReleaseRenderTargets();
     ReturnTextures();
 

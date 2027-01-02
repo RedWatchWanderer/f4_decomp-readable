@@ -37,11 +37,11 @@ public:
     virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
-    virtual void GetRefDistanceSqFrom();
+    virtual void InternalLoad();  // original: InternalLoad(TESFile *)
     virtual void IsRefAt();
     virtual void GetOrientation();
-    virtual const NiPoint3& GetLocation() const;
-    virtual TESObjectCELL* GetParentCell() const;
+    virtual const NiPoint3& InitItem() const;  // original: InitItem(TESForm *)
+    virtual TESObjectCELL* Load() const;  // original: Load(TESFile *)
 };
 
 class IPackageData
@@ -90,7 +90,7 @@ class BGSPackageDataLocation : public BGSPackageDataPointerTemplate<IPackageData
 {
 public:
     BGSPackageDataLocation() {}
-    virtual const NiPoint3& GetLocation() const;
+    virtual const NiPoint3& InitItem() const;
 };
 
 namespace AIProcessUtils
@@ -189,7 +189,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
 {
     if (!bDone)
     {
-        TESObjectCELL* pcell = pLocation->GetParentCell();
+        TESObjectCELL* pcell = pLocation->Load();
         if (!pcell || !pcell->IsInterior())
         {
             bDone = true;
@@ -201,7 +201,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
             Actor* ractor = arContext.rParams.pActor;
             int eprocLevel = arContext.rParams.iCount;
             AIProcess* pproc = ractor->pCurrentProcess;
-            const NiPoint3& rloc = pLocation->GetLocation();
+            const NiPoint3& rloc = pLocation->InitItem();
             Actor* pActorToWarn = 0;
             if (bLock)
             {

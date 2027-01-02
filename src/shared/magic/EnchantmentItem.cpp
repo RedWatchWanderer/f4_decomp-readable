@@ -473,14 +473,14 @@ public:
     virtual void ReservedSlot105() = 0;
     virtual void SetDelivery(int32_t value);
     virtual void ReservedSlot107() = 0;
-    virtual bool CanUpdateValue() const = 0;
+    virtual bool IsValidDelivery() const = 0;  // original: bool IsValidDelivery(MagicSystem::Delivery)
 };
 extern void MagicItem_SetDelivery(EnchantmentItem* item, int32_t value);
 
 // src: RTTI for EnchantmentItem, virtual slot 106; updates the stored value when permitted.
 void EnchantmentItem::SetDelivery(int32_t aeDelivery)
 {
-    if (CanUpdateValue()) {
+    if (IsValidDelivery()) {
         *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(this) + 0xe0) = aeDelivery;
         MagicItem_SetDelivery(this, aeDelivery);
     }

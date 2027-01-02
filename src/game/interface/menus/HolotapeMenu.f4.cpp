@@ -1532,7 +1532,7 @@ struct Allocator
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* Allocate(int size, int align) throw();
+    virtual void* Alloc(int size, int align) throw();  // original: void * Alloc(unsigned __int64, const Scaleform::AllocInfo *)
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -1568,7 +1568,7 @@ struct TLSGuard
 Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
 {
     TLSGuard guard(0x42);
-    Object2* result = (Object2*)Scaleform_Memory_pGlobalHeap->Allocate(0x108, 0);
+    Object2* result = (Object2*)Scaleform_Memory_pGlobalHeap->Alloc(0x108, 0);
     if (result != 0)
     {
         HolotapeMenu_ctor(result, apArg1);

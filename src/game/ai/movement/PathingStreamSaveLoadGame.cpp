@@ -2154,7 +2154,7 @@ struct IMovementPlayIdleResult
 {
     virtual ~IMovementPlayIdleResult() throw();
     virtual void Dispose() throw();
-    virtual void AddRef() throw();
+    virtual void SelectIdleResultIncRef() throw();
     virtual uint32_t Release() throw();
 };
 
@@ -2165,7 +2165,7 @@ struct BSTSmartPointer_IMovementPlayIdleResult
     BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& other) throw() : pPtr(other.pPtr)
     {
         if (pPtr)
-            pPtr->AddRef();
+            pPtr->SelectIdleResultIncRef();
     }
 
     ~BSTSmartPointer_IMovementPlayIdleResult() throw();
@@ -2176,7 +2176,7 @@ struct BSTSmartPointer_IMovementPlayIdleResult
         if (replacement != previous)
         {
             if (replacement)
-                replacement->AddRef();
+                replacement->SelectIdleResultIncRef();
             pPtr = replacement;
             if (previous && previous->Release() == 0)
                 delete previous;

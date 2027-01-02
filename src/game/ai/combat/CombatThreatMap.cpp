@@ -3056,7 +3056,7 @@ public:
     virtual void unresolved_vfunc_5();
     virtual void unresolved_vfunc_6();
     virtual void unresolved_vfunc_7();
-    virtual bool IsInRange(const NiPoint3& arPosition, float afRadius) const;   // slot 8 (+0x40)
+    virtual bool CheckDetection(const NiPoint3& arPosition, float afRadius) const;   // slot 8 (+0x40)
 
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(const ActorHandle& arhActor) const
@@ -3160,7 +3160,7 @@ BSContainer::ForEachResult lambda_9c04280e47993e33d810220192b6c744::operator()(u
         if (pThreat->ThreatensActor(rpActor->GetActorHandle())
             && !(arspThreat->fStartTime - AITimer_fTimer > rfEndTime)
             && arspThreat->fEndTime - AITimer_fTimer >= rfStartTime
-            && arspThreat->IsInRange(rpActor->GetPosition(), rfRadius)
+            && arspThreat->CheckDetection(rpActor->GetPosition(), rfRadius)
             && arspThreat->CheckCollision(rShape, rfStartTime, rfEndTime))
         {
             ThreatPriorityCompare kCompare;

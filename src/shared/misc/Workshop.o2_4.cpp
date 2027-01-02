@@ -290,7 +290,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 struct Interface
 {
     virtual void  Unused();
-    virtual float Method(uint64_t value);
+    virtual float GetActorValue(uint64_t value);
 };
 
 // src: reasoned name
@@ -311,7 +311,7 @@ struct Object
 int Workshop_GetGeneratedPower(TESObjectREFR* arWorkshop)
 {
     Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    return (int)arWorkshop->m_kField58.Method(object->m_uField0x340);
+    return (int)arWorkshop->m_kField58.GetActorValue(object->m_uField0x340);
 }
 }   // namespace ns_Workshop_GetGeneratedPower
 
@@ -323,7 +323,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 struct Interface
 {
     virtual void  Unused();
-    virtual float Method(uint64_t value);
+    virtual float GetActorValue(uint64_t value);
 };
 
 // src: reasoned name
@@ -344,7 +344,7 @@ struct Object
 int Workshop_GetFood(TESObjectREFR* arWorkshop)
 {
     Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    return (int)arWorkshop->m_kField58.Method(object->m_uField0x358);
+    return (int)arWorkshop->m_kField58.GetActorValue(object->m_uField0x358);
 }
 }   // namespace ns_Workshop_GetFood
 
@@ -356,7 +356,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 struct Interface
 {
     virtual void  Unused();
-    virtual float Method(uint64_t value);
+    virtual float GetActorValue(uint64_t value);
 };
 
 // src: reasoned name
@@ -377,7 +377,7 @@ struct Object
 int Workshop_GetWater(TESObjectREFR* arWorkshop)
 {
     Object* object = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    return (int)arWorkshop->m_kField58.Method(object->m_uField0x360);
+    return (int)arWorkshop->m_kField58.GetActorValue(object->m_uField0x360);
 }
 }   // namespace ns_Workshop_GetWater
 
@@ -4539,14 +4539,14 @@ public:
     virtual void Unk088();
     virtual void Unk089();
     virtual void Unk08A();
-    virtual void Unk08B();    virtual RemoveHavok_Part* GetPart(); // 0x460
+    virtual void Unk08B();    virtual RemoveHavok_Part* Get3D(); // 0x460
 
     void RemoveHavok(bool flag);
 };
 
 void RemoveHavok_Object::RemoveHavok(bool flag)
 {
-    bhkWorld_RemoveObjects(GetPart(), true, flag);
+    bhkWorld_RemoveObjects(Get3D(), true, flag);
 }
 
 // @f4 0x1401fc4e0  shared/misc/Workshop.cpp:485

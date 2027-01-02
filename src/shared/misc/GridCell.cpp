@@ -410,7 +410,7 @@ public:
     virtual void SetCenter() = 0;
     virtual void Shift() = 0;
     virtual void Detach() = 0;
-    virtual void AttachCell(unsigned aiX, unsigned aiY) = 0;
+    virtual void ClearItem(unsigned aiX, unsigned aiY) = 0;
 
     uint64_t pCellData;
     uint32_t uiGridSize;
@@ -440,7 +440,7 @@ void GridCellArray::MoveItem(unsigned aiX1, unsigned aiY1, unsigned aiX2, unsign
     if (pSource)
         pGridCellA[aiX2 * size + aiY2] = *pSource;
     else
-        AttachCell(aiX2, aiY2);
+        ClearItem(aiX2, aiY2);
 }
 }   // namespace ns_GridCellArray_MoveItem
 
@@ -458,7 +458,7 @@ public:
     virtual void SetCenter();
     virtual void Shift();
     virtual void Slot05();
-    virtual void Detach(unsigned int x, unsigned int y); // src: PC_PDB_2019 0x1401d2f40
+    virtual void ClearItem(unsigned int x, unsigned int y); // src: PC_PDB_2019 0x1401d2f40
     virtual void MoveItem(unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2); // src: PC_PDB_2019 0x1401d3100
     virtual void SwapItem(unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2);
 
@@ -472,7 +472,7 @@ protected:
 class GridCellArray : public GridArray
 {
 public:
-    void Detach(unsigned int x, unsigned int y) override; // src: PC_PDB_2019 0x1401d2f40
+    void ClearItem(unsigned int x, unsigned int y) override; // src: PC_PDB_2019 0x1401d2f40
     void SwapItem(unsigned int aiX1, unsigned int aiY1, unsigned int aiX2, unsigned int aiY2) override;
 
 private:
@@ -490,7 +490,7 @@ private:
             if (item)
                 pGridCellA[gridLength * x + y] = *item;
             else
-                Detach(x, y);
+                ClearItem(x, y);
         }
     }
 
@@ -1734,11 +1734,11 @@ namespace ns_atexit_bQueueCellAttachDetach {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1763,7 +1763,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

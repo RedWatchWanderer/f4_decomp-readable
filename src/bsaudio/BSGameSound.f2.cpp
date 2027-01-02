@@ -96,7 +96,7 @@ public:
     virtual void StartAsyncOpen(); virtual void TestAsyncOpenReady(); virtual void FinishAsyncOpen(); virtual void HandleExternalOpen(); virtual void Prepare(); virtual void Copy();
     virtual void UpdateEmitterPosition(); virtual void Update(); virtual void DoApplyFrequency(); virtual void Seek(); virtual void WaitForSyncedSeek(); virtual void SeekForClone();
     virtual void PlayImpl(); virtual void PauseImpl(); virtual void StopImpl(); virtual void StartSyncedPlaybackImpl(); virtual void StopSyncedPlaybackImpl();
-    virtual void NotifyChanged();
+    virtual void SetVolumeImpl();
 
     uint8_t pad08[0x9c];
     float fCurrentVolume;
@@ -120,7 +120,7 @@ void BSGameSound::Set2DAttenuation()
             limit = volume;
     }
     fCurrentVolume = limit;
-    NotifyChanged();
+    SetVolumeImpl();
 }
 }   // namespace ns_BSGameSound_Set2DAttenuation
 

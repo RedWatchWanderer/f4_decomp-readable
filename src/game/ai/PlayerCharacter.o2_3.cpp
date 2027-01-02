@@ -1498,8 +1498,8 @@ namespace ns_NiTMapBase_SetAt_uchar {
 // Local family reference: task-0820, adapted after independent review to this target's 32-bit key and value byte at node+0xc.
 // Reference: FNV nitmapbase.cpp insertion; target key is 32-bit and value is one byte.
 struct NiTMapItem_unsigned_int_unsigned_char {NiTMapItem_unsigned_int_unsigned_char* m_pkNext;unsigned int m_key;unsigned char m_val;};
-struct NiTMapBase {virtual void slot0();virtual unsigned int Hash(unsigned int);virtual bool Equals(unsigned int,unsigned int);virtual void Initialize(NiTMapItem_unsigned_int_unsigned_char*,unsigned int,unsigned char);virtual void ClearValue();virtual NiTMapItem_unsigned_int_unsigned_char* Allocate();unsigned int m_uiHashSize;NiTMapItem_unsigned_int_unsigned_char** m_ppkHashTable;unsigned int m_kAllocator;void NiTMapBase_SetAt_uchar(unsigned int,unsigned char);};
-void NiTMapBase::NiTMapBase_SetAt_uchar(unsigned int key,unsigned char val){unsigned int uiIndex=Hash(key);NiTMapItem_unsigned_int_unsigned_char* pkItem=m_ppkHashTable[uiIndex];while(pkItem){if(Equals(key,pkItem->m_key)){pkItem->m_val=val;return;}pkItem=pkItem->m_pkNext;}pkItem=Allocate();Initialize(pkItem,key,val);pkItem->m_pkNext=m_ppkHashTable[uiIndex];m_ppkHashTable[uiIndex]=pkItem;++m_kAllocator;}
+struct NiTMapBase {virtual void slot0();virtual unsigned int KeyToHashIndex(unsigned int);virtual bool IsKeysEqual(unsigned int,unsigned int);virtual void SetValue(NiTMapItem_unsigned_int_unsigned_char*,unsigned int,unsigned char);virtual void ClearValue();virtual NiTMapItem_unsigned_int_unsigned_char* NewItem();unsigned int m_uiHashSize;NiTMapItem_unsigned_int_unsigned_char** m_ppkHashTable;unsigned int m_kAllocator;void NiTMapBase_SetAt_uchar(unsigned int,unsigned char);};
+void NiTMapBase::NiTMapBase_SetAt_uchar(unsigned int key,unsigned char val){unsigned int uiIndex=KeyToHashIndex(key);NiTMapItem_unsigned_int_unsigned_char* pkItem=m_ppkHashTable[uiIndex];while(pkItem){if(IsKeysEqual(key,pkItem->m_key)){pkItem->m_val=val;return;}pkItem=pkItem->m_pkNext;}pkItem=NewItem();SetValue(pkItem,key,val);pkItem->m_pkNext=m_ppkHashTable[uiIndex];m_ppkHashTable[uiIndex]=pkItem;++m_kAllocator;}
 }   // namespace ns_NiTMapBase_SetAt_uchar
 
 // @f4 0x140ef5000  bscore/BSTScatterTable.h:1077
@@ -4154,11 +4154,11 @@ namespace ns_atexit_bDialogueCameraDrawDebug {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4183,7 +4183,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4202,11 +4201,11 @@ namespace ns_atexit_bLowHealthIModEnabled {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4231,7 +4230,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4250,11 +4248,11 @@ namespace ns_atexit_bPlayDialogueRotationsS {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4279,7 +4277,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4298,11 +4295,11 @@ namespace ns_atexit_bPlayerGrabThrowEnable {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4327,7 +4324,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

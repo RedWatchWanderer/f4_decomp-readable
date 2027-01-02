@@ -1969,12 +1969,12 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void OnRefCountChanged();   // slot 1
+    virtual void DeleteThis();   // slot 1
 
     void Release()
     {
         if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            OnRefCountChanged();
+            DeleteThis();
     }
 
     unsigned int m_uiRefCount;   // 0x8
@@ -5824,7 +5824,7 @@ struct FirstBase {
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
 
     long volatile refCount;    // 0x08
 
@@ -5832,7 +5832,7 @@ struct NiRefObject {
     {
         if ((_InterlockedDecrement(&this->refCount) & 0x3ff) != 0)
             return;
-        release();
+        DeleteThis();
     }
 };
 

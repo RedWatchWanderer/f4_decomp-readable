@@ -2138,7 +2138,7 @@ struct Actor
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual TESRace* GetRace();
+    virtual TESRace* GetVisualsRace();
     uint8_t pad[0x100 - 8];
     ExtraDataList* data;        // 0x100
 
@@ -2160,7 +2160,7 @@ bool Actor::PowerArmor_QActorInPowerArmor()
         BSAutoWriteLock guard(&d->ExtraRWLock);
         has = BaseExtraList_HasExtra(d->ExtraData, EXTRA_POWER_ARMOR);
     }
-    if (has && GetRace() == PowerArmor::GetPowerArmorRace())
+    if (has && GetVisualsRace() == PowerArmor::GetPowerArmorRace())
         return true;
     return false;
 }
@@ -3013,8 +3013,8 @@ public:
     virtual void ShouldPerformRevert();
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;
     virtual const BSTSmartPointer<BipedAnim>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
     char pad08[0x50];
 };
 
@@ -3087,7 +3087,7 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(pframe, 0), 1, 0, 0xffffffff, false, false, false, false, 0);
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(pframe, 0), 0, 1, 0, false, false, false, false, false);
             arWearer.SetEquipStateLocked(pframe, true);
-            const BSTSmartPointer<BipedAnim>* pref = &arWearer.GetCurrentBiped();
+            const BSTSmartPointer<BipedAnim>* pref = &arWearer.GetBiped();
             BipedAnim* pbiped = pref->pObject;
             if (pref->pObject)
                 _InterlockedIncrement(&pref->pObject->uiRefCount);
@@ -3686,7 +3686,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess (slot 1, called when the count reaches zero)
+    virtual void DeleteThis();  // name is a guess (slot 1, called when the count reaches zero)
 
     long uiRefCount;  // +08
 };
@@ -3698,7 +3698,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -4083,8 +4083,8 @@ public:
     virtual void UnknownVirtual450();
     virtual void UnknownVirtual458();
     virtual NiAVObject* Get3D() const;      // slot 0x460
-    virtual NiAVObject* UnknownVirtual468();  // returns the loaded 3D, like Get3D
-    virtual bool UnknownVirtual470();
+    virtual NiAVObject* GetFullyLoaded3D();  // returns the loaded 3D, like Get3D
+    virtual bool Is3rdPersonVisible();
     virtual void UnknownVirtual478();
     virtual void UnknownVirtual480();
     virtual void UnknownVirtual488();
@@ -4284,14 +4284,14 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
     }
     else if (state == 3)
     {
-        if (sparmorFurniture->UnknownVirtual468())
+        if (sparmorFurniture->GetFullyLoaded3D())
             SwitchFromPowerArmorFurnitureLoaded(arWearer, kProcessValue4);
     }
     else if (state == 5)
     {
-        if (!pPreload && arWearer.UnknownVirtual468() && arWearer.HasAnimationGraphManager()
+        if (!pPreload && arWearer.GetFullyLoaded3D() && arWearer.HasAnimationGraphManager()
             && !(arWearer.uiUnknown0C & 0xC0000)
-            && (&arWearer != TESObjectREFR_pPlayerRefr || pPlayer->UnknownVirtual470()))
+            && (&arWearer != TESObjectREFR_pPlayerRefr || pPlayer->Is3rdPersonVisible()))
         {
             AIProcess* pproc = arWearer.pCurrentProcess;
             if (pproc && pproc->AreInitialSubGraphsLoaded(arWearer, kIOPriority7)

@@ -301,7 +301,7 @@ class hkMemoryAllocator
 public:
     virtual void Method0();
     virtual void blockAlloc();
-    virtual void *Process(Object *object, uint32_t index);
+    virtual void *blockFree(Object *object, uint32_t index);
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -311,7 +311,7 @@ void *hknpCharacterContext_operator_delete(Object *p, uint64_t nbytes)
     uint64_t index = p->index == 0xffff ? nbytes : p->index;
     void *context = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator *handler = *reinterpret_cast<hkMemoryAllocator **>(static_cast<char *>(context) + 0x58);
-    return handler->Process(p, static_cast<uint32_t>(index));
+    return handler->blockFree(p, static_cast<uint32_t>(index));
 }
 }   // namespace ns_hknpCharacterContext_operator_delete
 

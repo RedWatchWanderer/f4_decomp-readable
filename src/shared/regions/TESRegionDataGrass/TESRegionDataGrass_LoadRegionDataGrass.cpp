@@ -14,7 +14,7 @@ class TESRegionGrassObjectList { public: void AddTailSimple(TESRegionGrassObject
 class TESRegionDataGrass {
 public:
     virtual ~TESRegionDataGrass(); virtual void Load(); virtual void Save(); virtual void Copy(); virtual void Compare(); virtual void Clear(); virtual void BlendInto(); virtual void Initialize(); virtual void GetType();
-    virtual TESRegionGrassObjectList* GetObjects();
+    virtual TESRegionGrassObjectList* GetObjectList();
     virtual bool LoadRegionDataGrass(TESFile*);
 };
 // src: PC_PDB_2019 0x14028c770
@@ -29,7 +29,7 @@ bool TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile) {
         for (unsigned i=0;i<count;++i) {
             TESRegionGrassObject* object=new TESRegionGrassObject(records+i);
             if (object) {
-                if (object->GetObjectA()) GetObjects()->AddTailSimple(object);
+                if (object->GetObjectA()) GetObjectList()->AddTailSimple(object);
                 else delete object;
             }
         }

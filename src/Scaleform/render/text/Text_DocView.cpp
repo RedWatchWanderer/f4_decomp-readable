@@ -7338,7 +7338,7 @@ struct MemoryHeap {
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual HighlightDescLoc* create(DocView* object, uint32_t type, uint32_t* out);
+    virtual HighlightDescLoc* AllocAutoHeap(DocView* object, uint32_t type, uint32_t* out);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7355,7 +7355,7 @@ HighlightDesc* DocView::GetSelectionHighlighterDesc()
 
     if (!pHighlight) {
         uint32_t local = 0x4a;
-        HighlightDescLoc* created = Scaleform_Memory_pGlobalHeap->create(this, 0x48, &local);
+        HighlightDescLoc* created = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x48, &local);
         if (created) {
             Scaleform_Render_Text_Highlighter_ctor(created);
             *(float*)(created + 0x38) = -1.0f;
@@ -12352,7 +12352,7 @@ struct DocView;
 struct DocView
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void OnDocumentChanged(int);
     uint8_t pad8[0x8];
     void* m10; // +0x10
     void SetText();
@@ -12363,7 +12363,7 @@ void Scaleform_Render_Text_StyledText_SetText_char(void*);
 void DocView::SetText()
 {
     Scaleform_Render_Text_StyledText_SetText_char(m10);
-    vf1(0x106);
+    OnDocumentChanged(0x106);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetText_char
 
@@ -12374,7 +12374,7 @@ struct DocView;
 struct DocView
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void OnDocumentChanged(int);
     uint8_t pad8[0x8];
     void* m10; // +0x10
     void SetText();
@@ -12385,7 +12385,7 @@ void Scaleform_Render_Text_StyledText_SetText_wchar_t(void*);
 void DocView::SetText()
 {
     Scaleform_Render_Text_StyledText_SetText_wchar_t(m10);
-    vf1(0x106);
+    OnDocumentChanged(0x106);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetText_wchar_t
 

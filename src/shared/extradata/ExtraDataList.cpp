@@ -175,7 +175,7 @@ uint32_t Callback::ExtraDataList_lambda_8070c6ed_operator_call(void* a_key, Item
 namespace ns_BSExtraData_Compare {
 struct BSExtraData {
     virtual void slot0();
-    virtual bool isEqual();
+    virtual bool CompareImpl();  // original: bool CompareImpl(const BSExtraData &) const
     uint64_t pNext;
     uint16_t usFlags;
     uint8_t cEtype;
@@ -185,7 +185,7 @@ struct BSExtraData {
 bool BSExtraData::Compare(const BSExtraData* apCompare)
 {
     if (apCompare && cEtype == apCompare->cEtype)
-        return isEqual();
+        return CompareImpl();
     return true;
 }
 }   // namespace ns_BSExtraData_Compare
@@ -203,7 +203,7 @@ bool BSExtraData_CompareImpl()
 namespace ns_BSExtraData_CompareForUI {
 struct BSExtraData {
     virtual void slot0();
-    virtual bool isEqual();
+    virtual bool CompareImpl();  // original: bool CompareImpl(const BSExtraData &) const
     uint64_t pNext;
     uint16_t usFlags;
     uint8_t cEtype;
@@ -212,7 +212,7 @@ struct BSExtraData {
 bool BSExtraData_CompareForUI(BSExtraData* self, BSExtraData* apCompare)
 {
     if (apCompare && self->cEtype == apCompare->cEtype)
-        return self->isEqual();
+        return self->CompareImpl();
     return true;
 }
 }   // namespace ns_BSExtraData_CompareForUI
@@ -1938,7 +1938,7 @@ class ExtraReferenceHandles : public BSExtraData
 {
 public:
     virtual ~ExtraReferenceHandles();
-    virtual bool Differs(const BSExtraData* other) const;
+    virtual bool CompareImpl(const BSExtraData* other) const;
 
     union
     {
@@ -4899,7 +4899,7 @@ class ExtraTeleportName : public BSExtraData
 public:
     ExtraTeleportName() throw() : message(0) { cEtype = 0xa8; }
     virtual ~ExtraTeleportName();
-    virtual uint8_t GetType() const;
+    virtual uint8_t CompareImpl() const;  // original: CompareImpl(const BSExtraData &) const
 
     BGSMessage* message;            // 0x18
 };

@@ -273,7 +273,7 @@ void BSPathingNode::Read(BSPathingStreamRead& arStream)
 class BSPathingStreamWrite {
 public:
     virtual void Unk00();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
     virtual void Unk02();
     virtual void Unk03();
     virtual void WriteUInt32(uint32_t value);
@@ -284,7 +284,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual uint32_t GetType();
-    virtual void Save(BSPathingStreamWrite* stream);
+    virtual void Write(BSPathingStreamWrite* stream);
 };
 
 struct SavedVector {
@@ -302,13 +302,13 @@ void BSPathingLocation_Write(SavedVector* object, BSPathingStreamWrite* stream);
 // Saves the base part, the three components, then the child's type and data (type 0 when there is none).
 void SavedVector::BSPathingNode_Write(BSPathingStreamWrite* stream) {
     BSPathingLocation_Write(this, stream);
-    stream->WriteFloat(x);
-    stream->WriteFloat(y);
-    stream->WriteFloat(z);
+    stream->DoWrite(x);
+    stream->DoWrite(y);
+    stream->DoWrite(z);
     if (child) {
         uint32_t type = child->GetType();
         stream->WriteUInt32(type);
-        child->Save(stream);
+        child->Write(stream);
     } else {
         stream->WriteUInt32(0);
     }

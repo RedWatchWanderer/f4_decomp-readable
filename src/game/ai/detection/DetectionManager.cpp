@@ -249,7 +249,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void VFunc08();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -269,7 +269,7 @@ struct hkReferencedObject {
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(
                          &refCountAndFlags, static_cast<long>(newVal), static_cast<long>(oldVal))) != oldVal);
             if ((newVal & 0xFFFFu) == 0) {
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
             }
         }
     }

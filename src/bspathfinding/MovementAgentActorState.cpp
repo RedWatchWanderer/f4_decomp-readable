@@ -277,17 +277,17 @@ struct MovementAgentActorState
 
 struct BSPathingStreamRead
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void DoRead(uint8_t* flag);
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
     virtual void DoRead(uint32_t* value);
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050(uint8_t* flag);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual bool DoRead(BSFixedString &) = 0;
 };
 
 void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead& source)
@@ -296,7 +296,7 @@ void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStre
     source.DoRead(&value);
     object->ePriority = value;
     uint8_t bactive = 1;
-    source.unknown050(&bactive);
+    source.DoRead(&bactive);
     object->eState = bactive ? 1 : 2;
 }
 }   // namespace ns_MovementAgentActorState_Init
@@ -422,11 +422,11 @@ char* MovementAgentActorState_QFaceTarget(MovementAgentActorState* object)
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
 };
 
 // src: reasoned layout from this function: the actor's movement data (a point at +0x10, a speed at +0x28)
@@ -458,12 +458,12 @@ void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, BSPath
 {
     BSPathingFaceTarget_Write(state->unk30, stream);
     MovementActorData* data = state->spParameters;
-    stream->WriteFloat(data->x);
-    stream->WriteFloat(data->y);
-    stream->WriteFloat(data->z);
-    stream->WriteFloat(state->spParameters->fAngleAcceleration);
-    stream->WriteUInt32(state->eState);
-    stream->WriteUInt32(state->ePriority);
+    stream->DoWrite(data->x);
+    stream->DoWrite(data->y);
+    stream->DoWrite(data->z);
+    stream->DoWrite(state->spParameters->fAngleAcceleration);
+    stream->DoWrite(state->eState);
+    stream->DoWrite(state->ePriority);
 }
 
 // @f4 0x142503110  bspathfinding/bspathingstream.h:142
@@ -520,13 +520,16 @@ class MovementAgentActorState;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -590,13 +593,16 @@ class MovementAgentActorState;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

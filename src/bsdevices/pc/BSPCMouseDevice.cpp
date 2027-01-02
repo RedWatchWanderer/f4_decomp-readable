@@ -15,13 +15,13 @@ public:
     virtual void Shutdown();
     virtual void IsConnected();
     virtual void Unk_04();
-    virtual void Reset();  // src: reasoned from the device initialization call
+    virtual void ClearInputState();  // src: reasoned from the device initialization call
 };
 
 // src: PC_PDB_2019 0x141b2f370
 void BSPCMouseDevice::Initialize()
 {
-    Reset();
+    ClearInputState();
 }
 }   // namespace ns_BSPCMouseDevice_Initialize
 

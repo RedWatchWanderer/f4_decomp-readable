@@ -1256,7 +1256,7 @@ public:
   virtual void StateSlot33();
   virtual void StateSlot34();
   virtual void StateSlot35();
-  virtual unsigned GetSitSleepState() const;
+  virtual unsigned DoGetSitSleepState() const;
 };
 class TESObjectREFR : public TESForm {
 public:
@@ -1504,7 +1504,7 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
       if (pLocation && !spPathRequest) {
         float fradius = NiMax(pLocation->GetOuterBoundRadius(), BSPathingRequest_fDefaultActorRadiusC);
         if (!UpdateIsActorAtLocation(ractor)) {
-          if (ractor.GetSitSleepState())
+          if (ractor.DoGetSitSleepState())
             ractor.StopInteractingQuick(true, true, true);
           ReleaseReservations();
           MoveToNextLocation(ractor);

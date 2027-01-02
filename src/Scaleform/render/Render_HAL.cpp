@@ -1875,18 +1875,18 @@ class HAL {
 public:
     virtual ~HAL();
     VPAD10(a); VPAD10(b); VPAD10(c); VPAD10(d);
-    virtual void v_148(bool); // +0x148 (41)
+    virtual void applyBlendModeEnable(bool); // +0x148 (41)
     VPAD10(e);
     virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
     virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
     virtual RenderEvent* GetEvent(int id); // +0x1e0 (60)
-    virtual Events* GetEvents();           // +0x1e8 (61)
+    virtual Events* GetTextureManager();           // +0x1e8 (61)
     VPAD10(f);
     virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
     virtual void v76(); virtual void v77();
     virtual void v_270(int, bool);         // +0x270 (78)
     virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
-    virtual void v_2a0(int);               // +0x2a0 (84)
+    virtual void applyRasterModeImpl(int);               // +0x2a0 (84)
 
     uint64_t f08;                          // +0x08
     unsigned int HALState;                 // +0x10
@@ -1914,13 +1914,13 @@ bool HAL::BeginScene()
         return false;
     }
     GetEvent(2)->Begin(String("Scaleform::Render::HAL::BeginScene"));
-    if (GetEvents()) {
-        GetEvents()->BeginScene();
+    if (GetTextureManager()) {
+        GetTextureManager()->BeginScene();
     }
     f220 = 0x14;
     f226 = 0;
     applyBlendMode(static_cast<BlendMode>(::Scaleform::Render::Blend_None), false, false);
-    v_148(true);
+    applyBlendModeEnable(true);
     f228 = 0;
     f22c = -1;
     v_270(1, false);
@@ -1928,7 +1928,7 @@ bool HAL::BeginScene()
     CurrentSceneRasterMode = mode;
     AppliedSceneRasterMode = 3;
     if (mode != 3) {
-        v_2a0(mode);
+        applyRasterModeImpl(mode);
         AppliedSceneRasterMode = mode;
     }
     HALState |= 4;
@@ -2698,7 +2698,7 @@ public:
     virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
     virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
     virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual RenderQueueProcessor& v64();
+    virtual RenderQueueProcessor& GetRQProcessor();
     virtual void Draw(RenderQueueItem const& item);
 
     char pad08[8];
@@ -2712,7 +2712,7 @@ void HAL::Draw(RenderQueueItem const& item)
 {
     if (item.pImpl == &Scaleform_Render_HALBeginDisplayItem_Instance || (HALState & 8))
     {
-        RenderQueueProcessor& processor = v64();
+        RenderQueueProcessor& processor = GetRQProcessor();
         RenderQueueItem* queueItem = Queue.ReserveHead();
         if (!queueItem)
         {
@@ -3513,7 +3513,7 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void V9();
+	virtual void recalculateUVPOC();
 	char pad08[0x1f8];
 	Member200_Object k200;
 public:
@@ -3522,7 +3522,7 @@ public:
 
 void* MatrixState::GetUVP()
 {
-	V9();
+	recalculateUVPOC();
 	return &k200;
 }
 }   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL
@@ -6695,7 +6695,7 @@ public:
     virtual void Realloc();
     virtual void Free();
     virtual void v13();
-    virtual void* Alloc(void* poolId, uint32_t size, int* tag);
+    virtual void* AllocAutoHeap(void* poolId, uint32_t size, int* tag);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -6728,7 +6728,7 @@ void* Scaleform_ListAllocBase_allocate_BeginDisplayData(Scaleform_ListAllocBase*
         return self->LastPage->data + ((uint64_t)self->NumElementsInPage++ << 6);
     }
     int tag = 2;
-    Block* blk = (Block*)Scaleform_Memory_pGlobalHeap->Alloc(self->pHeapOrPtr, 0x1FC8, &tag);
+    Block* blk = (Block*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(self->pHeapOrPtr, 0x1FC8, &tag);
     blk->next = 0;
     if (self->LastPage) {
         self->LastPage->next = blk;

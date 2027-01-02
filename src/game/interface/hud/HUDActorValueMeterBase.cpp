@@ -86,7 +86,7 @@ public:
     virtual void Unk0B();
     virtual void Unk0C();
     virtual void Unk0D();
-    virtual ProvidedObject* Provide();  // slot 0xe
+    virtual ProvidedObject* GetValueInfo();  // slot 0xe
 
     void* HUDActorValueMeterBase_CalculatePercent();
 };
@@ -94,7 +94,7 @@ public:
 // Forwards the provided object.
 void* ProviderObject::HUDActorValueMeterBase_CalculatePercent()
 {
-    return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(Provide());
+    return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(GetValueInfo());
 }
 
 // @f4 0x140a0dd10  game/interface/hud/HUDActorValueMeterBase.cpp:66
@@ -226,7 +226,7 @@ public:
     virtual void OnBeginFlashingMeter();
     virtual void OnFinishedFlashingMeter();
     virtual void GetValueInfo();
-    virtual bool IsEnabled();
+    virtual bool CanPlaySoundEffects();
 
     void HUDActorValueMeterBase_onBarFlashedBright();
 
@@ -236,7 +236,7 @@ public:
 
 void HUDActorValueMeterBase::HUDActorValueMeterBase_onBarFlashedBright()
 {
-    if (IsEnabled() && BSFixedString_QLength(name))
+    if (CanPlaySoundEffects() && BSFixedString_QLength(name))
         UIUtils_PlayMenuSound_char(BSFixedString_QString(name));
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashedBright
@@ -280,7 +280,7 @@ class HUDMeter
 public:
     virtual void v00(); virtual void AppendShaderFXInfos(); virtual void v02(); virtual void Reinitialize(); virtual void UpdateDisplayObject();
     virtual void UpdateHUDMode(); virtual void SetColor(); virtual void CanBeVisible(); virtual void IsValidHUDMode();
-    virtual void SetFlag(bool b);
+    virtual void SetPercent(bool b);
     virtual void SetForceVisible(); virtual void CalculatePercent(); virtual void OnBeginFlashingMeter(); virtual void OnFinishedFlashingMeter();
     virtual FormLike* GetForm();
 protected:
@@ -316,7 +316,7 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
             }
             else if (arHUDDataBase.MessageType == HUDCRC32_HDT_REFRESH_METERS)
             {
-                SetFlag(true);
+                SetPercent(true);
                 bretVal = false;
             }
         }

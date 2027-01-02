@@ -1214,7 +1214,7 @@ public:
     virtual void Slot43();
     virtual void Slot44();
     virtual void Slot45();
-    virtual void* Find(void* arg);  // slot 0x170
+    virtual void* GetObjectByName(void* arg);  // slot 0x170
 
     uint8_t m_pad08[0x168];
 };
@@ -1240,7 +1240,7 @@ void* NiNode_GetObjectByName(SearchOwner* self, void* arg)
     for (uint32_t i = 0; i < self->m_kChildren_m_usSize; ++i) {
         Searchable* pkChild = self->m_kChildren_m_pBase[i];
         if (pkChild != NULL) {
-            void* result = pkChild->Find(arg);
+            void* result = pkChild->GetObjectByName(arg);
             if (result != NULL)
                 return result;
         }

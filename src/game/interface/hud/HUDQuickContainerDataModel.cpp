@@ -12362,7 +12362,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool GetFlag(bool option);  // C0 (reasoned name)
+    virtual bool IsDead(bool option);  // C0 (reasoned name)
 };
 
 // src: reasoned name. A bool computed on first use.
@@ -12389,7 +12389,7 @@ inline void AssignCached(LazyFlagSrc* cache, bool value)
 LazyFlagSrc* BSTCachedCalculation_lambda_340334c4_operator_call(LazyFlagSrc* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, (*cache->source)->GetFlag(true));
+        AssignCached(cache, (*cache->source)->IsDead(true));
     }
     return cache;
 }
@@ -14096,7 +14096,7 @@ public:
     virtual void UpdateAlpha();
     virtual void SetAlpha();
     virtual void GetAlpha();
-    virtual bool GetFlag();  // FE (reasoned name)
+    virtual bool IsInCombat();  // FE (reasoned name)
 };
 
 extern PlayerCharacter* pPlayer;  // the object asked
@@ -14123,7 +14123,7 @@ inline void AssignCached(LazyFlagGlobal* cache, bool value)
 LazyFlagGlobal* BSTCachedCalculation_lambda_f7e23cd0_operator_call(LazyFlagGlobal* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, pPlayer->GetFlag());
+        AssignCached(cache, pPlayer->IsInCombat());
     }
     return cache;
 }

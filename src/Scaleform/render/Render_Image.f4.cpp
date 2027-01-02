@@ -2697,8 +2697,8 @@ namespace Scaleform { namespace Render {
         virtual void Unused13();
         virtual void Unused14();
         virtual void Unused15();
-        virtual void ProcessTextureKillList();                  // slot 16
-        virtual void ProcessInitTextures();                     // slot 17
+        virtual void processTextureKillList();                  // slot 16
+        virtual void processInitTextures();                     // slot 17
 
     protected:
         DepthStencilSurface* postCreateDepthStencilSurface(DepthStencilSurface* pdss);
@@ -2728,8 +2728,8 @@ namespace Scaleform { namespace Render {
 
         if (CanCreateTextureCurrentThread())
         {
-            ProcessTextureKillList();
-            ProcessInitTextures();
+            processTextureKillList();
+            processInitTextures();
             pdss->Initialize();
         }
         else

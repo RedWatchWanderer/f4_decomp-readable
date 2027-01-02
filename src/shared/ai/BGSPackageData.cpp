@@ -962,7 +962,7 @@ namespace ns_BGSPackageDataLocation_AllocateLocation {
 // Hands out a value.  src: reasoned name
 struct PackageLocation {
     virtual void Unknown00();
-    virtual void* Get() = 0;  // vtable +0x8
+    virtual void* AllocateLocation() = 0;  // vtable +0x8; original: const IAIWorldLocation * AllocateLocation(AIWorldLocationContext &) const
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
@@ -976,7 +976,7 @@ struct BGSPackageDataLocation {
 // The part's value, or null when there is no part.
 void* BGSPackageDataLocation::BGSPackageDataLocation_AllocateLocation()
 {
-    return part ? part->Get() : 0;
+    return part ? part->AllocateLocation() : 0;
 }
 }   // namespace ns_BGSPackageDataLocation_AllocateLocation
 

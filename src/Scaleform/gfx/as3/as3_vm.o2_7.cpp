@@ -7723,7 +7723,7 @@ public:
     virtual bool v10() const;
     virtual bool v11() const;
     virtual bool v12() const;
-    virtual bool compare(const Traits& other) const;
+    virtual bool SupportsInterface(const Traits& other) const;
 };
 
 } // namespace InstanceTraits
@@ -7805,7 +7805,7 @@ bool CTraits::SupportsInterface(const Traits& itraits) const
         if (!trait)
             continue;
         InstanceTraits::Traits* instanceTraits = trait->instanceTraits;
-        if (instanceTraits == &itraits || instanceTraits->compare(itraits))
+        if (instanceTraits == &itraits || instanceTraits->SupportsInterface(itraits))
             return true;
     }
     return false;
@@ -21330,12 +21330,12 @@ public:
     virtual void Unused38();
     virtual void Unused40();
     virtual void Unused48();
-    virtual void InitOfClass() throw();
+    virtual void InitOnDemand() throw();
 
     Classes::Function& GetInstanceClass() throw()
     {
         if (!pClass)
-            InitOfClass();
+            InitOnDemand();
         return *pClass;
     }
 

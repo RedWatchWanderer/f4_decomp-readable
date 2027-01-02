@@ -1871,11 +1871,11 @@ class PipboyValue {
 public:
   PipboyValue(PipboyValue *parent) throw();
   virtual ~PipboyValue();
-  virtual void CleanDirtyToGame();
+  virtual void ClearDirtyToGame();
   virtual void Serialize(void *);
   virtual void SerializeChanges(void *, bool);
   virtual unsigned char GetType();
-  virtual void ValueChanged();
+  virtual void OnValueChanged();
   unsigned id;
   bool dirtyGame, dirtyCompanion;
   PipboyValue *parent;
@@ -1886,7 +1886,7 @@ template <class T> struct PipboyPrimitiveValue : PipboyValue {
   void Set(T v) {
     if (value != v) {
       value = v;
-      ValueChanged();
+      OnValueChanged();
     }
   }
   T value;
@@ -8621,7 +8621,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void OnChanged();
+    virtual void OnValueChanged();
 
     uint8_t unk08[0x10];
     bool enabled;  // 0x18
@@ -8635,7 +8635,7 @@ Option& Option::PipboyPrimitiveValue_bool_operator_assign(bool aValue)
     if (enabled != aValue)
     {
         enabled = aValue;
-        OnChanged();
+        OnValueChanged();
     }
     return *this;
 }

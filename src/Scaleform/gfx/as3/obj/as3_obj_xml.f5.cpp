@@ -2708,7 +2708,7 @@ namespace Scaleform
                         virtual void AppendChild(const SPtr<XML>& child);// +0xb8
                         virtual void vc0();
                         virtual void vc8();
-                        virtual Kind GetType() const;// +0xd0
+                        virtual Kind GetKind() const;// +0xd0
                         virtual void vd8();
                         virtual void ve0();
                         virtual void ve8();
@@ -2935,7 +2935,7 @@ ns_resolved:
             : 0;
     SPtr<Instances::fl::XML> ptr_el(xmlEl, PickValue);
 
-    if (pThis->pCurrElem && pThis->pCurrElem->GetType() == Instances::fl::XML::kElement)
+    if (pThis->pCurrElem && pThis->pCurrElem->GetKind() == Instances::fl::XML::kElement)
         pThis->pCurrElem->AppendChild(ptr_el);
     else
         pThis->RootElements.PushBack(ptr_el);

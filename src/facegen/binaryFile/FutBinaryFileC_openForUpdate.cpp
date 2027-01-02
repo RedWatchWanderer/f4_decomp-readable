@@ -44,7 +44,7 @@ public:
     virtual bool openForUpdate(const std::string& fname);
     virtual void openForAppend();
     virtual void writeHeader();
-    virtual bool read(void* apData, unsigned int auiSize, unsigned int auiNum);
+    virtual bool readHeader(void* apData, unsigned int auiSize, unsigned int auiNum);
     virtual void write();
     virtual void Unk40();
     virtual void seek();
@@ -65,7 +65,7 @@ bool FutBinaryFileC::openForUpdate(const std::string& fname)
         return false;
     }
     std::vector<char> buff(fileId.size() + 1);
-    if (!read(&buff[0], (unsigned int)fileId.size(), 1))
+    if (!readHeader(&buff[0], (unsigned int)fileId.size(), 1))
         return false;
     std::vector<char> buff2(buff);
     buff2[5] = fileId[5];

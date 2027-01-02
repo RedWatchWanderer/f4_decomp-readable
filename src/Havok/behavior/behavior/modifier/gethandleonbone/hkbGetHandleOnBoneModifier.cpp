@@ -259,7 +259,7 @@ public:
   virtual void setRigidBodyTransformImpl();
   virtual void getRigidBodyTransformImpl();
   virtual void getRigidBodyFutureTransformImpl();
-  virtual const hkLocalFrame *getLocalFrame(hkReferencedObject *rigidBody);
+  virtual const hkLocalFrame *getRigidBodyLocalFrameImpl(hkReferencedObject *rigidBody);
   virtual void setRigidBodyLinearVelocityImpl();
   virtual void getRigidBodyLinearVelocityImpl();
   virtual void setRigidBodyAngularVelocityImpl();
@@ -269,10 +269,10 @@ public:
   virtual void getRigidBodyCollisionFilterInfoImpl();
   virtual void setRigidBodyCollisionFilterInfoImpl();
   virtual void disableRigidBodyCollisionImpl();
-  virtual void getCharacterOfRigidBody(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute);
-  __forceinline const hkLocalFrame *getFrame(hkReferencedObject *rigidBody) throw() { return getLocalFrame(rigidBody); }
+  virtual void getRigidBodyPropertyImpl(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute);  // original: hkSimplePropertyValue getRigidBodyPropertyImpl(hkReferencedObject *, unsigned short) const
+  __forceinline const hkLocalFrame *getFrame(hkReferencedObject *rigidBody) throw() { return getRigidBodyLocalFrameImpl(rigidBody); }
   __forceinline void getCharacter(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute) throw() {
-    getCharacterOfRigidBody(out, rigidBody, attribute);
+    getRigidBodyPropertyImpl(out, rigidBody, attribute);
   }
 };
 

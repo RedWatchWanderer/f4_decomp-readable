@@ -263,7 +263,7 @@ public:
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
-    virtual void vfn4(void* p) = 0;
+    virtual void ReadImpl(void* p) = 0;
 
     BGSLoadGameBuffer* apLoadGameBuffer;
 
@@ -274,7 +274,7 @@ bool AnimationStreamLoadGame::LoadGame(void* arTransform)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arTransform, 16, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (char*)arTransform + 0x20, 16, 4);
-    vfn4((char*)arTransform + 0x10);
+    ReadImpl((char*)arTransform + 0x10);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_hkQsTransformf

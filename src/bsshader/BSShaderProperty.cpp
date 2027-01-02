@@ -234,11 +234,11 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t ReadBytes(void* buffer, size_t bytes);
+    virtual size_t DoRead(void* buffer, size_t bytes);
 
     size_t m_uiAbsoluteCurrentPos;  // +0x08
 
-    void BinaryRead(void* buffer, size_t bytes) { m_uiAbsoluteCurrentPos += ReadBytes(buffer, bytes); }
+    void BinaryRead(void* buffer, size_t bytes) { m_uiAbsoluteCurrentPos += DoRead(buffer, bytes); }
 };
 
 // Object stream: file version at +8, input stream at +0x398.
@@ -633,7 +633,7 @@ public:
 	virtual void Unk3A();
 	virtual void Unk3B();
 	virtual void Unk3C();
-	virtual uint32_t GetRecordFlags();  // 1E8
+	virtual uint32_t DetermineUtilityShaderDecl();  // 1E8
 
 	CachedRecordPtr* BSShaderProperty_GetSilhouetteRenderPass(void* a_arg);
 
@@ -644,7 +644,7 @@ public:
 CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_arg)
 {
 	AllocContext context(28);
-	uint32_t flags = GetRecordFlags();
+	uint32_t flags = DetermineUtilityShaderDecl();
 	if (flags) {
 		if (!kDebugRenderPassList.pPassList)
 			kDebugRenderPassList.BSShaderProperty_RenderPassArray_Add(0, 0, 0, 0, false, 0, 0, 0, 0);
@@ -832,7 +832,7 @@ public:
     virtual void PrecacheTextures();
     virtual void DetermineUtilityShaderDecl();
     virtual void GetMaterialType();
-    virtual void OnClearRenderPasses();
+    virtual void DoClearRenderPasses();
 
     void ClearRenderPasses();
 
@@ -857,7 +857,7 @@ public:
 void BSShaderProperty::ClearRenderPasses() {
     BSNonReentrantSpinLock* pLock = &ClearRenderPassesLock;
     pLock->Lock();
-    OnClearRenderPasses();
+    DoClearRenderPasses();
     kRenderPassList.Clear();
     iLastRenderPassState = 0x7FFFFFFF;
     if (pLock) {
@@ -1071,7 +1071,7 @@ public:
     virtual NiSwitchNode* AsSwitchNode();
     virtual BSFadeNode* AsFadeNode();
     virtual BSMultiBoundNode* AsMultiBoundNode();
-    virtual BSGeometry* AsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 class NiObjectNET : public NiObject {
@@ -1157,7 +1157,7 @@ bool BSShaderProperty::SetFlagRecurse(NiAVObject* apObject, EShaderPropertyFlag 
 {
     bool bret = false;
     if (apObject) {
-        if (apObject->AsGeometry()) {
+        if (apObject->IsGeometry()) {
             if (BSShaderProperty* pproperty = static_cast<BSGeometry*>(apObject)->GetShaderProperty()) {
                 if (!abLightingShaderOnly || pproperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
                     if (aDontSetFlag == kFlagCount || (pproperty->GetFlags() & (1ULL << aDontSetFlag)) <= 0)

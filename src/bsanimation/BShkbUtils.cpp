@@ -5363,7 +5363,7 @@ struct hkReferencedObject
     virtual ~hkReferencedObject();
     virtual const HavokClass* GetClassType() const;
     virtual void CalculateContentStatistics(StatisticsCollector* collector) const;
-    virtual void DeleteThisReferencedObject() const;
+    virtual void deleteThisReferencedObject() const;
 
     union
     {
@@ -5406,7 +5406,7 @@ struct hkReferencedObject
         while (_InterlockedCompareExchange(&state.word, decremented, previous) != previous);
 
         if (!static_cast<uint16_t>(decremented))
-            DeleteThisReferencedObject();
+            deleteThisReferencedObject();
     }
 };
 

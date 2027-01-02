@@ -19782,7 +19782,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPa
 template <class T>
 struct IBSTCreator {
     virtual ~IBSTCreator() {}
-    virtual T* Create() const;
+    virtual T* Create() const = 0;
 };
 
 // Deleting destructor of a combat-object creator: destroys it and frees it when asked to.

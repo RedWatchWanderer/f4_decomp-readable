@@ -184,7 +184,7 @@ template <class Event>
 class BSTEventSink {
 public:
     virtual ~BSTEventSink() throw() {}
-    virtual void ProcessEvent();
+    virtual void ProcessEvent() = 0;
 };
 
 void IMovementInterface_dtor(void*) throw();

@@ -287,11 +287,11 @@ bool FindAgentByType(MovementHandler* handler, const BSFixedString* name) throw(
 
 class BSPathingStreamRead {
 public:
-    virtual void Read(BSFixedString* name) = 0;
-    virtual void Unk1() = 0;
-    virtual void Unk2() = 0;
-    virtual void Unk3() = 0;
     virtual void DoRead(uint32_t* count) = 0;
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual void DoRead(BSFixedString* name) = 0;
 };
 
 template <class T>
@@ -328,7 +328,7 @@ void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
     source.DoRead(&count);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&agentOrder, count);
     for (uint32_t i = 0; i < count; ++i)
-        source.Read(&agentOrder.data[i]);
+        source.DoRead(&agentOrder.data[i]);
 
     for (uint32_t i = 0; i < agentOrder.base.size; ++i) {
         uint32_t found = 0xffffffff;
@@ -411,7 +411,7 @@ struct BSTSmartPointerIntrusiveRefCount {};
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();
-    virtual const MovementInterfaceType& GetAgentInterfaceType() const;   // slot 1 (name is a guess)
+    virtual const MovementInterfaceType& GetPipelineStage() const;   // slot 1 (name is a guess)
 
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
@@ -449,7 +449,7 @@ bool MovementHandlerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSm
 {
     bool bret = false;
     if (aspAgent) {
-        IMovementHandlerAgent* pHandler = aspAgent->QueryInterface(GetAgentInterfaceType());
+        IMovementHandlerAgent* pHandler = aspAgent->QueryInterface(GetPipelineStage());
         bret = pHandler != 0;
         if (bret)
             pAgentsA.Push(pHandler);

@@ -242,8 +242,8 @@ public:
     virtual void unresolved_vfunc_116();   // slot 116 (+0x3a0)
     virtual void unresolved_vfunc_117();   // slot 117 (+0x3a8)
     virtual void unresolved_vfunc_118();   // slot 118 (+0x3b0)
-    virtual void SetBiped3DLoading(unsigned int auiCount);   // slot 119 (+0x3b8) (name assumed)
-    virtual void OnBipedLoaded();   // slot 120 (+0x3c0) (name assumed)
+    virtual void Set3DUpdateFlag(unsigned int auiCount);   // slot 119 (+0x3b8) (name assumed)
+    virtual void ClearAll3DUpdateFlags();   // slot 120 (+0x3c0) (name assumed)
     virtual void unresolved_vfunc_121();   // slot 121 (+0x3c8)
     virtual void unresolved_vfunc_122();   // slot 122 (+0x3d0)
     virtual void unresolved_vfunc_123();   // slot 123 (+0x3d8)
@@ -281,7 +281,7 @@ void TESObjectREFR::LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPoi
     BipedAnim* pBiped = aspBipedAnim.pPtr;
     TESRace* pRace = pNPC->pFormRace;
     pBiped->InitNaked(pRace, pNPC->GetSkin(), pNPC->IsFemale() ? SEX_FEMALE : SEX_MALE);
-    SetBiped3DLoading(1);
+    Set3DUpdateFlag(1);
     TESObjectARMO* pskin = pNPC->GetSkin();
     for (unsigned int i = 0; i < arObjectArray.size; ++i)
     {
@@ -289,7 +289,7 @@ void TESObjectREFR::LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPoi
             pNPC->InitWornObject(aspBipedAnim, arObjectArray[i]);
     }
     FixDisplayedHeadParts(0, false, true);
-    OnBipedLoaded();
+    ClearAll3DUpdateFlags();
     aspBipedAnim.pPtr->LoadBipedParts();
     NiAVObject* p3D = Get3D();
     if (p3D)

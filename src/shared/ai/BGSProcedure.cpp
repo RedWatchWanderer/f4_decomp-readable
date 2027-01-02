@@ -273,7 +273,7 @@ public:
     virtual void GetEscortTargets();
     virtual void CheckGuardWarnTargets();
     virtual void GetWarningToLeave();
-    virtual uint32_t GetParameterCount() const;     // slot 17
+    virtual uint32_t GetNumParamsExpected() const;     // slot 17
     virtual void Load(TESFile* apFile);
 };
 
@@ -305,7 +305,7 @@ void BGSProcedureBase::Load(TESFile* apFile)
         apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
         apFile->NextChunk();
     }
-    const uint32_t uiCount = GetParameterCount();
+    const uint32_t uiCount = GetNumParamsExpected();
     Parameters.Load(apFile, uiCount);
     if (apFile->GetTESChunk() == CHUNK_PFO2) {
         void* pMemory = operator new(sizeof(BGSPackageFlagOverrides));

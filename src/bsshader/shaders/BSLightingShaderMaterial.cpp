@@ -7703,7 +7703,7 @@ extern "C" void BSLightingShaderMaterialBase_dtor(void* self);
 struct NiTexture
 {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -7728,7 +7728,7 @@ static inline void ClearRef(NiTexture*& slot)
         slot = 0;
         long r = _InterlockedDecrement(&object->m_uiRefCount);
         if (!r)
-            object->Release();
+            object->DeleteThis();
     }
 }
 
@@ -7738,7 +7738,7 @@ static inline void ReleaseRef(NiTexture* object)
     {
         long r = _InterlockedDecrement(&object->m_uiRefCount);
         if (!r)
-            object->Release();
+            object->DeleteThis();
     }
 }
 
@@ -9999,7 +9999,7 @@ struct Stream
 	virtual void F2();
 	virtual void F3();
 	virtual void F4();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 iPos;
 };
@@ -10007,7 +10007,7 @@ struct Stream
 void NiStreamLoadBinary_BSGraphics_TextureAddressMode(NiStream* apThis, void* value)
 {
 	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
-	pStream->iPos += pStream->Read(value, 4);
+	pStream->iPos += pStream->DoRead(value, 4);
 }
 
 // @f4 0x14282b800  gamebryo/corelibs/nimain/NiStream.inl:48

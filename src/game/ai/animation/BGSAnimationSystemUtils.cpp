@@ -983,7 +983,7 @@ public:
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual Data* GetData();    // slot 145 (+0x488)
+    virtual Data* GetVisualsRace();    // slot 145 (+0x488)
 
     void* BGSAnimationSystemUtils_GetProjectForActor();
 };
@@ -992,7 +992,7 @@ int Actor_GetAnimationSex(Actor* self);
 
 void* Actor::BGSAnimationSystemUtils_GetProjectForActor()
 {
-    Data* praceC = GetData();
+    Data* praceC = GetVisualsRace();
     if (praceC)
         return praceC->slots[Actor_GetAnimationSex(this)].Apply();
     return 0;

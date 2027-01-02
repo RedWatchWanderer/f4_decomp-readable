@@ -2036,7 +2036,7 @@ class Texture
 public:
     enum CreateState { State_Lost = 3 };
     virtual void V0();
-    virtual void V1();
+    virtual void Initialize();
     virtual void ApplyTexture(unsigned int stage, const ImageFillMode& fillMode);
     char pad[0x18];
     TextureManagerLocks* pManagerLocks;
@@ -2050,7 +2050,7 @@ public:
 void Texture::ApplyTexture(unsigned int stage, const ImageFillMode& fillMode)
 {
     if (State == State_Lost)
-        V1();
+        Initialize();
     TextureManagerPart* part = GetManager()->pTextureCache;
     if (part)
         part->TextureReference(this);
@@ -5973,7 +5973,7 @@ struct File
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10(void*, int);
+    virtual void Read(void*, int);
     int PRead16();
 };
 
@@ -5981,7 +5981,7 @@ struct File
 int File::PRead16()
 {
     unsigned short v = 0;
-    vf10(&v, 2);
+    Read(&v, 2);
     return v;
 }
 }   // namespace ns_Scaleform_File_PRead16

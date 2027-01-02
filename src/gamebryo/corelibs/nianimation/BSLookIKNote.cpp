@@ -103,6 +103,25 @@ void SaveBinary(BSLookIKNote* object, NiStream& arStream)
 }   // namespace ns_BSLookIKNote_SaveBinary
 
 // @f4 0x141c48e20  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:59
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 namespace ns_BSLookIKNote_CreateClone {
 
 // src: PC_PDB_2019 0x141b0efd0
@@ -111,6 +130,32 @@ namespace ns_BSLookIKNote_CreateClone {
 class NiObject
 {
 public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual NiTriStrips* IsTriStrips();
+    virtual BSTriShape* IsTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
+    virtual NiGeometry* IsNiGeometry();
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();
+    virtual NiTriShape* IsNiTriShape();
+    virtual NiParticles* IsParticlesGeom();
+    virtual NiParticleSystem* IsParticleSystem();
+    virtual BSLines* IsLinesGeom();
+    virtual NiLight* IsLight();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 
 protected:
@@ -124,6 +169,8 @@ private:
 class BSAnimNote : public NiObject
 {
 public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiObject* CreateClone(NiCloningProcess&);
     void CopyMembers(BSAnimNote* clone, NiCloningProcess& arCloneData);
 
 protected:
@@ -143,6 +190,7 @@ private:
 class BSLookIKNote : public BSAnimNote
 {
 public:
+    virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 
     BSLookIKNote() : BSAnimNote(kLookIK), fGain(0.0f), eState(kInactive) {}
@@ -397,7 +445,7 @@ struct Stream
 	virtual void F2();
 	virtual void F3();
 	virtual void F4();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 iPos;
 };
@@ -405,7 +453,7 @@ struct Stream
 void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(NiStream* apThis, void* value)
 {
 	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
-	pStream->iPos += pStream->Read(value, 4);
+	pStream->iPos += pStream->DoRead(value, 4);
 }
 
 // @f4 0x141c491e0  gamebryo/corelibs/nimain/NiStream.inl:48

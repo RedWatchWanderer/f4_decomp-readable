@@ -194,7 +194,7 @@ class IAIWorldLocation {
   public:
     virtual ~IAIWorldLocation();
     VF1(1) VF1(2) virtual bool IsInSameSpaceAs(Actor *apActor) const;
-    VF1(4) VF1(5) VF1(6) virtual const NiPoint3 &GetLocation() const;
+    VF1(4) VF1(5) VF1(6) virtual const NiPoint3 &GetLocationCoord() const;  // original: const NiPoint3 & GetLocationCoord() const
     virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual float GetOuterBoundRadius() const;
@@ -294,7 +294,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
     if (!pProcess || !pLocation || !pLocation->IsValid())
         return;
     float fradius = NiMax(pLocation->GetRadius(), fAIDistanceRadiusMinLocation_uValue_str);
-    const NiPoint3 &center = pLocation->GetLocation();
+    const NiPoint3 &center = pLocation->GetLocationCoord();
     bool bSitting = Actor_IsInSittingSleepingState(ractor, false);
     bool bClosePoint = spPathRequest.pPtr && spPathRequest->GetType() == PathingRequestClosePoint_GetClassType();
     bool bPathing = !bClosePoint && Actor_IsPathing(ractor);
@@ -319,7 +319,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             spPathRequest = new PathingRequest;
             {
                 BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> request(spPathRequest);
-                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocation(), pLocation->GetParentCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocationCoord(), pLocation->GetParentCell(),
                               pLocation->GetWorldSpace(), pLocation->GetRadius(), 0, false);
             }
             spPathRequest->SetRadiusMode(false);

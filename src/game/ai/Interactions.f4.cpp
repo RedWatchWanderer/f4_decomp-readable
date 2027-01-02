@@ -325,12 +325,12 @@ public:
     virtual void AssignInteractionImpl();
     virtual void CanBeginInteractionImpl();
     virtual void SyncImpl();
-    virtual void EndInteraction(bool abSuccess, bool abNotify);
+    virtual void DesyncImpl(bool abSuccess, bool abNotify);
     virtual void SaveGameImpl();
     virtual void LoadGameImpl();
     virtual void FinishLoadGameImpl();
     virtual void BeginInteractionFinalizeImpl();
-    virtual void ClearActors();
+    virtual void EndInteractionFinalizeImpl();
 
     bool GetTargetAsActor(NiPointer<Actor>& arspActor) const;
 
@@ -364,11 +364,11 @@ bool MountInteraction::EndInteractionImpl(TESActionData& arActionData, bool abIn
         spactor->SetLooking(spmount->GetLooking());
         if (abInstant || !bResult) {
             if (spactor->currentProcess) spactor->currentProcess->SetSitSleepState(spactor, SIT_SLEEP_STATE_NORMAL);
-            ClearActors();
+            EndInteractionFinalizeImpl();
         }
     }
     bool bSuccess = true;
-    EndInteraction(bSuccess, bSuccess);
+    DesyncImpl(bSuccess, bSuccess);
     return bResult;
 }
 }   // namespace ns_MountInteraction_EndInteractionImpl
@@ -804,7 +804,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -816,7 +816,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

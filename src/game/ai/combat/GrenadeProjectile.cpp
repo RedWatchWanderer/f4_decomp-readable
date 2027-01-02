@@ -670,7 +670,7 @@ public:
     virtual void CheckSupportImpl();
     virtual void SetWorldImpl();
     virtual void GetWorldImpl();
-    virtual CFilter GetCollisionFilter() const;   // 0x208
+    virtual CFilter GetBodyIdImpl() const;   // 0x208
 };
 
 class Actor : public TESObjectREFR {
@@ -981,7 +981,7 @@ void GrenadeProjectile::ReportCollision(Actor* apActor, const NiPoint3A& arConta
 {
     bhkCharacterController* pcon = apActor ? apActor->GetCharController() : 0;
     if (!ImpactsA_iSize && pcon) {
-        CFilter filter = pcon->GetCollisionFilter();
+        CFilter filter = pcon->GetBodyIdImpl();
         ImpactCreation impactCData(arContactPoint, arContactNormal, apActor, apActor->GetCollisionFilter(), filter);
         AddImpact(impactCData);
     }
@@ -1391,7 +1391,7 @@ public:
     virtual void Unknown137();
     virtual void Unknown138();
     virtual void Unknown139();
-    virtual Body* GetBody();
+    virtual Body* Get3D();
     virtual void Unknown141();
     virtual void Unknown142();
     virtual void Unknown143();
@@ -1482,7 +1482,7 @@ public:
     virtual void Unknown228();
     virtual void Unknown229();
     virtual void Unknown230();
-    virtual void UpdateBody();
+    virtual void AddInitialVelocity();
 
     void GrenadeProjectile_HitBackToShooter();
 
@@ -1545,9 +1545,9 @@ public:
 // refreshes the reference.
 void Reference::GrenadeProjectile_HitBackToShooter()
 {
-    if (hShooter != 0 && GetBody()) {
-        bhkUtilFunctions_AddVelocity_NiPoint3(GetBody(), NiPoint3_ZERO, true);
-        UpdateBody();
+    if (hShooter != 0 && Get3D()) {
+        bhkUtilFunctions_AddVelocity_NiPoint3(Get3D(), NiPoint3_ZERO, true);
+        AddInitialVelocity();
     }
 }
 
@@ -2419,12 +2419,12 @@ public:
 	virtual void V62();
 	virtual void V63();
 	virtual void V64();
-	virtual void V65();
+	virtual void GetBodyIdImpl();
 };
 
 unsigned __int64 bhkCharacterController_GetBodyId(Object* apThis, unsigned __int64 auiArg1)
 {
-	apThis->V65();
+	apThis->GetBodyIdImpl();
 	return auiArg1;
 }
 

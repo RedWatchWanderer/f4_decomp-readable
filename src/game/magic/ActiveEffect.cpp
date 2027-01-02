@@ -734,7 +734,7 @@ class AbsorbEffect
 public:
     virtual void v00(); virtual void AdjustForPerks(); virtual void OnAdd();
     virtual void OnRemove(); virtual void GetVisualsTarget(); virtual void v05();
-    virtual void Update();                          // 0x30
+    virtual void EvaluateConditions();                          // 0x30; original: void EvaluateConditions(float, bool)
     virtual void ActiveEffect_EvaluateActiveStatus();                   // 0x38
 
     bool IsActive() const { return (~(uiFlags >> 15)) & 1; }
@@ -753,7 +753,7 @@ void ActiveEffect_StopHitEffects(AbsorbEffect* effect);
 void AbsorbEffect::ActiveEffect_EvaluateActiveStatus()
 {
     bool wasActive = IsActive();
-    Update();
+    EvaluateConditions();
     if (eConditionStatus)
     {
         if (!IsActive() && IsBit17() && !IsBit18())
@@ -1941,7 +1941,7 @@ public:
     virtual void AdjustForPerks();
     virtual void OnAdd();
     virtual void OnRemove();
-    virtual void* GetTarget();
+    virtual void* GetVisualsTarget();
 
     uint64_t unk08;
     ActiveEffectReferenceEffectController HitEffectController;
@@ -1959,7 +1959,7 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void ActiveEffect::StartHitEffects() {
     if (HitEffectController.GetHitEffectArt() || HitEffectController.GetHitEffectShader()) {
         if (PlayerCharacter_AllowHitEffects(this)) {
-            ActiveEffectReferenceEffectController_SetTarget(&HitEffectController, GetTarget());
+            ActiveEffectReferenceEffectController_SetTarget(&HitEffectController, GetVisualsTarget());
             TaskQueueInterface_QueueMHEInstantiateHitEffects(TaskQueueInterface_pInstance, this);
         }
     }

@@ -935,7 +935,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(FindMaxMagnitudeVisitor* arg);
 };
 
@@ -944,7 +944,7 @@ void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* node, FindMaxMag
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(FindMaxMagnitudeVisitor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_FindMaxMagnitudeVisitor(plist, arFunc);
         --plist->ucIterating;
@@ -970,7 +970,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(FinishActiveEffectVisitor* arg);
 };
 
@@ -979,7 +979,7 @@ void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* node, FinishAc
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(FinishActiveEffectVisitor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_FinishActiveEffectVisitor(plist, arFunc);
         --plist->ucIterating;

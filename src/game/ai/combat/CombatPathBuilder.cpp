@@ -1162,8 +1162,8 @@ public:
     virtual bool BuildPath();
     virtual void CheckSearchFinished();
     virtual void GetGoalRadius();
-    virtual void Advance();
-    virtual void Finish();
+    virtual void BuildPathStep();
+    virtual void FinishPath();
 
     CombatPathingRequest* spRequest;    // 0x08
     BSPathingSolution*                 spSolution;   // 0x10
@@ -1181,7 +1181,7 @@ bool CombatPathBuilder::BuildPath()
 
         while (eState < kStateFailed)
         {
-            Advance();
+            BuildPathStep();
             if (eState == ::CombatPathBuilder::NORMAL || eState == ::CombatPathBuilder::RESUMING)
             {
                 ++uiStage;
@@ -1194,7 +1194,7 @@ bool CombatPathBuilder::BuildPath()
         }
 
         if (eState == ::CombatPathBuilder::SUCCESS)
-            Finish();
+            FinishPath();
 
         if (eState != ::CombatPathBuilder::WAITING)
             spRequest->FinishedBuilding(this);
@@ -3440,7 +3440,7 @@ struct CombatNavmeshSearch {
     virtual void slot0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* Create(Placement* placement, float value);
+    virtual AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* AddStartNode(Placement* placement, float value);
 
     char field_08[0x1a0];
     PlacementArray WaypointArray;
@@ -3462,7 +3462,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* CombatNavmeshSearch::
     node.group = apNode->NodeData_usUserData;
     node.kind = apNode->NodeData_ucGoalIndex;
     node.mode = apNode->NodeData_Flags;
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* created = Create(&node, 0.0f);
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* created = AddStartNode(&node, 0.0f);
     created->pParentAStarNode = apNode->pParentAStarNode;
     created->ParentLink_pNavMesh = apNode->ParentLink_pNavMesh;
     created->ParentLink_usTriangle = apNode->ParentLink_usTriangle;

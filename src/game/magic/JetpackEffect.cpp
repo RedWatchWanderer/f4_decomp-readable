@@ -222,9 +222,9 @@ protected:
 
 public:
     virtual ~ActionInput() throw();
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -252,9 +252,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
     TESActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, Data data) throw()

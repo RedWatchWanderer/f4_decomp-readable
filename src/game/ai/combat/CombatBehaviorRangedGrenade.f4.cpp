@@ -348,13 +348,13 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
         if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 
     long uiRefCount;
@@ -367,7 +367,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

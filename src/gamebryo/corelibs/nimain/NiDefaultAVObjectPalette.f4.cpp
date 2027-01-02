@@ -72,7 +72,7 @@ class NiAVObjectPalette : public NiObject
 {
 public:
     NiAVObjectPalette() : NiObject() {}
-    virtual void LinkObjectNiStream();
+    virtual void GetRTTI();
 };
 
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];

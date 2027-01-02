@@ -3895,7 +3895,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject(); // slot 3
+    virtual void deleteThisReferencedObject(); // slot 3
 
     void AddReference()
     {
@@ -3920,7 +3920,7 @@ public:
                 updated = ((old - 1) ^ old) & 0xFFFF ^ old;
             } while (_InterlockedCompareExchange(&countAndSize, updated, old) != old);
             if ((uint16_t)updated == 0)
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
         }
     }
 

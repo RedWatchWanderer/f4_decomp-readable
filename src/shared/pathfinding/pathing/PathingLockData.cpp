@@ -244,7 +244,7 @@ class PathingLockData
 public:
     virtual void Unk000();
     virtual void GetType();
-    virtual void Unk002();    virtual void Apply(void* arg, float* value); // 0x18
+    virtual void Unk002();    virtual void CanTraverse(void* arg, float* value); // 0x18
 
     void PathingLockData_CanTraverse(void* arg);
 };
@@ -252,7 +252,7 @@ public:
 void PathingLockData::PathingLockData_CanTraverse(void* aspDoor)
 {
     float fignore = 0.0f;
-    Apply(aspDoor, &fignore);
+    CanTraverse(aspDoor, &fignore);
 }
 }   // namespace ns_PathingLockData_CanTraverse
 
@@ -264,7 +264,7 @@ class PathingLockData
 public:
     virtual void Unk00();
     virtual void GetType();
-    virtual void* Query(void* a, void* b, bool* found); // 0x10
+    virtual void* CanTraverse(void* a, void* b, bool* found); // 0x10
 
     void* PathingLockData_CanTraverse_float(void* a, void* b);
 };
@@ -272,7 +272,7 @@ public:
 void* PathingLockData::PathingLockData_CanTraverse_float(void* aspDoor, void* arRetCost)
 {
     bool bignore = false;
-    return Query(aspDoor, arRetCost, &bignore);
+    return CanTraverse(aspDoor, arRetCost, &bignore);
 }
 }   // namespace ns_PathingLockData_CanTraverse_float
 
@@ -592,13 +592,16 @@ class PathingLockData;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -661,13 +664,16 @@ class PathingLockData;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

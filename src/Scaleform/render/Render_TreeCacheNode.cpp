@@ -2865,10 +2865,10 @@ struct TreeCacheNode
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void unk18();
+    virtual void HandleRemoveNode();
     virtual void unk20();
-    virtual void unk28(int arg);
-    virtual void unk30(int arg);
+    virtual void propagateMaskFlag(int arg);
+    virtual void propagateScale9Flag(int arg);
 
     TreeCacheNode* prev;
     TreeCacheNode* pNext;
@@ -2910,11 +2910,11 @@ void TreeCacheNode::RemoveFromParent()
     Depth = 0;
 
     if (Flags & 0x40)
-        unk28(0);
+        propagateMaskFlag(0);
     if (Flags & 0x80)
-        unk30(0);
+        propagateScale9Flag(0);
 
-    unk18();
+    HandleRemoveNode();
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_RemoveFromParent
 
@@ -3087,7 +3087,7 @@ public:
     virtual void v08();
     virtual void v09();
     virtual void GetPatternChain(BundleEntryRange* range, uint32_t context);
-    virtual bool IsPatternChainNode();
+    virtual bool IsPatternChainValid();
 
     void AddParentToDepthUpdate()
     {
@@ -3120,7 +3120,7 @@ public:
 // src: PC_PDB_2019 0x142362450
 void TreeCacheContainer::UpdateBundlePattern(uint32_t flags)
 {
-    if (!IsPatternChainNode()) {
+    if (!IsPatternChainValid()) {
         return;
     }
 
@@ -3150,7 +3150,7 @@ void TreeCacheContainer::UpdateBundlePattern(uint32_t flags)
         if (CachedChildPattern.GetLength() > 8 && pattern.GetLength() > 8 &&
             CachedChildPattern.pFirst == current.pFirst && CachedChildPattern.pLast == current.pLast) {
             if (CachedChildPattern.GetLength() != pattern.GetLength()) {
-                if (pParent && pParent->IsPatternChainNode() && !(pParent->UpdateFlags & 0x3000000)) {
+                if (pParent && pParent->IsPatternChainValid() && !(pParent->UpdateFlags & 0x3000000)) {
                     AddParentToDepthUpdate();
                 }
             }

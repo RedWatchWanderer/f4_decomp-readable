@@ -1382,7 +1382,7 @@ struct IMEManagerBase
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void OnFinalize();
     uint8_t pad8[0x28];
     void* pTextField; // +0x30
     void DoFinalize();
@@ -1392,7 +1392,7 @@ void Scaleform_RefCountNTSImpl_Release(void*);
 
 void IMEManagerBase::DoFinalize()
 {
-    vf24();
+    OnFinalize();
     if (pTextField != 0)
     {
         Scaleform_RefCountNTSImpl_Release(pTextField);
@@ -2444,7 +2444,7 @@ struct IMEManagerBase
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void OnFinalize();
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
@@ -2466,7 +2466,7 @@ void IMEManagerBase::OnMouseDown(void* pmovie, void* buttonsState, void* pitemUn
         {
             if (pitemUnderMousePtr == pTextField)
             {
-                vf24();
+                OnFinalize();
                 if (pTextField != 0)
                 {
                     Scaleform_RefCountNTSImpl_Release(pTextField);
@@ -2807,7 +2807,7 @@ public:
     virtual void IMESlot02() = 0;
     virtual void IMESlot03() = 0;
     virtual void IMESlot04() = 0;
-    virtual void ResetMovieState() = 0;
+    virtual void ClearCandidateListPath() = 0;
     virtual void IMESlot06() = 0;
     virtual void IMESlot07() = 0;
     virtual void IMESlot08() = 0;
@@ -2876,7 +2876,7 @@ void IMEManagerBase::SetActiveMovie(Movie* pmovie)
         }
         else
         {
-            ResetMovieState();
+            ClearCandidateListPath();
             ASSupport* support = pmovie->pASMovieRoot->pASSupport;
             if (support)
             {
@@ -3016,7 +3016,7 @@ public:
     virtual void Scaleform_GFx_IMEManagerBase_GetCompositionString();                   // 0xb0 GetCompositionString
     virtual void Scaleform_GFx_IMEManagerBase_OnShutdown();                   // 0xb8 OnShutdown
     virtual void Scaleform_GFx_IMEManagerBase_OnFinalize();                   // 0xc0
-    virtual void OnCandidateListStyleRequest(const IMECandidateListStyle& style);   // 0xc8
+    virtual void OnCandidateListStyleChanged(const IMECandidateListStyle& style);   // 0xc8
 
 private:
     Ptr<ASIMEManager> pASIMEManager;    // 0x18
@@ -3036,7 +3036,7 @@ bool Scaleform::GFx::IMEManagerBase::SetCandidateListStyle(const Scaleform::GFx:
 
     if (pASIMEManager && pASIMEManager->IsCandidateListLoaded())
     {
-        OnCandidateListStyleRequest(st);
+        OnCandidateListStyleChanged(st);
         return true;
     }
 

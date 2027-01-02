@@ -515,8 +515,8 @@ struct CombatRayCastPath {
 class CombatPathBuilder {
 public:
     virtual ~CombatPathBuilder();
-    virtual void Update();
-    virtual void Build();
+    virtual void BuildPath();
+    virtual void CheckSearchFinished();
     virtual float GetGoalRadius() const;
     float QueryGoalRadius() const { return GetGoalRadius(); }
     BSTSmartPointer<CombatPathingRequest> spRequest;

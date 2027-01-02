@@ -13966,7 +13966,7 @@ struct XML
     virtual void unkc0() = 0;
     virtual void unkc8() = 0;
     virtual void unkd0() = 0;
-    virtual int unkd8(void* arg) = 0;
+    virtual int EqualsInternal(void* arg) = 0;
     void AS3contains(bool* out, Value* data);
 };
 
@@ -13982,7 +13982,7 @@ void XML::AS3contains(bool* result, Value* value)
     case 14:
     case 15:
         if (Scaleform_GFx_AS3_IsXMLObject_Object(value->target))
-            *result = unkd8(value->target) == 1;
+            *result = EqualsInternal(value->target) == 1;
         break;
     }
 }
@@ -16530,7 +16530,7 @@ struct XML {
     virtual int unkb8();
     virtual int unkc0();
     virtual int unkc8();
-    virtual int unkd0();
+    virtual int GetKind();
     void AS3nodeKind(void* out);
 };
 
@@ -16539,7 +16539,7 @@ void Scaleform_GFx_ASString_operator_assign_char(void* out, const char* name);
 void XML::AS3nodeKind(void* result)
 {
     const char* name = 0;
-    switch (unkd0())
+    switch (GetKind())
     {
     case 1: name = "element"; break;
     case 2: name = "text"; break;
@@ -19182,7 +19182,7 @@ public:
     virtual void virt17();
     virtual void virt18();
     virtual void virt19();
-    virtual uint32_t getType();
+    virtual uint32_t GetKind();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -19207,7 +19207,7 @@ void XML::AS3setLocalName(void* result, Value* name)
 {
     Local local;
 
-    uint32_t kind = getType();
+    uint32_t kind = GetKind();
     if (kind == 2 || kind == 3)
         return;
 
@@ -20752,7 +20752,7 @@ public:
     virtual void unka8();
     virtual void unkb0();
     virtual void unkb8();
-    virtual void unkc0(StringBuffer* data, int mode);
+    virtual void ToString(StringBuffer* data, int mode);
 
     uint64_t field08;
     uint64_t field10;
@@ -20782,7 +20782,7 @@ void XML::AS3toString(RefObject** outSlot)
 
     StringBuffer buf;
     Scaleform_StringBuffer_ctor_SF_String_2(&buf, sub->MHeap);
-    unkc0(&buf, 0);
+    ToString(&buf, 0);
 
     char* name = buf.pData ? buf.pData : "";
     void* tag = buf.Size;
@@ -24948,7 +24948,7 @@ public:
 	virtual void s9();
 	virtual void s10();
 	virtual void s11();
-	virtual void CallInternal(Value& result, unsigned int argc, Value const* const argv, bool abFlag = false);   // 0x60
+	virtual void Construct(Value& result, unsigned int argc, Value const* const argv, bool abFlag = false);   // 0x60
 };
 
 namespace Classes
@@ -24967,7 +24967,7 @@ private:
 
 void Classes::fl::Array::Call(Value const& value, Value& result, unsigned int argc, Value const* const argv)
 {
-	CallInternal(result, argc, argv);
+	Construct(result, argc, argv);
 }
 
 }   // namespace AS3
@@ -25041,7 +25041,7 @@ public:
     virtual void Slot9();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void CallVirtual(Value& result, unsigned int argc, const Value* const argv, bool flag);
+    virtual void Construct(Value& result, unsigned int argc, const Value* const argv, bool flag);
 };
 
 namespace Classes
@@ -25057,7 +25057,7 @@ public:
 // src: PC_PDB_2019 0x142181280
 void Boolean::Call(const Value& thisVal, Value& result, unsigned int argc, const Value* const argv)
 {
-    CallVirtual(result, argc, argv, false);
+    Construct(result, argc, argv, false);
 }
 }
 }
@@ -25463,7 +25463,7 @@ public:
     virtual void v09();
     virtual void v10();
     virtual void Call(const Value& __formal, Value& result, unsigned argc, const Value* const argv);
-    virtual void CallImpl(Value& result, unsigned argc, const Value* const argv, bool isConstruct);
+    virtual void Construct(Value& result, unsigned argc, const Value* const argv, bool isConstruct);
 };
 
 namespace Classes {
@@ -25485,7 +25485,7 @@ void Scaleform::GFx::AS3::Classes::fl::Number::Call(const Scaleform::GFx::AS3::V
                                                    Scaleform::GFx::AS3::Value& result, unsigned argc,
                                                    const Scaleform::GFx::AS3::Value* const argv)
 {
-    CallImpl(result, argc, argv, false);
+    Construct(result, argc, argv, false);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Number_Call
 
@@ -25660,7 +25660,7 @@ public:
 	virtual void s9();
 	virtual void s10();
 	virtual void s11();
-	virtual void CallInternal(Value& result, unsigned int argc, Value const* const argv, bool abFlag = false);   // 0x60
+	virtual void Construct(Value& result, unsigned int argc, Value const* const argv, bool abFlag = false);   // 0x60
 };
 
 namespace Classes
@@ -25679,7 +25679,7 @@ private:
 
 void Classes::fl::String::Call(Value const& value, Value& result, unsigned int argc, Value const* const argv)
 {
-	CallInternal(result, argc, argv);
+	Construct(result, argc, argv);
 }
 
 }   // namespace AS3
@@ -25769,7 +25769,7 @@ public:
     virtual void v09();
     virtual void v10();
     virtual void Call(const Value& __formal, Value& result, unsigned argc, const Value* const argv);
-    virtual void CallImpl(Value& result, unsigned argc, const Value* const argv, bool isConstruct);
+    virtual void Construct(Value& result, unsigned argc, const Value* const argv, bool isConstruct);
 };
 
 namespace Classes {
@@ -25791,7 +25791,7 @@ void Scaleform::GFx::AS3::Classes::fl::int_::Call(const Scaleform::GFx::AS3::Val
                                                   Scaleform::GFx::AS3::Value& result, unsigned argc,
                                                   const Scaleform::GFx::AS3::Value* const argv)
 {
-    CallImpl(result, argc, argv, false);
+    Construct(result, argc, argv, false);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_XMLList_Call
 
@@ -25855,7 +25855,7 @@ public:
 	virtual void s9();
 	virtual void s10();
 	virtual void s11();
-	virtual void CallInternal(Value& result, unsigned int argc, Value const* const argv, bool abFlag = false);   // 0x60
+	virtual void Construct(Value& result, unsigned int argc, Value const* const argv, bool abFlag = false);   // 0x60
 };
 
 namespace Classes
@@ -25874,7 +25874,7 @@ public:
 
 void Classes::fl::uint::Call(Value const& value, Value& result, unsigned int argc, Value const* const argv)
 {
-	CallInternal(result, argc, argv);
+	Construct(result, argc, argv);
 }
 
 }   // namespace AS3

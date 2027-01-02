@@ -3244,7 +3244,7 @@ class PipboyValue {
 public:
   PipboyValue(unsigned __int64 parent);
   virtual ~PipboyValue();
-  virtual void CleanDirtyToGame();
+  virtual void ClearDirtyToGame();
   virtual void Serialize(void *);
   virtual void SerializeChanges(void *, bool);
   virtual unsigned char GetType();

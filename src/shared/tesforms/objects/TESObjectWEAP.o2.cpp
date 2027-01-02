@@ -5612,13 +5612,13 @@ namespace ns_atexit_WeaponProperties_fPropModScaleWeapeStaggerValue {
 class Setting
 {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;       // 0x08
     const char* name;  // 0x10
 };
 
-void Setting_dtor(Setting* setting);
 void SettingT_GameSettingCollection_InitCollection();
 
 // The collection a setting registers with.
@@ -5641,7 +5641,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -7152,13 +7151,13 @@ namespace ns_atexit_WeaponProperties_fPropModScaleWeapuiValue {
 class Setting
 {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;       // 0x08
     const char* name;  // 0x10
 };
 
-void Setting_dtor(Setting* setting);
 void SettingT_GameSettingCollection_InitCollection();
 
 // The collection a setting registers with.
@@ -7181,7 +7180,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

@@ -7045,7 +7045,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManager(BSAnimationGraphManager** manager);  // 4
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** manager);  // 4
 };
 
 // Sends an animation event (with an optional argument) through a graph manager.
@@ -7067,7 +7067,7 @@ bool Cmd_RecvAnimEvent_Execute(const SCRIPT_PARAMETER* apParameters, const char*
         if (!apRefObject) {
             apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer);
         }
-        if (apRefObject && reinterpret_cast<IAnimationGraphManagerHolder*>(reinterpret_cast<char*>(apRefObject) + 0x48)->GetAnimationGraphManager(&spgraphManager)) {
+        if (apRefObject && reinterpret_cast<IAnimationGraphManagerHolder*>(reinterpret_cast<char*>(apRefObject) + 0x48)->GetAnimationGraphManagerImpl(&spgraphManager)) {
             if (!BGSAnimationSystemUtils_NotifySinksAnimEvent(&spgraphManager, eventNameA, payloadA, apRefObject)) {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unable to Call Notify properly for unspecified reason.");
             }

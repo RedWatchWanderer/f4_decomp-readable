@@ -350,7 +350,7 @@ class TESForm {
 public:
     TESForm() throw();
     virtual ~TESForm();
-    virtual void FormSlot1();
+    virtual void GetFormComponentType();
     uint8_t formState[0x12];
     uint8_t formType;
     uint8_t formTail[5];

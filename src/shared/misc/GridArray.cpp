@@ -142,13 +142,13 @@ class GridArray
     int m_fCenterY() const;
     unsigned int GetGridDimension() const;
     void SetDimension(unsigned int dimension);
-    virtual void DetachAllCells();
+    virtual void DetachAll();
     virtual void AttachAllCells();
     virtual bool SetGridPosition(int x, int y);
     virtual void Shift(int x, int y);
     void GridArray_Shift(int,int);
     virtual void Detach(unsigned int, unsigned int) = 0;
-    virtual void ClearTileExtraPair(unsigned int, unsigned int) = 0;
+    virtual void ClearItem(unsigned int, unsigned int) = 0;
     virtual void MoveItem(unsigned int, unsigned int, unsigned int, unsigned int) = 0;
     virtual void SwapTileExtraPair(unsigned int, unsigned int, unsigned int, unsigned int) = 0;
 
@@ -174,7 +174,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
     {
 
-        DetachAllCells();
+        DetachAll();
 
         return;
 
@@ -200,7 +200,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
                     MoveItem(icol - 1, irow, icol, irow);
 
-                ClearTileExtraPair(icol, irow);
+                ClearItem(icol, irow);
 
             }
 
@@ -224,7 +224,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
                     MoveItem(icol + 1, irow, icol, irow);
 
-                ClearTileExtraPair(icol, irow);
+                ClearItem(icol, irow);
 
             }
 
@@ -254,7 +254,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
                     MoveItem(icol, irow - 1, icol, irow);
 
-                ClearTileExtraPair(icol, irow);
+                ClearItem(icol, irow);
 
             }
 
@@ -278,7 +278,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
                     MoveItem(icol, irow + 1, icol, irow);
 
-                ClearTileExtraPair(icol, irow);
+                ClearItem(icol, irow);
 
             }
 

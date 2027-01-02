@@ -148,8 +148,8 @@ class IMovementState {
 public:
     virtual ~IMovementState();
     virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10(BSPathingLocation& arLocation) const; // fills the pathing location
-    void GetPathingLocation(BSPathingLocation& arLocation) const { UnknownVirtual10(arLocation); }
+    virtual void DoGetPathingLocation(BSPathingLocation& arLocation) const; // fills the pathing location
+    void GetPathingLocation(BSPathingLocation& arLocation) const { DoGetPathingLocation(arLocation); }
 };
 
 class ActorState : public IMovementState {

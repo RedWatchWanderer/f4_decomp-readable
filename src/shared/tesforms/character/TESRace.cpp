@@ -721,7 +721,7 @@ public:
     virtual ~AttachArray();
     virtual void InitializeData();
     virtual void CopyComponent();
-    virtual void ClearData();
+    virtual void ClearDataComponent();
     char data[16];
   } AttachParents;
   BSFixedString cFormEditorID;
@@ -767,7 +767,7 @@ void TESRace::ClearData() {
   pMorphRace = 0;
   if (!IsTemporary())
     BGSAnimationSubGraphDataSingleton_ClearSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, iFormID);
-  AttachParents.ClearData();
+  AttachParents.ClearDataComponent();
   unsigned hash;
   BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(this), 0);
   if (!TESRace_AllIdleChatterMinMaxMap_pTable)
@@ -3965,14 +3965,14 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorID() const;
+    virtual const char* GetFormEditorID() const;
     void GetFacialBoneRegionsFilename(SEX aeSex, char* apBuffer, unsigned __int64 auiBufferSize) const;
 };
 
 // src: PC_PDB_2019 0x140606480
 void TESRace::GetFacialBoneRegionsFilename(SEX aeSex, char* apBuffer, unsigned __int64 auiBufferSize) const
 {
-    FormatTextBuffer(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sFacialBoneRegions%s.txt", GetEditorID(), sexName[aeSex]);
+    FormatTextBuffer(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sFacialBoneRegions%s.txt", GetFormEditorID(), sexName[aeSex]);
 }
 }   // namespace ns_TESRace_GetFacialBoneRegionsFilename
 

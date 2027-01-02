@@ -149,7 +149,7 @@ public:
     virtual void S020(); virtual void S021(); virtual void S022(); virtual void S023(); virtual void S024(); virtual void S025(); virtual void S026(); virtual void S027(); virtual void S028(); virtual void S029();
     virtual void S030(); virtual void S031(); virtual void S032(); virtual void S033(); virtual void S034();
     virtual bool DoSetSitSleepState(uint32_t aeState);
-    virtual uint32_t GetSitSleepState();
+    virtual uint32_t DoGetSitSleepState();
     uint32_t uiFlags;   // 0x130 in the actor
     uint32_t unk0c;
 };
@@ -348,7 +348,7 @@ public:
     virtual void T01();
     virtual void T02();
     virtual void T03();
-    virtual RefrHandle GetTarget(BGSProcedureTargetContext& arContext);
+    virtual RefrHandle GetRefOrContainer(BGSProcedureTargetContext& arContext);
     virtual TESBoundObject* GetObjectA(BGSProcedureTargetContext& arContext);
     virtual uint32_t GetAcquireType();
     virtual bool IsValidTarget(BGSProcedureTargetContext& arContext, TESObjectREFR* apRef);
@@ -921,7 +921,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
 
   BGSProcedureTargetContext targContext(pactor, arContext.rParams.pPackage);
 
-  RefrHandle htarget = pActivateItem->GetTarget(targContext);
+  RefrHandle htarget = pActivateItem->GetRefOrContainer(targContext);
   RefrSmartPointer sptarget(htarget);
 
   bool bshouldExitPowerArmor = ShouldExitPowerArmor(pactor, htarget);
@@ -957,7 +957,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
     else
     {
       BGSDeferredPathHelper_CheckAndSetDeferredPath(&DeferredPathHelper, *pactor);
-      uint32_t uiSitSleep = pactor->actorState.GetSitSleepState();
+      uint32_t uiSitSleep = pactor->actorState.DoGetSitSleepState();
       RefrSmartPointer spcurrentFurniture(pprocess->GetOccupiedFurniture());
       if (Actor_GetProcessLevel(pactor) == PROCESS_TYPE_MIDDLE_HIGH && uiSitSleep != 0 && spcurrentFurniture &&
         (sptarget != spcurrentFurniture || !pActivateItem->IsValidTarget(targContext, spcurrentFurniture)))
@@ -1034,7 +1034,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 BGSProcedureTargetContext targContext2(pactor, arContext.rParams.pPackage);
                 pActivateItem->AdvanceToNextTarget();
                 pActivateObject = pActivateItem->GetObjectA(targContext2);
-                AIProcess_SetTarget(pprocess, pactor, pActivateItem->GetTarget(targContext2));
+                AIProcess_SetTarget(pprocess, pactor, pActivateItem->GetRefOrContainer(targContext2));
                 SetLocationFromTarget(arContext);
               } else {
                 pactor->InitiateMovementBlockedPackage();
@@ -1159,7 +1159,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           } else {
             bool bsoftRadius = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
             if (sptarget && AsActor(sptarget) &&
-              AsActor(sptarget)->actorState.GetSitSleepState() == 3) {
+              AsActor(sptarget)->actorState.DoGetSitSleepState() == 3) {
               uint32_t uiFurnitureIndex = AIProcess_GetFurnitureIndex(pprocess);
               if (uiFurnitureIndex != ~0u) {
                 AutoMemContext ctx(0x4a);

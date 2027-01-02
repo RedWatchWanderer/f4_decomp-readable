@@ -27,7 +27,7 @@ class hkaAnimation : public hkReferencedObject
     virtual void sampleTracks(float, hkQsTransformf *, float *, hkaChunkCache *) const;
     virtual void samplePartialTracks(float, unsigned int, hkQsTransformf *, unsigned int, float *,
                                      hkaChunkCache *) const;
-    virtual void clearAllCacheKeys(hkaChunkCache *) const;
+    virtual void sampleIndividualTransformTracks(hkaChunkCache *) const;  // original: sampleIndividualTransformTracks(float, const short *, unsigned int, hkQsTransformf *) const
     virtual void sampleIndividualTransformTracks(float, const unsigned short *, unsigned int, hkQsTransformf *) const;
     virtual void sampleIndividualFloatTracks(float, const unsigned short *, unsigned int, float *) const;
     virtual int getNumOriginalFrames() const;

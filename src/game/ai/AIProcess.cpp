@@ -4229,7 +4229,7 @@ public:
     virtual void s33();
     virtual void s34();
     virtual void s35();
-    virtual int GetSitSleepState();     // slot 36
+    virtual int DoGetSitSleepState();     // slot 36
     char pad08[16];
 };
 
@@ -4249,7 +4249,7 @@ public:
 bool AIProcess::SetupPathFinding(Actor* apActor, const NiPoint3& aDestPoint, TESObjectCELL* apDestIntCell, TESWorldSpace* apDestWorld)
 {
     bool bresult = false;
-    int esitSleepState = apActor->GetSitSleepState();
+    int esitSleepState = apActor->DoGetSitSleepState();
     if (esitSleepState == 3 || esitSleepState == 7)
         apActor->InitiateGetUpPackage();
     else

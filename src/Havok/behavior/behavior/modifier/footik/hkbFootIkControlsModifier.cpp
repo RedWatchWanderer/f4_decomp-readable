@@ -61,7 +61,7 @@ public:
 };
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 class hkbBehaviorGraph {
 public:
@@ -142,7 +142,7 @@ static __forceinline void sendEventProperty(const hkbContext &context, hkbEventQ
   hkbNode *sender = root->getNodeTemplate(node);
   hkbEvent event = {prop.m_id, prop.m_payload, sender};
   if (map)
-    event.m_id = map->getExternalId(prop.m_id);
+    event.m_id = map->getExternal(prop.m_id);
   hkQueue_hkbEvent_enqueue(queue, event);
 }
 

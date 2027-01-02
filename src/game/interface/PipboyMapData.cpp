@@ -1385,7 +1385,7 @@ struct FuncImplBase
     virtual void Move() = 0;
     virtual void DoCall() = 0;
     virtual void TargetType() = 0;
-    virtual void DeleteThis(bool bDeallocate) = 0;
+    virtual void _Delete_this(bool bDeallocate) = 0;
 };
 
 // The change test callback: a small callable is constructed in place in the storage.
@@ -1406,7 +1406,7 @@ struct ThrottleCompare
     {
         if (_Impl != 0)
         {
-            _Impl->DeleteThis(!Local());
+            _Impl->_Delete_this(!Local());
             _Impl = 0;
         }
     }

@@ -2304,7 +2304,7 @@ public:
     virtual void Add();
     virtual void Remove();
     virtual void WriteSetting();
-    virtual bool Validate(Item* item);
+    virtual bool ReadSetting(Item* item);
 
     bool SettingCollectionList_Setting_ReadSettings();
 
@@ -2323,7 +2323,7 @@ bool SettingCollectionList_Setting::SettingCollectionList_Setting_ReadSettings()
         while (pcur)
         {
             if (pcur->m_item)
-                bres &= Validate(pcur->m_item);
+                bres &= ReadSetting(pcur->m_item);
             pcur = pcur->m_pkNext;
         }
     }

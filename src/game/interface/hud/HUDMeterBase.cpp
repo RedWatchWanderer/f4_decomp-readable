@@ -252,7 +252,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void ApplyMode(uint8_t mode);  // slot 9
+    virtual void SetPercent(uint8_t mode);  // slot 9
 
     void HUDComponentBase_UpdateDisplayObject();  // finishes the update
     void HUDMeter_UpdateDisplayObject();
@@ -264,7 +264,7 @@ public:
 // Applies the current mode, then finishes the update.
 void ModedObject::HUDMeter_UpdateDisplayObject()
 {
-    ApplyMode(bForceVisible);
+    SetPercent(bForceVisible);
     HUDComponentBase_UpdateDisplayObject();
 }
 
@@ -291,7 +291,7 @@ struct HUDCriticalMeter {
     virtual void CanBeVisible();
     virtual void IsValidHUDMode();
     virtual void SetPercent();
-    virtual void SetState(unsigned char state);
+    virtual void SetForceVisible(unsigned char state);
 
     char unknown[0x320];
     unsigned eHUDMeterType;
@@ -304,7 +304,7 @@ bool HUDCriticalMeter::HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& even
     if (event.MessageType != HUDCRC32_HDT_SET_FORCE_SHOW_METER || event.meterId != eHUDMeterType) {
         return false;
     }
-    SetState(event.state);
+    SetForceVisible(event.state);
     return true;
 }
 

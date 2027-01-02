@@ -407,11 +407,11 @@ bool CombatBehaviorContextGrenade::CheckShouldThrow() const
 namespace ns_CombatBehaviorContextGrenade_CalcThrowChance {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long count;
   void release() {
     if (!(_InterlockedDecrement(&count) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class Actor {
@@ -3475,7 +3475,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -3508,7 +3508,7 @@ LayoutData30* CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade(LayoutDat
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -3794,7 +3794,7 @@ struct CombatStaticBlackboardMemberBase
     virtual void GetObjectSize();
     virtual void unk2();
     virtual void unk3();
-    virtual void apply(void* target) = 0;
+    virtual void DestroyObject(void* target) = 0;
     unsigned long long pad; // +8
     unsigned int uiOffset; // +0x10
 };
@@ -3864,7 +3864,7 @@ CombatBehaviorContextGrenade::~CombatBehaviorContextGrenade()
         {
             CombatStaticBlackboardMemberBase* member = array->pBuffer[memberIndex];
             char* target = &this->gap0 + member->uiOffset;
-            member->apply(target);
+            member->DestroyObject(target);
         }
     }
 }
@@ -6434,7 +6434,7 @@ public:
     virtual void V10();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Act();  // 68
+    virtual void Update();  // 68
 
     bool IsRunning() const { return !((Flags >> 1) & 1); }
 
@@ -6450,7 +6450,7 @@ public:
 void CombatAimController::Start()
 {
     if (AITimer_fTimer - UpdateTimer_fStartTime >= UpdateTimer_fTargetTime && IsRunning()) {
-        Act();
+        Update();
     }
 }
 }   // namespace ns_CombatAimController_Start

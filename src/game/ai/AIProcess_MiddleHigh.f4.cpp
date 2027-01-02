@@ -1048,12 +1048,12 @@ public:
 class NiRefObject {
 public:
     virtual void unkVirtual0();
-    virtual void releaseAtZero();
+    virtual void DeleteThis();
 
     void DecRef() {
         const long previous = _InterlockedExchangeAdd(&refCount, -1L);
         if (((previous - 1) & 0x3ff) == 0)
-            releaseAtZero();
+            DeleteThis();
     }
 
     volatile long refCount;   // +0x08
@@ -10587,7 +10587,7 @@ class EquippedItemData : public NiRefObject
 public:
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual unsigned int GetTypeCRC() const;
+    virtual unsigned int GetObjectType() const;
 };
 
 extern unsigned int EquippedWeaponData_GetClassType_uitype;   // the EquippedWeaponData type CRC (function-local static, no map name)
@@ -10637,7 +10637,7 @@ bool AIProcess::GetEquippedWeaponData(BGSEquipIndex aEquipIndex, NiPointer<Equip
 {
     EquippedItem item;
     // Q14: the result written as one conditional assignment (an if/else pair is 58 rows, a pData local 43)
-    aspData = (GetEquippedItem(aEquipIndex, item) && item.spData && item.spData->GetTypeCRC() == EquippedWeaponData::GetStaticTypeCRC())
+    aspData = (GetEquippedItem(aEquipIndex, item) && item.spData && item.spData->GetObjectType() == EquippedWeaponData::GetStaticTypeCRC())
         ? static_cast<EquippedWeaponData*>(static_cast<EquippedItemData*>(item.spData)) : 0;
     return aspData != 0;
 }

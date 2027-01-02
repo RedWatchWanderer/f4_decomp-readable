@@ -1947,7 +1947,7 @@ class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual void HasKeyword();
-    virtual void GetItems(void* apOutArray, bool aFlag);
+    virtual void CollectAllKeywords(void* apOutArray, bool aFlag);  // original: void CollectAllKeywords(BSScrapArray<BGSKeyword const *> &, const TBO_InstanceData *) const
 };
 
 struct SmallItemArray {
@@ -2060,7 +2060,7 @@ bool RaceSubGraphData::HasSubGraphData(
 {
     bool found = false;
     ScrapArray<FilterItem*> actorkeywordA(32);
-    arActor->GetItems(&actorkeywordA, false);
+    arActor->CollectAllKeywords(&actorkeywordA, false);
 
     ScrapArray<FilterItem*>::Iterator it = actorkeywordA.Begin();
     while (!found && it != actorkeywordA.End()) {

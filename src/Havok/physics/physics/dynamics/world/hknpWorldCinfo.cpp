@@ -247,9 +247,9 @@ void* hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(void* value)
 
 // @f4 0x1416a3fc0  Havok/physics/physics/dynamics/world/hknpWorldCinfo.cpp:79
 struct Ref_hknpWorldCinfo_dtor {
- virtual void Delete(unsigned); virtual void slot1(); virtual void slot2(); virtual void Release();
+ virtual void Delete(unsigned); virtual void slot1(); virtual void slot2(); virtual void deleteThisReferencedObject();
  union { long refs; struct { unsigned short count, flags; }; };
- void Drop() { if(flags) { long old,next; do { old=refs; next=(old&0xffff0000)|((old-1)&0xffff); } while(_InterlockedCompareExchange(&refs,next,old)!=old); if((unsigned short)next==0) Release(); } }
+ void Drop() { if(flags) { long old,next; do { old=refs; next=(old&0xffff0000)|((old-1)&0xffff); } while(_InterlockedCompareExchange(&refs,next,old)!=old); if((unsigned short)next==0) deleteThisReferencedObject(); } }
 };
 inline void Reset(Ref_hknpWorldCinfo_dtor*& ptr) { if(ptr)ptr->Drop();ptr=0; }
 struct Object_hknpWorldCinfo_dtor { char first[0x38]; Ref_hknpWorldCinfo_dtor* m_materialLibrary; Ref_hknpWorldCinfo_dtor* m_motionPropertiesLibrary; Ref_hknpWorldCinfo_dtor* m_qualityLibrary; char middle[0x50]; Ref_hknpWorldCinfo_dtor* m_broadPhaseConfig; Ref_hknpWorldCinfo_dtor* m_collisionFilter; Ref_hknpWorldCinfo_dtor* m_shapeTagCodec; void hknpWorldCinfo_dtor(); };
@@ -644,7 +644,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     uint16_t refCount;    // 0x08
     uint16_t ownerCount;  // 0x0a
@@ -672,7 +672,7 @@ public:
             newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
         } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 

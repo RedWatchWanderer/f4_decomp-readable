@@ -4166,7 +4166,7 @@ public:
     virtual ~hknpShape();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4190,7 +4190,7 @@ public:
                 updated = (previous & 0xffff0000) | ((previous - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&countAndSize, updated, previous) != previous);
             if (static_cast<uint16_t>(updated) == 0)
-                DeleteThis();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -4490,7 +4490,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void getClassType();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     uint16_t refCount;    // 0x08
     uint16_t ownerCount;  // 0x0a
@@ -4506,7 +4506,7 @@ public:
             newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
         } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 

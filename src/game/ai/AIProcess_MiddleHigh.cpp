@@ -8148,7 +8148,7 @@ public:
     virtual void Unk21();
     virtual void Unk22();
     virtual void Unk23();
-    virtual int32_t GetState();
+    virtual int32_t DoGetSitSleepState();
 
     uint64_t unk130;
     uint64_t unk138;
@@ -8411,7 +8411,7 @@ struct AIProcess {
 // actor's waiting flag and sets its finished flag.
 void AIProcess::AIProcess_UpdateSleepTimer(Actor* apActor)
 {
-    if (pMiddleHigh && apActor->GetState() == 7) {
+    if (pMiddleHigh && apActor->DoGetSitSleepState() == 7) {
         if (pMiddleHigh->fSleepingTimer > 0.0f) {
             pMiddleHigh->fSleepingTimer -= appTimer_fDelta;
             if (pMiddleHigh->fSleepingTimer <= 0.0f) {

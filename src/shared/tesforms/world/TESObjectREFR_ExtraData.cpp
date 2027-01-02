@@ -2414,7 +2414,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetState(int state);
+    virtual void AddChange(int state);
 
     void TESObjectREFR_RemoveOwner();
     void Reset();
@@ -2439,7 +2439,7 @@ void TESObjectREFR::Reset()
     ExtraDataList_SetOwnership(spExtraList, 0, 0);
     ExtraDataList_SetGlobal(spExtraList, 0);
     ExtraDataList_SetRank(spExtraList, -1);
-    SetState(0x40);
+    AddChange(0x40);
 }
 
 // Resets this object, then resets the object registered under the global handle after handing it the owner.
@@ -3010,7 +3010,7 @@ public:
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
     virtual void AddChange();
-    virtual void Notify(uint32_t flags);
+    virtual void RemoveChange(uint32_t flags);
     char pad[0x100 - 8];
     ExtraDataList* spExtraList;
 
@@ -3027,7 +3027,7 @@ void TESObjectREFR::TESObjectREFR_RemoveTeleport()
             NavMesh_DeleteDoorPortalFromTriangle_TESObjectREFR(pnavmesh, this);
         RemoveNavmeshPortalExtraData(spExtraList);
     }
-    Notify(0x20000);
+    RemoveChange(0x20000);
 }
 }   // namespace ns_TESObjectREFR_RemoveTeleport
 
@@ -3575,7 +3575,7 @@ public:
     virtual void InitComponent();  virtual void v5();  virtual void v6();  virtual void InitializeData();
     virtual void ClearData();  virtual void Load();  virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetFlags(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
     void TESObjectREFR_CalcLooseModRank();
 
     char pad[0xe0 - 8];
@@ -3608,7 +3608,7 @@ void TESObjectREFR::TESObjectREFR_CalcLooseModRank()
             filter.uiLevelOverride = TESObjectREFR_GetCalcLevel(this);
             uint8_t crank = BGSMod_Attachment_Mod_CalculateModRank(0, pmod, &filter, 0);
             ExtraDataList_SetModRank(spExtraList, crank);
-            SetFlags(0x80000000);
+            AddChange(0x80000000);
             if (filter.KeywordChanceA.data)
             {
                 filter.KeywordChanceA.Deallocate();
@@ -7378,7 +7378,7 @@ public:
     virtual void DeleteThis();
     virtual const void* GetRTTI() const;
     virtual void* AsGeometry();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
 
     uint32_t m_uiRefCount;
     const char* m_kName;
@@ -7427,7 +7427,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4361ad20(NiAVObject* apAVObject
         if (collision && collision->HasBody() && !bhkNPCollisionObject_IsBodyStaticOrKeyframed(collision))
             collision->flags |= 8;
 
-        NiNode* node = apAVObject->AsNode();
+        NiNode* node = apAVObject->IsNode();
         if (node)
         {
             const unsigned int endIndex = node->children.endIndex;

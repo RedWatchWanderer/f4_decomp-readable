@@ -109,7 +109,7 @@ struct hkLocalArray_hkMatrix4f {
         deallocateStack(m_localMemory, m_initialCapacity);
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
+            containerAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
@@ -237,7 +237,7 @@ struct hkLocalArray_hkMatrix4f {
         deallocateStack(m_localMemory, m_initialCapacity);
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
+            containerAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
@@ -365,7 +365,7 @@ struct hkLocalArray_hkMatrix4f {
         deallocateStack(m_localMemory, m_initialCapacity);
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
+            containerAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
@@ -493,7 +493,7 @@ struct hkLocalArray_hkMatrix4f {
         deallocateStack(m_localMemory, m_initialCapacity);
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
+            containerAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };

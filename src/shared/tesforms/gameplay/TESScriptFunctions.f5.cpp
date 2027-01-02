@@ -132,12 +132,12 @@ public:
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
-    virtual float GetValue(const ActorValueInfo& arInfo) const;
+    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
     virtual float GetPermanentValue(const ActorValueInfo& arInfo) const;
     virtual float GetBaseValue(const ActorValueInfo& arInfo) const;
     virtual void SetBaseValue(const ActorValueInfo& arInfo, float afValue);
     virtual void ModBaseValue(const ActorValueInfo& arInfo, float afDelta);
-    virtual void ModValue(uint32_t aeMod, const ActorValueInfo& arInfo, float afDelta);
+    virtual void ModActorValue(uint32_t aeMod, const ActorValueInfo& arInfo, float afDelta);
 };
 
 
@@ -793,14 +793,14 @@ bool Script::DamageActorValueFunction(
                 fMod = -fabsf(fMod);
             }
 
-            float fprevValue = apRefObject->GetValue(*pinfo);
-            apRefObject->ModValue(2, *pinfo, fMod);
+            float fprevValue = apRefObject->GetActorValue(*pinfo);
+            apRefObject->ModActorValue(2, *pinfo, fMod);
 
-            if (pinfo->eAVType != 5 || fprevValue <= 0.0f || apRefObject->GetValue(*pinfo) > 0.0f || !pactor) {
+            if (pinfo->eAVType != 5 || fprevValue <= 0.0f || apRefObject->GetActorValue(*pinfo) > 0.0f || !pactor) {
                 return true;
             }
             ActorValueInfo* pIgnoreAV = ActorValue::QInstance().pIgnoreCrippledLimbs;
-            if (pactor->GetValue(*pIgnoreAV) != 0.0f) {
+            if (pactor->GetActorValue(*pIgnoreAV) != 0.0f) {
                 return true;
             }
             if (pactor->IsKnockedDown()) {
@@ -1584,7 +1584,7 @@ class BSHandleRefObject {
 public:
     struct Entry {
         virtual void unk00();
-        virtual void Release();
+        virtual void DeleteThis();
         long refCount;
         uint32_t unk0c;
     } entry;
@@ -1593,7 +1593,7 @@ public:
     }
     void DecRef() {
         if ((_InterlockedDecrement(&entry.refCount) & 0x3ff) == 0)
-            entry.Release();
+            entry.DeleteThis();
     }
 };
 

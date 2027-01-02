@@ -20,12 +20,89 @@
 #include "CHUNK_ID.h"
 
 // @f4 0x1402868e0  shared/pathfinding/obstacle/NavMeshObstacleCoverManager.cpp:25
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class BSFixedString;
+class BaseFormComponent;
+enum CHUNK_ID;
+enum ENUM_FORM_ID;
+struct FORM;
+struct FORM_GROUP;
+class TBO_InstanceData;
+class TESBoundObject;
+class TESFile;
+class TESForm;
+class TESObjectREFR;
 namespace ns_NavMeshObstacleCoverManager_ctor {
 class TESForm
 {
 public:
 	TESForm();
 	virtual ~TESForm();
+	virtual unsigned int GetFormComponentType() const;
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent(TESForm*);
+	virtual void CopyComponent(BaseFormComponent*);
+	virtual void CopyComponent(BaseFormComponent*, TESForm*);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual bool Load(TESFile*);
+	virtual bool LoadPartial(TESFile*);
+	virtual bool LoadEdit(TESFile*);
+	virtual TESForm* CreateDuplicateForm(bool, BSTHashMap<TESForm*,TESForm*,BSTDefaultScatterTable>*);
+	virtual bool AddChange(int);
+	virtual void RemoveChange(int);
+	virtual bool FindInFileFast(TESFile*);
+	virtual bool CheckSaveGame(BGSSaveFormBuffer*) const;
+	virtual void SaveGame(BGSSaveFormBuffer*);
+	virtual void LoadGame(BGSLoadFormBuffer*);
+	virtual void InitLoadGame(BGSLoadFormBuffer*);
+	virtual void FinishLoadGame(BGSLoadFormBuffer*);
+	virtual void Revert(BGSLoadFormBuffer*);
+	virtual void InitItemImpl();
+	virtual TESFile* GetRevertFile() const;
+	virtual TESFile* GetDescriptionOwnerFile() const;
+	virtual ENUM_FORM_ID GetSavedFormType() const;
+	virtual void GetFormDetailedString(char*, unsigned int) const;
+	virtual bool GetKnown() const;
+	virtual bool GetRandomAnim() const;
+	virtual bool GetPlayable(const TBO_InstanceData*) const;
+	virtual bool IsHeadingMarker() const;
+	virtual bool IsHeadtrackMarker() const;
+	virtual bool GetDangerous() const;
+	virtual bool QHasCurrents() const;
+	virtual bool GetObstacle() const;
+	virtual bool QIsLODLandObject() const;
+	virtual bool GetOnLocalMap() const;
+	virtual bool GetMustUpdate() const;
+	virtual void SetOnLocalMap(bool);
+	virtual bool GetIgnoredBySandbox() const;
+	virtual void SetDelete(bool);
+	virtual void SetAltered(bool);
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound(TESFile*);
+	virtual void SavePreviewTransform(CHUNK_ID);
+	virtual void LoadPreviewTransform(TESFile*);
+	virtual bool IsBoundObject() const;
+	virtual bool IsObject() const;
+	virtual bool IsMagicItem() const;
+	virtual bool IsWater() const;
+	virtual TESObjectREFR* IsReference();
+	virtual const TESObjectREFR* IsReference() const;
+	virtual unsigned int GetRefCount() const;
+	virtual const char* GetTextForParsedSubTag(const BSFixedString&) const;
+	virtual void Copy(TESForm*);
+	virtual bool BelongsInGroup(FORM*, bool, bool);
+	virtual void CreateGroupData(FORM*, FORM_GROUP*);
+	virtual unsigned int GetFormEditorIDLength() const;
+	virtual const char* GetFormEditorID() const;
+	virtual bool SetFormEditorID(const char*);
+	virtual bool IsParentForm();
+	virtual bool IsParentFormTree();
+	virtual bool IsFormTypeChild(unsigned char);
+	virtual bool LoopingActivate(TESObjectREFR*, TESObjectREFR*);
+	virtual bool Activate(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int);
 	virtual void SetFormID(unsigned int auiID, bool abUpdateFile);
 
 	unsigned char pad08[0x1a - 8];
@@ -66,6 +143,8 @@ public:
 class NavMeshObstacleCoverManager : public TESForm, public BSTSingletonImplicit<NavMeshObstacleCoverManager>
 {
 public:
+    virtual void ClearData();
+    virtual bool Load(TESFile*);
 	NavMeshObstacleCoverManager();
 
 	ObstacleCoverMap ObstacleCoverMap;
@@ -95,6 +174,16 @@ public:
 class BSPathingStreamRead {
 public:
   virtual ~BSPathingStreamRead() {}
+  virtual bool DoRead(bool&) = 0;
+  virtual bool DoRead(char&) = 0;
+  virtual bool DoRead(unsigned char&) = 0;
+  virtual bool DoRead(short&) = 0;
+  virtual bool DoRead(unsigned short&) = 0;
+  virtual bool DoRead(int&) = 0;
+  virtual bool DoRead(unsigned int&) = 0;
+  virtual bool DoRead(__int64&) = 0;
+  virtual bool DoRead(unsigned __int64&) = 0;
+  virtual bool DoRead(float&) = 0;
   virtual bool DoReadNumericID(unsigned &, bool &);
 };
 
@@ -103,6 +192,16 @@ public:
   char *pPointer;
   TESFile *pFile;
   PathingStreamMasterFileRead(char *p, TESFile *file) : pPointer(p), pFile(file) {}
+  virtual bool DoRead(bool&);
+  virtual bool DoRead(char&);
+  virtual bool DoRead(unsigned char&);
+  virtual bool DoRead(short&);
+  virtual bool DoRead(unsigned short&);
+  virtual bool DoRead(int&);
+  virtual bool DoRead(unsigned int&);
+  virtual bool DoRead(__int64&);
+  virtual bool DoRead(unsigned __int64&);
+  virtual bool DoRead(float&);
   virtual bool DoReadNumericID(unsigned &, bool &);
 };
 class BSNavmeshObstacleCoverData : public NiRefObject {

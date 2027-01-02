@@ -1788,7 +1788,7 @@ public:
     virtual void f9();
     virtual void f10();
     virtual void f11();
-    virtual void Release(RefCount*);
+    virtual void Free(RefCount*);
 };
 extern "C" {
     extern void* Scaleform_Memory_pGlobalHeap;
@@ -1817,7 +1817,7 @@ public:
             if (isRef) {
                 RefCount* ref = reinterpret_cast<RefCount*>(Bonus);
                 if (--ref->count == 0)
-                    reinterpret_cast<IRelease*>(Scaleform_Memory_pGlobalHeap)->Release(ref);
+                    reinterpret_cast<IRelease*>(Scaleform_Memory_pGlobalHeap)->Free(ref);
                 unsigned __int64 z = 0;
                 unsigned int oldFlags = Flags;
                 unsigned int newFlags = oldFlags & 0xfffffde0;
@@ -4217,7 +4217,7 @@ public:
     virtual void f9();
     virtual void f10();
     virtual void f11();
-    virtual void Release(RefCount*);
+    virtual void Free(RefCount*);
 };
 extern "C" {
     extern void* Scaleform_Memory_pGlobalHeap;
@@ -4245,7 +4245,7 @@ public:
             if (isRef) {
                 RefCount* ref = reinterpret_cast<RefCount*>(Bonus);
                 if (--ref->count == 0)
-                    reinterpret_cast<IRelease*>(Scaleform_Memory_pGlobalHeap)->Release(ref);
+                    reinterpret_cast<IRelease*>(Scaleform_Memory_pGlobalHeap)->Free(ref);
                 unsigned int f = Flags & 0xfffffde0;
                 Bonus = 0;
                 value.q[0] = 0;
@@ -9748,7 +9748,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int size, const AllocInfo* info);
+    virtual void* Alloc(int size, const AllocInfo* info);
 };
 
 namespace GFx {
@@ -9808,7 +9808,7 @@ Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 {
     InstanceTraits::Traits* traits = vf13();
     AllocInfo info(0x151);
-    void* mem = traits->pVM->MHeap->vf10(traits->MemSize, &info);
+    void* mem = traits->pVM->MHeap->Alloc(traits->MemSize, &info);
     if (mem != 0)
     {
         return Pickable<Instances::fl::XMLList>(Scaleform_GFx_AS3_Instances_fl_XMLList_ctor(mem, traits));

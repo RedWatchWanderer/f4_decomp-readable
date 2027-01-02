@@ -2192,7 +2192,7 @@ public:
     virtual float GetFloat(const ActorValueInfo& arInfo) const;
     virtual int GetInt(const ActorValueInfo& arInfo) const;
     virtual bool GetBool(const ActorValueInfo& arInfo) const;
-    virtual float GetCacheValue(const ActorValueInfo& arInfo) const;
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
 };
 
 // BSPointerHandleOwner: the handle a reference owns in the reference table.
@@ -2326,7 +2326,7 @@ private:
 extern Modifiers* Actor_GetLocalModifiers(const Actor* pActor, const ActorValueInfo& arInfo);
 
 float Actor::GetUncachedPermanentActorValue(const ActorValueInfo& arInfo) const {
-    float fbaseValue = GetCacheValue(arInfo);
+    float fbaseValue = GetBaseActorValue(arInfo);
     const Modifiers* pModifiers = Actor_GetLocalModifiers(this, arInfo);
     if (pModifiers == NULL) {
         pModifiers = AVStorage.GetModifiers(arInfo);
@@ -4043,7 +4043,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(HoldWardSpellsActiveEffectVisitor* arg);
 };
 
@@ -4052,7 +4052,7 @@ void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* node, 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(HoldWardSpellsActiveEffectVisitor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(plist, arFunc);
         --plist->ucIterating;

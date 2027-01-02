@@ -665,7 +665,7 @@ protected:
     virtual void ReservedProcedureSlot6() = 0;
     virtual void ReservedProcedureSlot7() = 0;
     virtual void ReservedProcedureSlot8() = 0;
-    virtual void UpdateExecState(BGSProcessContext& context) const = 0;
+    virtual void InitExecState(BGSProcessContext& context) const = 0;
 
     ParameterArray params;
 };
@@ -698,7 +698,7 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
     if (!ractor->pCurrentProcess) {
         return;
     }
-    UpdateExecState(arContext);
+    InitExecState(arContext);
     if (!ractor->CanFly()) {
         return;
     }

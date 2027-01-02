@@ -1837,7 +1837,7 @@ struct MemoryHeap {
     virtual void* unk58();
     virtual void* unk60();
     virtual void* unk68();
-    virtual void* create(void* arg, uint32_t size, uint32_t* type);
+    virtual void* AllocAutoHeap(void* arg, uint32_t size, uint32_t* type);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1851,7 +1851,7 @@ bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* ar
     if (target->pBundle == 0)
     {
         uint32_t type = 0x43;
-        void* created = Scaleform_Memory_pGlobalHeap->create(tr, 0x60, &type);
+        void* created = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(tr, 0x60, &type);
         void* value;
         if (created)
             value = Scaleform_Render_TextPrimitiveBundle_ctor(created);

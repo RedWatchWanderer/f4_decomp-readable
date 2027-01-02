@@ -387,7 +387,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -557,7 +557,7 @@ bool BGSCameraPath::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -786,7 +786,7 @@ public:
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType();
-    virtual void GetDebugName(char *text, unsigned size);
+    virtual void GetFormDetailedString(char *text, unsigned size);
     char formState[0x18];
 };
 class NiFormArray {
@@ -814,16 +814,16 @@ bool BGSCameraPath::CheckParents(NiFormArray *apParentArray) {
   bool bretval = true;
   char tempstring[512];
   if (pParentPath && pParentPath->pChildPaths != apParentArray) {
-    GetDebugName(tempstring, sizeof(tempstring));
+    GetFormDetailedString(tempstring, sizeof(tempstring));
     bretval = false;
   }
   unsigned iindex = NiFormArray_GetIndexForForm(apParentArray, this);
   if (iindex == ~0u) {
-    GetDebugName(tempstring, sizeof(tempstring));
+    GetFormDetailedString(tempstring, sizeof(tempstring));
     bretval = false;
   }
   if (pPrevPath && (iindex == 0 || apParentArray->GetAt(iindex - 1) != pPrevPath)) {
-    GetDebugName(tempstring, sizeof(tempstring));
+    GetFormDetailedString(tempstring, sizeof(tempstring));
     pPrevPath = iindex == 0 ? 0 : static_cast<BGSCameraPath *>(apParentArray->GetAt(iindex - 1));
     bretval = false;
   }

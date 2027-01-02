@@ -3559,7 +3559,7 @@ class NiNode
 public:
     virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
     virtual void v4(); virtual void IsSwitchNode();
-    virtual Target* GetTarget();      // 0x30
+    virtual Target* IsFadeNode();      // 0x30
 
     int Interface3DRenderer_lambda_e1396b87_helper_func_cdecl();
     bool IsX() const { return (m_uFlags >> 14) & 1; }
@@ -3572,7 +3572,7 @@ int NiNode::Interface3DRenderer_lambda_e1396b87_helper_func_cdecl()
 {
     if (IsX())
     {
-        Target* t = GetTarget();
+        Target* t = IsFadeNode();
         if (t)
         {
             t->scaleB = 1.0f;
@@ -5258,11 +5258,11 @@ namespace ns_atexit_Interface3D_fUIMaskRectEdgeSharpness {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5287,7 +5287,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

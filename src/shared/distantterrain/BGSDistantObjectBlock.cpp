@@ -4461,7 +4461,7 @@ class BSSubIndexTriShape
 {
 public:
     virtual void V00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void V03();
-    virtual Node* GetNode();                  // 0x20
+    virtual Node* IsNode();                  // 0x20
     virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
     virtual void IsSegmentedTriShape();
@@ -4501,7 +4501,7 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
     for (uint32_t i = 0; i < (*aHandle)->Data->spNode->m_kChildren_m_usESize; ++i)
     {
         BGSDistantObjectBlock* holder = (*aHandle)->Data;
-        BSSubIndexTriShape* w = i < holder->spNode->m_kChildren_m_usESize ? holder->spNode->m_kChildren_m_pBase[i]->GetNode()->m_kChildren_m_pBase[0]->IsSubIndexTriShape() : 0;
+        BSSubIndexTriShape* w = i < holder->spNode->m_kChildren_m_usESize ? holder->spNode->m_kChildren_m_pBase[i]->IsNode()->m_kChildren_m_pBase[0]->IsSubIndexTriShape() : 0;
         BSSubIndexTriShape* pmesh = w->IsSubIndexTriShape();
         if (pmesh)
             pmesh->GetSegmentData()->flag = 0;

@@ -1522,7 +1522,7 @@ namespace ns_BSCullingProcess_dtor {
 class BSPortalGraphEntry {
 public:
     virtual ~BSPortalGraphEntry();      // vtable +0x00
-    virtual void Release();                 // vtable +0x08
+    virtual void DeleteThis();                 // vtable +0x08
     volatile long m_uiRefCount;              // +0x08
 };
 
@@ -1556,7 +1556,7 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 
     BSPortalGraphEntry* shared = self->m_p190;
     if (shared && _InterlockedDecrement(&shared->m_uiRefCount) == 0)
-        shared->Release();
+        shared->DeleteThis();
 
     BSTScatterTableBase_dtor_NiAVObject_bool(self->m_member128);
     return NiCullingProcess_dtor(self);
@@ -1767,7 +1767,7 @@ public:
     virtual void AppendNonAccum(NiAVObject* evt);    // 0xe0
     virtual void v29();
     virtual void v30();
-    virtual bool Accepts(char* key);                // 0xf8
+    virtual bool TestBaseVisibility(char* key);                // 0xf8
 
     void BSCullingProcess_ProcessNonRecurse(NiAVObject* evt);
 
@@ -1803,12 +1803,12 @@ void BSCullingProcess::BSCullingProcess_ProcessNonRecurse(NiAVObject* apObject)
             uint32_t puisaveActive[0x100];
             BSCompoundFrustum_GetActivePlaneState(pCompoundFrustum, puisaveActive, 0x100);
             uint32_t uicullingplanes = m_kPlanes_m_uiActivePlanes;
-            if ((pCompoundFrustum->bSkipViewFrustum || Accepts(apObject->m_kWorldBound_m_kCenter)) && BSCompoundFrustum_Process_NiAVObject(pCompoundFrustum, apObject))
+            if ((pCompoundFrustum->bSkipViewFrustum || TestBaseVisibility(apObject->m_kWorldBound_m_kCenter)) && BSCompoundFrustum_Process_NiAVObject(pCompoundFrustum, apObject))
                 AppendNonAccum(apObject);
             BSCompoundFrustum_SetActivePlaneState(pCompoundFrustum, puisaveActive, 0x100);
             m_kPlanes_m_uiActivePlanes = uicullingplanes;
         }
-        else if (apObject->IsForced() || m_kPlanes_m_uiActivePlanes == 0 || Accepts(apObject->m_kWorldBound_m_kCenter))
+        else if (apObject->IsForced() || m_kPlanes_m_uiActivePlanes == 0 || TestBaseVisibility(apObject->m_kWorldBound_m_kCenter))
         {
             AppendNonAccum(apObject);
         }

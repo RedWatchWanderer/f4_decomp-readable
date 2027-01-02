@@ -174,7 +174,7 @@ public:
     virtual void CheckSupportImpl(); virtual void SetWorldImpl(); virtual void GetWorldImpl(); virtual void GetBodyIdImpl();
     virtual void GetBodyImpl(); virtual void SetShapeImpl(); virtual void GetVDBAlpha(); virtual void GetCurrentCollisionsImpl();
     virtual void HasPhysicsStepSubscriptionsImpl(); virtual void AddPhysicsStepSubscriptionsImpl(); virtual void RemovePhysicsStepSubscriptionsImpl(); virtual void RotateImpl();
-    virtual void SetPosition(void*, bool);
+    virtual void SendEventOnNonSupportContactsImpl(void*, bool);
 };
 
 class Actor {
@@ -183,7 +183,7 @@ public:
     virtual void InitComponent(); virtual void vf028(); virtual void vf030(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void MarkChanged(unsigned);
+    virtual void AddChange(unsigned);
     virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame();
     virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert();
     virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
@@ -204,9 +204,9 @@ public:
     virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef();
     virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage();
-    virtual void* GetObject();
+    virtual void* GetCurrentScene();
     virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch();
-    virtual void SetState(bool);
+    virtual void StopCurrentDialogue(bool);
     virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause();
     virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle();
     virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem();
@@ -214,7 +214,7 @@ public:
     virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent(); virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn();
     virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight();
     virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster(); virtual void GetMagicTarget();
-    virtual bool CheckActor();
+    virtual bool IsChild();
     virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode();
     virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D();
     virtual void Release3DRelatedData(); virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach();
@@ -250,14 +250,14 @@ public:
     virtual void SetRefraction(); virtual void GetAcrobatics(); virtual void Get3DUpdateFlag(); virtual void DropObject();
     virtual void PickUpObject(); virtual void AttachArrow(); virtual void DetachArrow(); virtual void ReloadWeapon();
     virtual void UseAmmo(); virtual void CalculateCachedOwnerIsInCombatantFaction();
-    virtual void* GetHandler();
+    virtual void* GetCombatGroup();
     virtual void SetCombatGroup(); virtual void CheckValidTarget(); virtual void InitiateDialogue(); virtual void EndDialogue();
     virtual void SetUpTalkingActivatorActor(); virtual void InitiateFlee(); virtual void InitiateGetUpPackage(); virtual void PutCreatedPackage();
     virtual void UpdateAlpha(); virtual void SetAlpha(); virtual void GetAlpha(); virtual void IsInCombat();
     virtual void UpdateCombat();
-    virtual void Update();
+    virtual void StopCombat();
     virtual void GetUsesAttackPercents(); virtual void GetPowerAttackPercent(); virtual void WeaponSwingCallBack(); virtual void SetActorStartingPosition();
-    virtual void SetLife(unsigned);
+    virtual void SetLifeState(unsigned);
     virtual void HasBeenAttacked(); virtual void SetBeenAttacked(); virtual void UseSkill(); virtual void IsAtPoint();
     virtual void IsInFaction(); virtual void HasPerkEntries(); virtual void ForEachPerkEntry(); virtual void ApplyPerksFromBase();
     virtual void StartPowerAttackCoolDown(); virtual void IsPowerAttackCoolingDown(); virtual void HandleHealthDamage(); virtual void QSpeakingDone();
@@ -575,7 +575,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         return;
     }
     if (IsDead(false)) return;
-    if (CheckActor() && this != pPlayer) return;
+    if (IsChild() && this != pPlayer) return;
     if (TESObjectREFR_GetWorldSpace(this) && Member<void*>(this, 0xb8) &&
         HasBit(Member<unsigned>(Member<void*>(this, 0xb8), 0x10), 0x2000u)) {
         TESWorldSpace_RemoveFromSky(TESObjectREFR_GetWorldSpace(this), this);
@@ -597,7 +597,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
     CombatManager_ForEachCombatant_lambda_c1df2447(BSTSingletonSDMBase_pinstanceS_CombatManager, &eventActor);
     bool bAggressor = false;
     if (CurrentProcess() && AIProcess_GetIsAggressor(CurrentProcess())) bAggressor = true;
-    SetState(false);
+    StopCurrentDialogue(false);
     Actor_EndInterruptPackage(this, false);
     if (CurrentProcess()) {
         AIProcess_ClearQueueofGreetings(CurrentProcess());
@@ -702,7 +702,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             if (deathAnimAction) deathAnimAction->RemoveFromWorld();
         }
         if (playerAttacker) TESNPC_MakeFriendIntoEnemyofPlayer(Member<void*>(this, 0xe0));
-        void* attached = GetObject();
+        void* attached = GetCurrentScene();
         if (attached) {
             TESObjectREFR_SetSceneDialogueActionsComplete(this);
             BGSScene_EvaluateOutsideActorAction(attached, this, 0, 0);
@@ -861,14 +861,14 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcommand);
             } else PlayerCamera_StartBleedoutMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         }
-        SetLife(1);
+        SetLifeState(1);
         const SOUND_LEVEL killVolume = apAttacker && apAttacker->IsSneaking()
             ? SOUND_LEVEL_SNEAK_KILL : SOUND_LEVEL_KILL;
         Member<unsigned>(this, 0x39c) = AiFormulas::GetSoundLevelValue(killVolume, real_3f800000);
         Member<float>(this, 0x3a0) = fActorAlertSoundTimer_uValue_str;
-        void* pcombatGroup = GetHandler();
+        void* pcombatGroup = GetCombatGroup();
         if (pcombatGroup) CombatGroup_NotifyMemberKilled(pcombatGroup, this, apAttacker);
-        Update();
+        StopCombat();
         if (!wasDown) Actor_AddDeathItems(this);
         if (CurrentProcess() && Actor_CanBeDisarmed(this)) {
             unsigned spcommanding;
@@ -1016,7 +1016,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                             }
                         }
                     }
-                    MarkChanged(4);
+                    AddChange(4);
                 }
                 worldLock.Release();
             }
@@ -1029,7 +1029,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             if (GraphHolder()->GetGraphVariableImpl(0x21, &enabled) && enabled && hasRagdollFunct) {
                 if (CurrentProcess() && CurrentProcess()->GetCharController()) {
                     bhkCharacterController* body = CurrentProcess() ? CurrentProcess()->GetCharController() : 0;
-                    body->SetPosition(&Member<NiPoint3>(this, 0x158), true);
+                    body->SendEventOnNonSupportContactsImpl(&Member<NiPoint3>(this, 0x158), true);
                     GraphWorld setWorldFunc(0, false);
                     IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(GraphHolder(), &setWorldFunc);
                 }

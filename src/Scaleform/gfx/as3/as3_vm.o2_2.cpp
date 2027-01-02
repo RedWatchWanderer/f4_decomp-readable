@@ -12084,7 +12084,7 @@ public:
     virtual void Entry9();
     virtual void Entry10();
     virtual void Entry11();
-    virtual void CallConstructEntry(Value& result, unsigned int argc, Value const* const argv, char isConstruct);
+    virtual void Construct(Value& result, unsigned int argc, Value const* const argv, char isConstruct);
 
 private:
     unsigned char unknown_00[0x50]; // 0x00: class state
@@ -12095,7 +12095,7 @@ private:
 void ClassCallConstruct::Call(Value const& callThis, Value& result, unsigned int argc,
                               Value const* const argv)
 {
-    CallConstructEntry(result, argc, argv, 0);
+    Construct(result, argc, argv, 0);
 }
 
 } // namespace AS3
@@ -19699,7 +19699,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Slot4();
+    virtual void CheckAvm();
     SPtr<Instances::fl_events::Event> CreateEventObject(const ASString& type, bool bubbles, bool cancelable);
 
     char pad08[0x40 - 8];
@@ -19710,7 +19710,7 @@ public:
 // src: PC_PDB_2019 0x14208a340
 SPtr<Instances::fl_events::Event> MovieRoot::CreateEventObject(const ASString& type, bool bubbles, bool cancelable)
 {
-    Slot4();
+    CheckAvm();
     return pAVM->EventDispatcherClass->CreateEventObject(type, bubbles, cancelable);
 }
 

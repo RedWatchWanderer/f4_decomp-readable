@@ -252,7 +252,7 @@ namespace ns_NiPSysMeshEmitter_AddGeometryEmitter {
 class BSTriShape {
 public:
     virtual ~BSTriShape();
-    virtual void Delete();
+    virtual void DeleteThis();
 
     void IncRefCount() {
         _InterlockedIncrement(&m_uiRefCount);
@@ -260,7 +260,7 @@ public:
 
     void DecRefCount() {
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            Delete();
+            DeleteThis();
     }
 
 private:
@@ -728,7 +728,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual uint64_t ReadBytes(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 
@@ -738,7 +738,7 @@ public:
 // Reads a 32-bit value and advances the position by the bytes read.
 void DataStream::NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint32_t* pValue)
 {
-    m_uiAbsoluteCurrentPos += ReadBytes(pValue, sizeof(*pValue));
+    m_uiAbsoluteCurrentPos += DoRead(pValue, sizeof(*pValue));
 }
 
 // @f4 0x141c5af00  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130

@@ -492,14 +492,14 @@ private:
     virtual void UnidentifiedVirtualSlot60();
 
     // src: Reasoned names for the factors in the channel size.
-    virtual unsigned int GetControlPointDimension(unsigned short usChannel) const;
     virtual unsigned int GetControlPointCount(unsigned short usChannel) const;
+    virtual unsigned int GetDimension(unsigned short usChannel) const;
 
     virtual void UnidentifiedVirtualSlot63();
     virtual void UnidentifiedVirtualSlot64();
 
     // src: Reasoned name for the choice of control point storage.
-    virtual bool IsCompressed() const;
+    virtual bool UsesCompressedControlPoints() const;
 
 public:
     virtual unsigned int GetAllocatedSize(unsigned short usChannel) const;
@@ -508,12 +508,12 @@ public:
 // src: PC_PDB_2019 0x141c55d20
 unsigned int NiBSplineInterpolator::GetAllocatedSize(unsigned short usChannel) const
 {
-    if (IsCompressed())
+    if (UsesCompressedControlPoints())
     {
-        return static_cast<unsigned int>(sizeof(short) * (GetControlPointCount(usChannel) * GetControlPointDimension(usChannel)));
+        return static_cast<unsigned int>(sizeof(short) * (GetDimension(usChannel) * GetControlPointCount(usChannel)));
     }
 
-    return static_cast<unsigned int>(sizeof(float) * (GetControlPointCount(usChannel) * GetControlPointDimension(usChannel)));
+    return static_cast<unsigned int>(sizeof(float) * (GetDimension(usChannel) * GetControlPointCount(usChannel)));
 }
 }   // namespace ns_NiBSplineInterpolator_GetAllocatedSize
 

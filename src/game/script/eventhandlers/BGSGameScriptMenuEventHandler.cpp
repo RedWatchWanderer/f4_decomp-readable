@@ -4424,7 +4424,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4443,7 +4443,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4657,7 +4657,7 @@ struct BSStorage
 	virtual void GetPosition();
 	virtual void Seek();
 	virtual void Read();
-	virtual int WriteRaw(uint32_t a_size, const void* a_data);
+	virtual int Write(uint32_t a_size, const void* a_data);
 
 	void* unk08;
 	StreamBuffer* upStreamBuffer;
@@ -4685,7 +4685,7 @@ int BSStorage::Write(const T& a_value)
 	}
 	else
 	{
-		result = WriteRaw(sizeof(T), &a_value);
+		result = Write(sizeof(T), &a_value);
 	}
 	return result;
 }

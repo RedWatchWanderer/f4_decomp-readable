@@ -1277,7 +1277,7 @@ namespace ns_BSFaceGenPendingHeadData_Attach_BSFaceGenManager {
 struct NiRefObject
 {
     virtual void Reserved();
-    virtual void ReleaseObject();
+    virtual void DeleteThis();
 
     volatile long m_uiRefCount;
 
@@ -1285,7 +1285,7 @@ struct NiRefObject
     {
         if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
         {
-            ReleaseObject();
+            DeleteThis();
         }
     }
 };
@@ -1467,7 +1467,7 @@ struct RenderProperty
 {
     virtual void Destroy();
     virtual void Release();
-    virtual const RuntimeType* GetRuntimeType() const;
+    virtual const RuntimeType* GetRTTI() const;
 
     uint8_t propertyData[0x50];
     BSLightingShaderMaterialBase* material;
@@ -1491,7 +1491,7 @@ int32_t RenderVisitor::BSFaceGenManager_lambda_32f222b5_operator_call(RenderObje
     if (apGeom)
     {
         RenderProperty* pprop = apGeom->property;
-        if (pprop && pprop->GetRuntimeType() == &BSLightingShaderProperty_ms_RTTI)
+        if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
         {
             BSLightingShaderMaterialBase* pmat = pprop->material;
             if (pmat && (pmat->GetKind() == 5 || pmat->GetKind() == 4))
@@ -5118,11 +5118,11 @@ namespace ns_atexit_BSFaceGenManager_bApplyWrinkles {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5147,7 +5147,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5166,11 +5165,11 @@ namespace ns_atexit_BSFaceGenManager_bDisableCustomFaceGeneration {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5195,7 +5194,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5214,11 +5212,11 @@ namespace ns_atexit_BSFaceGenManager_bLoadBackgroundFaceGen {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5243,7 +5241,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5262,11 +5259,11 @@ namespace ns_atexit_BSFaceGenManager_bUseCustomizationMorphs {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5291,7 +5288,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5310,11 +5306,11 @@ namespace ns_atexit_BSFaceGenManager_bUseEyeEnvMapping {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5339,7 +5335,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5358,11 +5353,11 @@ namespace ns_atexit_BSFaceGenManager_bUseFaceGenPreprocessedHeads {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5387,7 +5382,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5406,11 +5400,11 @@ namespace ns_atexit_BSFaceGenManager_bUseMultiThreadedFaceGen {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5435,7 +5429,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5454,11 +5447,11 @@ namespace ns_atexit_BSFaceGenManager_bUseRaceMorph {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5483,7 +5476,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5502,11 +5494,11 @@ namespace ns_atexit_BSFaceGenManager_fLodDistance {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5531,7 +5523,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5550,11 +5541,11 @@ namespace ns_atexit_BSFaceGenManager_fTalkingDistance {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5579,7 +5570,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5598,11 +5588,11 @@ namespace ns_atexit_BSFaceGenManager_uiNumActorsAllowedToMorph {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5627,7 +5617,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

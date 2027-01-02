@@ -174,11 +174,11 @@ CombatAimController::CombatAimController(void* apCombatController, uint32_t aePr
 namespace ns_CombatAimController_IsTargetKnown {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class TESObjectREFR {
@@ -294,11 +294,11 @@ bool CombatAimController::IsTargetKnown(float afTime) const {
 namespace ns_CombatAimController_IsTargetSuspected {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class TESObjectREFR {
@@ -1566,9 +1566,9 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
 namespace ns_CombatProjectileAimController_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
-  void destroyNow() throw() { destroy(); }
+  void destroyNow() throw() { DeleteThis(); }
   void release() throw() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       destroyNow();
@@ -1687,11 +1687,11 @@ void CombatProjectileAimController::Update() {
 namespace ns_CombatProjectileAimController_CheckAim_float {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class TESObjectREFR {
@@ -1835,7 +1835,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteObject();  // name is a guess (slot 1, called when the count reaches zero)
+    virtual void DeleteThis();  // name is a guess (slot 1, called when the count reaches zero)
 
     unsigned int uiRefCount;  // +08 name is a guess
 };
@@ -1847,7 +1847,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteObject();
+            DeleteThis();
     }
 };
 

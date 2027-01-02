@@ -888,6 +888,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::Find(NiAVObject* apRoot, int aDepth)
 }   // namespace ns_BSFlattenedBoneTree_Find_2
 
 // @f4 0x141ba2030  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:192
+class NiRTTI;
 namespace ns_BSFlattenedBoneTree_ctor {
 extern int BSTScatterTableKernel_deadbeef_BSFixedString_int;
 
@@ -897,6 +898,8 @@ class NiNode {
 public:
     NiNode(unsigned int flags);
     virtual ~NiNode();
+    virtual void DeleteThis();
+    virtual const void* GetRTTI() const;
     unsigned char unk08[0x138];
 };
 
@@ -2116,8 +2119,8 @@ bool IsCollapsibleNodeType(NiObject* apObj)
 
 // @f4 0x141ba3510  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree {
-struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType(); bool NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type); };
-bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* pkRTTI) { return GetType()==pkRTTI; }
+struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetRTTI(); bool NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type); };
+bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* pkRTTI) { return GetRTTI()==pkRTTI; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree
 
 // @f4 0x141ba3530  gamebryo/corelibs/nimain/NiObject.h:152

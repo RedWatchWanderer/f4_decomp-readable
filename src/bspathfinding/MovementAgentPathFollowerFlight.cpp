@@ -798,13 +798,17 @@ namespace ns_MovementAgentPathFollowerFlight_SaveGame {
 // 12 and 13 two kinds of handle)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void DoWriteNumericID();
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0; virtual void DoWriteNumericID();
     virtual void DoWritePathingRequest(const void* handle);
     virtual void DoWritePathingSolution(const void* handle);
 };
@@ -831,14 +835,14 @@ void BSPathingFaceTarget_Write(void* value, BSPathingStreamWrite* stream);   // 
 // agent's values, its two handles and the members at +0x78 and +0xC0.
 void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* agent, BSPathingStreamWrite* arStream)
 {
-    arStream->WriteUInt32(agent->State_ePathFollowerState);
-    arStream->WriteFloat(agent->fApproximateSolutionDistance);
-    arStream->WriteFloat(agent->fSolutionDistanceTraveled);
+    arStream->DoWrite(agent->State_ePathFollowerState);
+    arStream->DoWrite(agent->fApproximateSolutionDistance);
+    arStream->DoWrite(agent->fSolutionDistanceTraveled);
     arStream->DoWritePathingRequest(agent->spRequest);
     arStream->DoWritePathingSolution(agent->spPath);
-    arStream->WriteFloat(agent->State_fCurveDistanceTraveled);
-    arStream->WriteUInt32(agent->uiCurPathNodeIndex);
-    arStream->WriteUInt32(agent->uiLastPathNodeIndex);
+    arStream->DoWrite(agent->State_fCurveDistanceTraveled);
+    arStream->DoWrite(agent->uiCurPathNodeIndex);
+    arStream->DoWrite(agent->uiLastPathNodeIndex);
     WriteBezierCurve(arStream, agent->unk78);
     BSPathingFaceTarget_Write(agent->unkC0, arStream);
 }
@@ -849,17 +853,17 @@ void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* a
 // 13 and 14 two kinds of handle)
 class FlightLoadStream {
 public:
-    virtual void v00();
-    virtual void ReadFloat(float* value);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
+    virtual bool DoRead(bool &) = 0;
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float* value);
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void v11();
     virtual void v12();
     virtual void DoReadPathingRequest(void* handle);
@@ -890,16 +894,16 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
 {
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        stream->DoRead(&value);
         agent->State_ePathFollowerState = value;
     }
-    stream->ReadFloat(&agent->fApproximateSolutionDistance);
-    stream->ReadFloat(&agent->fSolutionDistanceTraveled);
+    stream->DoRead(&agent->fApproximateSolutionDistance);
+    stream->DoRead(&agent->fSolutionDistanceTraveled);
     stream->DoReadPathingRequest(agent->unk58);
     stream->DoReadPathingSolution(agent->unk60);
-    stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
-    stream->ReadUInt32(&agent->uiCurPathNodeIndex);
-    stream->ReadUInt32(&agent->uiLastPathNodeIndex);
+    stream->DoRead(&agent->State_fCurveDistanceTraveled);
+    stream->DoRead(&agent->uiCurPathNodeIndex);
+    stream->DoRead(&agent->uiLastPathNodeIndex);
     ReadBezierCurve(stream, agent->unk78);
     BSPathingFaceTarget_Read(agent->unkC0, stream);
 }
@@ -908,11 +912,11 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
 namespace ns_WriteBezierCurve {
 // Serialization methods, in vtable order.  src: PDB 1.10.155
 struct BSPathingStreamWrite {
+    virtual void DoWrite(uint32_t count) = 0;
+    virtual void DoWrite(int64_t value) = 0;
+    virtual void DoWrite(uint64_t value) = 0;
+    virtual void DoWrite(float value) = 0;
     virtual void DoWrite(const void* value) = 0;
-    virtual void DoWrite_2(float value) = 0;
-    virtual void DoWrite_3(uint64_t value) = 0;
-    virtual void DoWrite_4(int64_t value) = 0;
-    virtual void DoWrite_5(uint32_t count) = 0;
 };
 
 // src: PDB 1.10.155  BSBezierCurve::PointsA / SamplesA
@@ -928,21 +932,21 @@ struct BSBezierCurve {
 void WriteBezierCurve(BSPathingStreamWrite& arStream, const BSBezierCurve& arCurve)
 {
     uint32_t iSize = arCurve.PointsA.size;
-    arStream.DoWrite_5(iSize);
+    arStream.DoWrite(iSize);
     if (iSize != 0) {
         uintptr_t points = (uintptr_t)arCurve.PointsA.data;
         uintptr_t offset = 0;
         uint64_t remaining = iSize;
         do {
             points = (uintptr_t)arCurve.PointsA.data;
-            arStream.DoWrite_2(*(const float*)(offset + points));
-            arStream.DoWrite_2(*(const float*)(offset + points + 4));
-            arStream.DoWrite_2(*(const float*)(offset + points + 8));
+            arStream.DoWrite(*(const float*)(offset + points));
+            arStream.DoWrite(*(const float*)(offset + points + 4));
+            arStream.DoWrite(*(const float*)(offset + points + 8));
             offset += 12;
             --remaining;
         } while (remaining != 0);
     }
-    arStream.DoWrite_5(arCurve.SamplesA.size);
+    arStream.DoWrite(arCurve.SamplesA.size);
 }
 }   // namespace ns_WriteBezierCurve
 
@@ -976,13 +980,16 @@ class MovementAgentPathFollowerFlight;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1047,13 +1054,16 @@ class MovementAgentPathFollowerFlight;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

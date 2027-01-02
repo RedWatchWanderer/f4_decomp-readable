@@ -532,7 +532,7 @@ public:
     virtual void vfn02();
     virtual void vfn03();
     virtual void vfn04();
-    virtual void CopyFrom(const BGSAttachParentArray* other, void* owner);
+    virtual void CopyComponent(const BGSAttachParentArray* other, void* owner);
 };
 
 struct HeapManager
@@ -796,7 +796,7 @@ void TESNPC_Copy(TESNPC* form, TESNPC* source)
     BGSNativeTerminalForm_CopyComponent(form->component208, source->component208);
     BGSSkinForm_CopyComponent(form->component148, source->component148);
     form->component30.CopyComponent(source->GetObjectTemplate(), form);
-    form->component220.CopyFrom(&source->component220, form);
+    form->component220.CopyComponent(&source->component220, form);
     BGSForcedLocRefType_CopyComponent_TESForm(form->component1F8, source->component1F8, form);
     form->unk238 = source->unk238;
     BSFixedStringCS_operator_assign(form->ShortName, source->ShortName);

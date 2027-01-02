@@ -7020,7 +7020,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -7280,7 +7280,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;

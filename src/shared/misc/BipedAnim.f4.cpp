@@ -1685,7 +1685,7 @@ public:
     virtual void unknown458();
     virtual void unknown460();
     virtual void unknown468();
-    virtual bool unknown470();   // slot 142 (+0x470)
+    virtual bool Is3rdPersonVisible();   // slot 142 (+0x470)
     virtual void unknown478();
     virtual void unknown480();
     virtual void unknown488();
@@ -2763,7 +2763,7 @@ void BipedAnim::LoadBipedParts()
                                             {
                                                 pAttached = pNode;
                                                 AttachToParent(pRoot, pNode, 0, spthis, (BIPED_OBJECT)n);
-                                                if (spactorRef != TESObjectREFR::pPlayerRefr || (pPlayer->unknown470() ^ bFirstPerson) != 0)
+                                                if (spactorRef != TESObjectREFR::pPlayerRefr || (pPlayer->Is3rdPersonVisible() ^ bFirstPerson) != 0)
                                                     TESObjectREFR_AddMasterParticleAddonNodes(pNode, false);
                                                 if (n >= 32 && (n <= 39 || (unsigned int)(n - 41) <= 2) && pActor->pCurrentProcess)
                                                     pActor->pCurrentProcess->ForceWeaponDrawnSheathed(spthis, pActor, (BIPED_OBJECT)n);
@@ -3638,7 +3638,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -3649,7 +3649,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

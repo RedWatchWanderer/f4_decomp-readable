@@ -1633,11 +1633,11 @@ public:
     // The base constructor takes the parent address as an unsigned 64-bit value.
     PipboyValue(unsigned __int64 parent);
     virtual ~PipboyValue();
-    virtual void CleanDirtyToGame();
+    virtual void ClearDirtyToGame();
     virtual void Serialize(JsonValue *);
     virtual void SerializeChanges(BinarySerializer *, bool);
     virtual unsigned char GetType();
-    virtual void ValueChanged();
+    virtual void OnValueChanged();
     unsigned id;
     bool dirtyGame, dirtyCompanion;
     PipboyValue *parent;
@@ -1651,7 +1651,7 @@ public:
     void set(T replacement) {
         if (value != replacement) {
             value = replacement;
-            ValueChanged();
+            OnValueChanged();
         }
     }
 };
@@ -1762,7 +1762,7 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
         BSFixedStringCS &string = *BSFixedStringCS_ctor_char(&temp, text);
         if (member->value.pData != string.pData) {
             member->value = string;
-            member->ValueChanged();
+            member->OnValueChanged();
         }
         BSFixedStringCS_dtor(&string);
     }
@@ -1893,7 +1893,7 @@ struct PipboyValueBase {
     virtual void VFunc2() = 0;
     virtual void VFunc3() = 0;
     virtual void VFunc4() = 0;
-    virtual void NotifyChanged() = 0;
+    virtual void OnValueChanged() = 0;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -1904,7 +1904,7 @@ struct PipboyPrimitiveValue_bool : PipboyValueBase {
     void SetValue(bool newValue) {
         if (Value != newValue) {
             Value = newValue;
-            NotifyChanged();
+            OnValueChanged();
         }
     }
 };
@@ -1915,7 +1915,7 @@ struct PipboyPrimitiveValue_BSFixedStringCS : PipboyValueBase {
     void SetValue(BSFixedStringCS newValue) {
         if (Value.pData != newValue.pData) {
             Value = newValue;
-            NotifyChanged();
+            OnValueChanged();
         }
     }
 };

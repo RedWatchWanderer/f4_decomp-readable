@@ -4074,7 +4074,7 @@ namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode {
 class NiRTTI;
 class NiCullingProcess {
 public:
-    virtual void* Get();  // slot 0
+    virtual void* GetRTTI();  // slot 0
 public:
     bool IsExactKindOf(const NiRTTI* expected);
 };
@@ -4082,7 +4082,7 @@ public:
 // True when slot 0 returns the given pointer.
 bool NiCullingProcess::IsExactKindOf(const NiRTTI* pkRTTI)
 {
-    return Get() == pkRTTI;
+    return GetRTTI() == pkRTTI;
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode
 
@@ -4091,7 +4091,7 @@ namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2 {
 class NiRTTI;
 class NiCullingProcess {
 public:
-    virtual void* Get();  // slot 0
+    virtual void* GetRTTI();  // slot 0
 };
 
 // True when the other object exists and slot 0 returns this one.
@@ -4100,7 +4100,7 @@ bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* pkRTTI, NiCullingPro
     if (!pkObject) {
         return false;
     }
-    return pkObject->Get() == pkRTTI;
+    return pkObject->GetRTTI() == pkRTTI;
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2
 

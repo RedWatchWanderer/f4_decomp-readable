@@ -270,7 +270,7 @@ class Pathing : public BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer<Pa
 public:
   Pathing();
   virtual ~Pathing();
-  virtual unsigned ProcessEvent(const CellAttachDetachEvent &aEvent, BSTEventSource<CellAttachDetachEvent> *apSource);
+  virtual unsigned ProcessEvent(const CellAttachDetachEvent &aEvent, BSTEventSource<CellAttachDetachEvent> *apSource);  // original: GetPotentialNavMeshInfoForLocation(const BSPathingCell &)
 
   CellLock CellCacheLock;
   BSTHashMap<PathingCellInfo, BSTSmartPointer<PathingCell> > LoadedCells;

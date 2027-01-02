@@ -97,7 +97,7 @@ public:
 	virtual void v00(); virtual void Copy(); virtual void Compare(); virtual void Save();
 	virtual void Load(); virtual void InitItem(); virtual void Validate(); virtual void ValidateExecState();
 	virtual void CreateExecState();
-	virtual void Base_Process(BGSProcessContext& arContext) const;
+	virtual void InitExecState(BGSProcessContext& arContext) const;
 	virtual void InitActorLocation(); virtual void InitActorAnimPose();
 	virtual void Process(BGSProcessContext& arContext) const;
 
@@ -150,7 +150,7 @@ void BGSProcedureSandbox::Process(BGSProcessContext& arContext) const
 		rexecState.fMaxWander = -std::abs(GetFloat(15, arContext, fSandboxCylinderBottom_uValue_str));
 		rexecState.Process(arContext);
 	} else {
-		Base_Process(arContext);
+		InitExecState(arContext);
 		if (rexecState.pTarget && rexecState.pTarget->IsValid())
 			rexecState.Process(arContext);
 	}

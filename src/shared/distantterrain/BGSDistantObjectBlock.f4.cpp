@@ -707,7 +707,7 @@ public:
     virtual BSDynamicTriShape* AsDynamicTriShape();
     virtual BSMeshLODTriShape* AsMeshLODTriShape();
     virtual NiObject* QueryType12();
-    virtual BSSubIndexTriShape* AsSubIndexTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
     virtual NiObject* QueryType14();
     virtual NiObject* QueryType15();
     virtual NiObject* QueryType16();
@@ -863,7 +863,7 @@ void BGSDistantObjectBlock::UpdateToggles()
             BSSubIndexTriShape* pmesh;
             if (i < count) {
                 const NiAVObject* object = root->GetAt(i);
-                pmesh = object->AsNode()->GetAt(0)->AsSubIndexTriShape();
+                pmesh = object->AsNode()->GetAt(0)->IsSubIndexTriShape();
             } else {
                 pmesh = 0;
             }

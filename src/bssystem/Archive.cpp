@@ -2508,7 +2508,7 @@ public:
     virtual void Unk02();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint64_t size);
+    virtual uint64_t DoRead(void* buffer, uint64_t size);
     virtual void DoWrite();
     virtual void Seek(uint64_t size);
 
@@ -2517,7 +2517,7 @@ public:
 
 // Skips size bytes by reading them into nowhere.
 void CompressedArchiveFile::Seek(uint64_t aiOffset) {
-    position += Read(0, aiOffset);
+    position += DoRead(0, aiOffset);
 }
 }   // namespace ns_CompressedArchiveFile_Seek_int
 

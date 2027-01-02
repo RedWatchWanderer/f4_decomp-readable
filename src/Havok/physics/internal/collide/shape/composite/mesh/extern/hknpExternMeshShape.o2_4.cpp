@@ -196,7 +196,7 @@ public:
 	virtual void pad3();
 	virtual void pad4();
 	virtual void pad5();
-	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
+	virtual hkUint16 getTriangleShapeTag(hkUint32 leafKey) const;
 };
 
 class hknpExternMeshShape
@@ -328,7 +328,7 @@ namespace hknpExternMeshShapeInternals
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
 				hknpQueryFilterData filterData = *m_targetShapeFilterData;
-				hkUint16 shapeTag = m_targetShape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(leafKey);
 				m_shapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::AABB_QUERY,
@@ -694,7 +694,7 @@ public:
 	virtual void pad3();
 	virtual void pad4();
 	virtual void pad5();
-	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
+	virtual hkUint16 getTriangleShapeTag(hkUint32 leafKey) const;
 };
 
 class hknpExternMeshShape
@@ -828,7 +828,7 @@ namespace hknpExternMeshShapeInternals
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
 				hknpQueryFilterData filterData = *m_targetShapeFilterData;
-				hkUint16 shapeTag = m_shape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_shape->m_geometry->getTriangleShapeTag(leafKey);
 				m_shapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::AABB_QUERY,

@@ -87,12 +87,12 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes);
-    virtual unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes);   // slot 6
+    virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes);   // slot 6
 
     // Writes the bytes and advances the position by what was written.
     unsigned __int64 BinaryWrite(const void* apBuffer, unsigned __int64 auiBytes)
     {
-        const unsigned __int64 uiWritten = Write(apBuffer, auiBytes);
+        const unsigned __int64 uiWritten = DoWrite(apBuffer, auiBytes);
         m_uiAbsoluteCurrentPos += uiWritten;
         return uiWritten;
     }

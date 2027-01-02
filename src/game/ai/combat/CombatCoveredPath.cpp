@@ -291,6 +291,7 @@ class NiRefObject
 {
 public:
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
     virtual void* DeleteThis(uint32_t flags);
 
     long refCount;
@@ -1488,8 +1489,8 @@ public:
     virtual void Update() = 0;
     virtual void Queue() = 0;
     virtual void Start() = 0;
-    virtual void* GetPathDestination(unsigned int index) = 0;
     virtual bool GetPathDestination(BSPathingLocation& location) const = 0;
+    virtual void* GetPathDestination(unsigned int index) = 0;
     virtual bool GetPathDistance(float& distance) const = 0;
     virtual bool CheckFinalPathSegment() const = 0;
     virtual bool CalculatePathLocation(float distance, NiPoint3& location) const = 0;
@@ -5204,13 +5205,16 @@ class CombatPathingRequestCovered;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -5278,13 +5282,16 @@ class CombatPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -5330,13 +5337,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -5382,13 +5392,16 @@ class CombatPathingRequestCovered;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9103,7 +9116,7 @@ public:
     virtual void Reset();
     virtual void Begin();
     virtual void End();
-    virtual void Visit(CombatEntry& entry, float elapsed);
+    virtual void AddStartNode(CombatEntry& entry, float elapsed);
 
     void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard(const CombatEntries& entries);
 };
@@ -9114,7 +9127,7 @@ void CombatEntryVisitor::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPol
     CombatEntry* end = entries.Iterator(entries.count);
     while (current != end)
     {
-        Visit(*current, 0.0f);
+        AddStartNode(*current, 0.0f);
         ++current;
     }
 }
@@ -9183,7 +9196,7 @@ struct EntryProcessor
     virtual ~EntryProcessor();
     virtual void BeginProcessing();
     virtual void EndProcessing();
-    virtual void Process(const Entry& entry, float weight);
+    virtual void AddStartNode(const Entry& entry, float weight);
 
     void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(const BSScrapArray_BSFastNavmeshTriLocation& source);
 };
@@ -9194,7 +9207,7 @@ void EntryProcessor::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyS
     const Entry* current = arStartNodeArray.GetIterator(0, count);
     const Entry* end = arStartNodeArray.GetIterator(count, count);
     for (; current != end; ++current)
-        Process(*current, 0.0f);
+        AddStartNode(*current, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard
 
@@ -11790,7 +11803,7 @@ public:
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
     virtual void GetRequest();
-    virtual NiRefObject* GetOwner();
+    virtual NiRefObject* GetPathingRequest();
 
     void CombatSharedPathT_CombatCoveredPath_LoadGame(BGSLoadGameBuffer* buffer);
 
@@ -11810,7 +11823,7 @@ void CombatCoveredPathT::CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPat
         BSPathingRequest* sppath = 0;
         reinterpret_cast<BSPathingStreamRead*>(&stream)->DoReadPathingSolution(sppath);
         CombatPathRef owner;
-        owner.Set(GetOwner());
+        owner.Set(GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_SetPath(this, owner, sppath);
         owner.Release();
         BSPathingRequest* current = sppath;
@@ -11821,7 +11834,7 @@ void CombatCoveredPathT::CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPat
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
         CombatPathRef owner;
-        owner.Set(GetOwner());
+        owner.Set(GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_QueueRequest(this, owner);
         owner.Release();
     }
@@ -12971,7 +12984,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyTu
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -13227,7 +13240,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyCo
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -13480,7 +13493,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicySt
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -13720,7 +13733,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyT
                     NodeArray.Add(NodeArray[0]);
                 }
                 CombatPathingRequest* req = spRequest;
-                float radius = pBuilder->GetActorRadius();
+                float radius = pBuilder->GetGoalRadius();
                 if (req->CheckSearchArea(goalLocation) &&
                     !req->CheckLocationBlocked(goalLocation, radius)) {
                     NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -13965,7 +13978,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyS
                     NodeArray.Add(NodeArray[0]);
                 }
                 CombatPathingRequest* req = spRequest;
-                float radius = pBuilder->GetActorRadius();
+                float radius = pBuilder->GetGoalRadius();
                 if (req->CheckSearchArea(goalLocation) &&
                     !req->CheckLocationBlocked(goalLocation, radius)) {
                     NodeArray[NodeArray.size - 1].Location = goalLocation;

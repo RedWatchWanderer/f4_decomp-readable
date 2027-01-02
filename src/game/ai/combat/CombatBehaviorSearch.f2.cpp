@@ -247,9 +247,9 @@ public:
   virtual void Queue();
   virtual void Start();
   virtual void Slot8();
-  virtual bool GetDestination(BSPathingLocation &) const;
+  virtual bool GetPathDestination(BSPathingLocation &) const;
   virtual void GetPathDistance();
-  virtual bool HasDestination() const;
+  virtual bool CheckFinalPathSegment() const;
   virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
@@ -289,8 +289,8 @@ void CombatBehaviorSearch::Update() throw() {
                   (attacker->nGunState == 6 || attacker->nGunState == 8) &&
                   attacker->IsAttackReady();
     if (group->spPathingLOSGridMap &&
-        (aiming || spPath.ptr->HasDestination()) &&
-        spPath.ptr->GetDestination(destination)) {
+        (aiming || spPath.ptr->CheckFinalPathSegment()) &&
+        spPath.ptr->GetPathDestination(destination)) {
       float radius = aiming ? fCombatSearchCheckDestinationCoverDistance_uValue_str : fCombatSearchCheckDestinationDistanceMax_uValue_str;
       float fsquaredDistance = CombatUtilities::CalculateDistanceSquared(
           attacker, destination.Location);
@@ -3047,7 +3047,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
@@ -3229,7 +3229,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
@@ -3415,7 +3415,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
@@ -3595,7 +3595,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {
@@ -3777,7 +3777,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (frontier.index.find(key, node)) {
@@ -3951,7 +3951,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           BSTBTreePolicy &index = search->frontierState.index;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (index.find(key, node)) {

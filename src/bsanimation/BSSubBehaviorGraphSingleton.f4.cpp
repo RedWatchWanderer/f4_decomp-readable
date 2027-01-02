@@ -1375,7 +1375,7 @@ class hkRootLevelContainer;
 class BSAnimationDBData {
 public:
     virtual ~BSAnimationDBData();
-    virtual const BSFixedString& GetDataName() const = 0;
+    virtual const BSFixedString& GetDBDataTypeImpl() const = 0;
 };
 namespace BShkbHkxDB {
 struct DBTraits;
@@ -1717,7 +1717,7 @@ struct LoadAppropriateDataFunctor {
 BSContainer::ForEachResult LoadAppropriateDataFunctor::operator()(const BSFixedString& arName, const AnimationHandle& arHandle) {
     hkRootLevelContainer *container;
     if (arHandle.IsLoaded() && arHandle.pEntry->Data &&
-        arHandle.pEntry->Data->GetDataName().pData == BShkbHkxDBUtils::QhkxDBDataName().pData) {
+        arHandle.pEntry->Data->GetDBDataTypeImpl().pData == BShkbHkxDBUtils::QhkxDBDataName().pData) {
         BShkbHkxDB::hkxDBData *data = static_cast<BShkbHkxDB::hkxDBData*>(arHandle.pEntry->Data);
         container = data ? data->pContainer : 0;
     } else {

@@ -591,7 +591,7 @@ namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_SetSize {
 struct CombatCluster
 {
     virtual void OnZeroRefs() = 0;  // src: PDB 1.10.155
-    virtual void Release() = 0;     // src: PDB 1.10.155
+    virtual void DeleteThis() = 0;     // src: PDB 1.10.155
     long m_uiRefCount;
 };
 
@@ -637,7 +637,7 @@ bool CombatMemberArray::BSTArray_CombatMember_BSTArrayHeapAllocator_SetSize(unsi
                     {
                         long newRefCount = _InterlockedDecrement(&object->m_uiRefCount);
                         if (newRefCount == 0)
-                            object->Release();
+                            object->DeleteThis();
                     }
                     slot += 3;
                     --remaining;

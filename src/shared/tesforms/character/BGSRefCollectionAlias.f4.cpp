@@ -108,7 +108,7 @@ public:
     virtual void Load();
     virtual void InitItem();
     virtual const BSFixedString& QType() const;
-    virtual TESQuest* GetExternalQuest() const;
+    virtual TESQuest* QExternalQuest() const;
 
     BSFixedString AliasName;
     TESQuest* pOwningQuest;
@@ -193,7 +193,7 @@ public:
 void BGSRefCollectionAlias::UpdateFromExternalAlias() const
 {
     if (pOwningQuest && pOwningQuest->IsInitialized()) {
-        TESQuest* pExternalQuest = GetExternalQuest();
+        TESQuest* pExternalQuest = QExternalQuest();
         if (pExternalQuest && pExternalQuest->IsInitialized() && !pExternalQuest->spPromoteTask) {
             BSScrapArray<ObjectRefHandle> addrefA(16);
             pExternalQuest->ForEachRefInCollection(fillType == 5 ? uiExternalAliasID : 0xffffffff, AddExternalRefs(addrefA));

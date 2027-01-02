@@ -1776,7 +1776,7 @@ struct PowerArmorModMenu {
     virtual void QCurrentModChoiceData();
     virtual void ShowBuildFailureMessage();
     virtual void TryCreate();
-    virtual int SelectMod(const PowerArmorModEntry& entry);
+    virtual int GetInventoryEntryEquipState(const PowerArmorModEntry& entry);
 
     char unknown[0x3c8];
     PowerArmorModEntries InvInterface_StackedEntriesA;
@@ -1798,7 +1798,7 @@ void PowerArmorModMenu::ToggleItemEquipped()
     } else {
         entry = &InventoryUserUIInterface_INVALID_ENTRY;
     }
-    if (SelectMod(*entry) == 1) {
+    if (GetInventoryEntryEquipState(*entry) == 1) {
         PowerArmorModMenu_UnequipSelectedItem(this);
     } else {
         PowerArmorModMenu_EquipSelectedItem(this);
@@ -1841,8 +1841,8 @@ public:
     virtual void TryCreate();
     virtual void GetInventoryEntryEquipState();
     virtual void ShowCurrent3D();
-    virtual void* Get();
-    virtual void Apply(void* a, void* b);
+    virtual void* GetCurrentObj();
+    virtual void FindWeaponMods(void* a, void* b);
 
     void PowerArmorModMenu_UpdateModChoiceList();
     void ExamineMenu_UpdateModChoiceList();
@@ -1859,7 +1859,7 @@ void PowerArmorModMenu::PowerArmorModMenu_UpdateModChoiceList()
 {
     if (SlotObjects_pBuffer)
         SlotObjects_iSize = 0;
-    Apply(Get(), ModSlotList_pObjectInterface);
+    FindWeaponMods(GetCurrentObj(), ModSlotList_pObjectInterface);
     ExamineMenu_UpdateModChoiceList();
 }
 }   // namespace ns_PowerArmorModMenu_UpdateModChoiceList

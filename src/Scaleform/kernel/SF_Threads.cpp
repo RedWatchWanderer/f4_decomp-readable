@@ -1083,7 +1083,7 @@ public:
     virtual ~AcquireInterface();
     virtual void Slot1();
     virtual bool TryAcquire();      // 0x10
-    virtual void Acquire();         // 0x18
+    virtual void TryAcquireCommit();         // 0x18
     virtual void CancelAcquire();   // 0x20
 };
 
@@ -1099,7 +1099,7 @@ bool AcquireInterface_TryAcquireAll(AcquireInterface** pacquireList, unsigned in
     if (i == waitCount)
     {
         for (i = 0; i < waitCount; i++)
-            pacquireList[i]->Acquire();
+            pacquireList[i]->TryAcquireCommit();
         return true;
     }
     while (i > 0)

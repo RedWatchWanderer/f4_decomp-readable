@@ -355,7 +355,7 @@ public:
     virtual void CopyTo(BSPathingRequest*) const;
     virtual void Write(BSPathingStreamWrite&) const;
     virtual void Read(BSPathingStreamRead&);
-    virtual void OnRead();
+    virtual void CheckValid();
     virtual void OnUpdate();
     virtual bool UpdateRequest();
 

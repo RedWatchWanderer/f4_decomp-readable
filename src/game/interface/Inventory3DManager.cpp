@@ -2310,7 +2310,7 @@ class BGSMenuDisplayObject {
   virtual void InitComponent();
   virtual void vfunc5();
   virtual void vfunc6();
-  virtual TESBoundObject* GetBoundObject();
+  virtual TESBoundObject* GetMenuDisplayObject();
 };
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -2336,7 +2336,7 @@ TESBoundObject* Inventory3DManager::GetBoundObj(TESForm* apItemBase) const {
   if (etype == 0x19 || etype == 0x7b || etype == 0x15) {
     BGSMenuDisplayObject* pdispObj = BGSMenuDisplayObject::GetFormAsMenuDisplayObject(apItemBase);
     if (pdispObj)
-      return pdispObj->GetBoundObject();
+      return pdispObj->GetMenuDisplayObject();
     return 0;
   }
   if (etype == 0x2b)

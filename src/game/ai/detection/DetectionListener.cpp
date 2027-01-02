@@ -20,7 +20,7 @@ struct Object
     virtual void unk02();
     virtual void unk03();
     virtual void unk04();
-    virtual void Refresh(); // slot 5
+    virtual void DetectionFinished(); // slot 5
 
     void DetectionCollector_Start();
 
@@ -37,7 +37,7 @@ void Object::DetectionCollector_Start()
     if (KnowledgeArray_iSize == uiCount || (f = uiFlags, ((uint8_t)(f >> 2) & 1) && ((uint8_t)(f >> 3) & 1)))
     {
         uiFlags |= 2;
-        Refresh();
+        DetectionFinished();
     }
     uiFlags |= 1;
 }

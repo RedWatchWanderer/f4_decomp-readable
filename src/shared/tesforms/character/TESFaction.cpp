@@ -468,8 +468,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -591,7 +591,7 @@ bool TESFaction::Load(TESFile* apFile)
             }
             break;
         case 'DNBO':
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 'ETBO':
         case 'LMBO':
@@ -724,7 +724,7 @@ bool TESFaction::Load(TESFile* apFile)
             }
             break;
         case 'NRTP':
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 'PCTS':
             TESForm_LoadSoundTagComponent(this, apFile);
@@ -982,7 +982,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void AddChange(unsigned int);
 	char pad08[0x50];
 	unsigned int data;
 	char pad5c[0xa0];
@@ -1008,12 +1008,12 @@ void TESFaction::SetPCAnEnemy(bool abVal, bool abClearCrime)
 	{
 	data &= 0xfffffff7;
 	}
-	V13(2);
+	AddChange(2);
 	if ((unsigned char)((unsigned char)abVal))
 	{
 	float daysPassedExact = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
 	fPCEnemyFlagTimeStamp = daysPassedExact * 24.0f;
-	V13(0x80000000);
+	AddChange(0x80000000);
 	}
 	else
 	{
@@ -1207,7 +1207,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void AddChange(unsigned int);
 	char pad08[0xe8];
 	unsigned int iMajorCrime;
 public:
@@ -1217,7 +1217,7 @@ public:
 void TESFaction::SetMajorCrime(int aiCount)
 {
 	iMajorCrime = (unsigned int)aiCount;
-	V13(0x80000000);
+	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_SetMajorCrime
 
@@ -1987,7 +1987,7 @@ struct TESFaction
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
 
     uint8_t unk08_pad[0xF8 - sizeof(void*)];
     uint32_t fResistArrestTimeStamp;
@@ -2000,7 +2000,7 @@ void TESFaction::SetUpResistArrestTimeStamp()
     uint32_t bits = *(uint32_t*)&value;
     fResistArrestTimeStamp = bits;
     ProcessLists_AlertGuardsToPlayerResistingArrest(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
-    unk68(0x80000000);
+    AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_SetUpResistArrestTimeStamp
 
@@ -2085,7 +2085,7 @@ public:
     virtual void Unk009();
     virtual void Unk00A();
     virtual void Unk00B();
-    virtual void Unk00C();    virtual void Notify(int32_t what); // 0x68
+    virtual void Unk00C();    virtual void AddChange(int32_t what); // 0x68
 
     void TESFaction_SetFlag(uint32_t mask, bool set);
 
@@ -2099,7 +2099,7 @@ void TESFaction_SetFlag_Object::TESFaction_SetFlag(uint32_t mask, bool set)
         flags |= mask;
     else
         flags &= ~mask;
-    Notify(2);
+    AddChange(2);
 }
 
 // @f4 0x1405a61f0  shared/tesforms/character/TESFaction.cpp:108

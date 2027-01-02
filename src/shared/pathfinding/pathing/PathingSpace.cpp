@@ -167,7 +167,7 @@ class TESObjectCELL;
 class BSPathingSpace
 {
 public:
-    virtual unsigned int QType() const;
+    virtual unsigned int GetType() const;
     virtual void Unk01();
     virtual void GetFlightMaximumHeightAtPosition();
     virtual ~BSPathingSpace();
@@ -196,7 +196,7 @@ public:
 bool PathingSpace::IsEqual(const BSTSmartPointer<BSPathingSpace>& aspSpace) const
 {
     bool bResult = false;
-    if (aspSpace->QType() == QType()) {
+    if (aspSpace->GetType() == GetType()) {
         BSTSmartPointer<PathingSpace> sppathingSpace(static_cast<PathingSpace*>(aspSpace.get()));
         bResult = sppathingSpace->eType == eType && sppathingSpace->pWorldSpace == pWorldSpace;
     }

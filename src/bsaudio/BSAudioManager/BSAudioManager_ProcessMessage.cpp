@@ -707,7 +707,7 @@ public:
     virtual bool HandleExternalOpen();                            // +0x48
     virtual void Prepare();
     virtual void Copy(BSGameSound* apOther, bool abKeepState);    // +0x58
-    virtual void UpdateLooping();                                 // +0x60
+    virtual void UpdateEmitterPosition();                                 // +0x60
     virtual void Update();
     virtual void DoApplyFrequency();
     virtual void Seek();
@@ -831,7 +831,7 @@ public:
     virtual void ReleaseGameSound(BSGameSound* apSound);                      // +0x20
     virtual void GetSystemName();
     virtual void ApplyReverbType();
-    virtual void SetTime(float afTime);                                   // +0x38
+    virtual void SetSpeedOfSound(float afTime);                                   // +0x38
 
     BSAudioListener* pListener;   // 0x8
 };
@@ -1408,7 +1408,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
     case MSET_AT_LISTENER:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             ptmpSound->SetLooping(apMsg->iData != 0);
-            ptmpSound->UpdateLooping();
+            ptmpSound->UpdateEmitterPosition();
         }
         break;
 
@@ -1661,7 +1661,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
     }
 
     case MSET_SPEED_OF_SOUND:
-        if (uiStateFlags & 1) tPlatformInstanceS->SetTime(static_cast<float>(apMsg->iData));
+        if (uiStateFlags & 1) tPlatformInstanceS->SetSpeedOfSound(static_cast<float>(apMsg->iData));
         break;
 
     case MSET_CATEGORY:

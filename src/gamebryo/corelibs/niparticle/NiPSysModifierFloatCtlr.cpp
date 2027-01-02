@@ -228,7 +228,7 @@ class NiPSysModifierFloatCtlr : public NiPSysModifierCtlr
 {
 public:
     virtual void Update(NiUpdateData& UpdateData);
-    virtual void SetModifierValue(float fValue) = 0;   // 66
+    virtual void SetTargetFloatValue(float fValue) = 0;   // 66
 };
 
 void NiPSysModifierFloatCtlr::Update(NiUpdateData& UpdateData)
@@ -248,7 +248,7 @@ void NiPSysModifierFloatCtlr::Update(NiUpdateData& UpdateData)
         float fValue;
         if (m_spInterpolator->Update(m_fScaledTime, m_pkTarget, fValue))
         {
-            SetModifierValue(fValue);
+            SetTargetFloatValue(fValue);
         }
     }
 }

@@ -426,10 +426,10 @@ public:
     virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
-    virtual void unknown080();
-    virtual void unknown088(int count, uint32_t* values);
-    virtual void unknown090();
     virtual void GetGraphVariableImpl(void* source, uint32_t* values);
+    virtual bool GetGraphVariableImpl(unsigned int, int &) const;
+    virtual void GetGraphVariableImpl(int count, uint32_t* values);
+    virtual bool GetGraphVariableImpl(unsigned int, float &) const;
 };
 
 struct Actor
@@ -441,7 +441,7 @@ struct Actor
 void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
     arActorC->object.GetGraphVariableImpl(FixedStrings_strDirection, target);
-    arActorC->object.unknown088(2, target + 1);
+    arActorC->object.GetGraphVariableImpl(2, target + 1);
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_Reset
 
@@ -588,10 +588,10 @@ public:
     virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
-    virtual void unknown080();
-    virtual void unknown088(int count, uint32_t* values);
-    virtual void unknown090();
     virtual void GetGraphVariableImpl(void* source, uint32_t* values);
+    virtual bool GetGraphVariableImpl(unsigned int, int &) const;
+    virtual void GetGraphVariableImpl(int count, uint32_t* values);
+    virtual bool GetGraphVariableImpl(unsigned int, float &) const;
 };
 
 struct Actor
@@ -603,7 +603,7 @@ struct Actor
 void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
     arActorC->object.GetGraphVariableImpl(FixedStrings_strDirection, target);
-    arActorC->object.unknown088(2, target + 1);
+    arActorC->object.GetGraphVariableImpl(2, target + 1);
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset
 
@@ -773,7 +773,7 @@ public:
     virtual void Unk08(); virtual void Unk09(); virtual void Unk0A(); virtual void Unk0B();
     virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
     virtual void Unk10(); virtual void Unk11(); virtual void Unk12();
-    virtual void* Handle(void* a, void* b); // 0x98
+    virtual void* GetGraphVariableImpl(void* a, void* b); // 0x98
 };
 
 struct ActorCopyGraphVariableChannel_Actor_float_operator_call_Target
@@ -785,7 +785,7 @@ struct ActorCopyGraphVariableChannel_Actor_float_operator_call_Target
 // Reasoned: a forwarding callback (the first and third arguments are not used).
 void* ActorCopyGraphVariableChannel_Actor_float_operator_call(void*, void* a, void*, ActorCopyGraphVariableChannel_Actor_float_operator_call_Target* target, void* b)
 {
-    return target->handler.Handle(a, b);
+    return target->handler.GetGraphVariableImpl(a, b);
 }
 
 // @f4 0x140f63330  game/ai/animation/ActorAnimationChannels.cpp:397
@@ -898,7 +898,7 @@ float RotationSpeedQuadraticSmoother(float current, float target, float* p0, flo
 struct ActorMovementDeltaSmoothedChannel_Actor_float
 {
     virtual void v0();
-    virtual float Compute(void* arg);
+    virtual float GetCurrentMovementDelta(void* arg);
     float LastMovementDelta;        // 0x08
     float ZeroOutMovementDeltaStart;
     float ZeroOutTime;
@@ -911,7 +911,7 @@ struct ActorMovementDeltaSmoothedChannel_Actor_float
 
 void ActorMovementDeltaSmoothedChannel_Actor_float::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arActorC, float* arfVariableToSet)
 {
-    float fmovementDelta = Compute(arActorC);
+    float fmovementDelta = GetCurrentMovementDelta(arActorC);
     float result = RotationSpeedQuadraticSmoother(LastMovementDelta, fmovementDelta, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
     *arfVariableToSet = result;
     float a = result < 0.0f ? -result : result;

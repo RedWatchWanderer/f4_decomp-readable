@@ -751,12 +751,12 @@ void BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableKernel(A* self, 
 // @f4 0x14027da50  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_unsigned_char {
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* allocate(int&);
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* bufAlloc(int&);
  unsigned char* hkMemoryAllocator_bufAlloc_unsigned_char(int& count);
 };
 // Returns byte storage and the actual allocated capacity.
 unsigned char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_char(int& reqNumInOut) {
- int n=reqNumInOut; void* p=allocate(n); reqNumInOut=n; return static_cast<unsigned char*>(p);
+ int n=reqNumInOut; void* p=bufAlloc(n); reqNumInOut=n; return static_cast<unsigned char*>(p);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_unsigned_char
 
@@ -769,7 +769,7 @@ struct hkMemoryAllocator
     virtual void slot0();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* AllocateBufferWithSize(int& bytes);
+    virtual void* bufAlloc(int& bytes);
     Element* hkMemoryAllocator_bufAlloc_hkVector4f(int& count);
 };
 
@@ -778,7 +778,7 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkVector4f(int& reqNumInO
 {
     const int stride = sizeof(Element);
     int n = reqNumInOut * stride;
-    void* p = AllocateBufferWithSize(n);
+    void* p = bufAlloc(n);
     reqNumInOut = n / stride;
     return static_cast<Element*>(p);
 }

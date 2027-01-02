@@ -367,7 +367,7 @@ public:
   static bool GetMatchingTri(const BSFastNavmeshEdgeHandle &arThisEdge,
                              BSFastNavmeshTriHandle &arRetOtherTri);
   virtual ~BSNavmesh();
-  virtual unsigned GetID() const;
+  virtual unsigned QNavmeshID() const;
   BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
   BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
   BSNavmeshTriangle &Triangle(unsigned index) {
@@ -595,7 +595,7 @@ bool NavMeshSearchClosePoint::GetNodeConnections(const Node *apNode,
       continue;
     fcost += apNode->fCost;
     Node *pnode = 0;
-    unsigned key = (traversalData.hToTri.pNavMesh->GetID() << 16) |
+    unsigned key = (traversalData.hToTri.pNavMesh->QNavmeshID() << 16) |
                    traversalData.hToTri.usTriangle;
     switch (GetOrCreateAStarNode(key, fcost, pnode)) {
     case Created:

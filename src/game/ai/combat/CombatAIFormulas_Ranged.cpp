@@ -185,7 +185,7 @@ public:
   virtual void DoGetEulerAngles();
   virtual void DoGetMovementSpeed();
   virtual void DoGetAnimationSpeed();
-  virtual float GetCurrentSpeed() const;
+  virtual float DoGetCurrentSpeed() const;
 };
 
 class TESObjectREFR {};
@@ -318,7 +318,7 @@ float CombatAIFormulas::CalcRangedGunFireWaitTime(Actor *apActor,
                         fCombatRangedGunFireWaitRecoilTimeMax.uValue.f);
   ftime += CrippledTime(*apActor);
   float fmovementSpeedMult = 0.0f;
-  float fcurrentSpeed = apActor->movementState.GetCurrentSpeed();
+  float fcurrentSpeed = apActor->movementState.DoGetCurrentSpeed();
   if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
     float multMin = fCombatRangedGunFireWaitMovementSpeedMultMin.uValue.f;
     fmovementSpeedMult = BSRandom_Float(
@@ -349,7 +349,7 @@ public:
   virtual void DoGetEulerAngles();
   virtual void DoGetMovementSpeed();
   virtual void DoGetAnimationSpeed();
-  virtual float GetCurrentSpeed() const;
+  virtual float DoGetCurrentSpeed() const;
 };
 
 class TESObjectREFR {};
@@ -482,7 +482,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
                         fCombatRangedGunSuppressionFireWaitRecoilTimeMax.uValue.f);
   ftime += CrippledTime(*apActor);
   float fmovementSpeedMult = 0.0f;
-  float fcurrentSpeed = apActor->movementState.GetCurrentSpeed();
+  float fcurrentSpeed = apActor->movementState.DoGetCurrentSpeed();
   if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
     float multMin = fCombatRangedGunFireWaitMovementSpeedMultMin.uValue.f;
     fmovementSpeedMult = BSRandom_Float(
@@ -1103,7 +1103,7 @@ public:
     virtual void unresolvedVfunc4();
     virtual void unresolvedVfunc5();
     virtual void unresolvedVfunc6();
-    virtual float GetMovementSpeed() const;  // src: reasoned from the movement-speed threshold
+    virtual float DoGetCurrentSpeed() const;  // src: reasoned from the movement-speed threshold
 
 private:
     uint32_t movementFlags;
@@ -1360,7 +1360,7 @@ float CombatAIFormulas::CalcRangedGunCooldownTime(Actor* apActor, const BGSObjec
 
     totalCooldown += CalcCrippledCooldown(*apActor);
 
-    const float fcurrentSpeed = apActor->GetMovementSpeed();
+    const float fcurrentSpeed = apActor->DoGetCurrentSpeed();
     float fmovementSpeedMult = 0.0f;
     if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
         const float minMultiplier = fCombatRangedGunCooldownMovementSpeedMultMin.uValue.f;

@@ -75,7 +75,7 @@ inline void NotifyOperation(BSThread* operation, OperationPhase phase)
 struct BSThread
 {
     virtual ~BSThread();
-    virtual uint32_t Execute();
+    virtual uint32_t ThreadProc();
 
     uint32_t BSThread_CallThreadProc();
 };
@@ -83,7 +83,7 @@ struct BSThread
 uint32_t BSThread::BSThread_CallThreadProc()
 {
     NotifyOperation(this, kStarting);
-    uint32_t uires = Execute();
+    uint32_t uires = ThreadProc();
     NotifyOperation(this, kFinished);
     return uires;
 }

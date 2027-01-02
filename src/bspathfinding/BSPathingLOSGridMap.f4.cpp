@@ -625,6 +625,7 @@ public:
         index = cellIndex;
     }
 
+    virtual ~BSPathingLOSGridCell();
     virtual void Read(BSPathingStreamRead& stream);
     virtual void Write(BSPathingStreamWrite& stream) const;
 

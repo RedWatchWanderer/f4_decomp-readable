@@ -4347,7 +4347,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (frontier.index.find(key, node)) {
@@ -4522,7 +4522,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
         if (cost < real_7f7fffff) {
           Frontier &frontier = search->frontierState;
           cost += source->fCost;
-          PathKey key = (arNode.surface.mesh->GetID() << 16) |
+          PathKey key = (arNode.surface.mesh->QNavmeshID() << 16) |
                         static_cast<PathKey>(arNode.surface.triangle);
           NodeUpdate status;
           if (frontier.index.find(key, node)) {
@@ -7387,7 +7387,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlan
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;

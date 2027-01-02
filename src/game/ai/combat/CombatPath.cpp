@@ -312,7 +312,7 @@ public:
     virtual void GetPathType();
     virtual void GetRequestType();
     virtual void BuildRequest();
-    virtual void UpdateMovement();   // slot 22 (+0xb0, name assumed)
+    virtual void UpdateDestination();   // slot 22 (+0xb0, name assumed)
 
     virtual void Update();
 
@@ -363,7 +363,7 @@ void CombatPath::Update()
         UpdatePathState();
         if (IsMoving())
         {
-            UpdateMovement();
+            UpdateDestination();
             NotifyListeners();
         }
         else
@@ -416,7 +416,7 @@ public:
 	virtual void V14();
 	virtual void V15();
 	virtual void V16();
-	virtual CombatPathingRequest* V17();
+	virtual CombatPathingRequest* GetRequest();
 	char pad08[0xc];
 	unsigned int eState;
 public:
@@ -431,7 +431,7 @@ struct CombatPathingRequest
 
 unsigned char CombatPath::QBuildingFailed()
 {
-	CombatPathingRequest* prequest = V17();
+	CombatPathingRequest* prequest = GetRequest();
 	if (eState == ::CombatPath::FAILED)
 	{
 	if (!prequest || !((unsigned char)(prequest->Flags >> 1) & 1))
@@ -2315,7 +2315,7 @@ public:
 	virtual void V14();
 	virtual void V15();
 	virtual void V16();
-	virtual Result0* V17();
+	virtual Result0* GetRequest();
 public:
     void SetSearchRadius(float afArg1);
 };
@@ -2328,7 +2328,7 @@ struct Result0
 
 void CombatPath::SetSearchRadius(float afRadius)
 {
-	Result0* r0 = V17();
+	Result0* r0 = GetRequest();
 	r0->fSearchRadius = afRadius;
 }
 }   // namespace ns_CombatPath_SetSearchRadius
@@ -2435,7 +2435,7 @@ public:
     virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
     virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
     virtual void v80(); virtual void v88();
-    virtual BSPathingRequest* GetObj();
+    virtual BSPathingRequest* GetPathingRequest();
     bool CombatPath_CanRetryPath();
 };
 
@@ -2445,7 +2445,7 @@ bool StaticAvoidNodeManager_IsLocationInAvoidNode(void* global, void* key);
 
 bool CombatPath::CombatPath_CanRetryPath()
 {
-    BSPathingRequest* obj = GetObj();
+    BSPathingRequest* obj = GetPathingRequest();
     if (obj)
         _InterlockedIncrement(&obj->refCount);
     bool result;
@@ -9323,14 +9323,14 @@ struct IMovementState
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
-    virtual void vf25();
+    virtual void DoUpdatePathingRequest();  // original: bool DoUpdatePathingRequest(const BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> &) const
     void UpdatePathingRequest();
 };
 
 
 void IMovementState::UpdatePathingRequest()
 {
-    vf25();
+    DoUpdatePathingRequest();
 }
 }   // namespace ns_IMovementState_UpdatePathingRequest
 

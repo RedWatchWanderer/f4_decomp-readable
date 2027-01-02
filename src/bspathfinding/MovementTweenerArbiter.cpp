@@ -714,7 +714,7 @@ public:
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();
-    virtual const BSFixedString& GetArbiterType() const;
+    virtual const BSFixedString& GetPipelineStage() const;
 
 private:
     std::aligned_storage<16, 8>::type arbiterData;
@@ -764,7 +764,7 @@ bool MovementTweenerArbiter::AddAgent(
 {
     bool bret = false;
     if (aspAgent) {
-        IMovementTweenerAgent* tweener = aspAgent->GetAgentInterface(GetArbiterType());
+        IMovementTweenerAgent* tweener = aspAgent->GetAgentInterface(GetPipelineStage());
         bret = tweener != nullptr;
         if (bret) {
             pAgentsA.PushBack(tweener);
@@ -805,7 +805,7 @@ public:
     virtual ~MovementAgent();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual void* QInterface(void* apType);   // 18
+    virtual void* GetPipelineStageInterface(void* apType);   // 18
     uint32_t uiRefCount;
 };
 
@@ -824,7 +824,7 @@ class MovementArbiter
 {
 public:
     virtual ~MovementArbiter();
-    virtual void* QInterfaceType();   // 08
+    virtual void* GetPipelineStage();   // 08
     virtual bool RemoveAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
     uint64_t unk08;
     uint64_t pMovementState;
@@ -847,7 +847,7 @@ bool MovementTweenerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent, BS
 {
     if (aspAgent)
     {
-        IMovementTweenerAgent* pAgent = (IMovementTweenerAgent*)aspAgent->QInterface(QInterfaceType());
+        IMovementTweenerAgent* pAgent = (IMovementTweenerAgent*)aspAgent->GetPipelineStageInterface(GetPipelineStage());
         bool bret = pAgent != 0;
         if (bret)
             pAgentsA.RemoveFast(pAgentsA.GetIndex(pAgent));
@@ -1239,7 +1239,7 @@ class IMovementTweenerAgent
 public:
     virtual ~IMovementTweenerAgent();
     virtual void GetTweenerAgentType();
-    virtual void ProcessUpdate(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerAgentOutputData& arOutputData);
+    virtual void Update(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerAgentOutputData& arOutputData);
 };
 
 template <class Agent, class OutputData>
@@ -1292,7 +1292,7 @@ void MovementTweenerArbiter::Update(const MovementHandlerOutputDataSmallDelta& a
             if (pagent)
             {
                 MovementTweenerAgentOutputData agentOutputData;
-                pagent->ProcessUpdate(arUpdateData, agentOutputData);
+                pagent->Update(arUpdateData, agentOutputData);
                 pDataTracker->TrackAgentData(pagent, agentOutputData);
                 linearAccum += agentOutputData.Velocity;
                 sumRotationDeltaEuler += agentOutputData.RotationSpeed;
@@ -1471,13 +1471,16 @@ class MovementTweenerArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1541,13 +1544,16 @@ class MovementTweenerArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

@@ -460,7 +460,7 @@ struct BGSAIWorldLocationRefRadius
     virtual ~BGSAIWorldLocationRefRadius();
     virtual void Initialize();
     virtual void Clear();
-    virtual bool Contains(const TESObjectREFR* reference);
+    virtual bool IsInSameSpaceAs(const TESObjectREFR* reference);
 
     uint32_t centerHandle;
 
@@ -477,7 +477,7 @@ float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatRef
     TESObjectREFR* reference = spref.m_pObject;
     if (reference)
     {
-        if (Contains(apThatRef))
+        if (IsInSameSpaceAs(apThatRef))
             distance = reference->data_Location.DistanceSquared(apThatRef->data_Location);
         reference->handle.Release();
     }
@@ -800,7 +800,7 @@ public:
     virtual bool IsRefAt(TESObjectREFR* ref) const;
     virtual float GetHeading() const;
     virtual const NiPoint3& GetPosition() const;
-    virtual TESObjectCELL* GetCell() const;
+    virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual float GetOuterBoundRadius() const;
     virtual float GetRadius() const;
@@ -831,7 +831,7 @@ private:
 bool BGSAIWorldLocationRefRadius::IsValid() const
 {
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(hRef) &&
-        (GetWorldSpace() || GetCell());
+        (GetWorldSpace() || GetParentCell());
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_IsValid
 

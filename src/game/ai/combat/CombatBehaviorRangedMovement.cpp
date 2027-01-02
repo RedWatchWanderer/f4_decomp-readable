@@ -186,7 +186,7 @@ public:
     virtual void GetObjectSize();
     virtual void V02();
     virtual void V03();
-    virtual void Apply(void* target);
+    virtual void DestroyObject(void* target);
 
     uint64_t Name_pData;
     uint32_t uiOffset;
@@ -223,7 +223,7 @@ CombatBehaviorContextRangedMovement::~CombatBehaviorContextRangedMovement()
         while (i < array->MemberArray_iSize) {
             {
                 CombatStaticBlackboardMemberBase* l = array->MemberArray_pBuffer[i];
-                l->Apply((uint8_t*)self + l->uiOffset);
+                l->DestroyObject((uint8_t*)self + l->uiOffset);
                 ++i;
             }
         }
@@ -4143,7 +4143,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -4176,7 +4176,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(Lay
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;

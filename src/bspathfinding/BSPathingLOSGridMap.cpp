@@ -987,19 +987,19 @@ class BSNavmeshInfo;
 
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
-    virtual bool ReadFloat(float& value);
-    virtual bool ReadDouble(double& value);
-    virtual bool ReadInt64(__int64& value);
-    virtual void ReadUInt(unsigned int& value);
-    virtual bool ReadInt(int& value);
-    virtual bool ReadUShort(unsigned short& value);
-    virtual bool ReadShort(short& value);
-    virtual bool ReadByte(unsigned char& value);
-    virtual bool ReadChar(char& value);
     virtual bool DoRead(bool& value);
+    virtual bool DoRead(char& value);
+    virtual bool DoRead(unsigned char& value);
+    virtual bool DoRead(short& value);
+    virtual bool DoRead(unsigned short& value);
+    virtual bool DoRead(int& value);
+    virtual void DoRead(unsigned int& value);
+    virtual bool DoRead(__int64& value);
+    virtual bool DoRead(double& value);
+    virtual bool DoRead(float& value);
+    virtual bool DoRead(BSFixedString &) = 0;
+    virtual bool DoReadNumericID(unsigned int& value);
     virtual bool DoReadNumericID(unsigned int& value, bool& resolved);
-    virtual bool ReadNumericID(unsigned int& value);
 };
 
 class BSNavmeshInfoMap {
@@ -1034,21 +1034,21 @@ void BSPathingLOSGridCell::Read(BSPathingStreamRead& aStream)
     aStream.DoRead(bAllSeen);
     {
         unsigned int count;
-        aStream.ReadUInt(count);
+        aStream.DoRead(count);
         SeenTriangleList.SetSize(count);
         for (unsigned int index = 0; index < count; ++index)
-            aStream.ReadChar(SeenTriangleList[index]);
+            aStream.DoRead(SeenTriangleList[index]);
     }
 
     {
         unsigned int formID = 0;
-        aStream.ReadNumericID(formID);
+        aStream.DoReadNumericID(formID);
         if (formID)
             pNavMeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
         else
             pNavMeshInfo = 0;
     }
-    aStream.ReadUInt(iNavMeshGridCellIndex);
+    aStream.DoRead(iNavMeshGridCellIndex);
 }
 }   // namespace ns_BSPathingLOSGridCell_Read
 
@@ -1507,7 +1507,7 @@ public:
     virtual bool DoWriteBytes(const void* apData, uint32_t auiSize);
     virtual bool DoWriteString(const char* apString);
     virtual bool DoWriteNumericID(uint32_t auiID);
-    virtual bool DoWriteCount(uint32_t auiCount);
+    virtual bool DoWrite(uint32_t auiCount);
 
     template <class T>
     bool Write(const T& akValue);
@@ -1518,7 +1518,7 @@ public:
 template <>
 bool BSPathingStreamWrite::Write<BSTArray<BSPathingLOSGridCell*> >(const BSTArray<BSPathingLOSGridCell*>& akValue) {
     uint32_t uiCount = akValue.GetSize();
-    DoWriteCount(uiCount);
+    DoWrite(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i) {
         akValue[i]->Write(*this);
     }
@@ -2261,7 +2261,7 @@ public:
     virtual void Reserved1() = 0;
     virtual void Reserved2() = 0;
     virtual void Reserved3() = 0;
-    virtual void BeginVisit(uint32_t count) = 0;
+    virtual void DoWrite(uint32_t count) = 0;
 
     bool VisitItems(const VisitableItemArray& items);
 };
@@ -2270,7 +2270,7 @@ public:
 bool BSPathingStreamWrite::VisitItems(const VisitableItemArray& arVal)
 {
     const uint32_t isize = arVal.size;
-    BeginVisit(isize);
+    DoWrite(isize);
     for (uint32_t index = 0; index < isize; ++index) {
         static_cast<BSPathingLOSGridCell**>(arVal.data)[index]->Accept(this);
     }

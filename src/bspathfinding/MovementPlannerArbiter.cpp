@@ -527,7 +527,7 @@ public:
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();
-    virtual const BSFixedString& QArbiterType() const;   // vtable +0x08
+    virtual const BSFixedString& GetPipelineStage() const;   // vtable +0x08
 
     uint8_t pad08[0x10];
 };
@@ -547,7 +547,7 @@ bool MovementPlannerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSm
 {
     bool bret = false;
     if (aspAgent) {
-        IMovementPlannerAgent* pAgent = aspAgent->QueryArbiterInterface(QArbiterType());
+        IMovementPlannerAgent* pAgent = aspAgent->QueryArbiterInterface(GetPipelineStage());
         bret = pAgent != 0;
         if (bret) {
             pAgentsA.Add(pAgent);
@@ -1369,13 +1369,16 @@ class MovementPlannerArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1439,13 +1442,16 @@ class MovementPlannerArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

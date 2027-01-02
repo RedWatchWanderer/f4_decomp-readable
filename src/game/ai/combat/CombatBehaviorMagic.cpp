@@ -524,7 +524,7 @@ public:
     virtual void CheckStopCast();
     virtual void CalcCastMagicChance();
     virtual void CalcMagicHoldTime();
-    virtual CombatTargetPtrProxy GetTarget(CombatController* apController) const;   // slot 10
+    virtual CombatTargetPtrProxy GetMagicTarget(CombatController* apController) const;   // slot 10
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextMagic, 32 bytes: spCaster at 0x10)
@@ -542,7 +542,7 @@ public:
 bool CombatBehaviorContextMagic::CheckDetection() const
 {
     bool bDetected = true;
-    const CombatTargetPtrProxy kTarget = spCaster->GetTarget(CombatBehaviorController_pCurrentThread->pContext->pCombatController);
+    const CombatTargetPtrProxy kTarget = spCaster->GetMagicTarget(CombatBehaviorController_pCurrentThread->pContext->pCombatController);
     CombatTargetPtr sptarget(kTarget);
     CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pContext->pCombatController;
     if (sptarget.pActor)
@@ -713,7 +713,7 @@ public:
     virtual void unkVirtual05();
     virtual void unkVirtual06();
     virtual void unkVirtual07();
-    virtual bool CheckCast(CombatController* controller);       // slot 8
+    virtual bool CalcCastMagicChance(CombatController* controller);       // slot 8; original: float CalcCastMagicChance(const CombatController *) const
 };
 struct CombatBehaviorController
 {
@@ -745,7 +745,7 @@ public:
 bool CombatBehaviorContextMagic::CalcCastMagicChance() const
 {
     CombatController* controller = CombatBehaviorController_pCurrentThread->behavior->pCombatController;
-    return spCaster->CheckCast(controller);
+    return spCaster->CalcCastMagicChance(controller);
 }
 }   // namespace ns_CombatBehaviorContextMagic_CalcCastMagicChance
 
@@ -3365,7 +3365,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -3398,7 +3398,7 @@ LayoutData20* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(LayoutData2
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -3500,7 +3500,7 @@ struct CombatStaticBlackboardMemberBase {
     virtual void GetObjectSize();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Visit(void* target);
+    virtual void DestroyObject(void* target);
 
     uint64_t reserved;
     uint32_t uiOffset;
@@ -3521,7 +3521,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMagic(CombatStaticBlackboa
     if (list->size) {
         for (uint32_t i = 0; i < list->size; ++i) {
             CombatStaticBlackboardMemberBase* pmember = list->data[i];
-            pmember->Visit((char*)owner + pmember->uiOffset);
+            pmember->DestroyObject((char*)owner + pmember->uiOffset);
         }
     }
 }

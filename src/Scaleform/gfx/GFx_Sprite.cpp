@@ -1834,7 +1834,7 @@ int Scaleform::GFx::Sprite::GetLevel() const
 // @f4 0x14226c260  Scaleform/gfx/GFx_Sprite.cpp:234
 namespace ns_Scaleform_GFx_Sprite_GetLoadingFrame {
 namespace Scaleform { namespace GFx {
-class TimelineDef { public: virtual ~TimelineDef(); virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual unsigned GetLoadingFrame() const; };
+class TimelineDef { public: virtual ~TimelineDef(); virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual unsigned GetFrameCount() const; };
 struct MovieDefRootNode { uint8_t pad[0x28]; unsigned LoadingFrame; uint32_t pad2c; bool ImportFlag; };
 class Sprite {
 public:
@@ -1878,7 +1878,7 @@ public:
 
 // src: PC_PDB_2019 0x14226c260
 unsigned Scaleform::GFx::Sprite::GetLoadingFrame() const {
-    return (pRootNode && !pRootNode->ImportFlag) ? pRootNode->LoadingFrame : pDef->GetLoadingFrame();
+    return (pRootNode && !pRootNode->ImportFlag) ? pRootNode->LoadingFrame : pDef->GetFrameCount();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLoadingFrame
 
@@ -3222,7 +3222,7 @@ struct Sprite
     virtual void vf107();
     virtual void vf108();
     virtual void vf109();
-    virtual void vf110(int);
+    virtual void GotoFrame(int);
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf7];
@@ -3256,7 +3256,7 @@ bool Sprite::GotoLabeledFrame(void* label, int offset)
     unsigned int targetFrame = 0xffffffff;
     if ((value->GetLabeledFrame(label, &targetFrame, 0)) != 0)
     {
-        vf110(targetFrame + offset);
+        GotoFrame(targetFrame + offset);
         return true;
     }
     Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(&m18, "MovieImpl::GotoLabeledFrame('%s') unknown label", label);
@@ -3422,10 +3422,10 @@ public:
     virtual void v108();
     virtual void v109();
     virtual void v110();
-    virtual unsigned int GetLoopingFrame();
+    virtual unsigned int GetLoadingFrame();
     virtual void v112();
     virtual void v113();
-    virtual void OnEndOfTimeline(unsigned int val);
+    virtual void SetPlayState(unsigned int val);
     void IncrementFrameAndCheckForLoop();
 
     char pad08[0xd0];
@@ -3441,7 +3441,7 @@ public:
 void Sprite::IncrementFrameAndCheckForLoop()
 {
     ++CurrentFrame;
-    unsigned int loopFrame = GetLoopingFrame();
+    unsigned int loopFrame = GetLoadingFrame();
     unsigned int frameCount = pDef->GetFrameCount();
     if (loopFrame < frameCount && CurrentFrame >= loopFrame)
     {
@@ -3455,7 +3455,7 @@ void Sprite::IncrementFrameAndCheckForLoop()
         if (frameCount > 1)
             mDisplayList.MarkAllEntriesForRemoval((DisplayObjectBase*)this, 0);
         else
-            OnEndOfTimeline(1);
+            SetPlayState(1);
     }
 }
 
@@ -6188,7 +6188,7 @@ public:
     virtual void v065();
     virtual void v066();
     virtual void v067();
-    virtual void ParentVisibilityChanged();   // 0x340
+    virtual void PropagateNoAdvanceGlobalFlag();   // 0x340
     void AddToOptimizedPlayList();
 
     bool IsNoAdvanceLocal() const { return (Flags >> 3) & 1; }
@@ -6234,7 +6234,7 @@ void Sprite::SetVisible(bool visible)
             AddToOptimizedPlayList();
             break;
         }
-        ParentVisibilityChanged();
+        PropagateNoAdvanceGlobalFlag();
     }
 }
 

@@ -668,7 +668,7 @@ public:
   virtual void TargetSlot1();
   virtual void TargetSlot2();
   virtual void TargetSlot3();
-  virtual ObjectHandle GetTarget(BGSProcessParams &);
+  virtual ObjectHandle GetRefOrContainer(BGSProcessParams &);
   virtual TESBoundObject *GetObjectA(BGSProcessParams &);
 };
 class AIProcess {
@@ -772,7 +772,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   if (estate != 0 && estate != 2)
     return;
   BGSProcessParams targContext(ractor, arContext.pData->package);
-  ObjectHandle hfurniture = pFurniture->GetTarget(targContext);
+  ObjectHandle hfurniture = pFurniture->GetRefOrContainer(targContext);
   NiPointer<TESObjectREFR> spfurniture;
   RefHandles::GetSmartPointer(hfurniture, spfurniture);
   if (!spfurniture.pObject)

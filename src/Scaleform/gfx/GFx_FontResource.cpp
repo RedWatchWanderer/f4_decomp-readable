@@ -11330,14 +11330,14 @@ public:
     virtual void unknown040();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void* unknown058();
+    virtual void* GetTextureGlyphData();
 public:
     bool HasTextureGlyphs();
 };
 
 bool Font::HasTextureGlyphs()
 {
-    return unknown058() != nullptr;
+    return GetTextureGlyphData() != nullptr;
 }
 }   // namespace ns_Scaleform_Render_Font_HasTextureGlyphs
 

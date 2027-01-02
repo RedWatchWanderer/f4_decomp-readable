@@ -2175,7 +2175,7 @@ class TESGlobal;
 class TESQuest {
 public:
     virtual void Slot00(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12();
-    virtual void SetMode(uint32_t mode);
+    virtual void AddChange(uint32_t mode);
     TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
@@ -2220,7 +2220,7 @@ void TESQuest::SetFailed(bool abFailed)
         if ((uint8_t)((uint32_t)f >> 1) & 1) return;
         if (f & 0x40) return;
         data_usFlags = f | 0x42;
-        SetMode(2);
+        AddChange(2);
         if ((uint8_t)((uint32_t)data_usFlags >> 5) & 1)
             SendHUDMessage_DisplayQuestFailed(this);
         TESQuestEvent_Event ev;
@@ -2237,7 +2237,7 @@ void TESQuest::SetFailed(bool abFailed)
         uint16_t f = data_usFlags;
         if (f & 0x40) {
             data_usFlags = f & 0xffbf;
-            SetMode(2);
+            AddChange(2);
         }
     }
 }
@@ -2671,7 +2671,7 @@ struct TESQuest
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Notify(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
 
     char pad08[0xf8];
     TESQuestStage** m_listStages_pBuffer;     // 0x100
@@ -2701,7 +2701,7 @@ void TESQuest::TESQuest_RunStartUpStage()
         }
     }
     if (any)
-        Notify(0x80000000);
+        AddChange(0x80000000);
 }
 }   // namespace ns_TESQuest_RunStartUpStage
 
@@ -2735,7 +2735,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void MarkChanged(uint32_t flags);       // 0x68
+    virtual void AddChange(uint32_t flags);       // 0x68
 
     void RunShutDownStage();
 
@@ -2769,7 +2769,7 @@ void TESQuest::RunShutDownStage()
         }
     }
     if (changed)
-        MarkChanged(0x80000000);
+        AddChange(0x80000000);
 }
 }   // namespace ns_TESQuest_RunShutDownStage
 
@@ -8778,7 +8778,7 @@ public:
     virtual void InitItem();
     virtual void QType();
     virtual void QExternalQuest();
-    virtual void Shutdown();  // 5
+    virtual void ClearExternalQuest();  // 5
 };
 
 // One element of the small-array list (24 bytes): its storage is inline when bit 31 of the capacity word is set.
@@ -8854,7 +8854,7 @@ void TESQuest::ClearAliasArray()
         pAliasesA.RemoveFirst();
         if (palias) {
             if (!E0600Bit(iFormFlags, 3)) {
-                palias->Shutdown();
+                palias->ClearExternalQuest();
             }
             delete palias;
         }
@@ -8919,7 +8919,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetFormFlags(uint32_t flags);      // slot 13
+    virtual void AddChange(uint32_t flags);      // slot 13
 
     void CollectInstanceData();
 
@@ -8936,7 +8936,7 @@ void TESQuest::CollectInstanceData()
     {
         uiCurrentInstanceID++;
         InstanceDataA.Add(ptextdata);
-        SetFormFlags(0x8000000);
+        AddChange(0x8000000);
     }
 }
 }   // namespace ns_TESQuest_CollectInstanceData

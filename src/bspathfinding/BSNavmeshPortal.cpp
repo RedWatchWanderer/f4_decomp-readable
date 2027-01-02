@@ -17,7 +17,7 @@ struct BSPathingStreamWrite {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void WriteUInt16(uint16_t value);
+    virtual void DoWrite(uint16_t value);
     virtual void Unused7();
     virtual void WriteUInt8(uint8_t value);
     virtual void Unused9();
@@ -29,7 +29,7 @@ struct BSPathingStreamWrite {
 void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& arStream)
 {
     arStream.DoWriteNumericID(*reinterpret_cast<const uint32_t*>(record));
-    arStream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
+    arStream.DoWrite(*reinterpret_cast<const uint16_t*>(record + 4));
     arStream.WriteUInt8(*(record + 6));
 }
 

@@ -1950,7 +1950,7 @@ public:
     virtual ~RefrInteraction();
     virtual void BeginInteractionFinalizeImpl();
     virtual void EndInteractionFinalizeImpl();
-    virtual INTERACT_METHOD GetInteractionMethod() const throw(); // Q14: The method query has no exception cleanup.
+    virtual INTERACT_METHOD QInteractMethod() const throw(); // Q14: The method query has no exception cleanup.
 
     long refCount;
     uint32_t actorHandle;
@@ -1999,7 +1999,7 @@ struct FindOccupiedSeat {
     {
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (interaction.get() &&
-            interaction.get()->GetInteractionMethod() == RefrInteraction::PASSENGER_MOUNT) {
+            interaction.get()->QInteractMethod() == RefrInteraction::PASSENGER_MOUNT) {
             SeatSearch& seatSearch = search;
             if (interaction.get()->seatKeyword == seatSearch.availableSeat) {
                 seatSearch.availableSeat = nullptr;

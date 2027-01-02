@@ -432,7 +432,7 @@ struct NiPSysSpawnModifier {
     virtual void d42();
     virtual void d43();
     virtual void d44();
-    virtual void Notify(Body* body, float f, uint16_t idx, void* shapeKey, NiPoint3* out, void* extra);
+    virtual void SpawnParticles(Body* body, float f, uint16_t idx, void* shapeKey, NiPoint3* out, void* extra);  // original: void SpawnParticles(float, float, unsigned short, NiParticleSystem *, const NiPoint3 *, const NiColorA *)
 };
 
 struct NiPSysData {
@@ -500,7 +500,7 @@ void NiPSysCollider::Update(void* fTime, NiPSysData* pkData, uint16_t usCurParti
     apVerts[usCurParticle].y = pos[1];
     apVerts[usCurParticle].z = pos[2];
     if (notifyListener && listener)
-        listener->Notify(body, radius, usCurParticle, body->shapeKey, apVerts, apColors);
+        listener->SpawnParticles(body, radius, usCurParticle, body->shapeKey, apVerts, apColors);
     if (notifyHandler)
         pkData->RemoveParticle(usCurParticle);
 }

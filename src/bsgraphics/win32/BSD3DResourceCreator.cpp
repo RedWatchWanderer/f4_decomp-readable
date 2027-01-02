@@ -3072,7 +3072,7 @@ struct ID3D11Device
     virtual void CreateTexture1D();
     virtual void CreateTexture2D();
     virtual void CreateTexture3D();
-    virtual void process(void* arg, D3D11_SHADER_RESOURCE_VIEW_DESC* desc, Request* request);
+    virtual void CreateShaderResourceView(void* arg, D3D11_SHADER_RESOURCE_VIEW_DESC* desc, Request* request);
 };
 
 extern volatile int BSGraphics_PresentBarrier;
@@ -3106,7 +3106,7 @@ void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
             spin = BSGraphics_PresentBarrier;
         }
 
-        pDeviceProxy->process(request->pTexture2D, &SRVDesc, request);
+        pDeviceProxy->CreateShaderResourceView(request->pTexture2D, &SRVDesc, request);
     }
     _InterlockedDecrement(&request->refCount);
     BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, apTexture);
@@ -6644,7 +6644,7 @@ struct Desc {
 class ID3D11Device {
 public:
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release();
-    virtual void Create(const Desc* desc, void* a, void* b);
+    virtual void CreateBuffer(const Desc* desc, void* a, void* b);
 };
 
 extern volatile int BSGraphics_PresentBarrier;
@@ -6658,7 +6658,7 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer(char* 
     bufferdesc.size = 0x20;
     while (BSGraphics_PresentBarrier)
         imp_Sleep(1);
-    pDeviceProxy->Create(&bufferdesc, 0, self + 0x120);
+    pDeviceProxy->CreateBuffer(&bufferdesc, 0, self + 0x120);
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer
 

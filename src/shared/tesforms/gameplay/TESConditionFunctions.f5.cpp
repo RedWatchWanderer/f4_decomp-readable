@@ -75,7 +75,7 @@ public:
   virtual void TESFormVirtual55();
   virtual void TESFormVirtual56();
   virtual void TESFormVirtual57();
-  virtual const char *GetDisplayFullName();
+  virtual const char *GetFormEditorID();
   virtual void TESFormVirtual59();
   virtual void TESFormVirtual60();
   virtual void TESFormVirtual61();
@@ -111,7 +111,7 @@ public:
   virtual void TESFormVirtual92();
   virtual BGSScene *GetCurrentScene() const;
   BGSScene *QCurrentScene() const throw() { return GetCurrentScene(); }
-  const char *QDisplayFullName() throw() { return GetDisplayFullName(); }
+  const char *QDisplayFullName() throw() { return GetFormEditorID(); }
 
   TESFileArray* sourceFiles;
   unsigned int formFlags;
@@ -176,7 +176,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleInterface;
 
-static inline const char *GetRefName(TESObjectREFR *apRef) throw() { return apRef->GetDisplayFullName(); }
+static inline const char *GetRefName(TESObjectREFR *apRef) throw() { return apRef->GetFormEditorID(); }
 
 template <class Manager> class BSPointerHandleSmartPointer;
 template <> class BSPointerHandleSmartPointer<RefHandleInterface> : public NiPointer<TESObjectREFR> {
@@ -227,14 +227,14 @@ bool Script::IsPlayerInConversationConditionFunction(ConditionCheckParams &arDat
         ConsoleLog *pLog = ConsoleLog::GetSingleton();
         PlayerCharacter *pPlayer = PlayerCharacter::GetSingleton();
         pLog->PrintLine("Player in the current conversation (is the %s) with %s",
-                                 pPlayer == spspeaker ? "speaker" : "listener", arData.pActionRef->GetDisplayFullName());
+                                 pPlayer == spspeaker ? "speaker" : "listener", arData.pActionRef->GetFormEditorID());
 
       }
     }
   }
   if (afReturnValue == 0.0f && Script_m_bSystemOutput)
     ConsoleLog::GetSingleton()->PrintLine("Player NOT in the current conversation (neither speaker or listener) with %s",
-                             arData.pActionRef->GetDisplayFullName());
+                             arData.pActionRef->GetFormEditorID());
   return true;
 }
 }   // namespace ns_Script_IsPlayerInConversationConditionFunction

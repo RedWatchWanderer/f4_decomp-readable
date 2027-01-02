@@ -410,7 +410,7 @@ public:
 class hknpCharacterRigidBodyListener : public hkReferencedObject
 {
 public:
-    virtual hkBool32 onContactPointAdded(hknpCharacterRigidBody* characterRB,
+    virtual hkBool32 filterContactPoint(hknpCharacterRigidBody* characterRB,
                                          const hknpCharacterRigidBody::ContactPointInfo& contactInfo);
 };
 
@@ -464,7 +464,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
     if (!(body.m_flags & 5))
         contactInfo.m_stickyFactor = 0.0f;
 
-    if (m_listener && !m_listener->onContactPointAdded(this, contactInfo))
+    if (m_listener && !m_listener->filterContactPoint(this, contactInfo))
     {
         if (event.m_manifoldCache)
         {
@@ -494,7 +494,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
         horizontal.setSubMul(normal, m_up, cosAngle);
         horizontal.normalize<3>();
         contactInfo.m_contactPoint.m_separatingNormal.setXYZ_W(horizontal, d);
-        if (!m_listener || m_listener->onContactPointAdded(this, contactInfo))
+        if (!m_listener || m_listener->filterContactPoint(this, contactInfo))
             m_manifold.pushBack(contactInfo);
     }
 }

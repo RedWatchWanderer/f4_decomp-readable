@@ -195,7 +195,7 @@ public:
     virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual const BGSEquipSlot* GetEquipSlotFromInstance(TBO_InstanceData* instance);   // 0x38
+    virtual const BGSEquipSlot* GetEquipSlot(TBO_InstanceData* instance);   // 0x38
 
     static BGSEquipType* GetFormAsEquipType(TESForm* form);
     static const BGSEquipSlot* GetEquipSlot(const BGSObjectInstance& arObject);
@@ -207,7 +207,7 @@ const BGSEquipSlot* BGSEquipType::GetEquipSlot(const BGSObjectInstance& arObject
     TBO_InstanceData* instance = arObject.spInstanceData;
     const BGSEquipSlot* result = 0;
     if (BGSEquipType* type = GetFormAsEquipType(arObject.pObject))
-        result = type->GetEquipSlotFromInstance(instance);
+        result = type->GetEquipSlot(instance);
     return result;
 }
 }   // namespace ns_BGSEquipType_GetEquipSlot_BGSObjectInstance

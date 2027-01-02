@@ -1619,7 +1619,7 @@ public:
 	virtual void SaveGame();
 	virtual void LoadGame();
 	virtual void Virtual05();
-	virtual bool IsLocationInArea(const BGSWorldLocation& arLocation, float afBuffer);  // name guessed
+	virtual bool CheckLocation(const BGSWorldLocation& arLocation, float afBuffer);  // name guessed
 
 protected:
 	bool CheckActiveAreaValid();
@@ -1643,7 +1643,7 @@ bool CombatAreaHoldPosition::CheckActiveAreaValid()
 	CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
 	CombatHandlePtr<Actor> sptarget(pCombatController->GetTarget());
 	if (HoldAreaArray_pBuffer[iActiveAreaIndex].eArea != kHoldArea2 && pCombatController->pCombatInventory->fMaximumOffensiveRange < fCombatRangedDistance_uValue_str
-		&& (!IsLocationInArea(sptarget.pObject->GetWorldLocation(), 0.0f)
+		&& (!CheckLocation(sptarget.pObject->GetWorldLocation(), 0.0f)
 			|| pCombatController->GetCombatState()->GetUnreachableTargetDistance(0) > 0.0f)
 		&& CombatUtilities_CalculateAttackRange(sptarget.pObject, 0) > fCombatAreaHoldPositionAttackRangeBufferDistance_uValue_str + pCombatController->pCombatInventory->fMaximumOffensiveRange)
 	{

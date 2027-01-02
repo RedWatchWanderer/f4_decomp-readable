@@ -467,7 +467,7 @@ class IMovementParameters
 {
 public:
     virtual ~IMovementParameters();
-    virtual float GetSpeed() const;   // +0x8
+    virtual float GetMaxSpeed() const;   // +0x8
 };
 
 // src: PC_PDB_2019 BSPathingRequest
@@ -1065,7 +1065,7 @@ void PathBuilderFlight::GetMaxSpeeds(const BSTSmartPointer<PathingRequestFly, BS
         Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         float fSpeed;
         if (aspRequest->pParameters)
-            fSpeed = pActor->DenormalizeSpeed(aspRequest->pParameters->GetSpeed());
+            fSpeed = pActor->DenormalizeSpeed(aspRequest->pParameters->GetMaxSpeed());
         else
             fSpeed = pActor->GetMaxSpeed();
         Movement::MaxSpeeds maxSpeeds;

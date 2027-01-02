@@ -1264,7 +1264,7 @@ struct MemoryHeap
     virtual void Slot06();
     virtual void Slot07();
     virtual void Slot08();
-    virtual void* Allocate(uint64_t size, uint64_t alignment, uint64_t flags);
+    virtual void* Alloc(uint64_t size, uint64_t alignment, uint64_t flags);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1289,8 +1289,8 @@ struct Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree
             return memory;
         }
         if (pHeap)
-            return pHeap->Allocate(size, 8, 0);
-        return Scaleform_Memory_pGlobalHeap->Allocate(size, 8, 0);
+            return pHeap->Alloc(size, 8, 0);
+        return Scaleform_Memory_pGlobalHeap->Alloc(size, 8, 0);
     }
 };
 

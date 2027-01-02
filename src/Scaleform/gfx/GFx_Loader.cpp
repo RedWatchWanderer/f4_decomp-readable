@@ -1362,14 +1362,14 @@ public:
 class StateBag
 {
 public:
-    virtual Target* GetTarget();
+    virtual Target* GetStateBagImpl();
 
     void Scaleform_GFx_StateBag_SetState(uint32_t arg1, void* arg2);
 };
 
 void StateBag::Scaleform_GFx_StateBag_SetState(uint32_t state, void* pstate)
 {
-    Target* target = GetTarget();
+    Target* target = GetStateBagImpl();
     if (target)
         target->SetState(state, pstate);
 }

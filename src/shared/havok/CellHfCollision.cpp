@@ -1077,13 +1077,13 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void SetSceneObject(NiAVObject* apObj);
+    virtual void SetSceneGraphObject(NiAVObject* apObj);
     virtual void UpdateWorldData();
     virtual void Initialize();
     virtual void Convert();
     virtual void LockMotionImpl();
     virtual void CreateInstance();
-    virtual void SetWorld(void* apWorld);
+    virtual void AddToWorld(void* apWorld);
 
     unsigned int m_uiRefCount;
     unsigned int pad0c;
@@ -1105,9 +1105,9 @@ struct Functor
     {
         bhkNPCollisionObject* obj = p.m_pObject;
         NiAVObject* save = obj->m_pkSceneObject;
-        obj->SetSceneObject(0);
-        obj->SetWorld(pWorld);
-        obj->SetSceneObject(save);
+        obj->SetSceneGraphObject(0);
+        obj->AddToWorld(pWorld);
+        obj->SetSceneGraphObject(save);
     }
 };
 
@@ -2739,7 +2739,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -2759,7 +2759,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     self->capAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x18);
+        tls->alloc58->blockFree(self, 0x18);
     }
     return self;
 }
@@ -3780,7 +3780,7 @@ public:
 	virtual void Unknown00();
 	virtual void Unknown01();
 	virtual void getClassType();
-	virtual void DeleteThis() const;
+	virtual void deleteThisReferencedObject() const;
 
 	union
 	{
@@ -3803,7 +3803,7 @@ public:
 			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
 			{
 				if ((unsigned short)value == 0)
-					DeleteThis();
+					deleteThisReferencedObject();
 				break;
 			}
 		}

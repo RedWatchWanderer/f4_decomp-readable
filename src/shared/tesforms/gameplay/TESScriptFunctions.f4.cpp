@@ -3294,7 +3294,7 @@ struct NEW_REFR_DATA
         bInitializeScripts = true;
         bForcePersist = false;
     }
-    virtual void PostCreate();
+    virtual void HandlePre3D();  // original: HandlePre3D(TESObjectREFR &)
 
     NiPoint3 kLocation;
     NiPoint3 kDirection;
@@ -3435,10 +3435,10 @@ struct BSTSmartPointer_BSAnimationGraphManager {
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraph(const BSFixedString& arEventName);
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString& arEventName);
     virtual void* Other2();
     virtual void* Other3();
-    virtual bool GetAnimationGraphManager(BSTSmartPointer_BSAnimationGraphManager& arManager) const;
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager& arManager) const;
 };
 
 class TESForm {
@@ -3451,7 +3451,7 @@ public:
 
 class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder {
 public:
-    bool SendEvent(const BSFixedString& arEventName) { return NotifyAnimationGraph(arEventName); }
+    bool SendEvent(const BSFixedString& arEventName) { return NotifyAnimationGraphImpl(arEventName); }
 };
 
 class RequestIdleFunctorTarget {
@@ -3513,7 +3513,7 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
             BSTSmartPointer_BSAnimationGraphManager spmanager;
             spmanager.pPtr = 0;
             TESObjectREFR* actor = apRefObject->formType == 0x41 ? apRefObject : 0;
-            if (actor && actor->GetAnimationGraphManager(spmanager)) {
+            if (actor && actor->GetAnimationGraphManagerImpl(spmanager)) {
                 RequestIdleFunctor request;
                 RequestIdleFunctor_ctor(&request, BSFixedString(eventNameA), BSFixedString(animPathA), &spmanager.pPtr);
                 BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(spmanager.pPtr, request);

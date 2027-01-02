@@ -286,17 +286,17 @@ struct PathFollowerStatePlayIdle
 
 struct BSPathingStreamRead
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(uint32_t* value);
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
     virtual void DoRead(bool* needed);
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void unk58();
     virtual void DoReadNumericID(void* data);
 };
@@ -321,7 +321,7 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
         source->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
     }
     uint32_t value;
-    source->unk20(&value);
+    source->DoRead(&value);
     target->eState = value;
 }
 }   // namespace ns_PathFollowerStatePlayIdle_LoadGame

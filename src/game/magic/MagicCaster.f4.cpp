@@ -891,16 +891,16 @@ public:
     virtual void unresolved_vfunc_005();   // slot 5 (+0x28)
     virtual void unresolved_vfunc_006();   // slot 6 (+0x30)
     virtual void unresolved_vfunc_007();   // slot 7 (+0x38)
-    virtual void ClearSounds();   // slot 8 (+0x40)
+    virtual void FinishCastImpl();   // slot 8 (+0x40)
     virtual void unresolved_vfunc_009();   // slot 9 (+0x48)
     virtual void unresolved_vfunc_010();   // slot 10 (+0x50)
     virtual void unresolved_vfunc_011();   // slot 11 (+0x58)
     virtual void unresolved_vfunc_012();   // slot 12 (+0x60)
     virtual void unresolved_vfunc_013();   // slot 13 (+0x68)
-    virtual TESObjectREFR* GetCasterStatsObject(bool abAllowNone) const;   // slot 14 (+0x70)
+    virtual TESObjectREFR* GetCasterObjectReference(bool abAllowNone) const;   // slot 14 (+0x70); original: TESObjectREFR * GetCasterObjectReference(Actor **) const
     virtual void unresolved_vfunc_015();   // slot 15 (+0x78)
     virtual void unresolved_vfunc_016();   // slot 16 (+0x80)
-    virtual void SetCurrentState(State aeState);   // slot 17 (+0x88)
+    virtual void SetCurrentSpellImpl(State aeState);   // slot 17 (+0x88)
     virtual void unresolved_vfunc_018();   // slot 18 (+0x90)
     virtual void unresolved_vfunc_019();   // slot 19 (+0x98)
     virtual void unresolved_vfunc_020();   // slot 20 (+0xa0)
@@ -932,7 +932,7 @@ void MagicCaster::FinishCast()
     if (BSTSingletonSDMBase_pinstanceS_Projectile && pSpell && pSpell->GetCastingType() == 2 && pSpell->GetDelivery() == 2)
     {
         ProjectileLaunchData data;
-        data.pShooter = GetCasterStatsObject(false);
+        data.pShooter = GetCasterObjectReference(false);
         const bool bDualCasting = GetIsDualCasting();
         data.pProjectileBase = pSpell->GetAVEffect()->GetProjectile(bDualCasting);
         data.eCastingSource = GetCastingSource();
@@ -941,13 +941,13 @@ void MagicCaster::FinishCast()
         if (spprojectile)
             spprojectile->Kill();
     }
-    ClearSounds();
+    FinishCastImpl();
     pCurrentSpell = 0;
     fNextTargetUpdate = 0.0f;
     fCastingTimer = 0.0f;
     fCurrentSpellCost = 1.0f;
     eState = NO_SPELL;
-    SetCurrentState(NO_SPELL);
+    SetCurrentSpellImpl(NO_SPELL);
     hDesiredTarget = BSUntypedPointerHandle_21_5_hNull;
     eState = NO_SPELL;
     SetDualCasting(false);

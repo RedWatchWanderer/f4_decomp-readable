@@ -488,17 +488,17 @@ void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 and 11 a 32-bit value)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
     virtual void DoWriteNumericID(uint32_t value);
 };
 
@@ -529,10 +529,10 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPa
 {
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->WarpLocation, arStream);
-    arStream->WriteFloat(agent->fWarpTimer);
+    arStream->DoWrite(agent->fWarpTimer);
     arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
-    arStream->WriteUInt32(agent->eState);
-    arStream->WriteUInt32(agent->uiPathFailureCount);
+    arStream->DoWrite(agent->eState);
+    arStream->DoWrite(agent->uiPathFailureCount);
 }
 
 // @f4 0x140f3dc20  game/ai/movement/MovementPlannerAgentWarp.cpp:634
@@ -1020,13 +1020,16 @@ class MovementPlannerAgentWarp;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1090,13 +1093,16 @@ class MovementPlannerAgentWarp;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

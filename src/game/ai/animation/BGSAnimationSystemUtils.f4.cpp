@@ -2128,9 +2128,9 @@ public:
           uiActionFlags(0) {}
 
     virtual ~BGSActionData() {}
-    virtual void BGSActionData_01();
-    virtual void BGSActionData_02();
-    virtual void BGSActionData_03();
+    virtual void GetActorState();
+    virtual void GetActionQueue();
+    virtual void GetAnimationSequencer();
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 

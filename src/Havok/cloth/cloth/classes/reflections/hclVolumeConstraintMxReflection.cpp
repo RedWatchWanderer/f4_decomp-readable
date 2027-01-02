@@ -108,7 +108,7 @@ void hkArray_hclVolumeConstraintMx_ApplyBatchData::ClearAndDeallocate() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x160);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 0x160);
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
@@ -158,7 +158,7 @@ void hkArray_hclVolumeConstraintMx_FrameBatchData::ClearAndDeallocate() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x160);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 0x160);
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000u;
     } else {

@@ -4292,7 +4292,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void vfn1();
     virtual void vfn2();
-    virtual const uint64_t* GetAliasType() const; // +0x18
+    virtual const uint64_t* QType() const; // +0x18
 
     void UpdateLinkedAliases() const;
 };
@@ -4334,7 +4334,7 @@ void TESQuest::ClearAliasAtIndex(uint32_t index) {
     BGSBaseAlias* alias = pAliasesA_pBuffer[index];
     BGSRefAlias* refAlias = 0;
     if (alias) {
-        if (*alias->GetAliasType() == BGSRefAlias_Type || *alias->GetAliasType() == BGSRefAlias_CollType) {
+        if (*alias->QType() == BGSRefAlias_Type || *alias->QType() == BGSRefAlias_CollType) {
             refAlias = static_cast<BGSRefAlias*>(alias);
         }
     }
@@ -5128,7 +5128,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Save();
     virtual void Load();
-    virtual const BSFixedString& GetTypeString() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias
@@ -5163,7 +5163,7 @@ BGSRefAlias* TESQuest::GetRefAliasAt(unsigned int auiAliasIndex) const
     BGSRefAlias* result = 0;
     BGSBaseAlias* alias = pAliasesA[auiAliasIndex];
     if (alias) {
-        if (alias->GetTypeString() == BGSRefAlias_Type || alias->GetTypeString() == BGSRefAlias_CollType) {
+        if (alias->QType() == BGSRefAlias_Type || alias->QType() == BGSRefAlias_CollType) {
             result = static_cast<BGSRefAlias*>(alias);
         }
     }

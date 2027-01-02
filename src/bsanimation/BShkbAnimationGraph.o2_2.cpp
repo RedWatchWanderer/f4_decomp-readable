@@ -4849,7 +4849,7 @@ struct ReferencedResource
     virtual void Destroy();
     virtual void* GetClass() const;
     virtual void CalculateStatistics() const;
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union ReferenceState
     {
@@ -4880,7 +4880,7 @@ struct ReferencedResource
         } while (_InterlockedCompareExchange(&state.word, after.word, before.word) != before.word);
 
         if (!after.counts.references)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 

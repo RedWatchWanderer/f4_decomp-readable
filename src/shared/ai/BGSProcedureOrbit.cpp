@@ -986,7 +986,7 @@ public:
     virtual void IsMobile(); virtual void GetPathingShouldOrientAtEnd(); virtual void GetPreferSoftPathing(); virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation(); virtual void IsSpherical(); virtual void GetAsRef(); virtual void IsValid();
     virtual void IsAirborne(); virtual void GetHeight(); virtual void SetRadius();
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
 
@@ -1009,7 +1009,7 @@ void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGame
     bool bhasTargetLocation = pTargetLocation != 0;
     apSaveGameBuffer->SaveData(&bhasTargetLocation, sizeof(bool), 2, 0);
     if (bhasTargetLocation) {
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->GetSaveTypeName().BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->QType().BSFixedString_QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
     bHasPathingRequest = spPathRequest != 0;
@@ -1588,13 +1588,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

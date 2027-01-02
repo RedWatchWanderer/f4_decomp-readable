@@ -299,7 +299,7 @@ struct HUDActionPointMeter {
     virtual void Slot12();
     virtual void OnFinishedFlashingMeter();
     virtual void GetValueInfo();
-    virtual bool ShouldRefresh();
+    virtual bool CanPlaySoundEffects();
 
     char unknown[0x4d0];
     bool SuppressLowAPSoundEffect;
@@ -312,7 +312,7 @@ void HUDActorValueMeterBase_OnBeginFlashingMeter(HUDActionPointMeter* meter);
 void HUDActionPointMeter::OnBeginFlashingMeter()
 {
     HUDActorValueMeterBase_OnBeginFlashingMeter(this);
-    if (ShouldRefresh()) {
+    if (CanPlaySoundEffects()) {
         SuppressLowAPSoundEffect = true;
     }
 }

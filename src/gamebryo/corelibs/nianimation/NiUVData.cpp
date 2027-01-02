@@ -136,13 +136,13 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t WriteBytes(const void* pvBuffer, unsigned int uiBytes);  // +0x30
+    virtual size_t DoWrite(const void* pvBuffer, unsigned int uiBytes);  // +0x30
 
     size_t m_uiAbsoluteCurrentPos;  // +0x08
 
     void BinaryWrite(const void* pvBuffer, unsigned int uiBytes)
     {
-        m_uiAbsoluteCurrentPos += WriteBytes(pvBuffer, uiBytes);
+        m_uiAbsoluteCurrentPos += DoWrite(pvBuffer, uiBytes);
     }
 };
 

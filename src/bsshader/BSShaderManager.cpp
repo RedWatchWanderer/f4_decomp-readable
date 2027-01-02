@@ -1184,7 +1184,7 @@ struct Parent
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1211,7 +1211,7 @@ void BSShaderManager_RecursiveSetForcedDarkness(Parent* apObj, float afForcedDar
         }
     }
 
-    if (apObj->unk20())
+    if (apObj->IsNode())
     {
         for (uint32_t i = 0; i < apObj->childCount; ++i)
         {

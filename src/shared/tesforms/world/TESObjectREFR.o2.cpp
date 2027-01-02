@@ -2779,14 +2779,14 @@ public:
     virtual void Unk029();
     virtual void Unk02A();
     virtual void Unk02B();
-    virtual void Unk02C();    virtual void SetState(bool value); // 0x168
+    virtual void Unk02C();    virtual void SetAppCulled(bool value); // 0x168
 
     uint32_t TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl();
 };
 
 uint32_t TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl_Object::TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl()
 {
-    SetState(false);
+    SetAppCulled(false);
     return 0;
 }
 
@@ -2919,14 +2919,14 @@ public:
     virtual void Unk029();
     virtual void Unk02A();
     virtual void Unk02B();
-    virtual void Unk02C();    virtual void SetState(bool value); // 0x168
+    virtual void Unk02C();    virtual void SetAppCulled(bool value); // 0x168
 
     uint32_t TESObjectREFR_lambda_8968cc37_helper_func_cdecl();
 };
 
 uint32_t TESObjectREFR_lambda_8968cc37_helper_func_cdecl_Object::TESObjectREFR_lambda_8968cc37_helper_func_cdecl()
 {
-    SetState(true);
+    SetAppCulled(true);
     return 0;
 }
 
@@ -19520,7 +19520,7 @@ public:
     virtual void CollisionReserved21();
     virtual void CollisionReserved22();
     virtual void CollisionReserved23();
-    virtual bhkNPCollisionObject* AsbhkNPCollisionObject();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
 };
 
 class NiAVObject
@@ -19574,7 +19574,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(Ni
     if (apAVObject)
     {
         NiCollisionObject* pCollisionObject = apAVObject->m_spCollisionObject;
-        if (pCollisionObject && pCollisionObject->AsbhkNPCollisionObject())
+        if (pCollisionObject && pCollisionObject->IsbhkNPCollisionObject())
         {
             eResult = visitor(pCollisionObject);
         }

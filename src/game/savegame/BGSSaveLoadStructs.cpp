@@ -632,8 +632,8 @@ struct BGSSaveLoadStatsMap {
     BSSimpleList_SavedFormData_ptr *m_val;
   };
   virtual ~BGSSaveLoadStatsMap();
-  virtual unsigned bucket(unsigned) const;
-  virtual bool equal(unsigned, unsigned) const;
+  virtual unsigned KeyToHashIndex(unsigned) const;
+  virtual bool IsKeysEqual(unsigned, unsigned) const;
   unsigned m_uiHashSize;
   Entry **m_ppkHashTable;
   void BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data, unsigned formType,
@@ -658,8 +658,8 @@ void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_AddForm(unsigned aiFormID, struct 
   pformData->cVersion = acVersion;
   pformData->bUnloaded = abUnloaded;
 
-  Entry *entry = m_ppkHashTable[bucket(aeFormType)];
-  while (entry && !equal(aeFormType, entry->m_key))
+  Entry *entry = m_ppkHashTable[KeyToHashIndex(aeFormType)];
+  while (entry && !IsKeysEqual(aeFormType, entry->m_key))
     entry = entry->m_pkNext;
   BSSimpleList_SavedFormData_ptr *list;
   if (entry)

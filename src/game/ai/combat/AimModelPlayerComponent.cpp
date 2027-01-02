@@ -113,7 +113,7 @@ class AimModelPlayerComponent {
 public:
     virtual void Destroy(bool freeMemory);
     virtual void Update(float delta);
-    virtual void AddAimOffset(float* offset);
+    virtual void ApplyAimAdjust(float* offset);
 
     AimModelPlayerComponent(void* owner);
 

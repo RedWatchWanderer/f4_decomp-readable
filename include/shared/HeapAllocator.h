@@ -7,5 +7,5 @@ struct HeapAllocator {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
+    virtual void bufFree(void* memory, int bytes);
 };

@@ -561,10 +561,10 @@ BSClothExtraData::BSClothExtraData(BSTObjectArena<hkRefPtr<hclClothData>, BSTObj
 
 // @f4 0x141da6720  bshavok/BSClothExtraData.cpp:54
 namespace ns_BSClothExtraData_dtor {
-struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void deleteThisReferencedObject();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
- void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
+ void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)deleteThisReferencedObject();}}
 };
 
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS){etMemContextS=n;}~Tag(){etMemContextS=old;}};
@@ -940,7 +940,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis(); // +0x18
+    virtual void deleteThisReferencedObject(); // +0x18
 
     volatile long m_memSizeAndRefCount; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
 
@@ -962,7 +962,7 @@ struct hkReferencedObject {
                 next = cur ^ (((cur - 1) ^ cur) & 0xFFFF);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((uint16_t)next == 0) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -1040,7 +1040,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis(); // +0x18
+    virtual void deleteThisReferencedObject(); // +0x18
 
     volatile long m_memSizeAndRefCount; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
 
@@ -1062,7 +1062,7 @@ struct hkReferencedObject {
                 next = cur ^ (((cur - 1) ^ cur) & 0xFFFF);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((uint16_t)next == 0) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }

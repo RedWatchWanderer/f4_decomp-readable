@@ -340,7 +340,7 @@ public:
     virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate(); virtual void DoUpdatePathingRequest();
     virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
     virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState(); virtual void DoSetSitSleepState();
-    virtual int IsStateLocked();    // 0x120
+    virtual int DoGetSitSleepState();    // 0x120
 
     uint32_t m_uiState;             // 0x08 (0x130 in an Actor): packed stage words
 };
@@ -381,7 +381,7 @@ void Actor::SetHeading(float afAngle)
     {
         if (ecurrentLifeState != 6)
             return;
-        if (IsStateLocked() == 0)
+        if (DoGetSitSleepState() == 0)
             return;
     }
 
@@ -2723,7 +2723,7 @@ class AnimationSpeedContour
 public:
     virtual ~AnimationSpeedContour();
     virtual void GetGraphSpeedForRequestedSpeedAndDirectionImpl();
-    virtual bool GetOptimalSpeeds(float afDefault, BSScrapArray<float>& arSpeeds) const;
+    virtual bool GetOptimalSpeedsForDirectionImpl(float afDefault, BSScrapArray<float>& arSpeeds) const;
 
     uint32_t uiRefCount;
 };
@@ -2802,7 +2802,7 @@ float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) 
         if (BGSAnimationSystemUtils::UseSpeedContoursForMovementCalculations(*this) && AnimationSystemUtils::GetActiveContourFromHolder(AnimGraphHolder, spcontour))
         {
             BSScrapArray<float> optimalSpeedA(uiMaxExpectedOptimalSpeedsSC);
-            if (spcontour->GetOptimalSpeeds(0.0f, optimalSpeedA) && optimalSpeedA.QSize() == 4)
+            if (spcontour->GetOptimalSpeedsForDirectionImpl(0.0f, optimalSpeedA) && optimalSpeedA.QSize() == 4)
             {
                 if (IsRunning())
                     fresult = NormalizeSpeed(optimalSpeedA[1]);
@@ -3321,7 +3321,7 @@ public:
     virtual NiSwitchNode* AsSwitchNode();
     virtual BSFadeNode* AsFadeNode();
     virtual BSMultiBoundNode* AsMultiBoundNode();
-    virtual BSGeometry* AsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 class NiObjectNET : public NiObject {
@@ -3403,7 +3403,7 @@ bool Actor::IsSkinnedToLimb(NiAVObject* apSkin, unsigned char acSegmentIndex)
     if (!apSkin)
         return false;
 
-    if (BSGeometry* pgeom = apSkin->AsGeometry()) {
+    if (BSGeometry* pgeom = apSkin->IsGeometry()) {
         if (BSGeometrySegmentData* psegData = pgeom->GetSegments()) {
             bool skinned = false;
             if (psegData->GetNumPrimitives(acSegmentIndex, 0xff))
@@ -4775,7 +4775,7 @@ public:
     virtual void v196();
     virtual void v197();
     virtual void v198();
-    virtual float V199();
+    virtual float GetHeading();
 
     float Actor_CalculateHeadingDelta(const NiPoint3& target);
 
@@ -4795,7 +4795,7 @@ float Actor::Actor_CalculateHeadingDelta(const NiPoint3& arPoint)
     if (vec.x != 0.0f || vec.y != 0.0f)
     {
         float angle = NiPoint3_GetZAngleFromVector(&vec);
-        result = GetAngleDelta_BGSProcedureActivate(V199(), angle);
+        result = GetAngleDelta_BGSProcedureActivate(GetHeading(), angle);
         result = result < 0.0f ? -result : result;
     }
     return result;
@@ -5672,7 +5672,7 @@ class AnimationSlots<0> {
 
 class IAnimationGraphManagerHolder : public AnimationSlots<15> {
 public:
-    virtual bool GetGraphVariable(unsigned id, float& value) const;
+    virtual bool GetGraphVariableImpl(unsigned id, float& value) const;
 };
 
 class TESObjectREFR : public AnimationSlots<141> {
@@ -5704,7 +5704,7 @@ float Actor::GetAimHeading() const {
     NiPoint3 actorRotation;
     GetActorRotation(actorRotation);
     if (actorRotation.x == 0.0f && actorRotation.y == 0.0f) {
-        GetGraphVariable(kAimHeading, fresult);
+        GetGraphVariableImpl(kAimHeading, fresult);
         return actorRotation.z - fresult;
     }
 
@@ -5713,7 +5713,7 @@ float Actor::GetAimHeading() const {
     if (this == TESObjectREFR_pPlayerRefr && !pPlayer->Is3rdPersonVisible()) {
         faimHeading = 0.0f;
         faimLooking = GetLooking();
-    } else if (GetGraphVariable(kAimHeading, faimHeading) && GetGraphVariable(kAimPitch, faimLooking)) {
+    } else if (GetGraphVariableImpl(kAimHeading, faimHeading) && GetGraphVariableImpl(kAimPitch, faimLooking)) {
         faimHeading = -faimHeading;
         faimLooking = -faimLooking;
     } else {
@@ -6328,9 +6328,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -6359,9 +6359,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
@@ -6569,7 +6569,7 @@ class MovementControllerNPC : public MovementControllerAI {};
 class IMovementParameters : public BSIntrusiveRefCounted {
 public:
   virtual ~IMovementParameters();
-  virtual float GetSpeed() const;
+  virtual float GetMaxSpeed() const;
 };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
@@ -6665,7 +6665,7 @@ void Actor::AdjustSpeedToSyncToFurnitureEntry(float &arfSpeedToAdjust) throw() {
       GetCurrentActorMover()->GetCurrentRequest(sprequest) &&
       sprequest->spDefaultParameters) {
     float requested = movementState.DenormalizeSpeed(
-        sprequest->spDefaultParameters->GetSpeed());
+        sprequest->spDefaultParameters->GetMaxSpeed());
     float current = movementState.GetMovementSpeed();
     float fdistanceToGoal = 0;
     AnimationSystemUtils::ActiveSyncInfo syncInfo;
@@ -6712,9 +6712,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -6743,9 +6743,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
@@ -6825,7 +6825,7 @@ public:
   virtual void MovementSlot2();
   virtual void MovementSlot3();
   virtual void MovementSlot4();
-  virtual float GetSpeed() const;
+  virtual float DoGetMovementSpeed() const;
   virtual void MovementSlot6();
   virtual void MovementSlot7();
   virtual void MovementSlot8();
@@ -6907,7 +6907,7 @@ static inline bool TestBit(unsigned flags, unsigned bit) {
 // src: PC_PDB_2019 0x140dc2c40
 void Actor::UpdateSprinting() {
   bool allowRun = false;
-  if (IsOverEncumbered() && NormalizeSpeed(GetSpeed()) > 1.0f) {
+  if (IsOverEncumbered() && NormalizeSpeed(DoGetMovementSpeed()) > 1.0f) {
     float foverEncumberedRunAllowed = 0;
     const ActorValueInfo &points = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
     if (values.GetActorValue(points) != 0)

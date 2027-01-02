@@ -2566,8 +2566,8 @@ public:
     virtual void* Allocate(size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
                            bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int iLine,
                            const char* pcFunction) = 0;
-    virtual void Deallocate(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes) = 0;
-    virtual void* Reallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
+    virtual void DeallocateExternal(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes) = 0;
+    virtual void* ReallocateExternal(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
                              bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent, const char* pcFile,
                              int iLine, const char* pcFunction) = 0;
 };
@@ -2577,14 +2577,14 @@ public:
     static NiMemManager* GetMemManager();
 
     void Deallocate(void* pvMem, NiMemEventType eEventType, size_t stSizeInBytes = NI_MEM_DEALLOC_SIZE_DEFAULT) {
-        m_pkAllocator->Deallocate(pvMem, eEventType, stSizeInBytes);
+        m_pkAllocator->DeallocateExternal(pvMem, eEventType, stSizeInBytes);
     }
 
     void* Reallocate(void* pvMem, size_t stSizeInBytes, size_t stAlignment, NiMemEventType eEventType,
                      bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent,
                      const char* pcFile = NI_MEM_FILE_DEFAULT, int iLine = NI_MEM_LINE_DEFAULT,
                      const char* pcFunction = NI_MEM_FUNCTION_DEFAULT) {
-        return m_pkAllocator->Reallocate(pvMem, stSizeInBytes, stAlignment, eEventType,
+        return m_pkAllocator->ReallocateExternal(pvMem, stSizeInBytes, stAlignment, eEventType,
                                          bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction);
     }
 
@@ -2648,10 +2648,10 @@ public:
     virtual void* Reallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment,
         NiMemEventType eEventType, bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent,
         const char* pcFile, int iLine, const char* pcFunction);
-    virtual void* ExternalAllocate(size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
+    virtual void* AllocateExternal(size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
         bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int iLine, const char* pcFunction);
-    virtual void ExternalDeallocate(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes);
-    virtual void* ExternalReallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment,
+    virtual void DeallocateExternal(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes);
+    virtual void* ReallocateExternal(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment,
         NiMemEventType eEventType, bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent,
         const char* pcFile, int iLine, const char* pcFunction);
 };
@@ -2666,7 +2666,7 @@ public:
     {
         if (stSizeInBytes == 0)
             stSizeInBytes = 1;
-        return m_pkAllocator->ExternalAllocate(stSizeInBytes, stAlignment, eEventType,
+        return m_pkAllocator->AllocateExternal(stSizeInBytes, stAlignment, eEventType,
             bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction);
     }
 
@@ -2674,7 +2674,7 @@ public:
         bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent, const char* pcFile, int iLine,
         const char* pcFunction)
     {
-        return m_pkAllocator->ExternalReallocate(pvMemory, stSizeInBytes, stAlignment, eEventType,
+        return m_pkAllocator->ReallocateExternal(pvMemory, stSizeInBytes, stAlignment, eEventType,
             bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction);
     }
 
@@ -2696,7 +2696,7 @@ inline void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment)
 
 inline void NiExternalAlignedFree(void* pvMemory)
 {
-    NiMemManager::GetMemManager().m_pkAllocator->ExternalDeallocate(pvMemory, NI_EXTERNALALIGNEDFREE,
+    NiMemManager::GetMemManager().m_pkAllocator->DeallocateExternal(pvMemory, NI_EXTERNALALIGNEDFREE,
         (size_t)-1);
 }
 
@@ -2797,7 +2797,7 @@ public:
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Forward(void* const& first, void* const& second, void* third, bool flag, void* fifth, uint32_t sixth,
+    virtual void AllocateExternal(void* const& first, void* const& second, void* third, bool flag, void* fifth, uint32_t sixth,
                          void* seventh);
 };
 
@@ -2809,7 +2809,7 @@ struct NiMemManager {
 void NiMemManager_AllocateExternal(NiMemManager* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
                    uint32_t iSourceLine, void* pcFunction)
 {
-    wrapper->m_pkAllocator->Forward(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
+    wrapper->m_pkAllocator->AllocateExternal(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
 }
 
 // @f4 0x141b3dd30  gamebryo/corelibs/nisystem/NiMemManager.inl:51

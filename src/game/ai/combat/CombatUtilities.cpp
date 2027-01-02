@@ -724,7 +724,7 @@ public:
     virtual void GetVisualsRace();
     virtual void GetPhysicsTransform();
     virtual void GetBoundMin();
-    virtual NiPoint3 GetBoundHalfExtents() const;
+    virtual NiPoint3 GetBoundMax() const;
 
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
@@ -749,7 +749,7 @@ static inline float GetRefExtent(const TESObjectREFR* apRef) {
         if (pActor) {
             return Actor_GetForwardLength(pActor);
         }
-        return apRef->GetBoundHalfExtents().y * apRef->GetScale();
+        return apRef->GetBoundMax().y * apRef->GetScale();
     }
     return 0.0f;
 }

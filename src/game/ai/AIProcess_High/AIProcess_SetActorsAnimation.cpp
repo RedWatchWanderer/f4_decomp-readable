@@ -35,7 +35,7 @@ public:
     virtual float GetAcceleration() const;
     virtual float GetDeceleration() const;
     virtual float GetAngleAcceleration() const;
-    virtual void GetRotationSpeedMultiplier(NiPoint3&) const;
+    virtual void GetRotationSpeedMult(NiPoint3&) const;
     virtual unsigned int GetType() const;
 
     void IncRef() { _InterlockedIncrement(&refCount); }

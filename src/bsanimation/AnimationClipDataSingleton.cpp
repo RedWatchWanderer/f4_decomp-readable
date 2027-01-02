@@ -3029,13 +3029,13 @@ struct NiBinaryStream {
     virtual void v2();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual int64_t Seek(void* buf, uint32_t mode);
+    virtual int64_t DoRead(void* buf, uint32_t mode);
     int64_t m_uiAbsoluteCurrentPos;
     void NiStreamLoadBinary_bool_NiBinaryStream(void* buf);
 };
 
 void NiBinaryStream::NiStreamLoadBinary_bool_NiBinaryStream(void* value) {
-    m_uiAbsoluteCurrentPos += Seek(value, 1);
+    m_uiAbsoluteCurrentPos += DoRead(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_bool_NiBinaryStream
 

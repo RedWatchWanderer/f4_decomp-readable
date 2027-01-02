@@ -304,7 +304,7 @@ public:
   virtual void FormMethod48();
   virtual void FormMethod49();
   virtual void FormMethod50();
-  virtual TESObjectREFR *AsReference();
+  virtual TESObjectREFR *IsReference();
   TESFileArray* SourceFiles;
   unsigned int iFormFlags;
   unsigned int iFormID;
@@ -386,7 +386,7 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
     unsigned formID;
     arStream.DoReadNumericID(formID);
     TESForm *pform = TESForm::GetFormByNumericID(formID);
-    hTarget = GetHandle(pform ? pform->AsReference() : 0);
+    hTarget = GetHandle(pform ? pform->IsReference() : 0);
   }
   TargetLocation.Read(arStream);
   bool bhasIdle = false;
@@ -521,13 +521,16 @@ class PathingRequestFlyAction;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -591,13 +594,16 @@ class PathingRequestFlyAction;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

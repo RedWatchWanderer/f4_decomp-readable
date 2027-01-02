@@ -117,7 +117,7 @@ void hkArray_hclBendLinkConstraintSetMx_Batch::ClearAndDeallocate() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x1c0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 0x1c0);
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000u;
     } else {

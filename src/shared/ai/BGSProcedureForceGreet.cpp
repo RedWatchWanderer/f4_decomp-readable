@@ -503,7 +503,7 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void Prepare(BGSProcessContext& arContext);
+    virtual void InitExecState(BGSProcessContext& arContext);
     void BGSProcedureForceGreet_Process(BGSProcessContext& arContext);
 };
 
@@ -517,7 +517,7 @@ void BGSProcedureForceGreet::BGSProcedureForceGreet_Process(BGSProcessContext& a
             BGSProcedureDialogueActivateExecState_Process(rexecState, arContext);
             return;
         }
-        Prepare(arContext);
+        InitExecState(arContext);
         if (rexecState->hActorToSpeakTo.IsValid())
             BGSProcedureDialogueActivateExecState_Process(rexecState, arContext);
     }
@@ -892,13 +892,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

@@ -746,7 +746,7 @@ struct DebugTextExtraData
 {
     virtual ~DebugTextExtraData();
     virtual void DeleteThis();
-    virtual const SceneType* RuntimeType() const;
+    virtual const SceneType* GetRTTI() const;
 
     uint32_t m_uiRefCount;
     void* m_kName;
@@ -758,7 +758,7 @@ struct DebugTextExtraData
 
     bool IsType(const SceneType* expected) const
     {
-        for (const SceneType* type = RuntimeType(); type; type = type->base)
+        for (const SceneType* type = GetRTTI(); type; type = type->base)
         {
             if (type == expected)
                 return true;

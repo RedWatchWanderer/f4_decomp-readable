@@ -75,7 +75,7 @@ public:
 
 struct FindTriangleForLocationFilter {
     virtual ~FindTriangleForLocationFilter() {}
-    virtual bool Accept(unsigned short asTriangle, float afDelta);
+    virtual bool Accept(unsigned short asTriangle, float afDelta) = 0;
 };
 
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {

@@ -816,7 +816,7 @@ struct IAnimationGraphManagerHolder
     virtual void Reset();
     virtual void Activate();
     virtual void Deactivate();
-    virtual bool GetResource(BSAnimationGraphManager** resource);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** resource);
 };
 
 struct BSTSmartPointer_BSAnimationGraphManager
@@ -828,7 +828,7 @@ struct BSTSmartPointer_BSAnimationGraphManager
     bool Get(IAnimationGraphManagerHolder* source)
     {
         if (source)
-            return source->GetResource(&pPtr);
+            return source->GetAnimationGraphManagerImpl(&pPtr);
         return false;
     }
 

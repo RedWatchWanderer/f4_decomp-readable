@@ -295,7 +295,7 @@ extern int (*imp_strncpy_s)(char*, size_t, const char*, size_t);
 struct NiObject
 {
     virtual void unk00() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     uint32_t m_uiRefCount;
 };
 
@@ -330,7 +330,7 @@ static inline void DecRef(NiObject* object)
 {
     long remaining = _InterlockedDecrement(&object->m_uiRefCount);
     if (remaining == 0)
-        object->Release();
+        object->DeleteThis();
 }
 
 bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath, const char* apOutputFilenameAndPath, int aOutputLayout)

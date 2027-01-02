@@ -93,14 +93,14 @@ public:
     virtual ~NiBoundingVolume();
     virtual void unknownVirtual008();
     virtual void unknownVirtual010();
-    virtual uint32_t unknownVirtual018() const;   // the volume's type
+    virtual uint32_t Type() const;   // the volume's type
 
     void SaveBinary(NiStream& stream);
 };
 
 void NiBoundingVolume::SaveBinary(NiStream& kStream)
 {
-    uint32_t type = unknownVirtual018();
+    uint32_t type = Type();
     kStream.m_pkOstr->Write(&type, sizeof(type));
 }
 }   // namespace ns_NiBoundingVolume_SaveBinary
@@ -280,7 +280,7 @@ struct Stream {
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -296,5 +296,5 @@ struct Reader {
 void Reader::NiStreamLoadEnum_int(void* value)
 {
     Stream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 4);
 }

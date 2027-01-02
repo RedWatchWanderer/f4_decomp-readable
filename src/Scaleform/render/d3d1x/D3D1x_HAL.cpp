@@ -4639,7 +4639,7 @@ public:
     virtual ~FenceWrapperList();
     virtual void Reserve(unsigned int count);
     virtual void Clear();
-    virtual FenceWrapper* CreateWrapper();
+    virtual FenceWrapper* allocateWrapper();
 
     FenceWrapper* Alloc();
 
@@ -4651,7 +4651,7 @@ FenceWrapper* FenceWrapperList::Alloc()
 {
     if (WrapperList.IsEmpty())
     {
-        FenceWrapper* pwrapper = CreateWrapper();
+        FenceWrapper* pwrapper = allocateWrapper();
         pwrapper->AddRef();
         return pwrapper;
     }
@@ -8732,7 +8732,7 @@ namespace Scaleform
             virtual ~FenceWrapperList();
             virtual void Initialize();
             virtual void Shutdown();
-            virtual FenceWrapper* allocWrapper();
+            virtual FenceWrapper* allocateWrapper();
 
             FenceWrapperNodeList WrapperList;
             unsigned int ReservePoolSize;
@@ -8742,7 +8742,7 @@ namespace Scaleform
         {
             for (unsigned int i = 0; i < ReservePoolSize; ++i)
             {
-                WrapperList.PushBack(allocWrapper());
+                WrapperList.PushBack(allocateWrapper());
             }
         }
     }
@@ -10085,7 +10085,7 @@ struct HAL
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual bool unk20() = 0;
+    virtual bool IsInitialized() = 0;
     uint64_t unk08Data;
     uint32_t HALState;
     uint32_t CurrentPass;
@@ -10106,7 +10106,7 @@ static inline HALNotify* End(uint64_t* marker)
 
 bool HAL::RestoreAfterReset()
 {
-    if (!unk20())
+    if (!IsInitialized())
         return false;
 
     if (HALState & 0x2000)
@@ -10332,8 +10332,8 @@ struct ID3D11Device
 struct FenceWrapperList
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
+    virtual void Initialize();
+    virtual void Shutdown();
     uint8_t pad8[0x18];
     union {
         struct {
@@ -10388,10 +10388,10 @@ void FenceWrapperList::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pde
     slots[1] = pdeviceCtx;
     if (m20 != 0 && pdeviceCtx != 0)
     {
-        unk8();
+        Initialize();
         return;
     }
-    unk10();
+    Shutdown();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_SetDevice
 
@@ -13727,7 +13727,7 @@ public:
     virtual void Dummy63();
     virtual void Dummy64();
     virtual void Dummy65();
-    virtual void mapVertexFormat(int fill, const VertexFormat* sourceFormat, const VertexFormat** single,
+    virtual void MapVertexFormat(int fill, const VertexFormat* sourceFormat, const VertexFormat** single,
                                  const VertexFormat** batch, const VertexFormat** instanced, unsigned meshType);
 protected:
     virtual bool initHAL(const HALInitParams& params);
@@ -13758,8 +13758,8 @@ bool ShaderHAL<SManager, SInterface>::initHAL(const HALInitParams& params)
 {
     if (!HAL::initHAL(params))
         return false;
-    mapVertexFormat(5, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaTexture[0], &MappedXY16iAlphaTexture[1], &MappedXY16iAlphaTexture[2], 0);
-    mapVertexFormat(2, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaSolid[0], &MappedXY16iAlphaSolid[1], &MappedXY16iAlphaSolid[2], 0);
+    MapVertexFormat(5, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaTexture[0], &MappedXY16iAlphaTexture[1], &MappedXY16iAlphaTexture[2], 0);
+    MapVertexFormat(2, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaSolid[0], &MappedXY16iAlphaSolid[1], &MappedXY16iAlphaSolid[2], 0);
     return true;
 }
 

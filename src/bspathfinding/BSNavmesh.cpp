@@ -6182,7 +6182,7 @@ struct BSPathingDoor
 {
     virtual ~BSPathingDoor();
     virtual void Unk08();
-    virtual int GetType();
+    virtual int GetNumericID();
 };
 
 struct BSNavmeshClosedDoorInfo
@@ -6206,7 +6206,7 @@ int TypedKeyArray::Find_BSNavmeshClosedDoorInfo_ArrayEqualFunctor(const BSNavmes
     {
         BSNavmeshClosedDoorInfo* entries = static_cast<BSNavmeshClosedDoorInfo*>(data);
         BSPathingDoor* object = entries[i].spDoor;
-        if (arValue.spDoor->GetType() == object->GetType() && arValue.iTriangleIndex == entries[i].iTriangleIndex)
+        if (arValue.spDoor->GetNumericID() == object->GetNumericID() && arValue.iTriangleIndex == entries[i].iTriangleIndex)
             iretIndex = i;
     }
     return iretIndex;
@@ -9790,7 +9790,7 @@ struct BSPathingStreamRead
 	virtual void Unk08();
 	virtual void Unk10();
 	virtual void Unk18();
-	virtual void GetCount(uint32_t* a_count);
+	virtual void DoRead(uint32_t* a_count);
 
 	bool BSPathingStream_Trait_Read_BSNavmeshEdgeExtraInfo(BSTArray_BSNavmeshEdgeExtraInfo* a_array);
 };
@@ -9799,7 +9799,7 @@ struct BSPathingStreamRead
 bool BSPathingStreamRead::BSPathingStream_Trait_Read_BSNavmeshEdgeExtraInfo(BSTArray_BSNavmeshEdgeExtraInfo* arRetVal)
 {
 	uint32_t isize;
-	GetCount(&isize);
+	DoRead(&isize);
 	BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 	for (uint32_t i = 0; i < isize; ++i) {
 		BSNavmeshEdgeExtraInfo_Read(&arRetVal->pBuffer[i], this);
@@ -9838,7 +9838,7 @@ struct BSPathingStreamRead
 	virtual void Unk08();
 	virtual void Unk10();
 	virtual void Unk18();
-	virtual void GetCount(uint32_t* a_count);
+	virtual void DoRead(uint32_t* a_count);
 
 	bool BSPathingStream_Trait_Read_BSNavmeshTriangle(BSTArray_BSNavmeshTriangle* a_array);
 };
@@ -9847,7 +9847,7 @@ struct BSPathingStreamRead
 bool BSPathingStreamRead::BSPathingStream_Trait_Read_BSNavmeshTriangle(BSTArray_BSNavmeshTriangle* arRetVal)
 {
 	uint32_t isize;
-	GetCount(&isize);
+	DoRead(&isize);
 	BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 	for (uint32_t i = 0; i < isize; ++i) {
 		BSNavmeshTriangle_Read(&arRetVal->pBuffer[i], this);
@@ -9908,7 +9908,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void GetCount(uint32_t* count); // slot 4
+    virtual void DoRead(uint32_t* count); // slot 4
 
     bool BSPathingStream_Trait_Read_BSNavmeshVertex(BSTArray_BSNavmeshVertex* out);
 };
@@ -9919,7 +9919,7 @@ void BSNavmeshVertex_Read(Element* element, BSPathingStreamRead* source); // fil
 bool BSPathingStreamRead::BSPathingStream_Trait_Read_BSNavmeshVertex(BSTArray_BSNavmeshVertex* arRetVal)
 {
     uint32_t isize;
-    GetCount(&isize);
+    DoRead(&isize);
     BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
@@ -10027,13 +10027,13 @@ struct HashMap
 
 struct BSPathingStreamRead
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void ReadUInt32(uint32_t& aOut); // +0x20
-    virtual void vf5();
-    virtual void ReadUInt16(uint16_t& aOut); // +0x30
+    virtual void DoRead(uint16_t& aOut); // +0x30
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t& aOut); // +0x20
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual bool DoRead(BSFixedString &) = 0;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator(uint16_t*, uint16_t*);
@@ -10077,13 +10077,13 @@ bool BSPathingStream_Trait_Read_ushort(BSPathingStreamRead& aStream, HashMap& ar
     tbl->uiLastFree = tbl->uiSize;
 
     uint32_t isize;
-    aStream.ReadUInt32(isize);
+    aStream.DoRead(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
         uint16_t key;
         uint16_t val;
-        aStream.ReadUInt16(key);
-        aStream.ReadUInt16(val);
+        aStream.DoRead(key);
+        aStream.DoRead(val);
         uint32_t hash = CalcHash(key);
         bool inserted;
         while (!BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(tbl, tbl->pTable, hash, &key, &val, &inserted))
@@ -10903,7 +10903,7 @@ public:
     virtual void FUN_vslot01();
     virtual void FUN_vslot02();
     virtual void FUN_vslot03();
-    virtual void WriteUInt32(unsigned int auiValue);
+    virtual void DoWrite(unsigned int auiValue);
     virtual void FUN_vslot05();
     virtual void WriteUInt16(unsigned short ausValue);
 };
@@ -10922,7 +10922,7 @@ namespace BSPathingStream
     template <>
     bool Trait<ShortMap>::Write(BSPathingStreamWrite& arStream, const ShortMap& arVal)
     {
-        arStream.WriteUInt32(arVal.QSize());
+        arStream.DoWrite(arVal.QSize());
         for (ShortMap::const_iterator it = arVal.begin(); it != arVal.end(); ++it)
         {
             unsigned short usKey = 0;

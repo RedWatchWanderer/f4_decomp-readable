@@ -91,11 +91,11 @@ void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* arLastD
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
 };
 
 // src: reasoned layout from this function: the ID map (slot 1 gives an object's saved ID)
@@ -121,12 +121,12 @@ struct PathFollowerStateKeepLastDirectionView {
 // direction, the float at +0x20 and the saved ID of the object at +0x28.
 void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirectionView* state, BSPathingStreamWrite* arStream, KeepDirectionIDMap* arFunctorMapper)
 {
-    arStream->WriteFloat(state->x);
-    arStream->WriteFloat(state->y);
-    arStream->WriteFloat(state->z);
-    arStream->WriteFloat(state->fLastSpeed);
+    arStream->DoWrite(state->x);
+    arStream->DoWrite(state->y);
+    arStream->DoWrite(state->z);
+    arStream->DoWrite(state->fLastSpeed);
     uint32_t uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(state->pCheckEndReachedFunctor);
-    arStream->WriteUInt32(uifunctorIndex);
+    arStream->DoWrite(uifunctorIndex);
 }
 
 // @f4 0x142569290  bspathfinding/PathFollowerStateKeepLastDirection.cpp:98

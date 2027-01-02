@@ -85,13 +85,13 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
         if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 
     long uiRefCount;
@@ -104,7 +104,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2466,7 +2466,7 @@ public:
 	virtual void Unk09();
 	virtual void Unk0A();
 	virtual void DoWriteNumericID();
-	virtual void Visit(const BSTSmartPointer<BSPathingRequest>& a_object);  // 60
+	virtual void DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& a_object);  // 60
 
 	BGSSaveGameBuffer* apSaveGameBuffer;  // 08
 };
@@ -2518,7 +2518,7 @@ void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGo
 		PathingStreamStorage storage;
 		PathingStreamSaveGame* stream = reinterpret_cast<PathingStreamSaveGame*>(&storage);
 		stream->PathingStreamSaveGame_ctor(apSaveGameBuffer);
-		stream->Visit(spRequest);
+		stream->DoWritePathingRequest(spRequest);
 		stream->PathingStreamSaveGame_dtor();
 	}
 	apSaveGameBuffer->CombatObjectT_Save_CombatObject(GoalData_spAimController);

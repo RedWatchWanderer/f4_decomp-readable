@@ -34,7 +34,7 @@ class BSInputEventUser {
 public:
     virtual ~BSInputEventUser();
     virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-    virtual void OnKinectEvent(const InputEvent* apEvent);
+    virtual void HandleEvent(const InputEvent* apEvent);
     virtual void OnDeviceConnectEvent(const InputEvent* apEvent);
     virtual void OnThumbstickEvent(const InputEvent* apEvent);
     virtual void OnCursorMoveEvent(const InputEvent* apEvent);

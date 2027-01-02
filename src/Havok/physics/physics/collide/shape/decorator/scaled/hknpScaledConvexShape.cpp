@@ -1842,7 +1842,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual Body* GetBody();
+    virtual Body* getMutationSignals();
 
     void* unk08;
     uint32_t unk10;
@@ -1878,6 +1878,6 @@ void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uin
     hknpShapeUtil_calcScalingParameters(source->getType(), items, count, mode, scaleOut, radiusOut, &unk50);
     uint32_t uniform = AllEqualXYZ(m_scale) ? 1 : 0;
     reinterpret_cast<uint32_t*>(&m_scale)[3] = uniform | 0x3f000000;
-    if (GetBody())
-        hkSignal1_unsigned_char_fire(GetBody(), 3);
+    if (getMutationSignals())
+        hkSignal1_unsigned_char_fire(getMutationSignals(), 3);
 }

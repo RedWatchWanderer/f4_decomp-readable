@@ -116,13 +116,13 @@ struct NiBinaryStream {
     virtual size_t Length() const;
     virtual bool Seek(size_t position);
     virtual void Flush();
-    virtual size_t Read(void* data, size_t bytes);
+    virtual size_t DoWrite(void* data, size_t bytes);
 
     size_t m_uiAbsoluteCurrentPos;
 
     void ReadUInt32(void* value)
     {
-        m_uiAbsoluteCurrentPos += Read(value, sizeof(uint32_t));
+        m_uiAbsoluteCurrentPos += DoWrite(value, sizeof(uint32_t));
     }
 };
 

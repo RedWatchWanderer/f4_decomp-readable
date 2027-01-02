@@ -3460,7 +3460,7 @@ struct Allocator
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void Realloc() = 0;
-    virtual void Deallocate(void* ptr) = 0;
+    virtual void Free(void* ptr) = 0;
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -3521,7 +3521,7 @@ void StaticText::textGet(RefObject** out)
     {
     }
     else
-        Scaleform_Memory_pGlobalHeap->Deallocate(localBlock);
+        Scaleform_Memory_pGlobalHeap->Free(localBlock);
 
     if (record != 0)
     {
@@ -3530,9 +3530,9 @@ void StaticText::textGet(RefObject** out)
         {
         }
         else
-            Scaleform_Memory_pGlobalHeap->Deallocate(recordBlock);
+            Scaleform_Memory_pGlobalHeap->Free(recordBlock);
         Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData(record);
-        Scaleform_Memory_pGlobalHeap->Deallocate(record);
+        Scaleform_Memory_pGlobalHeap->Free(record);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet

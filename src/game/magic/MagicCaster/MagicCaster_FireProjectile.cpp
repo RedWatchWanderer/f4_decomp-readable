@@ -34,7 +34,7 @@ public:
     virtual void CheckCast();
     virtual void GetCasterStatsObject();
     virtual void GetCasterAsActor();
-    virtual TESObjectREFR* GetCasterStats(Actor*& a_actor); // +0x70 (14)
+    virtual TESObjectREFR* GetCasterObjectReference(Actor*& a_actor); // +0x70 (14)
     virtual void GetMagicNode();
     virtual void ClearMagicNode();
     virtual void SetCurrentSpellImpl();
@@ -43,7 +43,7 @@ public:
     virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge();
     virtual void GetCastingSource();
-    virtual bool IsDualCasting(); // +0xb8 (23)
+    virtual bool GetIsDualCasting(); // +0xb8 (23)
 
 protected:
     static bool TestProjectilePlacement(const EffectItem& a_item, const bhkPickData& a_pickData);
@@ -65,7 +65,7 @@ extern float Actor_GetLooking(const Actor* a_actor);
 bool MagicCaster::FireProjectile(EffectItem* apEffect, const NiPoint3& arOrigin, const bhkPickData* apPickData)
 {
     Actor* pcasterActor = nullptr;
-    TESObjectREFR* pcasterREFR = GetCasterStats(pcasterActor);
+    TESObjectREFR* pcasterREFR = GetCasterObjectReference(pcasterActor);
     CombatController* pcc = nullptr;
     float fz;
     float fx;
@@ -83,7 +83,7 @@ bool MagicCaster::FireProjectile(EffectItem* apEffect, const NiPoint3& arOrigin,
            (!apPickData || TestProjectilePlacement(*apEffect, *apPickData)) &&
            ((setting = apEffect->pEffectSetting),
             FireProjectile(
-                setting->GetProjectile(IsDualCasting()),
+                setting->GetProjectile(GetIsDualCasting()),
                 pcasterREFR,
                 pcc,
                 arOrigin,

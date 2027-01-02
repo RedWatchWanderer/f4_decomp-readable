@@ -55,7 +55,7 @@ public:
   virtual StorageSize getPosition() const = 0;
   virtual StorageError seek(StorageSize, unsigned) const = 0;
   virtual StorageError read(StorageSize, void *) const = 0;
-  virtual StorageError write(StorageSize, const void *) = 0;
+  virtual StorageError Write(StorageSize, const void *) = 0;
   unsigned refs, flags;
   StreamBuffer *buffer;
   bool buffered;
@@ -69,7 +69,7 @@ public:
         active->cursor += sizeof(T);
       }
     } else {
-      error = write(sizeof(T), &value);
+      error = Write(sizeof(T), &value);
     }
     return error;
   }

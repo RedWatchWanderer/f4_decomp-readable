@@ -173,7 +173,7 @@ class TESBoundObject : public TESForm
 {
 public:
     virtual void VirtualSlot74();
-    virtual TESForm* GetMagicItemOwner();
+    virtual TESForm* GetWaterType();
     virtual void VirtualSlot76(); virtual void VirtualSlot77(); virtual void VirtualSlot78(); virtual void VirtualSlot79(); virtual void VirtualSlot80(); virtual void VirtualSlot81(); virtual void VirtualSlot82(); virtual void VirtualSlot83(); virtual void VirtualSlot84(); virtual void VirtualSlot85(); virtual void VirtualSlot86();
     virtual TBO_InstanceData* GetBaseInstanceData();
 };
@@ -737,7 +737,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
     // slot 49 (+0x188), named IsWater in the shared header: the game's code uses it as the magic-item test here
     if (pobject->IsWater())
     {
-        MagicItem* pmagicItem = static_cast<MagicItemOwner*>(static_cast<TESBoundObject*>(pobject)->GetMagicItemOwner())->pMagicItem;
+        MagicItem* pmagicItem = static_cast<MagicItemOwner*>(static_cast<TESBoundObject*>(pobject)->GetWaterType())->pMagicItem;
         BSTArray<EffectItem*, BSTArrayHeapAllocator> effects;
         GatherEffectsLambda gatherLambda = { effects };
         BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_21694398(&pmagicItem->listOfEffects, gatherLambda);

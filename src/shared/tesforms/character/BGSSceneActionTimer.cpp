@@ -686,7 +686,7 @@ public:
     virtual void OnDelete();
     virtual void ClearData();
     virtual void Copy();
-    virtual bool IsDone() throw();   // slot 6 (name assumed)
+    virtual bool QIsLooping() throw();   // slot 6 (name assumed)
 
     unsigned int uiActorID;      // 0x08
     char cData0c[0x14 - 0xc];
@@ -715,7 +715,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* apParentScene)
     if (bEnding)
     {
         ucFlags &= ~1;
-        if (!IsDone())
+        if (!QIsLooping())
             ucFlags |= 2;
         bStarted = false;
         bEnding = false;

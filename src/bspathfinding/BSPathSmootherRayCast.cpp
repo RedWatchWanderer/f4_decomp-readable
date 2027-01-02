@@ -223,7 +223,7 @@ extern void BSTScatterTableBase_Rehash_BSNavmeshTriangle(TriangleMap<unsigned> *
 struct NavLocation;
 class PathSmootherRayCastUseTrianglePath {
   virtual ~PathSmootherRayCastUseTrianglePath();
-  virtual bool PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(const NavLocation &, const NavPoint &,
+  virtual bool CheckSegmentAgainstNavMesh(const NavLocation &, const NavPoint &,
                              NavLocation &, float &);
   TrianglePath *rTrianglePath;
   void *indexOwner;

@@ -254,7 +254,7 @@ class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
-  virtual void CopyTo(BSPathingRequest *) const;
+  virtual void CopyTo(BSPathingRequest *) const;  // original: GetType() const
   long refCount;
   BSPathingStart Start;
   BSPathingGoal Goal;
@@ -395,7 +395,7 @@ public:
   virtual ~BSPathing();
   virtual void GetPotentialNavMeshInfoForLocation();
   virtual void slot2();
-  virtual void GetLoadedMeshes(BSScrapArray<const BSNavmeshInfo *> &);
+  virtual void GetAllLoadedNavmeshes(BSScrapArray<const BSNavmeshInfo *> &);
   bool Pathfind(const BSTSmartPointer<BSPathingRequest, Policy> &,
                 const BSTSmartPointer<BSPathingSolution, Policy> &);
 };
@@ -436,7 +436,7 @@ bool Pathing::FindSafeStraightLinePathPoint(
                                     aspRequest.ptr->Goal.Location.Location);
   ExpiredNavmeshesAutoReadLock lockNavmeshes;
   BSScrapArray<const BSNavmeshInfo *> loadedMeshes;
-  GetLoadedMeshes(loadedMeshes);
+  GetAllLoadedNavmeshes(loadedMeshes);
   BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
   NavMeshSearchSLPoint straightLinePointSearch(*aspRequest.ptr, loadedMeshes,
                                                ignoreBadNodes);
@@ -3593,7 +3593,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual unsigned int GetID() const;
+    virtual unsigned int QNavmeshID() const;
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     long DecRefCount() { return _InterlockedDecrement(&uiRefCount); }
@@ -3768,7 +3768,7 @@ namespace {
 struct FetchNavmeshPtrIntoScrapMap {
     __forceinline BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh>& aspNavmesh)
     {
-        rMap.SetAt(aspNavmesh->GetID(), aspNavmesh);
+        rMap.SetAt(aspNavmesh->QNavmeshID(), aspNavmesh);
         return BSContainer::Continue;
     }
 

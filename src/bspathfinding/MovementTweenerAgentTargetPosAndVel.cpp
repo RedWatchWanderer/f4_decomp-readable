@@ -436,24 +436,24 @@ namespace ns_MovementTweenerAgentTargetPosAndVel_LoadGame {
 class BSPathingStreamRead
 {
 public:
-    virtual void Unk00();
-    virtual void ReadFloat(float& arValue);
-    virtual void ReadUInt64(unsigned __int64& arValue);
-    virtual void ReadInt64(__int64& arValue);
-    virtual void ReadUInt32(unsigned int& arValue);
-    virtual void ReadInt32(int& arValue);
-    virtual void ReadUInt16(unsigned short& arValue);
-    virtual void ReadInt16(short& arValue);
-    virtual void ReadUInt8(unsigned char& arValue);
-    virtual void ReadInt8(char& arValue);
     virtual void DoRead(bool& arValue);
+    virtual void DoRead(char& arValue);
+    virtual void DoRead(unsigned char& arValue);
+    virtual void DoRead(short& arValue);
+    virtual void DoRead(unsigned short& arValue);
+    virtual void DoRead(int& arValue);
+    virtual void DoRead(unsigned int& arValue);
+    virtual void DoRead(__int64& arValue);
+    virtual void DoRead(unsigned __int64& arValue);
+    virtual void DoRead(float& arValue);
+    virtual bool DoRead(BSFixedString &) = 0;
 };
 
 inline void LoadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
 {
-    arStream.ReadFloat(arPoint.x);
-    arStream.ReadFloat(arPoint.y);
-    arStream.ReadFloat(arPoint.z);
+    arStream.DoRead(arPoint.x);
+    arStream.DoRead(arPoint.y);
+    arStream.DoRead(arPoint.z);
 }
 
 
@@ -504,15 +504,15 @@ void MovementTweenerAgentTargetPosAndVel::LoadGame(BSPathingStreamRead& arStream
     LoadPoint(arStream, EndVelocity);
     LoadPoint(arStream, GoalRotation);
     LoadPoint(arStream, EndRotSpeed);
-    arStream.ReadFloat(fStartTime);
-    arStream.ReadFloat(fEndTime);
-    arStream.ReadFloat(fClipTime);
-    arStream.ReadFloat(State.fCurrentTime);
+    arStream.DoRead(fStartTime);
+    arStream.DoRead(fEndTime);
+    arStream.DoRead(fClipTime);
+    arStream.DoRead(State.fCurrentTime);
     LoadPoint(arStream, State.PreviousLocation);
     LoadPoint(arStream, State.PreviousEuler);
     arStream.DoRead(UpdateToFaceTarget);
-    arStream.ReadFloat(fStartTimeRotate);
-    arStream.ReadFloat(fEndTimeRotate);
+    arStream.DoRead(fStartTimeRotate);
+    arStream.DoRead(fEndTimeRotate);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_LoadGame
 
@@ -849,13 +849,16 @@ class MovementTweenerAgentTargetPosAndVel;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

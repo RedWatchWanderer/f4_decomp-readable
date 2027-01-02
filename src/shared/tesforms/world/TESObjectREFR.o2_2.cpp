@@ -4900,7 +4900,7 @@ uint32_t BGSInventoryItem_SumStackCounts(void* source);
 class InventoryScoringFunctor {
 public:
     virtual void EvaluateObject();
-    virtual bool Accept(const RangeCandidate* candidate);
+    virtual bool ItemQualifies(const RangeCandidate* candidate);
 
     uint32_t InventoryScoringFunctor_EvaluateObject(void* source, const RangeCandidate* candidate);
 
@@ -4911,7 +4911,7 @@ public:
 };
 
 uint32_t InventoryScoringFunctor::InventoryScoringFunctor_EvaluateObject(void* arItem, const RangeCandidate* arObject) {
-    if (Accept(arObject)) {
+    if (ItemQualifies(arObject)) {
         float fcandidateScore = arObject->pObject->GetDesirability(arObject->spInstanceData, pUser);
         if (fcandidateScore > fBestScore) {
             BGSObjectInstance_operator_assign(&BestCandidate, arObject);
@@ -6941,7 +6941,7 @@ struct IAnimationGraphManagerHolder
     virtual void unk00();
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
-    virtual void Call(uint32_t flags); // slot 3
+    virtual void ModifyInitialAnimationStateImpl(uint32_t flags); // slot 3; original: void ModifyInitialAnimationStateImpl(const bool)
 
     void IAnimationGraphManagerHolder_ModifyInitialAnimationState();
 };
@@ -6949,7 +6949,7 @@ struct IAnimationGraphManagerHolder
 // Calls virtual function 3 with 0.
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ModifyInitialAnimationState()
 {
-    Call(0);
+    ModifyInitialAnimationStateImpl(0);
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ModifyInitialAnimationState
 

@@ -1665,7 +1665,7 @@ struct FunctionImpl
     virtual void* Move(void* where) = 0;
     virtual bool Call(ArgumentArray& arguments) = 0;
     virtual const void* TargetType() const = 0;
-    virtual void DeleteThis(bool deallocate) = 0;
+    virtual void _Delete_this(bool deallocate) = 0;
 };
 
 struct ScrapAllocator
@@ -1695,7 +1695,7 @@ struct ArgumentFunction
     void Destroy()
     {
         if (impl) {
-            impl->DeleteThis(impl != reinterpret_cast<FunctionImpl*>(this));
+            impl->_Delete_this(impl != reinterpret_cast<FunctionImpl*>(this));
             impl = 0;
         }
     }

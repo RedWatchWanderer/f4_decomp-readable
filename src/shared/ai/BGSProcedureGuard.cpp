@@ -1101,7 +1101,7 @@ public:
 	virtual void IsAirborne();
 	virtual void GetHeight();
 	virtual void SetRadius();
-	virtual const uint64_t& GetKey();  // B8
+	virtual const uint64_t& QType();  // B8
 };
 
 class Handler
@@ -1120,7 +1120,7 @@ void* ScatterTableFindValue(Owner* a_owner, const uint64_t& a_key);
 inline void NotifyRemoved(IAIWorldLocation* a_object)
 {
 	if (a_object) {
-		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->GetKey()));
+		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->QType()));
 		if (handler)
 			handler->Destroy(a_object);
 	}
@@ -2215,13 +2215,16 @@ class IProcedure;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -2286,13 +2289,16 @@ class IProcedure;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

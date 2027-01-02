@@ -3755,7 +3755,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -3856,7 +3856,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -3957,7 +3957,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -4058,7 +4058,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -4159,7 +4159,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -4260,7 +4260,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -5211,7 +5211,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -5312,7 +5312,7 @@ struct hkcdTreeQueriesStacks_Dynamic_64_unsigned_short {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };

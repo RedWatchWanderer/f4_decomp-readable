@@ -236,7 +236,7 @@ bool NiLookAtInterpolator::NiLookAtInterpolator_RegisterStreamables(NiStream& kS
 // @f4 0x141c3e340  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:402
 namespace ns_NiLookAtInterpolator_SaveBinary {
 // Reference: saved FNV nilookatinterpolator.cpp SaveToStream; binary stream and virtual link ABI independently checked, local helper family task0849.
-struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;void BinaryWrite(const void* p,unsigned __int64 bytes){m_uiAbsoluteCurrentPos+=Write(p,bytes);}};
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual unsigned __int64 DoWrite(const void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;void BinaryWrite(const void* p,unsigned __int64 bytes){m_uiAbsoluteCurrentPos+=DoWrite(p,bytes);}};
 class NiSearchPath;
 class BSFixedString;
 struct NiStream {
@@ -840,13 +840,13 @@ class NiBinaryStream
 public:
     virtual void v00(); virtual void v01(); virtual void Seek();
     virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint64_t size);    // 0x30
+    virtual uint64_t DoWrite(const void* buffer, uint64_t size);    // 0x30
     void NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* buffer, uint32_t count);
     uint64_t m_uiAbsoluteCurrentPos;     // 0x08
 };
 void NiBinaryStream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* pValue, uint32_t uiNumEls)
 {
-    m_uiAbsoluteCurrentPos += Write(pValue, uiNumEls * 2);
+    m_uiAbsoluteCurrentPos += DoWrite(pValue, uiNumEls * 2);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator
 

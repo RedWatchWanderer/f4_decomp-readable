@@ -1710,7 +1710,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiAVObject* GetLight();
+    virtual NiAVObject* Get3D();
     uint8_t pad[0x128];
     BGSHazard* pHazard;
     NiAVObject* spLight_m_pObject;
@@ -1719,7 +1719,7 @@ public:
 
 void Hazard::AttachLight()
 {
-    NiAVObject* p3d = GetLight();
+    NiAVObject* p3d = Get3D();
     if (p3d == nullptr) return;
     void* lightdata = reinterpret_cast<BGSHazard*>(pHazard)->Data_pLight;
     if (lightdata == nullptr) return;

@@ -867,7 +867,7 @@ public:
     virtual void Unk_014();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual BSPathingRequest* QPathingRequest();
+    virtual BSPathingRequest* GetRequest();
 
     unsigned int hActor;                           // +0x010
     int eState;                                // +0x014
@@ -1340,7 +1340,7 @@ void CombatBehaviorFlipDynamicObject::Update()
                                         obstacleToTarget.GetZAngleFromVector())) >
                         fCombatChargingFlipThrowMaxDegrees.Float() * DEG_TO_RAD_CombatBehaviorChargingMovement))
                 {
-                    spPath->QPathingRequest()->kGoal.SetPointToFace(sptarget.pObject->Location,
+                    spPath->GetRequest()->kGoal.SetPointToFace(sptarget.pObject->Location,
                                                                     fCombatAngleTolerance.Float() * DEG_1_CombatBehaviorChargingMovement);
                 }
                 else

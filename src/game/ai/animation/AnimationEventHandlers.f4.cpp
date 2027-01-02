@@ -1738,7 +1738,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unknown10();
-    virtual IMovementInterface* QueryMovementInterface(const void* apID);   // 0x18
+    virtual IMovementInterface* GetInterface(const void* apID);   // 0x18
 
     long iRefCount;   // 0x08
 };
@@ -1752,7 +1752,7 @@ T* QueryMovementInterface(const BSTSmartPointer<MovementControllerNPC>& arspCont
     if (pController) _InterlockedIncrement(&pController->iRefCount);
     T* pInterface = 0;
     if (pController) {
-        pInterface = static_cast<T*>(pController->QueryMovementInterface(&IMovementMotionDrivenControl_TypeString));
+        pInterface = static_cast<T*>(pController->GetInterface(&IMovementMotionDrivenControl_TypeString));
         if (_InterlockedDecrement(&pController->iRefCount) == 0) delete pController;
     }
     return pInterface;
@@ -3514,7 +3514,7 @@ public:
     virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation(); virtual void DoGetSprinting(); virtual void DoIsHovering();
     virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState(); virtual void DoSetSitSleepState(); virtual void DoGetSitSleepState();
     // src: reasoned name (virtual slot 25: turns the sighted state of the actor on or off)
-    virtual void SetSighted(bool abSighted);
+    virtual void SetInIronSightsImpl(bool abSighted);
 
     uint32_t uiFlags08;         // 08
     uint32_t uiFlags0C;         // 0c
@@ -3706,7 +3706,7 @@ namespace
 void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayload)
 {
     if (arPayload == BSAnimationGraphEventUtils::QStateEnterPayload()) {
-        arActor.SetSighted(true);
+        arActor.SetInIronSightsImpl(true);
         if (&arActor == TESObjectREFR_pPlayerRefr) {
             arActor.StopCurrentDialogue(false);
             NiPointer<Actor> spfound(LookupActorByHandle(pPlayer->GetAutoAimActorSimple()));
@@ -3716,7 +3716,7 @@ void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayloa
             }
         }
     } else if (arPayload == BSAnimationGraphEventUtils::QStateExitPayload()) {
-        arActor.SetSighted(false);
+        arActor.SetInIronSightsImpl(false);
     }
 }
 }   // namespace ns_HandleSightedStageChangeEvent

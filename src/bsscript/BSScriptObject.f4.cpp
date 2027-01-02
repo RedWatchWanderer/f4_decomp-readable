@@ -73,7 +73,7 @@ public:
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteBytes(uint32_t size, const void* data);
+    virtual int Write(uint32_t size, const void* data);
 
     bool CanBuffer() const { return UseStreamBuffer && upStreamBuffer; }
     template <class T>
@@ -92,7 +92,7 @@ public:
             Put(value);
             return true;
         }
-        return WriteBytes(sizeof(T), &value) == 0;
+        return Write(sizeof(T), &value) == 0;
     }
     uint64_t unk08;
     StreamBuffer* upStreamBuffer;                     // +0x10

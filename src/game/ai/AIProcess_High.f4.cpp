@@ -605,9 +605,9 @@ public:
     virtual void HolderSlot09(); virtual void HolderSlot10(); virtual void HolderSlot11(); virtual void HolderSlot12();
     virtual void HolderSlot13(); virtual void HolderSlot14(); virtual void HolderSlot15(); virtual void HolderSlot16();
     virtual void HolderSlot17(); virtual void HolderSlot18(); virtual void HolderSlot19();
-    virtual bool GetGraphVariableImplInt(const BSFixedString& arName, int& ariValue) const; // slot 20
+    virtual bool GetGraphVariableImpl(const BSFixedString& arName, int& ariValue) const; // slot 20
 
-    bool GetGraphVariableInt(const BSFixedString& arName, int& ariValue) const { return GetGraphVariableImplInt(arName, ariValue); }
+    bool GetGraphVariableInt(const BSFixedString& arName, int& ariValue) const { return GetGraphVariableImpl(arName, ariValue); }
 };
 
 class TESObjectREFR : public TESForm,
@@ -730,7 +730,7 @@ public:
     }
     virtual ~BGSActionData() {}
     virtual BGSActionData* CreateCopy() const;
-    virtual bool DoIt() = 0;
+    virtual bool DoIt();
 };
 
 class TESActionData : public BGSActionData
@@ -1324,9 +1324,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -1355,9 +1355,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, Actor *source, BGSAction *action,
@@ -3446,7 +3446,7 @@ public:
     virtual void vs33();
     virtual void vs34();
     virtual void vs35();
-    virtual int GetSitSleepState() const;
+    virtual int DoGetSitSleepState() const;
     uint32_t uiFlags1;          // 08
     uint32_t uiReanimating : 1; // 0c
     uint32_t nWeaponState : 3;
@@ -3628,7 +3628,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             bool bweaponDrawn = pactor->GetWeaponState() >= kDrawn;
             WeaponDrawnFunctor kFunctor(pactor, bweaponDrawn);
             ForEachEquippedWeapon(kFunctor);
-            int estate = pactor->GetSitSleepState();
+            int estate = pactor->DoGetSitSleepState();
             if ((unsigned int)(estate - 1) <= 3 || (unsigned int)(estate - 5) <= 3) {
                 NiPointer<TESObjectREFR> spInteraction;
                 GetSmartPointer(pactor->GetInteractionHandle(), spInteraction);
@@ -5801,9 +5801,9 @@ protected:
 
 public:
     virtual ~ActionInput() throw();
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -5832,9 +5832,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
     TESActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target,
@@ -6904,7 +6904,7 @@ public:
     virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation();
     virtual void IsSpherical();
-    virtual ObjectRefHandle GetRef() const;
+    virtual ObjectRefHandle GetAsRef() const;
 };
 
 // src: PC_PDB_2019 (PackageLocation)
@@ -7025,7 +7025,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
             IAIWorldLocation* pLoc = pPackage->pPackLoc->AllocateLocation(locContext);
 
 
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetRef());
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetAsRef());
             if (spref) {
                 BSPathingLocation searchStart = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spref.m_pObject);
                 if (searchStart.spCell && searchStart.spCell->QLoaded()) {
@@ -7093,7 +7093,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
                     IAIWorldLocation* pLoc = pPackage->pPackLoc->AllocateLocation(locContext);
 
 
-                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetRef());
+                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetAsRef());
                     if (spref) {
                         if (spref->pBaseObject != pXMarker)
                             spRequest->SetGoalRadius(spref->fMarkerRadius);

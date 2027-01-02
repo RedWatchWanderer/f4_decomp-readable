@@ -996,7 +996,7 @@ struct hknpShapeTagCodec
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
+    virtual void decode(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
                          unsigned int key, hknpTriangleShape* child, void** queryData);
 };
 
@@ -1048,7 +1048,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(hknpCollisionQu
         if (queryContext->m_shapeTagCodec)
         {
             unsigned short queryEmsTriangleShapeTag = queryEmsSource->GetChildKey(i);
-            queryContext->m_shapeTagCodec->OnChild(queryEmsTriangleShapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, queryEms, triangleShapeInfo.m_shapeKeyPath.m_key, queryTriangleShape,
+            queryContext->m_shapeTagCodec->decode(queryEmsTriangleShapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, queryEms, triangleShapeInfo.m_shapeKeyPath.m_key, queryTriangleShape,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->m_dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -2623,7 +2623,7 @@ struct hknpExternMeshShapeGeometry {
     virtual void u3();
     virtual void u4();
     virtual void u5();
-    virtual unsigned short getMaterialId(unsigned int leafIdx);
+    virtual unsigned short getTriangleShapeTag(unsigned int leafIdx);
 };
 
 struct hknpExternMeshShape {
@@ -2651,7 +2651,7 @@ struct hknpShapeTagCodec {
     virtual void u2();
     virtual void u3();
     virtual void u4();
-    virtual void filter(unsigned short matId, int queryType, const hknpBody* body, const void* rootShape, const void* leafShape, unsigned int shapeKey, void* unused, hknpQueryFilterData* outData);
+    virtual void decode(unsigned short matId, int queryType, const hknpBody* body, const void* rootShape, const void* leafShape, unsigned int shapeKey, void* unused, hknpQueryFilterData* outData);
 };
 
 struct hknpFilterInput {
@@ -2799,8 +2799,8 @@ namespace hknpExternMeshShapeInternals {
 
             if (m_queryContext->m_shapeTagCodec != 0) {
                 hknpQueryFilterData fdata = *m_targetShapeFilterData;
-                unsigned short matId = m_targetShape->m_geometry->getMaterialId(leafIdx);
-                m_shapeTagCodec->filter(matId, 5, m_targetShapeInfo->m_body, m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &fdata);
+                unsigned short matId = m_targetShape->m_geometry->getTriangleShapeTag(leafIdx);
+                m_shapeTagCodec->decode(matId, 5, m_targetShapeInfo->m_body, m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &fdata);
 
                 if (m_query->m_filter != 0) {
                     hknpFilterInput inA;
@@ -17866,7 +17866,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -17890,7 +17890,7 @@ hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_SAHBin* target(hkcdDynamic
     self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x40);
+        tls->alloc58->blockFree(self, 0x40);
     }
     return self;
 }
@@ -17907,7 +17907,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -17920,13 +17920,13 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
+        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x18);
+        tls->alloc58->blockFree(self, 0x18);
     }
     return self;
 }
@@ -22818,7 +22818,7 @@ struct hknpCollisionFilter
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
-    virtual bool Accept(int type, bool flag, const HitInfo* first, const HitInfo* second);
+    virtual bool isCollisionEnabled(int type, bool flag, const HitInfo* first, const HitInfo* second);
 };
 
 struct hknpAabbQuery
@@ -22834,7 +22834,7 @@ struct hknpShapeTagCodec
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void AddHit(uint16_t material, int type, uint64_t context0, uint64_t context8, void* shape, uint32_t key,
+    virtual void decode(uint16_t material, int type, uint64_t context0, uint64_t context8, void* shape, uint32_t key,
                         void* extra, const hknpQueryFilterData* hitKey);
 };
 
@@ -22846,7 +22846,7 @@ struct hknpExternMeshShapeGeometry
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual uint16_t GetMaterial(uint32_t index);
+    virtual uint16_t getTriangleShapeTag(uint32_t index);
 };
 
 struct hknpExternMeshShape
@@ -22908,8 +22908,8 @@ static __forceinline void AddKey(hknpExternMeshShapeInternals_AabbOverlaps* capt
     if (captures->m_queryContext->unk08)
     {
         hknpQueryFilterData hitKey = *captures->m_targetShapeFilterData;
-        uint16_t material = captures->m_targetShape->m_geometry->GetMaterial(index);
-        captures->m_shapeTagCodec->AddHit(material, 5, captures->m_targetShapeInfo->m_body, captures->m_targetShapeInfo->m_rootShape, captures->m_targetShape, key, 0,
+        uint16_t material = captures->m_targetShape->m_geometry->getTriangleShapeTag(index);
+        captures->m_shapeTagCodec->decode(material, 5, captures->m_targetShapeInfo->m_body, captures->m_targetShapeInfo->m_rootShape, captures->m_targetShape, key, 0,
                                    &hitKey);
         hknpAabbQuery* filter = captures->m_query;
         if (filter->m_filter)
@@ -22919,7 +22919,7 @@ static __forceinline void AddKey(hknpExternMeshShapeInternals_AabbOverlaps* capt
             first.body = *captures->m_queryShapeInfo;
             first.unk30 = 0;
             HitInfo second(hitKey, captures->m_targetShapeInfo, captures->m_targetShape, key);
-            if (!filter->m_filter->Accept(5, true, &first, &second))
+            if (!filter->m_filter->isCollisionEnabled(5, true, &first, &second))
                 return;
         }
     }
@@ -23047,7 +23047,7 @@ class hknpExternMeshShapeGeometry : public hkReferencedObject {
 public:
     virtual void getNumTriangles()=0;
     virtual void getTriangleVertices()=0;
-    virtual hkUint16 getShapeTag(unsigned) const=0;
+    virtual hkUint16 getTriangleShapeTag(unsigned) const=0;
 };
 class hknpCompositeShape : public hknpShape {
 public:
@@ -23133,7 +23133,7 @@ template<class T> struct AabbOverlaps : BaseQuery {
         const hknpCollisionQueryType::Enum type=hknpCollisionQueryType::AABB_QUERY;
         if (m_queryContext->m_shapeTagCodec) {
             hknpQueryFilterData data=*m_targetShapeFilterData;
-            hkUint16 tag=m_targetShape->m_geometry->getShapeTag(leafIndex);
+            hkUint16 tag=m_targetShape->m_geometry->getTriangleShapeTag(leafIndex);
             m_shapeTagCodec->decode(tag,type,m_targetShapeInfo->m_body,m_targetShapeInfo->m_rootShape,
                                       m_targetShape,key,0,data);
             if (m_query->m_filter) {

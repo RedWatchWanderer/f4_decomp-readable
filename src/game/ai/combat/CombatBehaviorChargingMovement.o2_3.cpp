@@ -1263,7 +1263,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyT
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -1488,7 +1488,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -2231,7 +2231,7 @@ struct CombatSharedPathT_CombatCoveredPath
     virtual void Unknown14();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual ProcessOptions* GetOptions();
+    virtual ProcessOptions* GetRequest();
     virtual void GetPathingRequest();
     virtual void GetPathType();
     virtual void GetRequestType();
@@ -2240,7 +2240,7 @@ struct CombatSharedPathT_CombatCoveredPath
     virtual void SetupDestination();
     virtual void SetupRequest();
     virtual void StartRequest();
-    virtual void Prepare();
+    virtual void QueueRequest();
     uintptr_t unknown08;
     uint32_t hActor_iBits;
     uint32_t eState;
@@ -2278,9 +2278,9 @@ void CombatSharedPathT_CombatCoveredPath::CombatSharedPathT_CombatCoveredPath_St
     if (eInternalState == 0)
     {
         if (eState - 5 > 1)
-            Prepare();
+            QueueRequest();
 
-        CombatPath_SetState(this, eState == 2 && GetOptions()->AllowsModeTwo() ? CombatPath::FOLLOWING : CombatPath::BUILDING);
+        CombatPath_SetState(this, eState == 2 && GetRequest()->AllowsModeTwo() ? CombatPath::FOLLOWING : CombatPath::BUILDING);
         eInternalState = 7;
     }
     else if (eInternalState == 2)

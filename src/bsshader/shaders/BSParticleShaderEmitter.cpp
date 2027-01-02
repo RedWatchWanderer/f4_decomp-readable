@@ -546,13 +546,13 @@ public:
     virtual void DeleteThis();
     virtual void GetBoundsObject();
     virtual void Generate();
-    virtual void BSParticleShaderCollisionEmitter_CollectObjects(NiAVObject* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*));
+    virtual void CollectObjects(NiAVObject* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*));
 
     char pad08[0xed8];
     char list[8];       // 0xee0
 };
 
-void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectObjects(NiAVObject* source, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
+void BSParticleShaderCollisionEmitter::CollectObjects(NiAVObject* source, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
 {
     if (!source)
         return;
@@ -573,7 +573,7 @@ void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectO
     if (apFilterFn && apFilterFn(pnode->payload))
         return;
     for (uint32_t i = 0; i < pnode->m_kChildren_m_usSize; ++i)
-        BSParticleShaderCollisionEmitter_CollectObjects(pnode->m_kChildren_m_pBase[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
+        CollectObjects(pnode->m_kChildren_m_pBase[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
 }
 }   // namespace ns_BSParticleShaderCollisionEmitter_CollectObjects
 

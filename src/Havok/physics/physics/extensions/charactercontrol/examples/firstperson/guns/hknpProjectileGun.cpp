@@ -203,7 +203,7 @@ struct hknpGunProjectile {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void Step(void* first, float delta);
+    virtual void onUpdate(void* first, float delta);
     void update(hknpWorld* first, float delta);
 };
 
@@ -214,7 +214,7 @@ void hknpGunProjectile::update(hknpWorld* npWorld, float timeStep)
     char* bytes = reinterpret_cast<char*>(this);
     if (!(bytes[0x10] & 1)) {
         *reinterpret_cast<float*>(bytes + 0x18) = timeStep + *reinterpret_cast<float*>(bytes + 0x18);
-        Step(npWorld, timeStep);
+        onUpdate(npWorld, timeStep);
     }
 }
 }   // namespace ns_hknpGunProjectile_update

@@ -5482,11 +5482,11 @@ namespace ns_atexit_bEnableLipLookup {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5511,7 +5511,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5530,11 +5529,11 @@ namespace ns_atexit_fDialogueHeadPitchExaggeration {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5559,7 +5558,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5580,13 +5578,13 @@ namespace ns_atexit_fDialogueHeadRollExaggeration {
 class Setting
 {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;       // 0x08
     const char* name;  // 0x10
 };
 
-void Setting_dtor(Setting* setting);
 void SettingT_INISettingCollection_InitCollection();
 
 // The collection a setting registers with.
@@ -5615,7 +5613,6 @@ inline SettingT<INISettingCollection>::~SettingT()
 {
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Remove(this);
-    Setting_dtor(this);
 }
 
 extern SettingT<INISettingCollection> fDialogueHeadRollExaggeration;
@@ -5632,11 +5629,11 @@ namespace ns_atexit_fDialogueHeadYawExaggeration {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5661,7 +5658,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5680,11 +5676,11 @@ namespace ns_atexit_fDialogueLookingExaggeration {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5709,7 +5705,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

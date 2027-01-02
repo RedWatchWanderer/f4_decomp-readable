@@ -283,7 +283,7 @@ public:
     virtual void AdvanceDisplayObject();
     virtual void UpdateHUDColor();
     virtual bool Impl_IsVisible();
-    virtual bool IsEnabledForHUDMode();
+    virtual bool IsValidHUDMode();
     void SetWidgetDisplayEnabled(bool enabled);
 
 private:
@@ -494,9 +494,9 @@ void HUDSubtitleText::UpdateDisplayObject() {
         }
     }
 
-    bool longVisible = LongSubtitle && IsEnabledForHUDMode();
+    bool longVisible = LongSubtitle && IsValidHUDMode();
     ShowingLongSubtitle.SetValueIfDifferent(longVisible);
-    bool wideVisible = WideSubtitle && IsEnabledForHUDMode();
+    bool wideVisible = WideSubtitle && IsValidHUDMode();
     ShowingWideSubtitle.SetValueIfDifferent(wideVisible);
     HUDComponentBase::UpdateDisplayObject();
 }

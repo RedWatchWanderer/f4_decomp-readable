@@ -6144,7 +6144,7 @@ struct Class {
     virtual void v80() = 0; virtual void v88() = 0; virtual void v90() = 0; virtual void v98() = 0;
     virtual void va0() = 0; virtual void va8() = 0; virtual void vb0() = 0;
     virtual void InitPrototype(RefCountBaseGC<328>* obj) = 0;
-    virtual Pickable<RefCountBaseGC<328> > MakeObj() = 0;
+    virtual Pickable<RefCountBaseGC<328> > MakePrototype() = 0;
 
     char pad08[0x40];
     SPtr<RefCountBaseGC<328> > pPrototype;
@@ -6152,7 +6152,7 @@ struct Class {
 
 RefCountBaseGC<328>* Scaleform_GFx_AS3_Class_GetPrototype(Class* apThis) {
     if (!apThis->pPrototype.pObject) {
-        apThis->pPrototype.Pick(apThis->MakeObj());
+        apThis->pPrototype.Pick(apThis->MakePrototype());
         apThis->InitPrototype(apThis->pPrototype.pObject);
     }
     return apThis->pPrototype.pObject;
@@ -6181,13 +6181,13 @@ struct Object2
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(void*);
+    virtual void GetQualifiedName(void*);
 };
 
 
 void* Scaleform_GFx_AS3_ClassTraits_Traits_GetQualifiedName(Traits* apArg1, void* apArg2)
 {
-    apArg1->ITraits->vf5(apArg2);
+    apArg1->ITraits->GetQualifiedName(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_GetQualifiedName

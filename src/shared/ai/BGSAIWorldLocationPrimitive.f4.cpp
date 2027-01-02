@@ -364,7 +364,7 @@ public:
     virtual void RecycleChildren() const;                               // 02
     // src: reasoned name (slot 3, inherited from the base class: tells whether a reference can be measured
     // against this location)
-    virtual bool IsRefMeasurable(TESObjectREFR* apRef) const;           // 03
+    virtual bool IsInSameSpaceAs(TESObjectREFR* apRef) const;           // 03
     virtual float GetRefDistanceSqFrom(TESObjectREFR* apThatRef) const; // 04
 
     BSPointerHandle<TESObjectREFR> hRef;    // 08  the reference that carries the primitive
@@ -385,7 +385,7 @@ float BGSAIWorldLocationPrimitive::GetRefDistanceSqFrom(TESObjectREFR* apThatRef
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, pref);
     BSScopedHandleRef<TESObjectREFR> spref(pref);
     if (spref) {
-        if (IsRefMeasurable(apThatRef)) {
+        if (IsInSameSpaceAs(apThatRef)) {
             // Squared distance from the primitive's position to the other reference.
             float dx = Point.x - apThatRef->data.Location.x;
             float dy = Point.y - apThatRef->data.Location.y;
@@ -536,7 +536,7 @@ public:
     virtual ~BGSAIWorldLocation();
     virtual void Clone();
     virtual void RecycleChildren();
-    virtual bool IsRefInLocation(TESObjectREFR *apThatRef) const;
+    virtual bool IsInSameSpaceAs(TESObjectREFR *apThatRef) const;
 };
 
 class BGSAIWorldLocationPrimitive : public BGSAIWorldLocation {
@@ -556,7 +556,7 @@ bool BGSAIWorldLocationPrimitive::IsRefAt(TESObjectREFR *apThatRef) const
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
     if (spref) {
-        if (IsRefInLocation(apThatRef)) {
+        if (IsInSameSpaceAs(apThatRef)) {
             NiPoint3A untransformedPoint = apThatRef->Location + NiPoint3A(Elevation);
             NiPoint3A point;
             point = InvTransform * untransformedPoint;

@@ -67,7 +67,7 @@ class BSPathingCell {
     virtual void GetSpace();
     virtual void GetBhkWorld();
     virtual void QValid();
-    virtual bool IsLoaded() const;
+    virtual bool QAttached() const;
 };
 
 class BSNavmesh;
@@ -139,9 +139,9 @@ class BSPathingLockData {
   public:
     virtual ~BSPathingLockData();
     virtual void GetType();
-    virtual void Unk02();
-    virtual bool CanTraverseDoor(const BSTSmartPointer<BSPathingDoor> &aspDoor, float &afCost) const;
     virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor> &aspDoor) const;
+    virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor> &aspDoor, float &afCost) const;
+    virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount> &, float &, bool &) const = 0;
 };
 
 class BSNavmeshInfoMap {
@@ -338,7 +338,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
         BSNavmeshInfo *pOther = pInfoMap->GetNavmeshInfo(pInfo->GetAdjacentMeshID(i));
         if (!pOther)
             continue;
-        if (bRestrictToLoadedArea && !(pOther->spCell.pPtr && pOther->spCell.pPtr->IsLoaded()))
+        if (bRestrictToLoadedArea && !(pOther->spCell.pPtr && pOther->spCell.pPtr->QAttached()))
             continue;
         const NiPoint3 &from = pInfo == pStartMesh ? StartLocation : pInfo->ApproxLocation;
         const NiPoint3 &to = pOther == pGoalMesh ? GoalLocation : pOther->ApproxLocation;
@@ -382,7 +382,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
                             break;
                         }
                     }
-                    if (!pActorLockData->CanTraverseDoor(spLockedDoor, fdoorAdditionalCost))
+                    if (!pActorLockData->CanTraverse(spLockedDoor, fdoorAdditionalCost))
                         continue;
                 }
             }
@@ -391,7 +391,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
             if (spdoorToCheck->GetThisSideLocation(thisSideDoorLoc) &&
                 spdoorToCheck->GetOtherSideLocation(otherSideDoorLoc) && BSPathingLocation_ResolveNavMeshInfo(&otherSideDoorLoc) &&
                 (!bRestrictToLoadedArea ||
-                 (otherSideDoorLoc.spCell.pPtr && otherSideDoorLoc.spCell.pPtr->IsLoaded()))) {
+                 (otherSideDoorLoc.spCell.pPtr && otherSideDoorLoc.spCell.pPtr->QAttached()))) {
                 const BSNavmeshInfo *pOther = otherSideDoorLoc.pNavMesh;
                 const NiPoint3 &from = pInfo == pStartMesh ? StartLocation : pInfo->ApproxLocation;
                 const NiPoint3 &to = pOther == pGoalMesh ? GoalLocation : pOther->ApproxLocation;

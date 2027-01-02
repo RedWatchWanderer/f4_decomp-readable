@@ -489,7 +489,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Slot05();
-    virtual void CopyFrom(BGSBlockBashData* source);
+    virtual void CopyComponent(BGSBlockBashData* source);
 };
 
 class BGSKeywordForm
@@ -501,7 +501,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Slot05();
-    virtual void CopyFrom(BGSKeywordForm* source);
+    virtual void CopyComponent(BGSKeywordForm* source);
 
     uint64_t unk08;
     uint64_t pKeywordsA;
@@ -647,7 +647,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
             void* memory = HeapAllocate(0x20);
             unk80 = memory ? BGSKeywordForm_ctor(memory) : 0;
         }
-        unk80->CopyFrom(arData.unk80);
+        unk80->CopyComponent(arData.unk80);
     } else {
         delete unk80;
         unk80 = 0;
@@ -710,7 +710,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
             void* memory = HeapAllocate(0x18);
             unk50 = memory ? BGSBlockBashData_ctor(memory) : 0;
         }
-        unk50->CopyFrom(arData.unk50);
+        unk50->CopyComponent(arData.unk50);
     } else {
         delete unk50;
         unk50 = 0;
@@ -795,7 +795,7 @@ public:
 	virtual void DeleteBlockBashData();
 	virtual void V6();
 	virtual void V7();
-	virtual void V8();
+	virtual void DeleteEnchantmentArray();
 	char pad08[0x80];
 	BGSAimModel* pAimModel;
 	BGSZoomData* pZoomData;
@@ -831,7 +831,7 @@ void InstanceData::Clear()
 	operator delete((void*)u982);
 	pRangedData = 0;
 	DeleteKeywordData();
-	V8();
+	DeleteEnchantmentArray();
 	DeleteBlockBashData();
 	BGSAimModel* p882 = pAimModel;
 	if (p882)
@@ -4820,7 +4820,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual Registry* GetRegistry();      // 0x220
+    virtual Registry* GetObjectTemplate();      // 0x220
 
     bool WeaponUtils_HasObject(uint32_t id);
 
@@ -4852,7 +4852,7 @@ bool TESNPC::WeaponUtils_HasObject(uint32_t aiFormID)
         {
             bool result = false;
             Functor functor = { &result, &aiFormID };
-            Registry* registry = GetRegistry();
+            Registry* registry = GetObjectTemplate();
             registry->list.BSTArray_ForEach_lambda_6f217846(&functor);
             return result;
         }
@@ -15775,7 +15775,7 @@ inline void Unknown_Visit(const Unknown_Lambda& arFunc, const BGSKeyword* apKeyw
 // src: PC_PDB_2019 BGSKeywordForm
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
-    virtual BGSKeyword* Unknown38() const;
+    virtual BGSKeyword* GetDefaultKeyword() const;
 
     // Calls the function on every keyword of the form and then on the extra keyword.  src: PC_PDB_2019 0x140355b10
     void ForEachKeyword(const Unknown_Lambda& arFunc) const;
@@ -15789,7 +15789,7 @@ void BGSKeywordForm::ForEachKeyword(const Unknown_Lambda& arFunc) const
     for (uint32_t i = 0; i < uiNumKeywords; ++i) {
         Unknown_Visit(arFunc, pKeywordsA[i]);
     }
-    Unknown_Visit(arFunc, Unknown38());
+    Unknown_Visit(arFunc, GetDefaultKeyword());
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_dcb01f63
 
@@ -17717,7 +17717,7 @@ struct FirstBase {
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
 
     long volatile refCount;    // 0x08
 
@@ -17725,7 +17725,7 @@ struct NiRefObject {
     {
         if ((_InterlockedDecrement(&this->refCount) & 0x3ff) != 0)
             return;
-        release();
+        DeleteThis();
     }
 };
 

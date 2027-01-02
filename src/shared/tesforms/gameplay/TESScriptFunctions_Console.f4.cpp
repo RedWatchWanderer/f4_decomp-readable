@@ -497,6 +497,7 @@ bool Script::PickNextActorFunction(const SCRIPT_PARAMETER* apParameters, const c
 // @f4 0x140520230  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3190
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+class NiBinaryStream;
 namespace ns_Script_SetTargetRefractionFire {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -562,6 +563,10 @@ class NiStream {
 public:
     NiStream();
     virtual ~NiStream();
+    virtual bool Load(const char*);
+    virtual bool Load(char*, unsigned __int64);
+    virtual bool Load(NiBinaryStream*);
+    virtual bool Save(NiBinaryStream*);
     void InsertObject(NiObject*);
     char streamState[0x6f8 - 8];
 };
@@ -576,6 +581,9 @@ class BSStream : public NiStream {
 public:
     BSStream() { pObjectRefMap = 0; }
     virtual ~BSStream() { delete pObjectRefMap; pObjectRefMap = 0; }
+    virtual bool Load(const char*);
+    virtual bool Load(char*, unsigned __int64);
+    virtual bool Load(NiBinaryStream*);
     virtual bool Save(const char* apFileName);
     BSStreamObjectRefMap* pObjectRefMap;
     NiPointer<NiRefObject> spNodeReferences;
@@ -1129,8 +1137,8 @@ public:
   VF1(41) VF1(42) VF1(43) VF1(44) VF1(45) VF1(46) VF1(47) VF1(48)
   VF1(49) VF1(50) VF1(51) VF1(52) VF1(53) VF1(54) VF1(55) VF1(56)
   VF1(57)
-  virtual const char *GetName();
-  __forceinline const char *Name() throw() { return GetName(); }
+  virtual const char *GetFormEditorID();  // original: const char * GetFormEditorID() const
+  __forceinline const char *Name() throw() { return GetFormEditorID(); }
   char pad08[0xc];
   unsigned formID;
   __forceinline unsigned GetFormID() const { return formID; }
@@ -1862,9 +1870,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -1893,9 +1901,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
@@ -4441,7 +4449,7 @@ public:
     virtual void S42();
     virtual void S43();
     virtual void S44();
-    virtual void SetFlag(bool value);
+    virtual void SetAppCulled(bool value);
 };
 
 class TESObjectREFR
@@ -4587,7 +4595,7 @@ public:
     virtual void E137();
     virtual void E138();
     virtual void E139();
-    virtual NiAVObject* GetSub();
+    virtual NiAVObject* Get3D();
 
     TESObjectREFR* AsType41() { return cFormType == ACHR_ID ? this : 0; }
 
@@ -4615,8 +4623,8 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const lambda_a
         TESObjectREFR* e = ReferencesA_pBuffer[i];
         if (e)
         {
-            if (e->AsType41() && e->GetSub())
-                e->GetSub()->SetFlag(aFunc->bval == 0);
+            if (e->AsType41() && e->Get3D())
+                e->Get3D()->SetAppCulled(aFunc->bval == 0);
         }
     }
     return BSContainer::Continue;

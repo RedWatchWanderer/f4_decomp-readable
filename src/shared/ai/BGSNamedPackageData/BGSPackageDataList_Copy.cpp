@@ -80,7 +80,7 @@ public:
     virtual void LoadGame();
     virtual void InitLoadGame();
     virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory;
@@ -108,7 +108,7 @@ void BGSPackageDataList::Copy(const BGSPackageDataList& apSource)
         IPackageData* pnewdata = 0;
         IPackageData* pdata = apSource.pDataA[i];
         if (pdata) {
-            const IBSTCreator<IPackageData>* pCreator = BSTSingletonImplicit<PackageDataFactory>::QInstance().GetFactory(pdata->GetTypeName());
+            const IBSTCreator<IPackageData>* pCreator = BSTSingletonImplicit<PackageDataFactory>::QInstance().GetFactory(pdata->QType());
             if (pCreator) pnewdata = pCreator->Create();
             pnewdata->Copy(pdata);
         }

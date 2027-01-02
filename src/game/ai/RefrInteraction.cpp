@@ -370,7 +370,7 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
     virtual void vr02();
-    virtual METHOD GetMethod() const;                                   // slot 3 (reasoned name)
+    virtual METHOD QInteractMethod() const;                                   // slot 3 (reasoned name)
     virtual void vr04();
     virtual void vr05();
     virtual void vr06();
@@ -388,7 +388,7 @@ public:
 // src: PC_PDB_2019 0x140f1c7f0
 void RefrInteraction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    const METHOD emethod = GetMethod();
+    const METHOD emethod = QInteractMethod();
     apSaveGameBuffer->SaveDataEndian(&emethod, 4, 4, 0);
     HandlePointer<Actor> spactor = LookupHandle(hActor);
     apSaveGameBuffer->SaveFormID(spactor.m_pointer, 0);
@@ -752,7 +752,7 @@ class RefrInteraction {
     virtual void InteractionSlot13();
     virtual void BeginInteractionFinalizeImpl() throw();
     virtual void InteractionSlot15();
-    virtual SIT_SLEEP_STATE GetSitSleepState() const throw();
+    virtual SIT_SLEEP_STATE QExpectedSitSleepState() const throw();
     virtual SYNC_STATUS BeginInteractionImpl(TESActionData &, bool) throw();
     unsigned uiRefCount;
     unsigned alignment;
@@ -783,7 +783,7 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
         pprocess->SetFurniture(*apActor, arspInteraction.ptr->hTargetRefr);
         pprocess->SetFurnitureMarkerID(arspInteraction.ptr->GetFurnMarkerIndex());
         pprocess->SetCurrentFurnitureToOccupied();
-        pprocess->SetSitSleepState(apActor, arspInteraction.ptr->GetSitSleepState());
+        pprocess->SetSitSleepState(apActor, arspInteraction.ptr->QExpectedSitSleepState());
         if (abInstant) {
             pprocess->ReleaseFurnitureSubGraphs(*apActor, true, true);
             ready = pprocess->LoadInstantInteractionAnimations(*apActor);
@@ -1718,7 +1718,7 @@ public:
     virtual void InitHavok();
     virtual void GetFurnMarkerIndex();
     virtual void AssignInteractionImpl();
-    virtual bool CanInitiatorInteract(Actor* apInitiator) const;  // 08: true unless a subclass says otherwise
+    virtual bool CanBeginInteractionImpl(Actor* apInitiator) const;  // 08: true unless a subclass says otherwise
 
     bool CanBeginInteraction(Actor* apInitiator) const throw();
 
@@ -1738,7 +1738,7 @@ bool RefrInteraction::CanBeginInteraction(Actor* apInitiator) const throw()
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(hActor, pActor);
     NiPointer<Actor> spactor(pActor, true);
     if (spactor && sptarget && spactor == apInitiator)
-        bResult = CanInitiatorInteract(apInitiator);
+        bResult = CanBeginInteractionImpl(apInitiator);
     return bResult;
 }
 }   // namespace ns_RefrInteraction_CanBeginInteraction
@@ -1914,7 +1914,7 @@ public:
     virtual void Unk006();
     virtual void Unk007();
     virtual void Unk008();
-    virtual void Unk009();    virtual void Update(bool a, bool b); // 0x50
+    virtual void Unk009();    virtual void DesyncImpl(bool a, bool b); // 0x50
 
     bool RefrInteraction_EndInteractionImpl();
 };
@@ -1922,7 +1922,7 @@ public:
 bool RefrInteraction_EndInteractionImpl_Object::RefrInteraction_EndInteractionImpl()
 {
     bool flag = true;
-    Update(flag, flag);
+    DesyncImpl(flag, flag);
     return true;
 }
 

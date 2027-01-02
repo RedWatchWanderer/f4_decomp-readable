@@ -81,7 +81,7 @@ public:
     BGSSaveFormBuffer();
     virtual TESObjectREFR* GetReference();
     virtual TESForm* GetForm();
-    virtual TESObjectCELL* GetCell();
+    virtual TESObjectCELL* GetActor();
 };
 
 // src: PC_PDB_2019 0x140d09300

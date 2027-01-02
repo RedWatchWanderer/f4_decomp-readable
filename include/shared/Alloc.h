@@ -6,5 +6,5 @@ struct Alloc {
     virtual void v1() = 0;
     virtual void v2() = 0;
     virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
+    virtual void bufFree(void* p, int32_t bytes) = 0;
 };

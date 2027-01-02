@@ -202,15 +202,15 @@ public:
   virtual void MenuSlot27();
   virtual void MenuSlot28();
   virtual void MenuSlot29();
-  virtual void *GetSelectedItem();
+  virtual void *GetCurrentObj();
   virtual void MenuSlot31();
-  virtual void BuildModChoices(void *);
+  virtual void BuildPossibleModList(void *);
   virtual void MenuSlot33();
   virtual void MenuSlot34();
   virtual void MenuSlot35();
   virtual void MenuSlot36();
   virtual void MenuSlot37();
-  virtual void *GetModExtraData();
+  virtual void *GetObjectInstanceExtra();
   virtual void MenuSlot39();
   virtual void MenuSlot40();
   virtual void MenuSlot41();
@@ -238,9 +238,9 @@ public:
   virtual void MenuSlot63();
   virtual void MenuSlot64();
   virtual void MenuSlot65();
-  virtual bool ShouldSelectMod();
+  virtual bool ShouldInitToFirstMod();
   virtual void MenuSlot67();
-  virtual bool CanShowMod(Mod *, unsigned char);
+  virtual bool AddLooseModToModChoiceArray(Mod *, unsigned char);
 
 protected:
   virtual void UpdateModChoiceList();
@@ -264,17 +264,17 @@ public:
 
 // src: PC_PDB_2019 0x140b203e0
 void ExamineMenu::UpdateModChoiceList() {
-  if (!GetSelectedItem())
+  if (!GetCurrentObj())
     return;
   MenuValue gfxselectedIndex(-1);
   MenuValue entryList;
   ModChoiceList.GetMember("entryList", &entryList);
   entryList.RemoveElements(0, -1);
-  BuildModChoices(GetSelectedItem());
+  BuildPossibleModList(GetCurrentObj());
   if (ModChoiceArray.size > 0) {
     int iselectedIndex = -1;
     int iindex = 0;
-    void *pmodextra = GetModExtraData();
+    void *pmodextra = GetObjectInstanceExtra();
     bool modFound = false;
     {
       ModChoiceVisitor visit = {
@@ -315,13 +315,13 @@ void ExamineMenu::UpdateModChoiceList() {
           AddModVisitor add = {&pmod, &ccurrModRank, &tmpObj, this, &modFound};
           BSTArray_ForEach_lambda_d9ec4a83(&ModChoiceArray, add);
         }
-        if (CanShowMod(pmod, ccurrModRank))
+        if (AddLooseModToModChoiceArray(pmod, ccurrModRank))
           entryList.PushBack(tmpObj);
         iselectedIndex = iindex;
       } else
         iselectedIndex = 0;
     }
-    if (ShouldSelectMod())
+    if (ShouldInitToFirstMod())
       gfxselectedIndex.SetInt(iselectedIndex);
     MenuValue selectedObj;
     MenuValue tmpVal;

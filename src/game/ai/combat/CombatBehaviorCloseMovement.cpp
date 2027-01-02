@@ -266,7 +266,7 @@ struct CombatStaticBlackboardMemberBase
     virtual void GetObjectSize();
     virtual void Unknown10();
     virtual void Unknown18();
-    virtual void Apply(void* field);
+    virtual void DestroyObject(void* field);
     char pad08[0x8];
     uint32_t uiOffset;
 };
@@ -301,7 +301,7 @@ void CombatBehaviorContextCloseMovement_dtor(CombatBehaviorContextCloseMovement*
         for (uint32_t i = 0; i < handlers->MemberArray_iSize; ++i)
         {
             CombatStaticBlackboardMemberBase* handler = handlers->MemberArray_pBuffer[i];
-            handler->Apply((char*)self + handler->uiOffset);
+            handler->DestroyObject((char*)self + handler->uiOffset);
         }
     }
 }
@@ -10741,7 +10741,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;
@@ -10970,7 +10970,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
                         NodeArray.Add(NodeArray[0]);
                     }
                     CombatPathingRequest* req = spRequest;
-                    float radius = pBuilder->GetActorRadius();
+                    float radius = pBuilder->GetGoalRadius();
                     if (req->CheckSearchArea(goalLocation) &&
                         !req->CheckLocationBlocked(goalLocation, radius)) {
                         NodeArray[NodeArray.size - 1].Location = goalLocation;

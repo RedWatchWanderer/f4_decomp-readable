@@ -505,9 +505,9 @@ public:
   virtual void endFrame();
   virtual void getRigidBodyCenterOfMassImpl();
   virtual void setRigidBodyTransformImpl();
-  virtual void getRigidBodyTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
+  virtual void getRigidBodyTransformImpl(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
   virtual void getRigidBodyFutureTransformImpl();
-  virtual const hkLocalFrame *getRigidBodyLocalFrame(hkReferencedObject *rigidBody) const;
+  virtual const hkLocalFrame *getRigidBodyLocalFrameImpl(hkReferencedObject *rigidBody) const;
   virtual void setRigidBodyLinearVelocityImpl();
   virtual void getRigidBodyLinearVelocityImpl();
   virtual void setRigidBodyAngularVelocityImpl();
@@ -517,11 +517,11 @@ public:
   virtual void getRigidBodyCollisionFilterInfoImpl();
   virtual void setRigidBodyCollisionFilterInfoImpl();
   virtual void disableRigidBodyCollisionImpl();
-  virtual void getCharacterOfRigidBody(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute);
-  __forceinline void getTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const throw() { getRigidBodyTransform(rigidBody, transformOut); }
-  __forceinline const hkLocalFrame *getFrame(hkReferencedObject *rigidBody) const throw() { return getRigidBodyLocalFrame(rigidBody); }
+  virtual void getRigidBodyPropertyImpl(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute);  // original: hkSimplePropertyValue getRigidBodyPropertyImpl(hkReferencedObject *, unsigned short) const
+  __forceinline void getTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const throw() { getRigidBodyTransformImpl(rigidBody, transformOut); }
+  __forceinline const hkLocalFrame *getFrame(hkReferencedObject *rigidBody) const throw() { return getRigidBodyLocalFrameImpl(rigidBody); }
   __forceinline void getCharacter(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute) throw() {
-    getCharacterOfRigidBody(out, rigidBody, attribute);
+    getRigidBodyPropertyImpl(out, rigidBody, attribute);
   }
 };
 

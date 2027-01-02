@@ -296,7 +296,7 @@ extern const __m128 DirectX_g_XMInfinity;
 struct LightBase { virtual void destroy() = 0; };
 struct NiLight : LightBase {
   virtual void release() = 0;
-  virtual SceneType *type() const = 0;
+  virtual SceneType *GetRTTI() const = 0;
   char transformState[0x98];
   __m128 position;
   char lightState[0x88];
@@ -304,14 +304,14 @@ struct NiLight : LightBase {
 };
 struct BSLight {
   virtual void destroy() = 0;
-  virtual void release() = 0;
+  virtual void DeleteThis() = 0;
   virtual void update() = 0;
   virtual bool GetIsShadowLight() const = 0;
   void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void drop() {
     long count = _InterlockedDecrement(&m_uiRefCount);
     if (!count)
-      release();
+      DeleteThis();
   }
   long m_uiRefCount;
   char lightState[0xb8 - 0xc];
@@ -383,7 +383,7 @@ static inline float lightDistance(__m128 delta) {
 static inline bool inLightRange(const NiLight *light,
                                 const NiPoint3A &center,
                                 const NiPoint3A &origin, float radius) {
-  bool inRange = light->type() == &NiDirectionalLight_ms_RTTI;
+  bool inRange = light->GetRTTI() == &NiDirectionalLight_ms_RTTI;
   if (!inRange) {
     NiPoint3A delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
     inRange = lightDistance(delta) - radius < light->m_kSpec_r;
@@ -452,7 +452,7 @@ extern const __m128 DirectX_g_XMInfinity;
 struct LightBase { virtual void destroy() = 0; };
 struct NiLight : LightBase {
   virtual void release() = 0;
-  virtual SceneType *type() const = 0;
+  virtual SceneType *GetRTTI() const = 0;
   char transformState[0x98];
   __m128 position;
   char lightState[0x88];
@@ -460,14 +460,14 @@ struct NiLight : LightBase {
 };
 struct BSLight {
   virtual void destroy() = 0;
-  virtual void release() = 0;
+  virtual void DeleteThis() = 0;
   virtual void update() = 0;
   virtual bool GetIsShadowLight() const = 0;
   void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void drop() {
     long count = _InterlockedDecrement(&m_uiRefCount);
     if (!count)
-      release();
+      DeleteThis();
   }
   long m_uiRefCount;
   char lightState[0xb8 - 0xc];
@@ -539,7 +539,7 @@ static inline float lightDistance(__m128 delta) {
 static inline bool inLightRange(const NiLight *light,
                                 const NiPoint3A &center,
                                 const NiPoint3A &origin, float radius) {
-  bool inRange = light->type() == &NiDirectionalLight_ms_RTTI;
+  bool inRange = light->GetRTTI() == &NiDirectionalLight_ms_RTTI;
   if (!inRange) {
     NiPoint3A delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
     inRange = lightDistance(delta) - radius < light->m_kSpec_r;

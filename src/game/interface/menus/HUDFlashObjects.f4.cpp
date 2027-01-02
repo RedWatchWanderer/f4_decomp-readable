@@ -396,7 +396,7 @@ public:
     virtual void Update();
     virtual void UpdateDisplayObject();
     virtual void UpdateDisplayVisibility();
-    virtual void UpdateDisplayColor();
+    virtual void SetColor();
 
 protected:
     void SetDisplayWarningColor(bool warning);
@@ -411,7 +411,7 @@ protected:
 void FlashStealth::SetStealthMeterValues(const char* apSneakText, float afPercent, bool abForceValue, bool abInWarningMode)
 {
     SetDisplayWarningColor(abInWarningMode);
-    UpdateDisplayColor();
+    SetColor();
     Scaleform::GFx::Value args[3];
     args[0].SetString(apSneakText);
     if (afPercent > 100.0f)

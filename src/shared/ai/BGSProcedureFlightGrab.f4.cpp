@@ -391,7 +391,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void v02();
-    virtual IMovementQueryPathingState* QueryInterface(const void* apType);
+    virtual IMovementQueryPathingState* GetInterface(const void* apType);
 };
 
 
@@ -760,7 +760,7 @@ static __forceinline bool NeedsNewRequest(Actor* apActor, FlightGrabExecState& a
     if (arState.spRequest && arState.spRequest->GetClassType() == PathingRequestFlyAction_GetClassType()) {
         BSTSmartPointer<MovementControllerNPC> spcontroller(apActor->QMovementControllerNPC());
         if (spcontroller) {
-            IMovementQueryPathingState* pquery = spcontroller->QueryInterface(&IMovementQueryPathingState_TypeString);
+            IMovementQueryPathingState* pquery = spcontroller->GetInterface(&IMovementQueryPathingState_TypeString);
             if (pquery) {
                 BSTSmartPointer<BSPathingRequest> spcurrent;
                 pquery->GetCurrentRequest(spcurrent);

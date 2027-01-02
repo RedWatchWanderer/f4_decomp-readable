@@ -1743,10 +1743,10 @@ enum ForEachResult { Stop = 0, Continue = 1 };
 namespace ActorUtils {
 class ArmorRatingVisitorBase {
 public:
-  virtual bool ShouldVisit(const TESObjectARMO *apArmor);
-  virtual void PostVisit(const TESObjectARMO *apArmor);
-  bool CallShouldVisit(const TESObjectARMO *apArmor) throw() { return ShouldVisit(apArmor); }
-  void CallPostVisit(const TESObjectARMO *apArmor) throw() { PostVisit(apArmor); }
+  virtual bool ShouldProcess(const TESObjectARMO *apArmor);
+  virtual void PostProcess(const TESObjectARMO *apArmor);
+  bool CallShouldVisit(const TESObjectARMO *apArmor) throw() { return ShouldProcess(apArmor); }
+  void CallPostVisit(const TESObjectARMO *apArmor) throw() { PostProcess(apArmor); }
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem, unsigned int auiStackID);
 
   const Actor &rActor;

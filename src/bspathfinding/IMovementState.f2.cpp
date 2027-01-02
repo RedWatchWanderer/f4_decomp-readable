@@ -24,12 +24,12 @@ public:
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
     virtual void DoGetEulerAngles();
-    virtual float GetMovementSpeed();
+    virtual float DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
-    virtual void GetEulerAngles(NiPoint3& angles);
-    virtual bool GetCurrentMaxSpeeds(MaxSpeeds& speeds);
+    virtual void DoGetMovementRotation(NiPoint3& angles);
+    virtual bool DoGetCurrentMaxSpeeds(MaxSpeeds& speeds);
 public:
     bool GetCurrentWalkRunPercent(float& walkPercent, float& runPercent);
 };
@@ -37,13 +37,13 @@ public:
 bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& arfRetRunPercent)
 {
     MaxSpeeds speeds;
-    if (GetCurrentMaxSpeeds(speeds)) {
+    if (DoGetCurrentMaxSpeeds(speeds)) {
         NiPoint3 movementEuler;
-        GetEulerAngles(movementEuler);
+        DoGetMovementRotation(movementEuler);
 
         BSWrap(movementEuler.z, -0.7853982f, 5.4977875f);
 
-        float speed = GetMovementSpeed();
+        float speed = DoGetMovementSpeed();
         Movement::SPEED_DIRECTION dir;
         if (movementEuler.z < 0.7853982f) {
             dir = Movement::FORWARD;

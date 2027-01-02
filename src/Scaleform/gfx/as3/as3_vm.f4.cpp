@@ -143149,12 +143149,12 @@ namespace Scaleform
                     virtual void vf38();
                     virtual void vf40();
                     virtual void vf48();
-                    virtual void InitConstructor();
+                    virtual void InitOnDemand();
 
                     Class& GetConstructor() const
                     {
                         if (!pConstructor)
-                            const_cast<Traits*>(this)->InitConstructor();
+                            const_cast<Traits*>(this)->InitOnDemand();
                         return *pConstructor;
                     }
                     void* Alloc() const;

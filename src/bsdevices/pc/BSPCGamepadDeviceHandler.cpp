@@ -331,7 +331,7 @@ struct BSPCGamepadDeviceDelegate {
     virtual void SetVibration();
     virtual void SetDirectionRepeatRates();
     virtual void RestoreDirectionRepeatRates();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x48
+    virtual void SetDeviceLight(Arg* arg) = 0;  // vtable +0x48
 };
 
 // src: PDB 1.10.155 (name)
@@ -346,7 +346,7 @@ struct BSPCGamepadDeviceHandler {
 void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* aiColorA)
 {
     if (pCurrentPCGamePadDelegate)
-        pCurrentPCGamePadDelegate->Handle(aiColorA);
+        pCurrentPCGamePadDelegate->SetDeviceLight(aiColorA);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight
 
@@ -556,7 +556,7 @@ BSPCGamepadDevice* BSPCGamepadDevice_scalar_deleting_dtor(BSPCGamepadDevice* sel
 // src: RTTI (??_7BSInputDevice@@6B@ vtable reference in the target).
 // The input device base object; only the fields the initializer touches are named.
 struct BSInputDevice {
-    virtual void vfunc();
+    virtual void vfunc() = 0;
     void* unk08;
     void* unk10;
     void* field18;

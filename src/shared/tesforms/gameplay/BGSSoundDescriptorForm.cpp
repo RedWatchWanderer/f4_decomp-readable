@@ -349,8 +349,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -387,7 +387,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
     while (chunkid) {
         switch (chunkid) {
         case 'DNBO':
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 'DIDE':
             {
@@ -417,7 +417,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
             TESForm_LoadSoundTagComponent(apFile);
             break;
         case 'NRTP':
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 'MANC':
             {
@@ -584,7 +584,7 @@ struct BGSSoundDescriptor {
     virtual void DoGetType();
     virtual void DoGetMaxAudibleDistance();
     virtual void DoGetIsLoop();
-    virtual bool Check() = 0;  // vtable +0x50
+    virtual bool DoHasChildForm() = 0;  // vtable +0x50; original: bool DoHasChildForm(const TESForm *, unsigned int) const
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
@@ -598,7 +598,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_HasChildForm() const
 {
-    return part && part->Check();
+    return part && part->DoHasChildForm();
 }
 }   // namespace ns_BGSSoundDescriptorForm_HasChildForm
 
@@ -623,7 +623,7 @@ struct TESFileArray {
     virtual void Unknown00();
     virtual void DoResolve();
     virtual void DoMultiResolve();
-    virtual bool Check() = 0;  // vtable +0x18
+    virtual bool DoAudibilityTest() = 0;  // vtable +0x18; original: bool DoAudibilityTest(float) const
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -637,7 +637,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoAudibilityTest() const
 {
-    return part && part->Check();
+    return part && part->DoAudibilityTest();
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoAudibilityTest
 
@@ -652,7 +652,7 @@ class BGSSoundDescriptorForm_DoResolve_Handler
 {
 public:
     virtual void Unk00();
-    virtual bool Handle(BGSSoundDescriptorForm_DoResolve_Out* out); // 0x08
+    virtual bool DoResolve(BGSSoundDescriptorForm_DoResolve_Out* out); // 0x08; original: bool DoResolve(BSISoundDescriptor::Resolution &, float, BSISoundDescriptor::ExtraResolutionData *) const
 };
 
 // Reasoned: the record holding this part at 0x0c stores a value at 0x00.
@@ -675,7 +675,7 @@ bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BG
     if (handler)
     {
         out->value = reinterpret_cast<const BGSSoundDescriptorForm_DoResolve_Outer*>(reinterpret_cast<const char*>(this) - 0xc)->value;
-        return handler->Handle(out);
+        return handler->DoResolve(out);
     }
     return false;
 }
@@ -686,7 +686,7 @@ namespace ns_BGSSoundDescriptorForm_DoMultiResolve {
 struct TESFileArray {
     virtual void Unknown00();
     virtual void DoResolve();
-    virtual bool Check() = 0;  // vtable +0x10
+    virtual bool DoMultiResolve() = 0;  // vtable +0x10; original: bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &, BSISoundDescriptor::ExtraResolutionData *) const
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -700,7 +700,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoMultiResolve() const
 {
-    return part && part->Check();
+    return part && part->DoMultiResolve();
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoMultiResolve
 

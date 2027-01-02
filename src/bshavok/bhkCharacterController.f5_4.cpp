@@ -613,7 +613,7 @@ class bhkICharOrientationController
                                hkVector4f &arPosition); // 20
     virtual void AdjustMovingBumpedObjectImpl();
     virtual void ApplyRotationForBumpedCharacterImpl();
-    virtual bool RejectStep(bhkCharacterController *apController, float afMaxStep, float afContactHeight, int aiSurface,
+    virtual bool IsContactPointTooHighImpl(bhkCharacterController *apController, float afMaxStep, float afContactHeight, int aiSurface,
                             bool *apbAbove); // 38
 };
 
@@ -928,7 +928,7 @@ bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
                 bool bAbove = fRise > 0.0f;
                 if (fRise > fMaxStep && !bstairMaterialOnly)
                     bstairMaterialOnly =
-                        pOrientationCtrl->RejectStep(this, fMaxStep, contactHeight.getReal(), iclosestIdxC, &bAbove);
+                        pOrientationCtrl->IsContactPointTooHighImpl(this, fMaxStep, contactHeight.getReal(), iclosestIdxC, &bAbove);
                 if (!bstairMaterialOnly)
                 {
                     bool bHit = false;

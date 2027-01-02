@@ -1639,13 +1639,13 @@ private:
     // src: reasoned from the virtual dispatch in GetHasSpeakerBias
     virtual void Slot0() = 0;
     virtual void DoGetUsesHRTF() = 0;
-    virtual unsigned short DoGetStaticAttenuation() const = 0;
+    virtual unsigned short DoGetHasSpeakerBias() const = 0;
 };
 
 // src: PC_PDB_2019 0x141aefd00
 unsigned short BSISoundOutputModel::GetHasSpeakerBias() const
 {
-    return DoGetStaticAttenuation();
+    return DoGetHasSpeakerBias();
 }
 }   // namespace ns_BSISoundOutputModel_GetHasSpeakerBias
 

@@ -3161,7 +3161,7 @@ struct hkbAnimationBindingWithTriggers
     virtual void Destroy();
     virtual void* GetClass() const;
     virtual void CalculateStatistics() const;
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union ReferenceState
     {
@@ -3189,7 +3189,7 @@ struct hkbAnimationBindingWithTriggers
             --after.bits.references;
         } while (_InterlockedCompareExchange(&state.word, after.word, before.word) != before.word);
         if (!after.counts.references)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 

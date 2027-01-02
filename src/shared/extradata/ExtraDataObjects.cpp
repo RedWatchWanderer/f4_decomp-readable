@@ -12968,7 +12968,7 @@ public:
     virtual void v1() throw();
     virtual void v2() throw();
     virtual void v3() throw();
-    virtual bool GetAnimationGraphManager(
+    virtual bool GetAnimationGraphManagerImpl(
         BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& out) throw();
 };
 
@@ -13025,7 +13025,7 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spselfManager;
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdependentManager;
 
-    if (arRef.m_graphManagerHolder.GetAnimationGraphManager(spselfManager)) {
+    if (arRef.m_graphManagerHolder.GetAnimationGraphManagerImpl(spselfManager)) {
         for (unsigned int ui = 0; ui < DependentManagerA_iSize; ++ui) {
             NiPointer<TESObjectREFR> spdependentRefr;
             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
@@ -13034,7 +13034,7 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
             RefrRef refr = { spdependentRefr.m_pObject };
             if (refr.p) {
-                if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
+                if (refr.p->m_graphManagerHolder.GetAnimationGraphManagerImpl(spdependentManager))
                     spselfManager.pPtr->RemoveDependentManager(spdependentManager);
                 releaseRefr(refr.p);
             }

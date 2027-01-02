@@ -714,20 +714,20 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiAVObject {
     virtual ~NiAVObject();
-    virtual void deleteThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
     void retain() { _InterlockedIncrement(&m_uiRefCount); }
     long release() {
         const long remaining = _InterlockedDecrement(&m_uiRefCount);
         if (!remaining)
-            deleteThis();
+            DeleteThis();
         return remaining;
     }
 };
 struct HandleRef : NiAVObject {
     void release() {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            deleteThis();
+            DeleteThis();
     }
 };
 struct TESObjectREFR {

@@ -2337,7 +2337,7 @@ public:
     virtual void Unk002();
     virtual void Unk003();
     virtual void Unk004();
-    virtual void Unk005();    virtual uint64_t GetSize(); // 0x30
+    virtual void Unk005();    virtual uint64_t DoRead(); // 0x30; original: BSResource::ErrorCode DoRead(void *, unsigned __int64, unsigned __int64 &) const
 
     uint64_t BSResource_Stream_Read();
 
@@ -2349,7 +2349,7 @@ uint64_t BSResource_Stream_Read_Object::BSResource_Stream_Read()
 {
     if (flags & 1)
         return BSResource::EC_UNSUPPORTED;
-    return GetSize();
+    return DoRead();
 }
 
 // @f4 0x14012b300  bscore/BSTScatterTable.h:916
@@ -3887,11 +3887,11 @@ namespace ns_atexit_bSkipAnimationTextExport {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3916,7 +3916,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

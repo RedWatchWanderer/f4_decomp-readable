@@ -1164,11 +1164,11 @@ struct NiBinaryStream {
     virtual void seekAbsolute();
     virtual void position();
     virtual void size();
-    virtual size_t readBytes(void* destination, size_t count);
+    virtual size_t DoRead(void* destination, size_t count);
     size_t m_uiAbsoluteCurrentPos;
 
     void read(void* destination, unsigned count) {
-        m_uiAbsoluteCurrentPos += readBytes(destination, count);
+        m_uiAbsoluteCurrentPos += DoRead(destination, count);
     }
 };
 

@@ -399,7 +399,7 @@ struct BSStorage {
   virtual size_t getPosition() const = 0;
   virtual int seek(size_t, int) const = 0;
   virtual int read(size_t, unsigned char *) const = 0;
-  virtual int write(size_t, const unsigned char *) = 0;
+  virtual int Write(size_t, const unsigned char *) = 0;
   struct Buffer {
     size_t Capacity;
     char *start;
@@ -412,7 +412,7 @@ struct BSStorage {
   int PrepareStreamBuffer(size_t);
   template <class T> int writeValue(T value) {
     if (!UseStreamBuffer || !upStreamBuffer)
-      return write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
+      return Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
     int result = PrepareStreamBuffer(sizeof(T));
     if (result)
       return result;

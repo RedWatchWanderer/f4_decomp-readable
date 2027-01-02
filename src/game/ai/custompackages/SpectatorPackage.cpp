@@ -2246,7 +2246,7 @@ public:
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void Unk3c();
-    virtual void Detach(NiAVObject* handle);      // 0x1e8
+    virtual void DetachChild(NiAVObject* handle);      // 0x1e8
 };
 
 class NiAVObject;
@@ -2307,7 +2307,7 @@ struct SpectatorThreatInfo
         if (spDebugGeometry.m_pObject)
         {
             if (spDebugGeometry.m_pObject->m_pkParent)
-                spDebugGeometry.m_pObject->m_pkParent->Detach(spDebugGeometry.m_pObject);
+                spDebugGeometry.m_pObject->m_pkParent->DetachChild(spDebugGeometry.m_pObject);
             spDebugGeometry = 0;
         }
     }

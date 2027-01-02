@@ -311,12 +311,12 @@ class IMovementParameters : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IMovementParameters();
-    virtual float GetNormalizedSpeed() const;
+    virtual float GetMaxSpeed() const;  // original: GetMaxSpeed() const
     virtual void GetAcceleration();
     virtual void GetDeceleration();
     virtual void GetAngleAcceleration();
     virtual void GetRotationSpeedMult();
-    virtual unsigned int QClassType() const;
+    virtual unsigned int GetType() const;
 };
 
 // The speeds and accelerations of a movement, as shares of the actor's own
@@ -547,9 +547,9 @@ class MovementControllerNPC : public RefCountedPathObject
 public:
     virtual void RegisterInterface();
     virtual void V010();
-    virtual void* QueryInterface(const BSFixedString& arType);
-    IMovementQueryPathFollowing* QPathFollower() { return static_cast<IMovementQueryPathFollowing*>(QueryInterface(IMovementQueryPathFollowing_TypeString)); }   // 0x1406dfca0
-    IMovementSetGoal* QSetGoal() { return static_cast<IMovementSetGoal*>(QueryInterface(IMovementSetGoal::TypeString)); }
+    virtual void* GetInterface(const BSFixedString& arType);
+    IMovementQueryPathFollowing* QPathFollower() { return static_cast<IMovementQueryPathFollowing*>(GetInterface(IMovementQueryPathFollowing_TypeString)); }   // 0x1406dfca0
+    IMovementSetGoal* QSetGoal() { return static_cast<IMovementSetGoal*>(GetInterface(IMovementSetGoal::TypeString)); }
     void SetSprinting(bool abSprinting);
 };
 typedef BSTSmartPointer<MovementControllerNPC> MovementControllerNPCPtr;
@@ -578,8 +578,8 @@ struct IMovementState
 {
     virtual ~IMovementState();
     virtual void DoGetNumericID(); virtual void DoGetPathingLocation(); virtual void DoGetLocation();
-    virtual void GetEulerAngles(NiPoint3& arAngles) const;
-    virtual float GetCurrentSpeed() const;
+    virtual void DoGetEulerAngles(NiPoint3& arAngles) const;
+    virtual float DoGetMovementSpeed() const;
     virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed();
     virtual void GetCurrentRotationSpeed(NiPoint3& arRotationSpeed) const;
     virtual void DoGetMovementRotation();
@@ -902,7 +902,7 @@ public:
     virtual void RecycleChildren() const;
     virtual void IsInSameSpaceAs() const;
     virtual void GetRefDistanceSqFrom() const;
-    virtual bool IsWithinLocation(const TESObjectREFR* apReference) const;
+    virtual bool IsRefAt(const TESObjectREFR* apReference) const;
 };
 
 class IProcedureTreeExecState
@@ -1163,7 +1163,7 @@ namespace
         if (afTime > 0.0f)
         {
             const ActorState& rState = arTarget.kState;
-            float fSpeed = rState.GetCurrentSpeed();
+            float fSpeed = rState.DoGetMovementSpeed();
             fSpeed = BSMax(fSpeed, afMinDistance / afTime);
             if (fSpeed >= 5.0f)
             {
@@ -1435,9 +1435,9 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     // the end conditions of the package
     if (bHasEndCondition)
     {
-        if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->IsWithinLocation(ractor))
-            || (pEndWhenLeaderAtLocation && pEndWhenLeaderAtLocation->IsWithinLocation(sptarget))
-            || (pEndWhenLeaderLeavesLocation && !pEndWhenLeaderLeavesLocation->IsWithinLocation(sptarget)))
+        if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->IsRefAt(ractor))
+            || (pEndWhenLeaderAtLocation && pEndWhenLeaderAtLocation->IsRefAt(sptarget))
+            || (pEndWhenLeaderLeavesLocation && !pEndWhenLeaderLeavesLocation->IsRefAt(sptarget)))
         {
             arContext.SetNodeSucceeded();
             if (ractor->GetMoving())
@@ -1537,7 +1537,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                     else if (spRequest->HasGoalAngle())
                     {
                         NiPoint3A rotAngles;
-                        pMover->kState.GetEulerAngles(rotAngles);
+                        pMover->kState.DoGetEulerAngles(rotAngles);
                         spRequest->kGoal.ComputeTargetAngle(pMover->GetLocation(), rotAngles, 0.0f, rotAngles);
                         const float fGoalAngle = rotAngles.z;
                         bTurned = fabsf(GetAngleDelta(fGoalAngle, pMover->GetHeading())) > DEG_45_BGSProcedureFollow;
@@ -1694,10 +1694,10 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                         }
                         else if (!spTargetNotFollowingPathRequest)
                         {
-                            const float actorMovementSpeedC = pMover->kState.GetCurrentSpeed();
+                            const float actorMovementSpeedC = pMover->kState.DoGetMovementSpeed();
                             float fPathSpeed = 0.0f;
                             if (spRequest->HasMovementParameters())
-                                fPathSpeed = pMover->kState.DenormalizeSpeed(spRequest->GetMovementParameters()->GetNormalizedSpeed());
+                                fPathSpeed = pMover->kState.DenormalizeSpeed(spRequest->GetMovementParameters()->GetMaxSpeed());
                             // near the end of the present path (measured by the way the actor needs to stop) the next path starts at its goal
                             float distanceToStop = distanceToGoal;
                             bool bAlmostThere = false;
@@ -1824,7 +1824,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                             {
                                 if (fDelayUntilMove == FLT_MAX)
                                 {
-                                    if (pTargetMover && pTargetMover->kState.NormalizeSpeed(pTargetMover->kState.GetCurrentSpeed()) > 1.0f)
+                                    if (pTargetMover && pTargetMover->kState.NormalizeSpeed(pTargetMover->kState.DoGetMovementSpeed()) > 1.0f)
                                         fDelayUntilMove = fMinTimeToStartMovingS.uValue.f;
                                     else
                                     {
@@ -1979,7 +1979,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             if (spcurrentRequest)
             {
                 BSTSmartPointer<IMovementParameters> spParameters(spcurrentRequest->GetMovementParameters());
-                if (spParameters && spParameters->QClassType() == MovementParameters::GetClassType())
+                if (spParameters && spParameters->GetType() == MovementParameters::GetClassType())
                     static_cast<MovementParameters*>(spParameters.GetPtr())->Set(fNormalizedSpeed, pMover->GetNormalizedAcceleration(), pMover->GetNormalizedDeceleration(), DefaultRotationSpeedMultS_BGSProcedureFollow, pMover->GetNormalizedAngleAcceleration());
                 else
                     spcurrentRequest->SetMovementParameters(MovementParametersPtr(new MovementParameters(fNormalizedSpeed, pMover->GetNormalizedAcceleration(), pMover->GetNormalizedDeceleration(), DefaultRotationSpeedMultS_BGSProcedureFollow, pMover->GetNormalizedAngleAcceleration())));

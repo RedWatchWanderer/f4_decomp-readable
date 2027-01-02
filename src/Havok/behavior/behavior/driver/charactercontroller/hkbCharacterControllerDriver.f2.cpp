@@ -20,7 +20,7 @@ public:
     virtual void applyVelocityModifiers(hkbContext& context, const hkbGeneratorOutput& inOut,
                            const hkVector4f& desiredVelocity, unsigned int controllerParameter,
                            float timestep, hkVector4f* modifiedVelocity);
-    virtual void step(const hkVector4f& velocity, float timestep);
+    virtual void integrate(const hkVector4f& velocity, float timestep);
     virtual void setPosition(const hkVector4f& position);
     virtual void getPosition(hkVector4f& position);
     virtual void setVelocity(const hkVector4f& velocity);
@@ -156,7 +156,7 @@ void hkbCharacterControllerDriver::drive(float timestep, hkbContext& context, co
             controllerParameter.value = controlData.m_applyGravity;
             controller->applyVelocityModifiers(context, inOut, desiredVelocity, controllerParameter.bits, timestep, &modifiedVelocity);
             m_controller->getPosition(oldPosition);
-            m_controller->step(modifiedVelocity, timestep);
+            m_controller->integrate(modifiedVelocity, timestep);
 
             hkVector4f dt;
             dt.setAll(timestep);

@@ -452,7 +452,7 @@ public:
   virtual void DoGetDefaultMovementParameters();
   virtual void DoGetFlightAngleGain();
   virtual void DoGetCharacterState();
-  virtual bool IsMoving() const;
+  virtual bool DoGetUseVelocityObstacles() const;
 };
 
 
@@ -509,7 +509,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
         if (MovementActorAvoidanceParameters_ShouldAvoidActor(&BSPathingRequest_QActorAvoidanceParameters(spRequest), MyID, Priority, rinfo.iActorID, rinfo.Priority)) {
           if (rinfo.bTriggerRepath) {
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
-          } else if (pMovementState->IsMoving() && pRegisterInterface) {
+          } else if (pMovementState->DoGetUseVelocityObstacles() && pRegisterInterface) {
             IMovementPlannerSetArbitration *psetArbitration =
                 static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->GetInterface(IMovementPlannerSetArbitration_TypeString));
             if (psetArbitration) {
@@ -974,7 +974,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Reserve(uint32_t count);
+    virtual void DoWrite(uint32_t count);
 public:
     bool Write(BSTArray_AvoidActorInfo* array);
 };
@@ -984,7 +984,7 @@ void AvoidActorInfo_Write(Elem* element, BSPathingStreamWrite* stream);
 bool BSPathingStreamWrite::Write(BSTArray_AvoidActorInfo* arVal)
 {
     uint32_t count = arVal->iSize;
-    Reserve(count);
+    DoWrite(count);
     for (uint32_t i = 0; i < count; ++i)
         AvoidActorInfo_Write(&arVal->pBuffer[i], this);
     return true;
@@ -1014,13 +1014,16 @@ class MovementAgentActorAvoider;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

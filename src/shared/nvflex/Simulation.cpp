@@ -2249,7 +2249,7 @@ class NiAVObject
 {
 public:
     virtual void FirstVirtual() {}
-    virtual void Release() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount; // 0x08
 };
 
@@ -2298,7 +2298,7 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(BSTArray_NV
                 {
                     long oldCount = _InterlockedDecrement(&pObject->m_uiRefCount);
                     if (oldCount == 0)
-                        pObject->Release();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);

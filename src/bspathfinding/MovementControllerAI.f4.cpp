@@ -33,6 +33,9 @@
 
 // @f4 0x1424ec480  bspathfinding/MovementControllerAI.cpp:178
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+class BSFixedString;
+struct IMovementInterface;
+struct IMovementState;
 namespace ns_MovementControllerAI_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -93,8 +96,12 @@ class MovementControllerAI : public IMovementControllerRegisterInterface, public
 public:
     MovementControllerAI(unsigned int aMyID);
     virtual ~MovementControllerAI();
+    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&);
+    virtual IMovementInterface* GetInterface(const BSFixedString&);
     virtual const IMovementInterface* GetInterface(const BSFixedString& name) const;
     virtual void UnregisterInterface(const BSFixedString& name);
+    virtual const IMovementState& QCurrentState() const;
+    virtual void Init();
     virtual void UpdateSmallDelta(float delta, MovementHandlerOutputDataSmallDelta& handlerOutput,
                                   MovementTweenerOutputData& tweenerOutput);
     virtual void UpdateLargeDelta(float delta, MovementHandlerOutputDataLargeDelta& handlerOutput,
@@ -242,8 +249,8 @@ public:
     virtual void UpdateSmallDelta(float deltaTime, MovementHandlerOutputDataSmallDelta& handlerOutput,
                                   MovementTweenerOutputData& tweenerOutput);
     virtual void UpdateLargeDelta(float deltaTime, MovementHandlerOutputDataLargeDelta& output);
-    virtual void BeginUpdate();
-    virtual void EndUpdate();
+    virtual void PreUpdateSmallDelta();
+    virtual void PostUpdateSmallDelta();
 
 private:
     class ActiveArbiterSmartPtr {
@@ -265,7 +272,7 @@ private:
 void MovementControllerAI::UpdateSmallDelta(float afDeltaTime, MovementHandlerOutputDataSmallDelta& arRetData,
                                             MovementTweenerOutputData& arOutTweenerData)
 {
-    BeginUpdate();
+    PreUpdateSmallDelta();
     MovementUpdateDataSmallDelta updateData(afDeltaTime);
     for (uint32_t i = 0; i < spArbitersA.GetSize(); ++i) {
         MovementArbiter* parbiter = spArbitersA[i].Get();
@@ -277,7 +284,7 @@ void MovementControllerAI::UpdateSmallDelta(float afDeltaTime, MovementHandlerOu
 
     arRetData = updateData.HandlerOutputData;
     arOutTweenerData = updateData.TweenerOutputData;
-    EndUpdate();
+    PostUpdateSmallDelta();
 }
 }   // namespace ns_MovementControllerAI_UpdateSmallDelta
 

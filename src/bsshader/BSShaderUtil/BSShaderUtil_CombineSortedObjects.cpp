@@ -168,7 +168,7 @@ public:
     virtual void GetType();
     virtual void ReceiveValuesFromRootMaterial();
     virtual void DoIsCopy();
-    virtual BSLightingShaderMaterialEnvmap* GetEnvmapMaterial();   // slot 9
+    virtual BSLightingShaderMaterialEnvmap* IsLightingShaderMaterialEnvmap();   // slot 9
 
     uint64_t unk08;
     uint64_t unk10;
@@ -707,7 +707,7 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
 
         if (bEnvMap)
         {
-            BSLightingShaderMaterialEnvmap* penvmat = pMaterial->GetEnvmapMaterial();
+            BSLightingShaderMaterialEnvmap* penvmat = pMaterial->IsLightingShaderMaterialEnvmap();
             pmaterialData[uiNumCombined].fEnvmapScale = penvmat ? penvmat->fEnvmapScale : 0.0f;
             pmaterialData[uiNumCombined].fEnvParam30 = penvmat ? penvmat->fWetnessControl_EnvMapScale : 0.0f;
             pmaterialData[uiNumCombined].fEnvParam34 = penvmat ? penvmat->fWetnessControl_FresnelPower : 0.0f;

@@ -1476,12 +1476,12 @@ extern void* PowerUtils_PowerConnectionKeyword_pForm;
 
 struct Stage0Probe {
     virtual void Slot0();
-    virtual float GetFormComponentType(void* a);
+    virtual float GetActorValue(void* a);
 };
 
 struct Stage1Probe {
     virtual void Slot0();
-    virtual bool GetFormComponentType(void* a, void* b);
+    virtual bool HasKeyword(void* a, void* b);
 };
 
 struct ActorValue {
@@ -1503,8 +1503,8 @@ public:
 bool TESObjectREFR::PowerUtils_ItemIsPowerConnection()
 {
     ActorValue* owner = BSTSingletonImplicit_ActorValue_QInstance();
-    float v = probe_58.GetFormComponentType(owner->pWORKSHOP_POWER_CONNECTION);
-    if (v != 0.0f || probe_50.GetFormComponentType(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
+    float v = probe_58.GetActorValue(owner->pWORKSHOP_POWER_CONNECTION);
+    if (v != 0.0f || probe_50.HasKeyword(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
         return true;
     }
     return false;

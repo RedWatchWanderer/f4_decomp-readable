@@ -7929,7 +7929,7 @@ struct Actor
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
     virtual void vf161();
-    virtual Object6* vf162();
+    virtual Object6* GetBiped();
     uint8_t pad8[0x2f8];
     AIProcess* pCurrentProcess;
     void DoReset3D(bool apArg2, unsigned int apArg3, unsigned int apArg4);
@@ -8187,7 +8187,7 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
                 }
                 else
                 {
-                    result7 = vf162();
+                    result7 = GetBiped();
                     if (result7->m0 == 0)
                     {
                         goto L_11a;
@@ -9607,7 +9607,7 @@ public:
     virtual void VSlot107();
     virtual void VSlot108();
     virtual void VSlot109();
-    virtual bool VSlotGuard(void* apObject);   // vtable +0x850
+    virtual bool IsInFaction(void* apObject);   // vtable +0x850
     char pad[0x2d0 - 8];
     uint32_t m_uFlags;
     TESFaction* GetCrimeTrackingFaction() const;
@@ -9618,7 +9618,7 @@ public:
 void Actor::CalculateGuard() {
     TESFaction* pcrime = GetCrimeTrackingFaction();
     BGSDefaultObjectManager& mgr = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-    if (mgr.pGuardObject && VSlotGuard(mgr.pGuardObject) && pcrime) {
+    if (mgr.pGuardObject && IsInFaction(mgr.pGuardObject) && pcrime) {
         m_uFlags |= 0x40000000;
     }
 }
@@ -9828,7 +9828,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 	char pad08[0x2f8];
 	unsigned __int64 pCurrentProcess;
 public:
@@ -9848,7 +9848,7 @@ void Actor::NotifyActorLoaded(unsigned __int64 apActor)
 {
 	if (pCurrentProcess)
 	{
-	unsigned __int64 r0 = V140();
+	unsigned __int64 r0 = Get3D();
 	if (r0)
 	{
 	if (!((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
@@ -10828,7 +10828,7 @@ struct Actor
     virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
     virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation();
     virtual void CollectPickNodes(); virtual void unk508();
-    virtual void* unk510();
+    virtual void* GetBiped();
 
     uint8_t unk08[0x2f8];
     SubObject_140db7530* pCurrentProcess;
@@ -10849,7 +10849,7 @@ float Actor::GetActualAimHeading()
     Actor_GetRangedWeaponEquipIndex(this, &rangedEquipIndex);
     if (rangedEquipIndex != UINT32_MAX) {
         SubObject_140db7530* sub = pCurrentProcess;
-        void* context = unk510();
+        void* context = GetBiped();
         ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
         if (pweaponBone) {
             NiMatrix3_ToEulerAnglesZXY(&pweaponBone->m_kWorld, &fresult, &fignore, &fignore);
@@ -11119,10 +11119,10 @@ public:
     virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
-    virtual void Unk16();
-    virtual bool GetGraphVariableCacheBool(uint32_t auiIndex, bool& arbValue) const;          // 17
-    virtual void Unk18();
-    virtual bool GetGraphVariableFloat(const BSFixedString& arName, float& arfValue) const;   // 19
+    virtual bool GetGraphVariableImpl(const BSFixedString& arName, float& arfValue) const;   // 19
+    virtual bool GetGraphVariableImpl(unsigned int, int &) const;
+    virtual bool GetGraphVariableImpl(uint32_t auiIndex, bool& arbValue) const;          // 17
+    virtual bool GetGraphVariableImpl(unsigned int, float &) const;
 };
 
 // src: PC_PDB_2019 (TESObjectREFR, the bases up to the animation graph holder at +0x48)
@@ -11147,12 +11147,12 @@ bool Actor::GetMaximumAimLookingAngles(float& arfLookingMaxDown, float& arfLooki
 {
     bool bAimLookingAllowed = false;
     bool bAimLookingActive = true;
-    GetGraphVariableCacheBool(31, bAimLookingAllowed);
-    GetGraphVariableCacheBool(32, bAimLookingActive);
+    GetGraphVariableImpl(31, bAimLookingAllowed);
+    GetGraphVariableImpl(32, bAimLookingActive);
     bool bResult = false;
     if (bAimLookingAllowed && bAimLookingActive
-        && GetGraphVariableFloat(FixedStrings_strAimLookingMaxDown, arfLookingMaxDown)
-        && GetGraphVariableFloat(FixedStrings_strAimLookingMaxUp, arfLookingMaxUp))
+        && GetGraphVariableImpl(FixedStrings_strAimLookingMaxDown, arfLookingMaxDown)
+        && GetGraphVariableImpl(FixedStrings_strAimLookingMaxUp, arfLookingMaxUp))
     {
         const float fDegToRad = DEG_1_Actor;
         arfLookingMaxDown *= fDegToRad;
@@ -11662,7 +11662,7 @@ public:
     virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
     virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
     virtual void GetDangerous(); virtual void QHasCurrents();
-    virtual bool CanRevive();    // +0x110
+    virtual bool GetObstacle();    // +0x110
 
     uint64_t    unk08[9];
     StateSource source;          // +0x50
@@ -11746,7 +11746,7 @@ bool Actor::Actor_SetFlyState(uint32_t aeState)
         if (aeState == FLY_STATE_NONE && source.Contains(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)) {
             NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
             TESForm_SetObstacle(this, true);
-        } else if (curFlyState == 0 && source.Contains(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) && CanRevive()) {
+        } else if (curFlyState == 0 && source.Contains(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) && GetObstacle()) {
             NavMeshObstacleManager_RemoveObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
             TESForm_SetObstacle(this, false);
         }
@@ -13175,7 +13175,7 @@ public:
     virtual void AddWornItem();
     virtual void Slot112();
     virtual void Slot113();
-    virtual void UnequipItem(TESForm* item, bool silent);
+    virtual void SetEquipStateLocked(TESForm* item, bool silent);
 
     uint8_t    pad08[0xf0];
     BGSInventoryList* pInventoryList;
@@ -13238,7 +13238,7 @@ void Actor::ProcessScriptedEquip(TESForm* apObj, bool abEquipLockState, bool abS
         {
             if (bobjectIsEquipped)
             {
-                UnequipItem(apObj, abEquipLockState);
+                SetEquipStateLocked(apObj, abEquipLockState);
                 add = false;
             }
             if (apObj->cFormType == 0x2c)
@@ -14527,7 +14527,7 @@ public:
   virtual void unresolved_vfunc_33();
   virtual void unresolved_vfunc_34();
   virtual void unresolved_vfunc_35();
-  virtual int unresolved_vfunc_36() const;
+  virtual int DoGetSitSleepState() const;
   unsigned int uiState[2];
 };
 
@@ -14566,7 +14566,7 @@ float GetMinimumInterpolationDistance();
 bool Actor::GetAnimationCanBeInterpolated() const {
   if (!bAnimInterpEnableS_uValue_str)
     return false;
-  if (unresolved_vfunc_36() != 0)
+  if (DoGetSitSleepState() != 0)
     return false;
   if (pSaveLoadGame && pSaveLoadGame->HasFlag(1))
     return false;
@@ -15129,7 +15129,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk139();
-    virtual NiAVObject* GetSlotData();   // slot 140
+    virtual NiAVObject* Get3D();   // slot 140
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -15290,7 +15290,7 @@ public:
 void Actor::UpdateTargetMark(bhkCharacterController* target)
 {
     if (target) {
-        NiAVObject* pbound3d = GetSlotData();
+        NiAVObject* pbound3d = Get3D();
         bool marked = true;
         if (pbound3d)
             marked = pbound3d->IsBit39Set();
@@ -15454,9 +15454,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -15485,9 +15485,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source, BGSAction *action,
@@ -15861,12 +15861,12 @@ float Actor::GetUpdateTimeSinceLastUpdate()
 namespace ns_Actor_GetBestDefaultHeadTrackTarget {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
-  virtual void deleteThis();
+  virtual void DeleteThis();
   long refs;
   void releaseHandle() {
     long remaining = _InterlockedDecrement(&refs);
     if (!(remaining & 1023))
-      deleteThis();
+      DeleteThis();
   }
 };
 struct Actor {
@@ -17386,7 +17386,7 @@ public:
     virtual void VSlot27();
     virtual void VSlot28();
     virtual void VSlot29();
-    virtual void Actor_DoGetLookingLocation(NiPoint3& arLocation) const throw();                               // 30
+    virtual void DoGetLookingLocation(NiPoint3& arLocation) const throw();                               // 30
 
     unsigned int moveMode : 14;   // 08
     unsigned int flyState : 3;
@@ -17423,7 +17423,7 @@ void Actor::DoGetFaceTargetSource(NiPoint3& arLocation, NiPoint3& arOrientation)
     }
     else
     {
-        Actor_DoGetLookingLocation(arLocation);
+        DoGetLookingLocation(arLocation);
         arOrientation = data.Angle;
     }
 }

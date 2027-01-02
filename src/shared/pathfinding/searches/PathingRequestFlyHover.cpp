@@ -218,8 +218,8 @@ namespace ns_PathingRequestFlyHover_Read {
 
 struct BSPathingStreamRead  // src: PDB 1.10.155
 {
+    virtual bool DoRead(float* value) = 0;
     virtual bool DoRead(void* value) = 0;
-    virtual bool DoRead_2(float* value) = 0;
 };
 
 struct PathingRequestFlyHover;
@@ -242,9 +242,9 @@ void PathingRequestFlyHover_Read(PathingRequestFlyHover* self, BSPathingStreamRe
     float* px = &self->HoverX;
     void* goals = &self->ProspectiveGoalsA;
     PathingRequestFly_Read(self, &arStream);
-    arStream.DoRead_2(px);
-    arStream.DoRead_2(px + 1);
-    arStream.DoRead_2(px + 2);
+    arStream.DoRead(px);
+    arStream.DoRead(px + 1);
+    arStream.DoRead(px + 2);
     BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(&arStream, goals);
 }
 }   // namespace ns_PathingRequestFlyHover_Read
@@ -480,13 +480,16 @@ class PathingRequestFlyHover;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

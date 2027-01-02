@@ -394,7 +394,7 @@ public:
     virtual bool IsRefAt(TESObjectREFR* ref) const;
     virtual float GetHeading() const;
     virtual const NiPoint3& GetPosition() const;
-    virtual TESObjectCELL* GetCell() const;
+    virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual float GetOuterBoundRadius() const;
     virtual float GetRadius() const;
@@ -423,7 +423,7 @@ private:
 bool BGSAIWorldLocationPrimitive::IsValid() const
 {
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(hRef) &&
-        (GetWorldSpace() || GetCell()) && pPrim;
+        (GetWorldSpace() || GetParentCell()) && pPrim;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_IsValid
 

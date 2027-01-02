@@ -92,7 +92,7 @@ public:
     virtual ~BGSAIWorldLocationPointRadius();
     virtual IAIWorldLocation* Clone() const;
     virtual void RecycleChildren() const;
-    virtual bool IsInSameWorld(TESObjectREFR* ref) const;
+    virtual bool IsInSameSpaceAs(TESObjectREFR* ref) const;
     virtual float GetRefDistanceSqFrom(TESObjectREFR* apThatRef) const;
 
     NiPoint3 Point;
@@ -105,7 +105,7 @@ public:
 // src: PC_PDB_2019 0x140007e00
 float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatRef) const {
     float fdistance = FLT_MAX;
-    if (IsInSameWorld(apThatRef)) {
+    if (IsInSameSpaceAs(apThatRef)) {
         const NiPoint3& location = apThatRef->data.location;
         NiPoint3 delta = Point;
         delta.x -= location.x;
@@ -134,7 +134,7 @@ public:
     virtual void V0();
     virtual void V1();
     virtual void V2();
-    virtual bool IsValid();
+    virtual bool IsInSameSpaceAs();  // original: bool IsInSameSpaceAs(TESObjectREFR *) const
     virtual void V4();
     bool BGSAIWorldLocationPointRadius_IsRefAt(Actor* ref);
 
@@ -148,7 +148,7 @@ public:
 bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(Actor* ref)
 {
     bool batLocation = false;
-    if (IsValid()) {
+    if (IsInSameSpaceAs()) {
         float dz = ref->z - z;
         if (!((dz < 0.0f ? -dz : dz) > fRadius)) {
             float dx = ref->x - x;

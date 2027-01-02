@@ -99,7 +99,7 @@ struct BSCompanionConnection {
     virtual void Disconnect() = 0;
     virtual void RegisterOnDisconnect() = 0;
     virtual void UnregisterOnDisconnect() = 0;
-    virtual void SendData(unsigned char* data, uint64_t size) = 0;
+    virtual void SendCore(unsigned char* data, uint64_t size) = 0;
 
     unsigned char KeepAliveReceiveTimer[0x10];
     BSSpinLock SendQueueLock;
@@ -137,10 +137,10 @@ void BSCompanionConnection::Send()
     unsigned char* header = pSendMessageHeader;
     uint32_t length = static_cast<uint32_t>(message.Length);
     WriteMessageHeader(header, length, message.Type);
-    SendData(pSendMessageHeader, 5);
+    SendCore(pSendMessageHeader, 5);
 
     if (message.Length)
-        SendData(const_cast<unsigned char*>(message.pData), message.Length);
+        SendCore(const_cast<unsigned char*>(message.pData), message.Length);
 
     if (message.DeleteOnConsume) {
         operator delete(const_cast<unsigned char*>(message.pData));

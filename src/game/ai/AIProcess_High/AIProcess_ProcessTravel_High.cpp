@@ -1418,7 +1418,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unk10();
-    virtual IMovementPlannerDirectControl* QInterface(const void* apInterfaceID);
+    virtual IMovementPlannerDirectControl* GetInterface(const void* apInterfaceID);
 };
 
 // ---- followers and equipped items ----
@@ -1809,7 +1809,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                                 if (apActor == TESObjectREFR_pPlayerRefr && Actor_QMovementControllerNPC(GetPlayer()).pPtr)
                                                 {
                                                     GetPlayer()->SetAIControlledPackage(true);
-                                                    IMovementPlannerDirectControl* pPlanner = Actor_QMovementControllerNPC(GetPlayer()).pPtr->QInterface(&IMovementSetState_TypeString);
+                                                    IMovementPlannerDirectControl* pPlanner = Actor_QMovementControllerNPC(GetPlayer()).pPtr->GetInterface(&IMovementSetState_TypeString);
                                                     if (pPlanner)
                                                     {
                                                         NiMatrix3 offsetMatrix;
@@ -1947,7 +1947,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                 GetPlayer()->SetAIControlledPackage(false);
                 if (Actor_QMovementControllerNPC(apActor).pPtr)
                 {
-                    IMovementPlannerDirectControl* pPlanner = Actor_QMovementControllerNPC(apActor).pPtr->QInterface(&IMovementSetState_TypeString);
+                    IMovementPlannerDirectControl* pPlanner = Actor_QMovementControllerNPC(apActor).pPtr->GetInterface(&IMovementSetState_TypeString);
                     if (pPlanner)
                     {
                         BSPathingFaceTarget faceTarget(BSPathingFaceTarget::FACE_TARGET_NONE, NiPoint3_INFINITY_POINT3, 0.0f, FLT_MAX, FLT_MAX);

@@ -119,7 +119,7 @@ struct CustomActorPackageData
 {
     virtual void Unk00(); virtual void GetPackageType(); virtual void GetProcedureExecState(); virtual void SetProcedureExecState(); virtual void ClearProcedureExecState();
     virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
-    virtual void Detach(TESPackage* reference);   // 0x40
+    virtual void ResetPackData(TESPackage* reference);   // 0x40
 
     char PackageData[0x18];                         // 0x08
     IProcedureTreeExecState* pProcedureExecState;              // 0x20
@@ -158,6 +158,6 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
         SaveGameWarning_char("Resetting out-of-date exec state data from savegame for package '%s' (%08X).", ppack->GetFormEditorID(), formID);
         BGSProcedureTreeExecStateFactory_DestroySafe(pProcedureExecState);
         pProcedureExecState = 0;
-        Detach(ppack);
+        ResetPackData(ppack);
     }
 }

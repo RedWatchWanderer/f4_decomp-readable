@@ -32,8 +32,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
@@ -57,8 +57,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
@@ -72,8 +72,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     DestructibleObjectData* data;
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -90,8 +90,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x28];
 };
 

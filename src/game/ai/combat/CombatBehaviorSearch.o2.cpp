@@ -1933,7 +1933,7 @@ public:
     virtual void Slot00();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void AddNode(const SearchNode& node, float cost);
+    virtual void AddStartNode(const SearchNode& node, float cost);
 
     void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(const BSScrapArray_BSFastNavmeshTriLocation& nodes);
 };
@@ -1944,7 +1944,7 @@ void CombatNavmeshSearch::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPo
     SearchNode* it = arStartNodeArray.begin();
     SearchNode* last = arStartNodeArray.end();
     for (; it != last; ++it)
-        AddNode(*it, 0.0f);
+        AddStartNode(*it, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel
 

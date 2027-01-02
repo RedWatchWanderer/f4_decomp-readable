@@ -110,7 +110,7 @@ protected:
     virtual void DoSetDucking(float ducking);
     virtual void DoClearDucking();
     virtual float GetDuration() const;
-    virtual PlaybackState GetPlaybackState() const;
+    virtual PlaybackState GetMusicStatus() const;
 
     PlaybackState m_playbackState;
 
@@ -118,7 +118,7 @@ public:
     void Update() { DoUpdate(); }
     void Play() { DoPlay(); }
     void Finish(bool immediate, float fadeOut) { DoFinish(immediate, fadeOut); }
-    PlaybackState PlaybackStatus() const { return GetPlaybackState(); }
+    PlaybackState PlaybackStatus() const { return GetMusicStatus(); }
 };
 
 class BGSMusicTrack : public BSIMusicTrack
@@ -158,7 +158,7 @@ private:
 void BGSMusicPaletteTrack::DoUpdate()
 {
     const unsigned int uiDuration = BSAudioUtil::SecondsToMilliseconds(fDuration);
-    if (GetPlaybackState() != Finishing && GetPlaybackState() != Finished) {
+    if (GetMusicStatus() != Finishing && GetMusicStatus() != Finished) {
         for (int group = 0; group < 3; ++group) {
             int& currentIndex = pPlayingIndexA[group];
             bool selectTrack;
@@ -175,13 +175,13 @@ void BGSMusicPaletteTrack::DoUpdate()
                 pLayersA[group][currentIndex]->Play();
             }
         }
-        if (GetPlaybackState() == Playing) {
+        if (GetMusicStatus() == Playing) {
             const uint64_t now = GetTickCount64();
             const unsigned int fadeOut = BSAudioUtil::SecondsToMilliseconds(fFadeOutTime);
             if (now - uiPlayTime > uiDuration - fadeOut)
                 Finish(false, fFadeOutTime);
         }
-    } else if (GetPlaybackState() == Finishing && GetTickCount64() - uiPlayTime > uiDuration) {
+    } else if (GetMusicStatus() == Finishing && GetTickCount64() - uiPlayTime > uiDuration) {
         m_playbackState = Finished;
     }
 }
@@ -1460,14 +1460,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsFinished();
 };
 
 bool BSIMusicTrack_IsFinished_Object::BSIMusicTrack_IsFinished()
 {
-    return GetKind() == 4;
+    return GetMusicStatus() == 4;
 }
 
 // @f4 0x1404b8190  bsmusic/BSIMusicTrack.h:65
@@ -1482,14 +1482,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsFinishing();
 };
 
 bool BSIMusicTrack_IsFinishing_Object::BSIMusicTrack_IsFinishing()
 {
-    return GetKind() == 3;
+    return GetMusicStatus() == 3;
 }
 
 // @f4 0x1404b81b0  bsmusic/BSIMusicTrack.h:64
@@ -1504,14 +1504,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsPaused();
 };
 
 bool BSIMusicTrack_IsPaused_Object::BSIMusicTrack_IsPaused()
 {
-    return GetKind() == 2;
+    return GetMusicStatus() == 2;
 }
 
 // @f4 0x1404b81d0  bsmusic/BSIMusicTrack.h:63
@@ -1526,14 +1526,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsPlaying();
 };
 
 bool BSIMusicTrack_IsPlaying_Object::BSIMusicTrack_IsPlaying()
 {
-    return GetKind() == 1;
+    return GetMusicStatus() == 1;
 }
 
 // @f4 0x1404b81f0  bscore/BSTArray.inl:1478
@@ -1574,7 +1574,7 @@ public:
 protected:
     // src: reasoned from the virtual slot used by Play
     virtual void UnknownVirtual01();
-    virtual void PlayImpl();
+    virtual void DoPlay();
 
     enum MUSIC_STATUS : int;
     MUSIC_STATUS eTrackStatus;
@@ -1583,7 +1583,7 @@ protected:
 // src: PC_PDB_2019 0x1404b8240
 void BSIMusicTrack::Play()
 {
-    PlayImpl();
+    DoPlay();
 }
 }   // namespace ns_BSIMusicTrack_Play
 

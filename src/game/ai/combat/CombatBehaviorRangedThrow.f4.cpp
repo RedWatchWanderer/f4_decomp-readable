@@ -1001,7 +1001,7 @@ public:
     virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Destroy(void* member);
+    virtual void DestroyObject(void* member);
 
     uint64_t Name_pData;
     uint32_t uiOffset;
@@ -1064,7 +1064,7 @@ public:
             for (uint32_t i = 0; i < handlers->MemberArray_iSize; ++i)
             {
                 CombatStaticBlackboardMemberBase* handler = handlers->MemberArray_pBuffer[i];
-                handler->Destroy(this + handler->uiOffset);
+                handler->DestroyObject(this + handler->uiOffset);
             }
         }
     }

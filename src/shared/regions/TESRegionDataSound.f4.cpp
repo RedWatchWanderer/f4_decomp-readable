@@ -76,8 +76,8 @@ class TESRegionData
 public:
     TESRegionData(const TESRegionData& arData);
     virtual ~TESRegionData();
-    virtual void InitData();
-    virtual void ClearData();
+    virtual void LoadRegionData();  // original: LoadRegionData(REGION_DATA_BASE *)
+    virtual void Initialize();  // original: Initialize(TESRegion *)
     virtual int GetID() const;
 
     bool bOverride;

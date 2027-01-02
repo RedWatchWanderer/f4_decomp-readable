@@ -10450,13 +10450,13 @@ struct BSStorage {
     virtual int second() = 0;
     virtual int third() = 0;
     virtual int fourth() = 0;
-    virtual int read(uint32_t count, void* out) = 0;
+    virtual int Read(uint32_t count, void* out) = 0;
 };
 
 // BSStorage_Read_unsigned_short: read a 16-bit value from the source into *arkValue.
 int BSStorage_Read_unsigned_short(BSStorage* source, uint16_t* arkValue) {
     uint16_t value;
-    int eresult = source->read(2, &value);
+    int eresult = source->Read(2, &value);
     if (eresult == BSStorageDefs::NONE)
         *arkValue = value;
     return eresult;
@@ -10469,7 +10469,7 @@ struct IValueSource {
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual int ReadValue(uint32_t index, uint32_t* value) = 0;
+    virtual int Read(uint32_t index, uint32_t* value) = 0;
 };
 
 // BSStorage_Read_unsigned_int: ask the source for value 4 and, when the query fails,
@@ -10477,7 +10477,7 @@ struct IValueSource {
 int BSStorage_Read_unsigned_int(IValueSource* source, uint32_t* arkValue)
 {
     uint32_t value;
-    int eresult = source->ReadValue(4, &value);
+    int eresult = source->Read(4, &value);
     if (!eresult) {
         *arkValue = value;
     }

@@ -2537,7 +2537,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     void DecRef()
     {
@@ -2548,7 +2548,7 @@ public:
             newValue = ((oldValue - 1) ^ oldValue) & 0xFFFF ^ oldValue;
         } while ((uint32_t)_InterlockedCompareExchange((long*)&refCount, (long)newValue, (long)oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0) {
-            DeleteThis();
+            deleteThisReferencedObject();
         }
     }
 
@@ -3221,7 +3221,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void removeReferenceLockUnchecked();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t memSizeAndFlags;
@@ -3237,7 +3237,7 @@ struct hkReferencedObject {
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
-                removeReferenceLockUnchecked();
+                deleteThisReferencedObject();
             }
         }
     }

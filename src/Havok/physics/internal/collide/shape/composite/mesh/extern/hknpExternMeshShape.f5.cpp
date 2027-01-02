@@ -430,8 +430,8 @@ public:
 	virtual void pad2();
 	virtual void pad3();
 	virtual void pad4();
-	virtual void getTriangle(hkUint32 key, hkVector4f* vertsOut) const;
-	virtual hkUint16 getShapeTag(hkUint32 key) const;
+	virtual void getTriangleVertices(hkUint32 key, hkVector4f* vertsOut) const;
+	virtual hkUint16 getTriangleShapeTag(hkUint32 key) const;
 };
 
 class hknpExternMeshShape : public hknpShape
@@ -472,7 +472,7 @@ namespace hknpExternMeshShapeInternals
 		{
 			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.append(leafKey, m_targetShape->getNumShapeKeyBits());
 			hkVector4f verts[3];
-			m_targetShape->m_geometry->getTriangle(leafKey, verts);
+			m_targetShape->m_geometry->getTriangleVertices(leafKey, verts);
 			verts[0].setInt24W(0);
 			verts[2].setInt24W(2);
 			verts[1].setInt24W(1);
@@ -488,7 +488,7 @@ namespace hknpExternMeshShapeInternals
 			hknpQueryFilterData filterData = *m_targetShapeFilterData;
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
-				hkUint16 shapeTag = m_targetShape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(leafKey);
 				m_targetShapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::SHAPE_CAST,

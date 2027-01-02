@@ -52,9 +52,9 @@ struct NiRTTI {
 struct NiExtraData {
   virtual ~NiExtraData();
   virtual void *getObject();
-  virtual const NiRTTI *getRTTI() const;
+  virtual const NiRTTI *GetRTTI() const;
   bool isKindOf(const NiRTTI *expected) const {
-    for (const NiRTTI *type = getRTTI(); type; type = type->parent)
+    for (const NiRTTI *type = GetRTTI(); type; type = type->parent)
       if (type == expected)
         return true;
     return false;

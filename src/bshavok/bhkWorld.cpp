@@ -4846,7 +4846,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4873,7 +4873,7 @@ public:
                 newValue = word.raw;
             } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
             if (static_cast<uint16_t>(newValue) == 0)
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -4906,7 +4906,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4929,7 +4929,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -13069,7 +13069,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void removeReferenceLockUnchecked();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t memSizeAndFlags;
@@ -13085,7 +13085,7 @@ struct hkReferencedObject {
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
-                removeReferenceLockUnchecked();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13736,7 +13736,7 @@ public:
     virtual void blockFreeBatch();
     virtual void getBytesUsed();
     virtual void getMaxBytesUsed();
-    virtual int getBlockCount() const;
+    virtual int getCapacity() const;
 };
 
 template <int BLOCK_SIZE>
@@ -13755,11 +13755,11 @@ private:
 template <int BLOCK_SIZE>
 void bhkBlockStreamAllocator<BLOCK_SIZE>::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const
 {
-    statsOut.m_allocated = getBlockCount();
+    statsOut.m_allocated = getCapacity();
     statsOut.m_inUse = iAllocatedBytes;
     statsOut.m_peakInUse = iMaxAllocatedBytes;
-    statsOut.m_available = getBlockCount() - iAllocatedBytes;
-    statsOut.m_totalAvailable = getBlockCount();
+    statsOut.m_available = getCapacity() - iAllocatedBytes;
+    statsOut.m_totalAvailable = getCapacity();
     statsOut.m_largestBlock = 0x1000;
 }
 

@@ -1148,7 +1148,7 @@ public:
     virtual void GoToPrison();
     virtual void ServePrisonTime();
     virtual void PayFine();
-    virtual float GetFireHeightOffset() const;
+    virtual float GetCurrentEyeLevel() const;
     bool GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& arStance, NiPoint2 const& arAimAngles, NiPoint3& arFireLocationOffset) const;
     ActorStance GetFullStance() const;
     float GetStanceLocationHeight(ACTOR_STANCE_LOCATION aeLocation, const ActorStance& arStance) const;
@@ -1374,7 +1374,7 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
                 float fHeight = GetStanceLocationHeight(ACTOR_STANCE_LOCATION_DEFAULT, GetFullStance());
                 arFireLocationOffset = NiPoint3(pData->FireLocation.x, pData->FireLocation.y, pData->FireLocation.z - fHeight);
                 ActorUtils::ApplyActorRotation(NiPoint3(arAimAngles.y, 0.0f, arAimAngles.x), arFireLocationOffset);
-                arFireLocationOffset.z += GetFireHeightOffset();
+                arFireLocationOffset.z += GetCurrentEyeLevel();
             } else {
                 arFireLocationOffset = pData->FireLocation;
             }

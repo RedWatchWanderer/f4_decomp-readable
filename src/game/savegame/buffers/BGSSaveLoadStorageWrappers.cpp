@@ -34,7 +34,7 @@ class SaveStorageWrapper
 {
 public:
     virtual ~SaveStorageWrapper();
-    virtual int64_t Cancel();
+    virtual int64_t GetSize();
     virtual uint64_t GetPosition() const;
     virtual BSStorageDefs::ErrorCode Seek(uint64_t position);
     virtual BSStorageDefs::ErrorCode Read(uint64_t size, unsigned char* data);

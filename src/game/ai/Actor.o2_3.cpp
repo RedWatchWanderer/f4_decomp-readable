@@ -369,7 +369,7 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetTarget();      // 0xc8
+    virtual void* IsbhkNPCollisionObject();      // 0xc8
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
@@ -412,7 +412,7 @@ int Node::BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(Arg** visitor)
         bhkNPCollisionObject* c = m_spCollisionObject;
         if (c)
         {
-            if (c->GetTarget())
+            if (c->IsbhkNPCollisionObject())
                 c->Notify(*visitor);
         }
         Node* node = GetNode();

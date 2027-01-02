@@ -6208,13 +6208,13 @@ struct BoundObject;
 struct NiRefObject
 {
     virtual void Dispose();
-    virtual void Delete();
+    virtual void DeleteThis();
     long m_uiRefCount;
 
     void Release()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            Delete();
+            DeleteThis();
     }
 };
 

@@ -1089,7 +1089,7 @@ public:
     virtual void UnknownVirtual40();   // unused here
     virtual void UnknownVirtual48();   // unused here
     virtual void UnknownVirtual50();   // unused here
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
@@ -1236,7 +1236,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     ppackTarg->SetTargType(PTT_REFERENCE);
     ppackTarg->SetTargReference(apActorToPursue->GetHandle());
 
-    const BSFixedString& locationType = apWhileWithinLoc->GetTypeName();
+    const BSFixedString& locationType = apWhileWithinLoc->QType();
     IPackageData* location = 0;
     const Creator* locCreator = Factory::QInstance().GetFactory(locationType);
     if (locCreator)

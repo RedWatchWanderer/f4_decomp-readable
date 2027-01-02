@@ -2280,7 +2280,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual bool RequestUpdate(uint32_t kind);   // slot 13
+    virtual bool AddChange(uint32_t kind);   // slot 13
 
     void TESObjectREFR_EnsureStartingPosition();
     void TESObjectREFR_SetAngleOnReferenceY(float value);
@@ -2297,9 +2297,9 @@ void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float afy)
         TESObjectREFR_EnsureStartingPosition();
         data_Angle_y = afy;
         if (!pLoadedData) {
-            RequestUpdate(2);
+            AddChange(2);
         } else if (!pLoadedData->IsUpdatePending()) {
-            if (RequestUpdate(2))
+            if (AddChange(2))
                 pLoadedData->updatePending = 1;
         }
     }
@@ -2907,7 +2907,7 @@ public:
     VPAD4(v60) VPAD4(v64)
     virtual void GetActorHeightOrRefBound();
     virtual void GetStartingAngle();
-    virtual NiPoint3 GetLookingAtLocation() const;             // 350
+    virtual NiPoint3 GetStartingLocation() const;             // 350
     virtual void SetStartingPosition(const NiPoint3& arPos);           // 358
     VPAD16(v6c) VPAD16(v7c)
     virtual NiAVObject* Get3D() const;                         // 460
@@ -3045,7 +3045,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                         if (bound.m_kCenter != NiPoint3_ZERO &&
                             bound.m_kCenter.z - pav->m_kWorld.m_Translate.z > bound.radius) {
                             bReset = true;
-                            if (bound.m_kCenter.z - pRef->GetLookingAtLocation().z > bound.radius)
+                            if (bound.m_kCenter.z - pRef->GetStartingLocation().z > bound.radius)
                                 bFell = true;
                         }
                     }
@@ -3053,7 +3053,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                     float fminHeight = prefcell->GetLand()->GetMinMaxLandHeight().x - 4096.0f;
                     if (fminHeight > pav->m_kWorld.m_Translate.z) {
                         bReset = true;
-                        if (fminHeight > pRef->GetLookingAtLocation().z)
+                        if (fminHeight > pRef->GetStartingLocation().z)
                             bFell = true;
                     }
                 }
@@ -3067,7 +3067,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
             if (bReset) {
                 NiAVObject* p3d = pRef->Get3D();
                 if (p3d) {
-                    p3d->m_kLocal.m_Translate = pRef->GetLookingAtLocation();
+                    p3d->m_kLocal.m_Translate = pRef->GetStartingLocation();
                     p3d->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
                     bhkNPCollisionObject_ResetSim(p3d, true);
                     NiUpdateData UpdateData(0.0f, 1);

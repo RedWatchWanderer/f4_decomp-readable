@@ -14030,7 +14030,7 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* IsNPCollisionObject();     // slot 25
+    virtual void* IsbhkNPCollisionObject();     // slot 25
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
@@ -14077,7 +14077,7 @@ template <class F> BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAV
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
-        if (pcolObj && pcolObj->IsNPCollisionObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
             econtrol = visitor(pcolObj);
         NiNode* pnode = apAVObject->IsNode();
         if (pnode)

@@ -277,7 +277,7 @@ public:
   virtual void CasterMethod11();
   virtual void CasterMethod12();
   virtual void CasterMethod13();
-  virtual TESObjectREFR *GetCasterStatsObject(Actor *&arpActor) const;
+  virtual TESObjectREFR *GetCasterObjectReference(Actor *&arpActor) const;
   virtual void CasterMethod15();
   virtual void CasterMethod16();
   virtual void CasterMethod17();
@@ -313,7 +313,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
   BGSProjectile *presult = pavEffect ? EffectSetting_GetProjectile(pavEffect, GetIsDualCasting()) : 0;
   if (pcostliestAimedEffect && presult) {
     Actor *pcasterActor = 0;
-    TESObjectREFR *pCaster = GetCasterStatsObject(pcasterActor);
+    TESObjectREFR *pCaster = GetCasterObjectReference(pcasterActor);
     if (pcasterActor || pCaster) {
       NiPoint3 origin;
       RefSmartPointer sptargetObject(hDesiredTarget);

@@ -110,8 +110,8 @@ public:
     virtual void IsRefAt();
     virtual void GetOrientation();
     virtual void GetLocationCoord();
-    virtual WorldRef* GetWorldRef();
-    virtual void* GetWorldArea();
+    virtual WorldRef* GetParentCell();
+    virtual void* GetWorldSpace();
 
     uint64_t SourceFiles;
     uint64_t unk10;
@@ -144,7 +144,7 @@ public:
 // world locations through their world references).
 bool BGSAIWorldLocation::IsInSameSpaceAs(BGSAIWorldLocation* apThatRef)
 {
-    WorldRef* plocInteriorCell = GetWorldRef();
+    WorldRef* plocInteriorCell = GetParentCell();
     if (plocInteriorCell != nullptr && (plocInteriorCell->flags40 & 1) == 0)
         plocInteriorCell = nullptr;
 
@@ -155,7 +155,7 @@ bool BGSAIWorldLocation::IsInSameSpaceAs(BGSAIWorldLocation* apThatRef)
     if (pthatRefInteriorCell != nullptr || plocInteriorCell != nullptr)
         return pthatRefInteriorCell == plocInteriorCell ? true : false;
 
-    return TESObjectREFR_GetWorldSpace(apThatRef) == GetWorldArea() ? true : false;
+    return TESObjectREFR_GetWorldSpace(apThatRef) == GetWorldSpace() ? true : false;
 }
 }   // namespace ns_BGSAIWorldLocation_IsInSameSpaceAs
 

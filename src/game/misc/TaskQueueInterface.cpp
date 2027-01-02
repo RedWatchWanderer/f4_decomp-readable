@@ -3026,7 +3026,7 @@ class BSPackedTaskQueue
 {
 public:
     virtual void v0();
-    virtual bool Process(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 class TaskQueueInterface
@@ -3062,7 +3062,7 @@ void TaskQueueInterface::QueueCharacterReset3D(Actor* apActor, bool abReloadAll,
         if (ownerThread != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock();
-            bool handled = pActiveQueue->Process(task);
+            bool handled = pActiveQueue->Push(task);
             ActiveQueueLock.Unlock();
             if (handled)
                 return;
@@ -3565,7 +3565,7 @@ class BSPackedTaskQueue
 {
 public:
     virtual void v0();
-    virtual bool Process(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 class TaskQueueInterface
@@ -3605,7 +3605,7 @@ void TaskQueueInterface::QueueAttachHazardLight(Hazard* apHazard)
         if (ownerThread != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock();
-            bool handled = pActiveQueue->Process(task);
+            bool handled = pActiveQueue->Push(task);
             ActiveQueueLock.Unlock();
             if (handled)
                 return;
@@ -3773,7 +3773,7 @@ class BSPackedTaskQueue
 {
 public:
     virtual void v0();
-    virtual bool Process(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 class TaskQueueInterface
@@ -3805,7 +3805,7 @@ void TaskQueueInterface::QueueAddTempEffect(BSTempEffect* apEffect)
         if (ownerThread != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock();
-            bool handled = pActiveQueue->Process(task);
+            bool handled = pActiveQueue->Push(task);
             ActiveQueueLock.Unlock();
             if (handled)
                 return;
@@ -4697,7 +4697,7 @@ class BSPackedTaskQueue
 {
 public:
     virtual void v0();
-    virtual bool Process(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 class TaskQueueInterface
@@ -4734,7 +4734,7 @@ void TaskQueueInterface::QueueTransferActiveEffect(RefHandle ahFromTarget, RefHa
         if (ownerThread != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock();
-            bool handled = pActiveQueue->Process(task);
+            bool handled = pActiveQueue->Push(task);
             ActiveQueueLock.Unlock();
             if (handled)
                 return;
@@ -5091,7 +5091,7 @@ class BSPackedTaskQueue
 {
 public:
     virtual void v0();
-    virtual bool Process(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 class TaskQueueInterface
@@ -5121,7 +5121,7 @@ void TaskQueueInterface::QueueRefillSharedWorkshopContainer()
         if (ownerThread != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock();
-            bool handled = pActiveQueue->Process(task);
+            bool handled = pActiveQueue->Push(task);
             ActiveQueueLock.Unlock();
             if (handled)
                 return;
@@ -7203,7 +7203,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -7308,7 +7308,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_49578dbc(NiAVObject* apAVObject, 
         if (apAVObject->IsLight()) {
             apAVObject->SetAppCulled(true);
         }
-        NiNode* node = apAVObject->GetAsNiNode();
+        NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->m_kChildren.GetSize();
             for (uint32_t i = 0; i < count; ++i) {
@@ -7350,7 +7350,7 @@ public:
     virtual void IsParticlesGeom();
     virtual void IsParticleSystem();
     virtual void IsLinesGeom();
-    virtual void* GetCollisionObject();       // 0xA0
+    virtual void* IsLight();       // 0xA0
     virtual void IsBhkNiCollisionObject();
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
@@ -7439,7 +7439,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
 {
     int result = 0;
     if (apAVObject) {
-        if (apAVObject->GetCollisionObject())
+        if (apAVObject->IsLight())
             apAVObject->SetAppCulled(false);
         NiNode* node = apAVObject->IsNode();
         if (node) {

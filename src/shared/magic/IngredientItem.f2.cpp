@@ -38,7 +38,7 @@ struct IngredientItem {
     virtual void SetCastingType(); virtual void GetCastingType(); virtual void SetDelivery(); virtual void GetDelivery();
     virtual void IsValidDelivery(); virtual void GetFixedCastDuration(); virtual void GetRange(); virtual void IgnoreResistance();
     virtual void IgnoreLOS();
-    virtual bool IsInvalid();
+    virtual bool IsFood();
     bool IngredientItem_GetSkillUsageData(SkillUsageData* out);
 };
 
@@ -55,7 +55,7 @@ float MagicItem_GetCost(IngredientItem* self, uint32_t arg);
 }
 
 bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* arData) {
-    if (!IsInvalid()) {
+    if (!IsFood()) {
         arData->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->pALCHEMY;
         float scale = IngredientItem_fSkillUseModifier;
         if (scale == -1.0f) {

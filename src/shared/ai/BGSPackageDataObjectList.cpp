@@ -367,7 +367,7 @@ public:
     virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
-    virtual const BSPointerHandle_TESObjectREFR& GetTargetHandle(BSPointerHandle_TESObjectREFR& a_handleOut, void* a_context);
+    virtual const BSPointerHandle_TESObjectREFR& GetRefOrContainer(BSPointerHandle_TESObjectREFR& a_handleOut, void* a_context);  // original: BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetRefOrContainer(AITargetContext &) const
     virtual TESForm* GetTargetBaseObject(void* a_context);
 
     void* packageData;          // 08
@@ -381,7 +381,7 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* arContext)
     TESForm* base = pObject;
     if (!base) {
         BSPointerHandle_TESObjectREFR handle;
-        const BSPointerHandle_TESObjectREFR& target = GetTargetHandle(handle, arContext);
+        const BSPointerHandle_TESObjectREFR& target = GetRefOrContainer(handle, arContext);
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, spref);
         if (spref) {
@@ -1194,7 +1194,7 @@ public:
     virtual void* IsValidTarget();
     virtual void* GetHasFurtherTargets();
     virtual void* AdvanceToNextTarget();
-    virtual void* Get();  // vtable slot 0x50
+    virtual void* GetCount();  // vtable slot 0x50
 
     uint8_t m_pad08[8];
 };
@@ -1214,7 +1214,7 @@ void* GetValue(BGSPackageDataObjectList* self)
     if (self->Array_iSize == 0)
         return 0;
 
-    return self->Array_pBuffer->Get();
+    return self->Array_pBuffer->GetCount();
 }
 }   // namespace ns_BGSPackageDataObjectList_GetCount
 

@@ -29,13 +29,13 @@ public:
   virtual void unresolved_vfunc_8();
   virtual void unresolved_vfunc_9();
   virtual void unresolved_vfunc_10();
-  virtual bool IsSameCell(const CellPtr &) const;
+  virtual bool IsInSameSpace(const CellPtr &) const;
   bool Matches(const BSPathingLocation &loc) const;
   long refCount;
 };
 
 inline bool BSPathingCell::Matches(const BSPathingLocation &loc) const {
-  return IsSameCell(BSPathingLocation_GetCell(&loc));
+  return IsInSameSpace(BSPathingLocation_GetCell(&loc));
 }
 
 class BSPathing {

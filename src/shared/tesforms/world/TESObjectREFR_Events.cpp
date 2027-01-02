@@ -175,14 +175,14 @@ struct IEventCallback
     virtual ~IEventCallback();
     virtual void func1() = 0;
     virtual bool Save(BSStorage& arkStorage) const;
-    virtual LocalBSFixedString& GetString() const;
+    virtual LocalBSFixedString& GetType() const;
 
     bool REFREventCallbacks_IEventCallback_Save(BSStorage& arkStorage) const throw();
 };
 
 bool IEventCallback::REFREventCallbacks_IEventCallback_Save(BSStorage& arkStorage) const throw()
 {
-    const char* text = GetString().BSFixedString_QString();
+    const char* text = GetType().BSFixedString_QString();
 
     unsigned int length = text ? (unsigned int)strlen(text) : 0;
 
@@ -3500,14 +3500,14 @@ struct FirstBase {
 
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 
     void ReleaseReference()
     {
         if ((_InterlockedDecrement(&this->m_uiRefCount) & 0x3ff) != 0)
             return;
-        release();
+        DeleteThis();
     }
 };
 

@@ -1158,7 +1158,7 @@ struct BGSEquipType : BaseFormComponent {
   virtual void componentMethod5();
   virtual void componentMethod6();
   virtual void componentMethod7();
-  virtual void setSlot(unsigned);
+  virtual void SetEquipSlot(unsigned);  // original: void SetEquipSlot(BGSEquipSlot *)
   void *slot;
 };
 struct BGSPickupPutdownSounds : BaseFormComponent {
@@ -1221,7 +1221,7 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *apFile, int type) {
   case 'PYTE': {
     unsigned formID = 0;
     TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
-    item->setSlot(formID);
+    item->SetEquipSlot(formID);
     break;
   }
   case 'SDOM': {

@@ -5555,7 +5555,7 @@ namespace BSScript
         virtual void UnknownVirtual50();
         virtual void UnknownVirtual58();
         // Looks the script type name up in the type-id table (name guessed).
-        virtual bool GetTypeIDForType(const BSFixedString& asTypeName, uint32_t& auiTypeID) = 0;
+        virtual bool GetTypeIDForScriptObject(const BSFixedString& asTypeName, uint32_t& auiTypeID) = 0;
     };
 
     class IVMObjectBindInterface
@@ -5572,7 +5572,7 @@ namespace BSScript
         {
         public:
             virtual bool GetScriptObjectType(const BSFixedString& asTypeName, BSTSmartPointer<ObjectTypeInfo>& arTypeInfo);
-            virtual bool GetTypeIDForType(const BSFixedString& asTypeName, uint32_t& auiTypeID);
+            virtual bool GetTypeIDForScriptObject(const BSFixedString& asTypeName, uint32_t& auiTypeID);
             virtual bool TypeCanBeBound(const BSFixedString& asObjType, unsigned __int64 auiCObjHandle);
 
             uint64_t uiUnknown18;   // other bases: not used here
@@ -5609,7 +5609,7 @@ bool BSScript::Internal::VirtualMachine::TypeCanBeBound(const BSFixedString& asO
             while (pobjType && !bFound)
             {
                 uint32_t uitypeID = 0;
-                if (GetTypeIDForType(pobjType->sName, uitypeID))
+                if (GetTypeIDForScriptObject(pobjType->sName, uitypeID))
                 {
                     bFound = true;
                     bCanBind = rkHandlePolicy.HandleIsType(uitypeID, auiCObjHandle);
@@ -12948,7 +12948,7 @@ namespace BSScript
         virtual void Unk3A();
         virtual void Unk3B();
         virtual void Unk3C();
-        virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
     };
 
     namespace Internal
@@ -12987,7 +12987,7 @@ namespace BSScript
                         if (StructLoadTable.GetValue(uiscriptHandle, spexistingStruct) && spexistingStruct.pPtr)
                         {
                             StructHandleLambda kFunctor(uiscriptHandle);
-                            PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_vftable, kFunctor), ErrorLogger::kError);
+                            PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_vftable, kFunctor), ErrorLogger::kError);
                             arbDataValid = false;
                         }
                         else
@@ -12996,12 +12996,12 @@ namespace BSScript
                     else
                     {
                         StructHandleLambda kFunctor(uiscriptHandle);
-                        PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_vftable, kFunctor), ErrorLogger::kError);
+                        PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_vftable, kFunctor), ErrorLogger::kError);
                         arbDataValid = false;
                     }
                 }
                 else
-                    PostError(TextMessage("Unable to load struct table entry from save game"), ErrorLogger::kError);
+                    PostCachedErrorToLogger(TextMessage("Unable to load struct table entry from save game"), ErrorLogger::kError);
             }
             return bloadSucceeded;
         }
@@ -13136,7 +13136,7 @@ public:
     virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55();
     virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
     virtual void V60();
-    virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t aeSeverity) const; // +0x1e8
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t aeSeverity) const; // +0x1e8
     uint64_t uiVMPad; // brings size to 16
 };
 
@@ -13198,7 +13198,7 @@ bool VirtualMachine::SaveArrayTable(BSStorage& akStorage) const {
     }
     if (!bSuccess) {
         CachedErrorMessageImpl<const char*> kMessage("Unable to write array table to save game");
-        PostError(kMessage, 2);
+        PostCachedErrorToLogger(kMessage, 2);
     }
     return bSuccess;
 }
@@ -13855,7 +13855,7 @@ namespace BSScript
         virtual void Unk3A();
         virtual void Unk3B();
         virtual void Unk3C();
-        virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
     };
 
     namespace Internal
@@ -13905,7 +13905,7 @@ namespace BSScript
                 {
                     char serrorString[1024];
                     FormatTextBuffer(serrorString, sizeof(serrorString), "Loaded invalid type %u for array 0x%016I64X", ucType, uiscriptHandle);
-                    PostError(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorString), ErrorLogger::kError);
+                    PostCachedErrorToLogger(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorString), ErrorLogger::kError);
                     eType = TypeInfo::NONE;
                     arbDataValid = false;
                 }
@@ -13946,7 +13946,7 @@ namespace BSScript
                         if (ArrayLoadTable.GetValue(uiscriptHandle, tempEntry) && tempEntry.spArray.pPtr)
                         {
                             ArrayHandleLambda kFunctor(uiscriptHandle);
-                            PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_vftable, kFunctor), ErrorLogger::kError);
+                            PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_vftable, kFunctor), ErrorLogger::kError);
                             arbDataValid = false;
                         }
                         else
@@ -13956,12 +13956,12 @@ namespace BSScript
                     {
                         ArrayLoadTable.SetAt(uiscriptHandle, LoadedArrayEntry(BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>(), uiCount));
                         ArrayHandleLambda kFunctor(uiscriptHandle);
-                        PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_vftable, kFunctor), ErrorLogger::kError);
+                        PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_vftable, kFunctor), ErrorLogger::kError);
                         arbDataValid = false;
                     }
                 }
                 else
-                    PostError(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable, "Unable to load array table entry from save game"), ErrorLogger::kError);
+                    PostCachedErrorToLogger(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable, "Unable to load array table entry from save game"), ErrorLogger::kError);
             }
             return bResult;
         }
@@ -14005,7 +14005,7 @@ struct BSStorage {
   virtual size_t getPosition() const = 0;
   virtual int seek(size_t, int) const = 0;
   virtual int read(size_t, unsigned char *) const = 0;
-  virtual int write(size_t, const unsigned char *) = 0;
+  virtual int Write(size_t, const unsigned char *) = 0;
   struct Buffer {
     size_t Capacity;
     char *start;
@@ -14018,7 +14018,7 @@ struct BSStorage {
   int PrepareStreamBuffer(size_t);
   template <class T> int writeValue(T value) {
     if (!UseStreamBuffer || !upStreamBuffer)
-      return write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
+      return Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
     int result = PrepareStreamBuffer(sizeof(T));
     if (result)
       return result;
@@ -15559,7 +15559,7 @@ public:
     virtual void V1D0();
     virtual void V1D8();
     virtual void V1E0();
-    virtual void TraceErrorSlot(const ICachedErrorMessage& akMsg, int aiSeverity);   // 1E8, name guessed  src: reasoned
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& akMsg, int aiSeverity);   // 1E8, name guessed  src: reasoned
     char pad08[0x10];
 };
 
@@ -15644,7 +15644,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
                 kOverflowFuncMsgArray.Add(kcurMsg);
             ++uiWaitingFunctionMessages;
         } else {
-            TraceErrorSlot(CachedErrorMessageImpl<const char*>("Failed to read function call/return message from save game"), 2);
+            PostCachedErrorToLogger(CachedErrorMessageImpl<const char*>("Failed to read function call/return message from save game"), 2);
             arbDataValid = false;
         }
     }

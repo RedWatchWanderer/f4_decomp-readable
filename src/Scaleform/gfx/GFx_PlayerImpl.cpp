@@ -8966,7 +8966,7 @@ struct InteractiveObject {
     virtual void Unknown104();
     virtual void Unknown105();
     virtual void Unknown106();
-    virtual void* Get() = 0;  // vtable +0x358
+    virtual void* GetCurrentFrame() = 0;  // vtable +0x358
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
@@ -8980,7 +8980,7 @@ struct MovieImpl {
 // The part's value, or null when there is no part.
 void* MovieImpl::Scaleform_GFx_MovieImpl_GetCurrentFrame()
 {
-    return pMainMovie ? pMainMovie->Get() : 0;
+    return pMainMovie ? pMainMovie->GetCurrentFrame() : 0;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetCurrentFrame
 

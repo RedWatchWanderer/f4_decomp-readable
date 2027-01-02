@@ -2682,7 +2682,7 @@ public:
     virtual void IsChild();
     virtual void GetTemplateActorBase();
     virtual void SetTemplateActorBase();
-    virtual BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Graph* GetGraph(); // 0x408
+    virtual BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Graph* GetFaceNodeSkinned(); // 0x408
 
     void BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR();
 };
@@ -2694,7 +2694,7 @@ void TESObjectREFR::BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR()
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Node* phair = NULL;
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Node* phairline = NULL;
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Node* peyes = NULL;
-    BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Graph* graph = GetGraph();
+    BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Graph* graph = GetFaceNodeSkinned();
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Nodes nodes = { &pface, &phairline, &phair, &peyes };
     graph->BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(&nodes);
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Reset(phair);
@@ -5956,7 +5956,7 @@ struct Child {
     virtual void IsGeometry();
     virtual void IsTriStrips();
     virtual void IsTriShape();
-    virtual void* GetNode();
+    virtual void* IsDynamicTriShape();
     char pad[0x138];
     void* target;       // 0x140
 };
@@ -5981,7 +5981,7 @@ int NiNode::NiNode_ForEachChild_lambda_6ec21535(void*** aFunctor)
             done = true;
         } else {
             Child* pchild = m_kChildren_m_pBase[uicurChild];
-            if (pchild && pchild->GetNode() && pchild->target)
+            if (pchild && pchild->IsDynamicTriShape() && pchild->target)
                 TESNPC_ScaleFaceBones_BSSkin(**aFunctor, pchild->target);
             ++uicurChild;
         }
@@ -6600,7 +6600,7 @@ public:
     virtual NiSwitchNode* AsSwitchNode();
     virtual BSFadeNode* AsFadeNode();
     virtual BSMultiBoundNode* AsMultiBoundNode();
-    virtual BSGeometry* AsGeometry();
+    virtual BSGeometry* IsGeometry();
     virtual NiTriStrips* AsTriStrips();
     virtual BSTriShape* AsTriShape();
     virtual NiObject* AsDynamicTriShape();
@@ -6745,7 +6745,7 @@ public:
 
     inline BSVisit::BSVisitControl operator()(NiAVObject* object) const
     {
-        if (BSGeometry* geometry = object->AsGeometry()) {
+        if (BSGeometry* geometry = object->IsGeometry()) {
             if (geometry->m_pkParent && geometry->m_pkParent->GetRTTI() == &BSFaceGenNiNode_ms_RTTI &&
                 geometry->m_pkParent == head && geometry->name == headPart->cFormEditorID) {
                 head->DetachChild(geometry);
@@ -8041,7 +8041,7 @@ struct BSLightingShaderMaterialBase {
 struct Mid {
     virtual void v0();
     virtual void DeleteThis();
-    virtual void* GetType();
+    virtual void* GetRTTI();
     char pad8[0x58 - 8];
     BSLightingShaderMaterialBase* child;
     char pad60[0xc0 - 0x60];
@@ -8059,7 +8059,7 @@ int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(Vec3** self, BSGeometry*
 {
     Mid* pprop = apGeometry->node;
     if (pprop) {
-        if (pprop->GetType() == &BSLightingShaderProperty_ms_RTTI) {
+        if (pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
             BSLightingShaderMaterialBase* pmat = pprop->child;
             if (pmat) {
                 if (pmat->GetKind() == 6) {
@@ -8252,8 +8252,8 @@ uint32_t NiExtraDataContainer::NiExtraDataContainer_GetSize()
 
 // @f4 0x140694050  shared/facegen/BSFaceGenMorphData.h:59
 namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils {
-struct TypeInfo; struct BSFaceGenMorphData { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType(); bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type); };
-bool BSFaceGenMorphData::BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* pkRTTI) { return GetType()==pkRTTI; }
+struct TypeInfo; struct BSFaceGenMorphData { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetRTTI(); bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type); };
+bool BSFaceGenMorphData::BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* pkRTTI) { return GetRTTI()==pkRTTI; }
 }   // namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils
 
 // @f4 0x140694070  shared/facegen/BSFaceGenMorphData.h:59
@@ -8901,11 +8901,11 @@ namespace ns_atexit_BSFaceGenUtils_fGeneticBlendFactorBodyMorphRegions {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -8930,7 +8930,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -8949,11 +8948,11 @@ namespace ns_atexit_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -8978,7 +8977,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -8997,11 +8995,11 @@ namespace ns_atexit_BSFaceGenUtils_fGeneticBlendFactorMorphSliders {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -9026,7 +9024,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -9045,11 +9042,11 @@ namespace ns_atexit_BSFaceGenUtils_fGeneticBlendFactorSkinTone {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -9074,7 +9071,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -9093,11 +9089,11 @@ namespace ns_atexit_BSFaceGenUtils_fGeneticBlendFactorWeight {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -9122,7 +9118,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

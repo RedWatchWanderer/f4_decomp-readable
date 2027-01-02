@@ -31,8 +31,8 @@ public:
     virtual void CopyTo(BSPathingRequest* request) const;
     virtual void Write(BSPathingStreamWrite& stream) const;
     virtual void Read(BSPathingStreamRead& stream);
-    virtual void DebugDraw(BSPathingDebugInterface& debug) const;
-    virtual void DebugInfo(BSPathingDebugInterface& debug) const;
+    virtual void CheckValid(BSPathingDebugInterface& debug) const;  // original: CheckValid() const
+    virtual void PrintDebugText(BSPathingDebugInterface& debug) const;
     virtual bool UpdateRequest();
 
 private:
@@ -449,13 +449,16 @@ class PathingRequestClosestGoal;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

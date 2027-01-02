@@ -1398,7 +1398,7 @@ public:
     virtual void ListenerSlot1();
     virtual void ListenerSlot2();
     virtual void ListenerSlot3();
-    virtual hkBool activateClip(const hkbContext& context, hkbClipGenerator& clip);
+    virtual hkBool CheckLoadingClipImpl(const hkbContext& context, hkbClipGenerator& clip);
 };
 
 extern "C" IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton_pInstance;
@@ -1489,7 +1489,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& context, float, hkbCli
         float localTime = clipSaveData.localTime;
         if (clip.m_userData & 8) {
             clip.m_animationName = clipSaveData.animationName.QString();
-            if (IAnimationClipLoaderSingleton_pInstance && !IAnimationClipLoaderSingleton_pInstance->activateClip(context, clip)) {
+            if (IAnimationClipLoaderSingleton_pInstance && !IAnimationClipLoaderSingleton_pInstance->CheckLoadingClipImpl(context, clip)) {
                 clip.m_userData |= 0x10;
             } else {
                 clip.activate(context);

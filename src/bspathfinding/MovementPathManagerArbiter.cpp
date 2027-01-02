@@ -689,7 +689,7 @@ struct MovementAgent {
     virtual void Unk00();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual MovementPathAgentEntry* GetEntry(void* arbiterType);
+    virtual MovementPathAgentEntry* GetPipelineStageInterface(void* arbiterType);
 };
 
 struct MovementPathAgentArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -706,7 +706,7 @@ struct MovementPathAgentArray : BSTArrayHeapAllocator, BSTArrayBase {
 class MovementPathManagerArbiter {
 public:
     virtual void Unk00();
-    virtual void* GetType();
+    virtual void* GetPipelineStage();
     bool RemoveAgent(MovementAgent* const& agent) throw();
 
     char unk08[0x20];
@@ -722,7 +722,7 @@ bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) thr
     bool bret = false;
     MovementAgent* current = aspAgent;
     if (current) {
-        MovementPathAgentEntry* entry = current->GetEntry(GetType());
+        MovementPathAgentEntry* entry = current->GetPipelineStageInterface(GetPipelineStage());
         bret = entry != 0;
         if (bret) {
             uint32_t index = static_cast<uint32_t>(-1);
@@ -2221,13 +2221,16 @@ class MovementPathManagerArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -2291,13 +2294,16 @@ class MovementPathManagerArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

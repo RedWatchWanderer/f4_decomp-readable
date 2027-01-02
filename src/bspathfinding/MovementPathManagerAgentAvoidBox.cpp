@@ -522,17 +522,17 @@ void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
 // 10 a bool)
 class BSPathingStreamRead {
 public:
-    virtual void v00();
-    virtual void ReadFloat(float* value);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
     virtual void DoRead(bool* value);
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float* value);
+    virtual bool DoRead(BSFixedString &) = 0;
 };
 
 // src: reasoned layout from this function: the agent's interface at +0x18 (slot 6 resets it before loading)
@@ -566,10 +566,10 @@ void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxL
     agent->base.ClearPath();
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        stream->DoRead(&value);
         agent->eState = value;
     }
-    stream->ReadFloat(&agent->fNormalizedDeceleration);
+    stream->DoRead(&agent->fNormalizedDeceleration);
     MovementAvoidBoxQuery_Read(agent->unk38, stream);
     if (agent->eState == 1) {
         agent->eState = 0;
@@ -844,13 +844,16 @@ class MovementPathManagerAgentAvoidBox;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -915,13 +918,16 @@ class MovementPathManagerAgentAvoidBox;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1595,7 +1601,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void WriteCount(uint32_t count);   // 0x20
+    virtual void DoWrite(uint32_t count);   // 0x20
     bool BSTPathingFactoryManager_Write_BSPathingLockData(class Item** item);
 };
 
@@ -1615,11 +1621,11 @@ bool Stream::BSTPathingFactoryManager_Write_BSPathingLockData(Item** item)
     if (*item)
     {
         uint32_t count = (*item)->GetType();
-        WriteCount(count);
+        DoWrite(count);
         (*item)->Write(this);
         return true;
     }
-    WriteCount(0);
+    DoWrite(0);
     return true;
 }
 

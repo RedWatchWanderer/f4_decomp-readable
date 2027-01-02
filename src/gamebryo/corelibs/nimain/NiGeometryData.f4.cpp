@@ -25,27 +25,27 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void* AsNode();
     virtual const void* AsNode() const;
-    virtual void* AsSwitchNode();
-    virtual void* AsFadeNode();
-    virtual void* AsMultiBoundNode();
-    virtual void* AsGeometry();
-    virtual void* AsTriStrips();
-    virtual void* AsTriShape();
-    virtual void* AsDynamicTriShape();
-    virtual void* AsMeshLODTriShape();
-    virtual void* QueryType13();
-    virtual void* AsSubIndexTriShape();
-    virtual void* QueryType15();
-    virtual void* QueryType16();
-    virtual void* QueryType17();
-    virtual void* QueryType18();
-    virtual void* QueryType19();
-    virtual void* QueryType20();
-    virtual void* QueryType21();
-    virtual void* QueryType22();
-    virtual void* QueryType23();
-    virtual void* QueryType24();
-    virtual void* QueryType25();
+    virtual void* IsSwitchNode();
+    virtual void* IsFadeNode();
+    virtual void* IsMultiBoundNode();
+    virtual void* IsGeometry();
+    virtual void* IsTriStrips();
+    virtual void* IsTriShape();
+    virtual void* IsDynamicTriShape();
+    virtual void* IsSegmentedTriShape();
+    virtual void* IsSubIndexTriShape();
+    virtual void* IsNiGeometry();
+    virtual void* IsNiTriBasedGeom();
+    virtual void* IsNiTriShape();
+    virtual void* IsParticlesGeom();
+    virtual void* IsParticleSystem();
+    virtual void* IsLinesGeom();
+    virtual void* IsLight();
+    virtual void* IsBhkNiCollisionObject();
+    virtual void* IsBhkBlendCollisionObject();
+    virtual void* IsBhkRigidBody();
+    virtual void* IsBhkLimitedHingeConstraint();
+    virtual void* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& cloning);
     virtual void LoadBinary(NiStream& stream);
     virtual void LinkObject(NiStream& stream);
@@ -56,9 +56,9 @@ public:
     virtual void PostLinkObject(NiStream& stream);
     virtual bool StreamCanSkip() const;
     virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void* GetControllerManager();
-    virtual void* GetStreamableBlock();
-    virtual void LinkStreamableBlock(NiStream& stream);
+    virtual void* GetBlockAllocationSize();
+    virtual void* GetGroup();
+    virtual void SetGroup(NiStream& stream);
     virtual void* GetGroup() const;
 
 protected:
@@ -123,7 +123,7 @@ public:
     bool RegisterStreamables(NiStream& stream) override;
     void SaveBinary(NiStream& stream) override;
     bool IsEqual(NiObject* other) override;
-    virtual unsigned short GetVertexCount() const;
+    virtual unsigned short GetVertexCount() const;  // original: SetActiveVertexCount(unsigned short)
 
 protected:
     NiGeometryData(unsigned short count, TPtrAllocation<NiPoint3> vertices, TPtrAllocation<NiPoint3> normals,

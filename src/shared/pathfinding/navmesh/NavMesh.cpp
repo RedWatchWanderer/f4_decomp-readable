@@ -274,14 +274,14 @@ public:
     virtual void Unk025();
     virtual void Unk026();
     virtual void Unk027();
-    virtual void Unk028();    virtual void Set(bool value); // 0x148
+    virtual void Unk028();    virtual void SetAltered(bool value); // 0x148
 
     void NavMesh_OnNavmeshChanged();
 };
 
 void NavMesh_OnNavmeshChanged_Object::NavMesh_OnNavmeshChanged()
 {
-    Set(true);
+    SetAltered(true);
 }
 
 // @f4 0x14073dbc0  shared/pathfinding/navmesh/NavMesh.cpp:208
@@ -1765,7 +1765,7 @@ public:
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void Refresh(bool unk);  // 41
+    virtual void SetAltered(bool unk);  // 41
 
     char unk08[0x20];          // 08
     char part[0x28];           // 28
@@ -1827,7 +1827,7 @@ void NavMesh::ClearCoverData(bool abGeneratedOnly)
     } else if (!changed) {
         return;
     }
-    Refresh(true);
+    SetAltered(true);
 }
 }   // namespace ns_NavMesh_ClearCoverData
 
@@ -6837,11 +6837,11 @@ namespace ns_atexit_uNavmeshTriangleCountInteriorWarnThreshold {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -6866,7 +6866,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -6885,11 +6884,11 @@ namespace ns_atexit_uNavmeshTriangleCountWarnThreshold {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -6914,7 +6913,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

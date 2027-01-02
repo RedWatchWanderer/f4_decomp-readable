@@ -51011,7 +51011,7 @@ void hknpStaticCompoundShapeKeyMask_operator_delete(void* p)
 // @f4 0x141570ac0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign {
 // Reference: saved FNV hkserverprocesshandler.cpp PtrArray::copyFromArray; target uses global allocator and eight-byte elements.
-struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void _bufFree(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* _bufAlloc(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* bufAlloc(int*);virtual void bufFree(void*,int);template<class T>void _bufFree(T* data,int count){bufFree(data,count*(int)sizeof(T));}template<class T>T* _bufAlloc(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)bufAlloc(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array&);};
 Array& Array::hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc._bufFree(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc._bufAlloc<unsigned __int64>(n);capacity=n;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign
@@ -51161,7 +51161,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -51185,7 +51185,7 @@ hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_SAHTask* target(hkcdDynam
     self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x20);
+        tls->alloc58->blockFree(self, 0x20);
     }
     return self;
 }

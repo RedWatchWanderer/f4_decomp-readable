@@ -514,7 +514,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -643,14 +643,14 @@ public:
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
-    virtual uint32_t GetDataChunkID();                           // 124
+    virtual uint32_t GetChunkID();                           // 124
     virtual void vf125();
-    virtual void LoadChunk(TESFile* file, uint32_t chunk);       // 126
-    virtual void PostLoadData(TESFile* file);                    // 127
+    virtual void LoadMagicItemChunk(TESFile* file, uint32_t chunk);       // 126
+    virtual void LoadChunkDataPostProcess(TESFile* file);                    // 127
     virtual void vf128();
     virtual void vf129();
     virtual void vf130();
-    virtual void LoadData(TESFile* file);                        // 131
+    virtual void InitFromChunk(TESFile* file);                        // 131
 
     void LoadEffectItemList(TESFile* file, const char* name);          // loads EFID/CTDA
 };
@@ -669,7 +669,7 @@ bool AlchemyItem::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -710,10 +710,10 @@ bool AlchemyItem::Load(TESFile* apFile)
             LoadPreviewTransform(apFile);
             break;
         }
-        LoadChunk(apFile, chunk);
-        if (chunk == GetDataChunkID()) {
-            LoadData(apFile);
-            PostLoadData(apFile);
+        LoadMagicItemChunk(apFile, chunk);
+        if (chunk == GetChunkID()) {
+            InitFromChunk(apFile);
+            LoadChunkDataPostProcess(apFile);
         }
         if (!apFile->NextChunk())
             break;
@@ -1163,7 +1163,7 @@ public:
     virtual void d104();
     virtual void d105();
     virtual void d106();
-    virtual int Mode();
+    virtual int GetDelivery();
     char pad[0x98 - 8];
     EffectItem** listOfEffects_pBuffer;
     char pad2[0x8];
@@ -1181,7 +1181,7 @@ EffectSetting* MagicItem::MagicItem_GetAVEffect()
     {
         EffectItem* pavEffect = 0;
         int bestAmount = 0x80000000;
-        bool bcheckProjectile = Mode() == 2;
+        bool bcheckProjectile = GetDelivery() == 2;
         for (uint32_t i = 0; i < listOfEffects_iSize; ++i)
         {
             int amount = (int)EffectItem_GetCost(listOfEffects_pBuffer[i], 0);

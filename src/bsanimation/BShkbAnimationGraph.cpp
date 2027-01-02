@@ -7141,7 +7141,7 @@ public:
   virtual void v12();
   virtual void v13();
   virtual void v14();
-  virtual void ReadString(BSFixedString &);
+  virtual void ReadImpl(BSFixedString &);
 };
 
 namespace {
@@ -7153,7 +7153,7 @@ void ReadNodeData(IAnimationStreamRead &arReadFrom, BSTScrapHashMap<BSFixedStrin
   BSFixedString_ctor(&readDataName);
   for (unsigned i = 0; i < auiNumItems; ++i) {
     T readData;
-    arReadFrom.ReadString(readDataName);
+    arReadFrom.ReadImpl(readDataName);
     arReadFrom.Read(readData);
     T oldValue;
     arDataMap.find(readDataName, oldValue);
@@ -9936,12 +9936,12 @@ namespace ns_hkMemoryAllocator_bufAlloc_float {
 // Allocates a float buffer and returns its actual element capacity.
 struct hkMemoryAllocator {
  virtual ~hkMemoryAllocator(); virtual void* AllocateMemoryBlock(int); virtual void ReleaseBlock(void*,int);
- virtual void* AllocateBufferWithSize(int&); virtual void ReturnMemory(void*,int);
+ virtual void* bufAlloc(int&); virtual void ReturnMemory(void*,int);
  float* hkMemoryAllocator_bufAlloc_float(int& requested);
 };
 float* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_float(int& reqNumInOut) {
  int n=reqNumInOut*4;
- void* p=AllocateBufferWithSize(n); reqNumInOut=n/4; return static_cast<float*>(p);
+ void* p=bufAlloc(n); reqNumInOut=n/4; return static_cast<float*>(p);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_float
 

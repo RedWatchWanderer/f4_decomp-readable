@@ -281,7 +281,7 @@ public:
     virtual void Validate() throw();
     virtual void ValidateExecState() throw();
     virtual void CreateExecState() throw();
-    virtual void Prepare(BGSProcessContext* data) throw();
+    virtual void InitExecState(BGSProcessContext* data) throw();
     virtual void InitActorLocation(BGSProcessContext* data, BGSVisitProceduresInitActorLocation* result) throw();
 };
 
@@ -290,7 +290,7 @@ void BGSProcedurePatrol::InitActorLocation(BGSProcessContext* data, BGSVisitProc
 {
     PatrolState* rexecState = data->rExecState;
     if (!rexecState->target->PatrolActorPackageData_QHasPatrolPoints()) {
-        Prepare(data);
+        InitExecState(data);
     }
     BSPointerHandle_TESObjectREFR handle = rexecState->target->PatrolActorPackageData_GetCurrentReference();
     TESObjectREFR* reference = Resolve(handle);
@@ -542,7 +542,7 @@ public:
   virtual void procVf6();
   virtual void procVf7();
   virtual void procVf8();
-  virtual void StartProcedure(BGSProcessContext &arContext) const;
+  virtual void InitExecState(BGSProcessContext &arContext) const;
   ParameterArray Params;
 };
 extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(const BGSProcedureBase::ParameterArray *,
@@ -560,7 +560,7 @@ void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext &arContext) const
   if (!arContext.pData->bLoadIntoFurniture)
     return;
   if (!rexecState->pPatrolData->QHasPatrolPoints())
-    StartProcedure(arContext);
+    InitExecState(arContext);
   IPackageData *ride =
       BGSProcedureBase_ParameterArray_GetParam_2(&Params, 4, arContext.GetPackageDataList());
   if ((ride ? ride->bValue : false) && ractor->CanUseMount())

@@ -13796,7 +13796,7 @@ public:
     virtual void IsMagicItem(); virtual void IsWater(); virtual void v032(); virtual void v033();
     virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
     virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
-    virtual const char* GetDisplayFullName();
+    virtual const char* GetFormEditorID();
 
     unsigned char pad08[0xc];
     unsigned int iFormID;
@@ -13830,12 +13830,12 @@ bool Script::ForcePathFailureFunction(const SCRIPT_PARAMETER* apParameters, cons
         {
             pPath->ForceFail();
             if (Script_m_bSystemOutput)
-                { unsigned int id = pactor->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("Forcing %s (%08X)'s current path to fail", pactor->GetDisplayFullName(), id); }
+                { unsigned int id = pactor->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("Forcing %s (%08X)'s current path to fail", pactor->GetFormEditorID(), id); }
             return true;
         }
     }
     if (Script_m_bSystemOutput)
-        { unsigned int id = apRefObject->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("%s (%08X) is not pathing", apRefObject->GetDisplayFullName(), id); }
+        { unsigned int id = apRefObject->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("%s (%08X) is not pathing", apRefObject->GetFormEditorID(), id); }
     return true;
 }
 }   // namespace ns_Script_ForcePathFailureFunction

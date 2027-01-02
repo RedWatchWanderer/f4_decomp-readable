@@ -328,7 +328,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *) throw();
+  virtual void LoadObjectBound(TESFile *) throw();
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *) throw();
   virtual void IsBoundObject();
@@ -460,7 +460,7 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
       TESForm_LoadVMData(this, apFile);
       break;
     case 'DNBO':
-      LoadBoundObjectData(apFile);
+      LoadObjectBound(apFile);
       break;
     case 'NRTP':
       LoadPreviewTransform(apFile);

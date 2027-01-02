@@ -62,8 +62,8 @@ public:
   virtual void v0();
   virtual void RegisterInterface();
   virtual void v2();
-  virtual IMovementQueryPathingState *QueryInterface(const void *apID);
-  IMovementQueryPathingState *QueryInterfaceNoThrow(const void *apID) throw() { return QueryInterface(apID); }
+  virtual IMovementQueryPathingState *GetInterface(const void *apID);
+  IMovementQueryPathingState *QueryInterfaceNoThrow(const void *apID) throw() { return GetInterface(apID); }
 };
 extern char IMovementQueryPathingState_TypeString[];
 

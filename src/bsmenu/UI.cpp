@@ -2976,7 +2976,7 @@ public:
     virtual void AdvanceMovie();
     virtual void PreDisplay();
     virtual void PostDisplay();
-    virtual bool Accepts(uint32_t type, void* data);        // 0x38
+    virtual bool PassesRenderConditionText(uint32_t type, void* data);        // 0x38
     virtual void SetIsTopButtonBar();
     virtual void OnMenuStackChanged();
     virtual void OnMenuDisplayStateChanged();
@@ -3031,7 +3031,7 @@ void UI::UI_EnumerateMenuStack_lambda_cac9fe86(Event* apfRenderFunc)
         if (*it)
             Scaleform_RefCountImpl_AddRef(*it);
         IMenu* listener = *it;
-        if (listener->Accepts(3, apfRenderFunc->arCustomRenderName))
+        if (listener->PassesRenderConditionText(3, apfRenderFunc->arCustomRenderName))
         {
             *apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
             listener->TransferCachedShaderFXQuadsForRenderer(apfRenderFunc->arCustomRenderName);
@@ -3148,7 +3148,7 @@ public:
     virtual void MenuSlot4();
     virtual void MenuSlot5();
     virtual void PostDisplay();
-    virtual bool ShouldRender(int stage, const BSFixedString& name);
+    virtual bool PassesRenderConditionText(int stage, const BSFixedString& name);
     bool IsMenuDisplayEnabled() const;
 };
 
@@ -3187,7 +3187,7 @@ void UI_EnumerateMenuStack_lambda_fbafdd68(UI* ui)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (item->ShouldRender(6, BSFixedString_QEmptyString_empty) && item->IsMenuDisplayEnabled())
+        if (item->PassesRenderConditionText(6, BSFixedString_QEmptyString_empty) && item->IsMenuDisplayEnabled())
             item->PostDisplay();
         item->Release();
     }

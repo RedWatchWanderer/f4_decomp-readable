@@ -1649,7 +1649,7 @@ public:
     virtual void v45();
     virtual void v46();
     virtual void v47();
-    virtual void PropagateMouseEventBase(const EventId& id);
+    virtual void OnEvent(const EventId& id);
     virtual void v49();
     virtual void v4a();
     virtual void v4b();
@@ -1954,7 +1954,7 @@ void TextField::PropagateMouseEvent(const EventId& id)
     }
     if (notifyChanged)
         NotifyChanged();
-    PropagateMouseEventBase(id);
+    OnEvent(id);
 }
 
 }}

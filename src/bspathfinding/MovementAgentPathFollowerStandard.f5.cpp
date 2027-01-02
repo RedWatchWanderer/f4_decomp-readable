@@ -872,7 +872,7 @@ struct MaxSpeeds {
 class IMovementParameters : public BSIntrusiveRefCounted {
 public:
     virtual ~IMovementParameters();
-    virtual float GetSpeed() const;
+    virtual float GetMaxSpeed() const;
     virtual float GetAcceleration() const;
     virtual float GetDeceleration() const;
 };
@@ -1198,7 +1198,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
         const IMovementParameters *pParams =
             spRequest->spDefaultParameters ? spRequest->spDefaultParameters
                                            : GetState().DoGetDefaultMovementParameters();
-        float fspeedToRequestFromC = MovementUtils::DenormalizeSpeed(pParams->GetSpeed(), idleSelectionData.Speeds,
+        float fspeedToRequestFromC = MovementUtils::DenormalizeSpeed(pParams->GetMaxSpeed(), idleSelectionData.Speeds,
                                                               GetState().DoGetSprinting());
         // Q14: direct .pPtr avoids hoisting the smart-pointer operator->() call ahead of GetState().IsSprinting().
         float fspeedAtGoalC = MovementUtils::DenormalizeSpeed(spRequest.pPtr->Goal.fNormalizedSpeedAtGoal,

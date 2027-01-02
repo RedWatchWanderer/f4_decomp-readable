@@ -887,7 +887,7 @@ void hkArray_CellInfo_hkContainerHeapAllocator_clearAndDeallocate(CellInfoArray*
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         HeapAllocator* allocator = reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(self->m_data,
+        allocator->bufFree(self->m_data,
             (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(CellInfo)));
         self->m_data = 0;
         self->m_capacityAndFlags = 0x80000000;

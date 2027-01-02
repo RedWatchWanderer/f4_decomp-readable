@@ -17,7 +17,7 @@
 class IAnimationStreamWrite {
 public:
   virtual ~IAnimationStreamWrite();
-  virtual void WriteSubgraph();
+  virtual void WriteImpl();  // original: WriteImpl(const SubgraphIdentifier &)
   virtual void WriteTransform();
   virtual void WriteQuaternion();
   virtual void WriteRotation();

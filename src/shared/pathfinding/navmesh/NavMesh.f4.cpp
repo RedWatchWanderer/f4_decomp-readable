@@ -70,7 +70,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -81,7 +81,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -474,7 +474,7 @@ class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavMeshID() const;  // src: reasoned (returns the form ID)
+    virtual uint32_t QNavmeshID() const;  // src: reasoned (returns the form ID)
 
     BSNavmeshInfo* QNavmeshInfo();     // QNavmeshInfo, not bound in the symbol map
     void DeleteExtraEdgeInfo(uint16_t asIndex);
@@ -538,7 +538,7 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
 
     for (uint16_t i = 0; i < apNavmesh->ExtraEdgeInfo.size; ++i) {
         BSNavmeshEdgeExtraInfo& edge = apNavmesh->ExtraEdgeInfo[i];
-        if (edge.Portal.OtherMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
+        if (edge.Portal.OtherMeshID == apNavmesh->QNavmeshID() && edge.Portal.sTriangle != 0xFFFF) {
             if (aTriIndex == edge.Portal.sTriangle) {
                 apNavmesh->DeleteExtraEdgeInfo(i);
                 --i;
@@ -567,7 +567,7 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
                 NavMesh* pOther = 0;
                 for (uint16_t e = 0; e < pOther->ExtraEdgeInfo.size; ++e) {
                     BSNavmeshEdgeExtraInfo& edge = pOther->ExtraEdgeInfo[e];
-                    if (edge.Portal.OtherMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
+                    if (edge.Portal.OtherMeshID == apNavmesh->QNavmeshID() && edge.Portal.sTriangle != 0xFFFF) {
                         if (aTriIndex == edge.Portal.sTriangle) {
                             pOther->DeleteExtraEdgeInfo(e);
                             --e;

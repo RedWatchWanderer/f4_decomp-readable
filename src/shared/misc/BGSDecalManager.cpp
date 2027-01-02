@@ -1694,7 +1694,7 @@ namespace ns_BGSDecalManager_FindDecal {
 
 struct BSTempEffect {
     virtual void Unk0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;
     uint8_t pad0[0x1c];
     uint32_t uiEffectID;
@@ -1702,7 +1702,7 @@ struct BSTempEffect {
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
         uint32_t newRefCount = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) Destroy();
+        if (newRefCount == 0) DeleteThis();
     }
 };
 
@@ -5932,8 +5932,8 @@ int BSTempEffect_IsDynamicTriShape()
 
 // @f4 0x140187870  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager {
-struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type); };
-bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* pkRTTI) { return GetType()==pkRTTI; }
+struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetRTTI(); bool BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type); };
+bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* pkRTTI) { return GetRTTI()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager
 
 // @f4 0x140187890  shared/tempeffects/BSTempEffect.h:121

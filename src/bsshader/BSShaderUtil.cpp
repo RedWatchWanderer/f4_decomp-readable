@@ -3862,11 +3862,11 @@ class NiObject : public NiRefObject { // src: RTTI
 public:
     virtual const NiRTTI* GetRTTI() const;
     virtual const NiNode* AsNodeConst() const;
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
     virtual NiSwitchNode* AsSwitchNode();
     virtual BSFadeNode* AsFadeNode();
     virtual BSMultiBoundNode* AsMultiBoundNode();
-    virtual BSGeometry* AsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 class NiObjectNET : public NiObject { // src: RTTI
@@ -3935,7 +3935,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
     const uint64_t secondaryShaderFlag = 1ULL << 49;
     VisitResult econtrol = kContinue;
     if (apAVObject) {
-        BSGeometry* geometry = apAVObject->AsGeometry();
+        BSGeometry* geometry = apAVObject->IsGeometry();
         if (geometry && geometry->shaderProperty) {
             const uint64_t flags = geometry->shaderProperty->flags;
             if ((flags & decalFlag) > 0 || (flags & secondaryShaderFlag) > 0) {
@@ -3948,7 +3948,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
         if (econtrol == kSkipChildren) {
             econtrol = kContinue;
         } else {
-            NiNode* pnode = apAVObject->AsNode();
+            NiNode* pnode = apAVObject->IsNode();
             if (pnode) {
                 const uint32_t icount = pnode->m_kChildren.m_usSize;
                 for (uint32_t childIndex = 0; childIndex < icount; ++childIndex) {

@@ -837,8 +837,8 @@ namespace BSScript
         virtual void UnregisterForLogEvent(void * apSink);
         virtual void RegisterForStatsEvent(void * apSink);
         virtual void UnregisterForStatsEvent(void * apSink);
+        virtual void PostCachedErrorToLogger(ICachedErrorMessage * apError, unsigned int auiSeverity);
         virtual void PostCachedErrorToLogger(ICachedErrorMessage * apError, unsigned int auiType, unsigned int auiSeverity);
-        virtual void PostCachedErrorToLogger_2(ICachedErrorMessage * apError, unsigned int auiSeverity);
     };
 
     // BSScript::IVMSaveLoadInterface: object save handles.  src: PDB 1.10.155
@@ -855,8 +855,8 @@ namespace BSScript
         virtual void DropAllRunningData();
         virtual unsigned __int64 GetSaveHandleForObject(const Object * apObject);
         virtual void SetSaveHandleForObject(const Object * apObject, unsigned __int64 auiHandle);
+        virtual bool GetObjectBySaveHandle(unsigned __int64 auiHandle, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> * apResult) const;
         virtual bool GetObjectBySaveHandle(unsigned __int64 auiHandle, const void * apType, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> * apResult);
-        virtual bool GetObjectBySaveHandle_2(unsigned __int64 auiHandle, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> * apResult) const;
     };
 }
 
@@ -953,7 +953,7 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
                 locals.uiobjectSaveID = locals.uiSaveIDRead;
                 locals.pscriptObject.pPtr = nullptr;
 
-                if (aSaveLoadInterface.GetObjectBySaveHandle_2(locals.uiobjectSaveID, &locals.pscriptObject))
+                if (aSaveLoadInterface.GetObjectBySaveHandle(locals.uiobjectSaveID, &locals.pscriptObject))
                 {
                     if (auiMaxTime != 0 && (unsigned int)abs(itimeOffset) > auiMaxTime)
                     {
@@ -965,7 +965,7 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
                         locals.maxTimeError.__vftable = (void *)BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_vftable;
                         locals.maxTimeError.pCaptures = locals.apMaxTimeCaptures;
                         BSFixedString_ctor(&locals.maxTimeErrorText);
-                        pVM->PostCachedErrorToLogger_2(&locals.maxTimeError, BSScript::ERR_WARNING);
+                        pVM->PostCachedErrorToLogger(&locals.maxTimeError, BSScript::ERR_WARNING);
                         BSFixedString_dtor(&locals.maxTimeErrorText);
                         BSScript_ICachedErrorMessage_dtor(&locals.maxTimeError);
                         itimeOffset = 1000;
@@ -980,7 +980,7 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
                         locals.expiredError.__vftable = (void *)BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_vftable;
                         locals.expiredError.pCaptures = locals.apExpiredCaptures;
                         BSFixedString_ctor(&locals.expiredErrorText);
-                        pVM->PostCachedErrorToLogger_2(&locals.expiredError, BSScript::ERR_WARNING);
+                        pVM->PostCachedErrorToLogger(&locals.expiredError, BSScript::ERR_WARNING);
                         BSFixedString_dtor(&locals.expiredErrorText);
                         BSScript_ICachedErrorMessage_dtor(&locals.expiredError);
                         itimeOffset = 1000;
@@ -1043,7 +1043,7 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
                     locals.lookupError.__vftable = (void *)BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_vftable;
                     locals.lookupError.pCaptures = locals.apLookupCaptures;
                     BSFixedString_ctor(&locals.lookupErrorText);
-                    pVM->PostCachedErrorToLogger_2(&locals.lookupError, BSScript::ERR_ERROR);
+                    pVM->PostCachedErrorToLogger(&locals.lookupError, BSScript::ERR_ERROR);
                     BSFixedString_dtor(&locals.lookupErrorText);
                     BSScript_ICachedErrorMessage_dtor(&locals.lookupError);
                 }
@@ -3836,7 +3836,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -3855,7 +3855,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -3932,7 +3932,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -3951,7 +3951,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_2a1f1212_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4028,7 +4028,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4047,7 +4047,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4172,7 +4172,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4191,7 +4191,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4268,7 +4268,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4287,7 +4287,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4364,7 +4364,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4383,7 +4383,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4460,7 +4460,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4479,7 +4479,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4556,7 +4556,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4575,7 +4575,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4652,7 +4652,7 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -4671,7 +4671,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

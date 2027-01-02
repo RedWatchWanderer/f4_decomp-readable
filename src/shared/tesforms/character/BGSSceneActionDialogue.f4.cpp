@@ -1384,7 +1384,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -1395,7 +1395,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 template <class Event>
@@ -1639,7 +1639,7 @@ public:
     virtual bool UnknownVirtual30() const;
     virtual bool QFaceHeadTrackTarget(const BGSScene*) const;
     virtual bool UnknownVirtual40() const;
-    virtual bool UnknownVirtual48() const;
+    virtual bool QActionCanEnd() const;
 
     unsigned int uiActorID; // inferred
     unsigned short usStartPhase, usEndPhase; // inferred
@@ -1694,7 +1694,7 @@ void BGSSceneActionDialogue::ComputeCurrentHeadtrackTarget(BGSScene* apParentSce
     } else {
         fHeadTrackChangeTimer = 0.0f;
     }
-    if (!UnknownVirtual48())
+    if (!QActionCanEnd())
         apParentScene->SetLastTarget(target);
 }
 }   // namespace ns_BGSSceneActionDialogue_ComputeCurrentHeadtrackTarget

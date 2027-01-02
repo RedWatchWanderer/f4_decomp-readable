@@ -208,7 +208,7 @@ class BGSBlockBashData
 public:
     virtual void Unk_00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
     virtual void InitComponent(); virtual void Unk_05();
-    virtual void InitFrom(SourceSettings* a_settings);
+    virtual void CopyComponent(SourceSettings* a_settings);
 
     TESForm* pBlockBashImpactDataSet;
     void* pAltBlockMaterialType;
@@ -218,9 +218,9 @@ class TBO_InstanceData
 {
 public:
     virtual void Unk_00(); virtual void GetKeywordData(); virtual void DeleteKeywordData(); virtual void CreateKeywordData();
-    virtual BGSBlockBashData* GetData();
-    virtual void RemoveData();
-    virtual void CreateData();
+    virtual BGSBlockBashData* GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
 
     void BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form, SourceForm* a_source);
 };
@@ -231,21 +231,21 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, 
     if (!form || form->cFormType != 0x68) {
         form = 0;
     }
-    BGSBlockBashData* pbbdata = GetData();
+    BGSBlockBashData* pbbdata = GetBlockBashData();
     if (form && !pbbdata) {
-        CreateData();
-        pbbdata = GetData();
+        CreateBlockBashData();
+        pbbdata = GetBlockBashData();
         if (apObj) {
             SourceSettings* settings = GetSourceSettings(apObj);
             if (settings) {
-                pbbdata->InitFrom(settings);
+                pbbdata->CopyComponent(settings);
             }
         }
     }
     if (pbbdata) {
         pbbdata->pBlockBashImpactDataSet = form;
         if (!form && !pbbdata->pAltBlockMaterialType) {
-            RemoveData();
+            DeleteBlockBashData();
         }
     }
 }
@@ -400,7 +400,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk05();
-    virtual void InitFrom(SharedFormPart* part);
+    virtual void CopyComponent(SharedFormPart* part);
 
     void* pBlockBashImpactDataSet;
     TESForm* pAltBlockMaterialType;
@@ -418,9 +418,9 @@ public:
     virtual void GetKeywordData();
     virtual void DeleteKeywordData();
     virtual void CreateKeywordData();
-    virtual BGSBlockBashData* GetData();
-    virtual void DestroyData();
-    virtual void CreateData();
+    virtual BGSBlockBashData* GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
 
     void BGSBlockBashData_ModBlockBashMaterial(const Mod& reference, TESForm* source);
 };
@@ -432,19 +432,19 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& arMod, T
 {
     TESForm* form = arMod.Data;
     TESForm* attached = form && form->formType == 0x66 ? form : 0;
-    BGSBlockBashData* pbbdata = GetData();
+    BGSBlockBashData* pbbdata = GetBlockBashData();
     if (attached && !pbbdata) {
-        CreateData();
-        pbbdata = GetData();
+        CreateBlockBashData();
+        pbbdata = GetBlockBashData();
         SharedFormPart* part = GetSharedPart(apObj);
         if (part) {
-            pbbdata->InitFrom(part);
+            pbbdata->CopyComponent(part);
         }
     }
     if (pbbdata) {
         pbbdata->pAltBlockMaterialType = attached;
         if (!pbbdata->pBlockBashImpactDataSet && !attached) {
-            DestroyData();
+            DeleteBlockBashData();
         }
     }
 }

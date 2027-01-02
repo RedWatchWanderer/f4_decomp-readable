@@ -675,12 +675,12 @@ class MovementAgentPathFollowerStandard : public PathFollowerBase_MovementAgent_
 public:
     MovementAgentPathFollowerStandard();
     virtual void Update();
-    virtual void Plan();
-    virtual void UpdatePath();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual void QueryFollowing();
     virtual void SetFollowing();
-    virtual void FinishIdle();
-    virtual void Handle();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
     virtual void Tween();
 
 private:
@@ -2497,14 +2497,14 @@ public:
     virtual void QLastGoalReached() const;
     virtual void QLastPathInterrupted() const;
     virtual void QCurrentPathParameter() const;
-    virtual bool IsFollowing() const = 0;
+    virtual bool IsPathing() const = 0;
     virtual PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const = 0;
 };
 
 class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing
 {
 public:
-    virtual bool IsFollowing() const;
+    virtual bool IsPathing() const;
     virtual PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const;
     char pad30[0x198 - 0x30];
     IMovementControllerRegisterInterface* pRegisterInterface;
@@ -2515,7 +2515,7 @@ public:
 // src: PC_PDB_2019 0x142506e80
 IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPathFollowerStandard::IsPathFollowerTurningInPlace() const
 {
-    if (IsFollowing())
+    if (IsPathing())
     {
         switch (eState)
         {
@@ -4225,16 +4225,16 @@ int Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray(BSTArray_ICheckE
 namespace ns_BSPathingStreamRead_Read_NiPoint3A {
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
     bool Read(uint32_t* point);
 };
 
 // Passes the three 32-bit values of the point through the stream's second virtual function; answers true.
 bool BSPathingStreamRead::Read(uint32_t* arRetVal)
 {
-    Transfer(arRetVal);
-    Transfer(arRetVal + 1);
-    Transfer(arRetVal + 2);
+    DoRead(arRetVal);
+    DoRead(arRetVal + 1);
+    DoRead(arRetVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3A
@@ -4314,13 +4314,16 @@ class MovementAgentPathFollowerStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -4385,13 +4388,16 @@ class MovementAgentPathFollowerStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

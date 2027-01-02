@@ -581,7 +581,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk05();
-    virtual void Assign(const BGSKeywordForm* other); // slot 6
+    virtual void CopyComponent(const BGSKeywordForm* other); // slot 6
 
     uint8_t unk08[0x18];
 };
@@ -604,7 +604,7 @@ struct BGSInstanceNamingRules_RuleData
 BGSInstanceNamingRules_RuleData& BGSInstanceNamingRules_RuleData::operator=(const BGSInstanceNamingRules_RuleData& arCopy)
 {
     BSFixedStringCS_operator_assign(strText, arCopy.strText);
-    KeywordList.Assign(&arCopy.KeywordList);
+    KeywordList.CopyComponent(&arCopy.KeywordList);
     fCompareVal = arCopy.fCompareVal;
     ucPropertyBridgeArrayIndex = arCopy.ucPropertyBridgeArrayIndex;
     ucOperator = arCopy.ucOperator;
@@ -763,7 +763,7 @@ public:
     virtual void Unused50();
     virtual void Unused58();
     virtual void Unused60();
-    virtual void MarkChanged(uint32_t auiFlags);   // 0x68
+    virtual void AddChange(uint32_t auiFlags);   // 0x68
     virtual void Unused70();
 
     uint8_t aucUnk08[0x18];   // 0x08
@@ -858,7 +858,7 @@ void BGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(BGSInstanceNamingR
         if (ppItem)
             *ppItem = &arSourceForm;
 
-        MarkChanged(0x80000000);
+        AddChange(0x80000000);
     }
 }
 }   // namespace ns_BGSInstanceNamingRules_MergeWith
@@ -2366,8 +2366,8 @@ public:
     virtual void unused54() = 0;
     virtual void unused55() = 0;
     virtual void unused56() = 0;
-    virtual uint32_t GetEditorIDLength() const = 0;
-    virtual const char* GetEditorID() const = 0;
+    virtual uint32_t GetFormEditorIDLength() const = 0;
+    virtual const char* GetFormEditorID() const = 0;
 };
 
 // The callback inlined into ForEachKeyword: append one keyword's editor ID,
@@ -2376,8 +2376,8 @@ struct lambda_58078e5e59719004ea5cd80b37c8b5b2
 {
     void operator()(BGSKeyword* keyword) const
     {
-        size_t length = keyword->GetEditorIDLength();
-        const char* text = keyword->GetEditorID();
+        size_t length = keyword->GetFormEditorIDLength();
+        const char* text = keyword->GetFormEditorID();
         *BGSInstanceNamingRulesUtils_pCurrentTarget = 9;
         ++BGSInstanceNamingRulesUtils_pCurrentTarget;
         if (length == 0)
@@ -2402,7 +2402,7 @@ public:
     virtual void unused04() = 0;
     virtual void unused05() = 0;
     virtual void unused06() = 0;
-    virtual BGSKeyword* GetFallbackKeyword() const = 0;
+    virtual BGSKeyword* GetDefaultKeyword() const = 0;
 
     template <class T> void ForEachKeyword(const T& arFunc) const;
 
@@ -2416,7 +2416,7 @@ template <> void BGSKeywordForm::ForEachKeyword<lambda_58078e5e59719004ea5cd80b3
 {
     for (uint32_t i = 0; i < uiNumKeywords; ++i)
         arFunc(pKeywordsA[i]);
-    BGSKeyword* pdef = GetFallbackKeyword();
+    BGSKeyword* pdef = GetDefaultKeyword();
     if (pdef)
         arFunc(pdef);
 }

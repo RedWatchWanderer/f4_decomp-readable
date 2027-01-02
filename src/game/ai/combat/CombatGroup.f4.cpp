@@ -2964,7 +2964,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name guessed: frees the object when the count reaches zero
+    virtual void DeleteThis();  // name guessed: frees the object when the count reaches zero
 
     unsigned int uiRefCount;  // +08
 };
@@ -2976,7 +2976,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3187,7 +3187,7 @@ public:
     {
         unsigned int uiCount = _InterlockedDecrement((long*)&uiRefCount);
         if (!uiCount)
-            DeleteSelf();
+            DeleteThis();
         return uiCount;
     }
 };

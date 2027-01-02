@@ -1583,14 +1583,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement(&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -1603,7 +1603,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3427,7 +3427,7 @@ struct BSTSmartPointer_CombatPathingRequest {
 
 struct CombatArea {
     virtual void V0();
-    virtual void ReleaseThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3442,7 +3442,7 @@ struct NiPointer_CombatArea {
     }
     ~NiPointer_CombatArea() {
         if (m_pObject && _InterlockedDecrement(&m_pObject->m_uiRefCount) == 0) {
-            m_pObject->ReleaseThis();
+            m_pObject->DeleteThis();
         }
     }
 };

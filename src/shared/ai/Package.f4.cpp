@@ -332,7 +332,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *apFile);
+  virtual void LoadObjectBound(TESFile *apFile);
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *apFile);
   virtual void IsBoundObject();
@@ -540,7 +540,7 @@ bool TESPackage::Load(TESFile *apFile) {
       break;
     }
     case CHUNK_OBND:
-      LoadBoundObjectData(apFile);
+      LoadObjectBound(apFile);
       break;
     case CHUNK_PTRN:
       LoadPreviewTransform(apFile);

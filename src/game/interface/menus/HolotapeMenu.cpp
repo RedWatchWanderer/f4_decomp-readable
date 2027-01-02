@@ -572,7 +572,7 @@ public:
     virtual void TransferCachedShaderFXQuadsForRenderer();
     virtual void SetViewportRect();
     virtual void AppendShaderFXInfos();
-    virtual void Close() throw();
+    virtual void ProcessCancel() throw();
     char pad0[0x18];
     Scaleform::GFx::Value MenuObj;
     char pad1[0x101 - 0x40];
@@ -602,7 +602,7 @@ bool HolotapeMenu::OnButtonEventRelease(const BSFixedString& arEventName) throw(
                 MenuObj.Invoke("HandleCancelPress", &result, 0, 0);
             }
             if (!((result.Type & Scaleform::GFx::Value::VT_TypeMask) == Scaleform::GFx::Value::VT_Boolean && result.GetBool())) {
-                Close();
+                ProcessCancel();
                 bhandledVal = true;
             }
         }

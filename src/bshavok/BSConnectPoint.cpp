@@ -3002,7 +3002,7 @@ public:
     virtual void vfn_28();
     virtual void vfn_30();
     virtual void vfn_38();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsGeometry();
 };
 
 template <class T>
@@ -3032,7 +3032,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(void const*) const
     for (unsigned int uicurChild = 0; res == BSContainer::Continue && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
-            if (pchild->GetAsNiNode()) {
+            if (pchild->IsGeometry()) {
                 pchild->RemoveExtraData(BSConnectPoint_ChildOrigin_TagS);
             }
         }

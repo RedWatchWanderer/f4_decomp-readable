@@ -1092,7 +1092,7 @@ public:
     virtual void SetBaseActorValue(const ActorValueInfo&, float);
     virtual void ModBaseActorValue(const ActorValueInfo&, float);
     virtual void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo&, float);
-    virtual float GetActorValueModifier(ACTOR_VALUE_MODIFIER, const ActorValueInfo&) const;
+    virtual float GetModifier(ACTOR_VALUE_MODIFIER, const ActorValueInfo&) const;
 };
 
 class TESObjectREFRPrimary {
@@ -1132,7 +1132,7 @@ void Actor::CheckActorValueDamaged(Actor* apActor, const ActorValueInfo& arInfo,
     if (apActor) {
         if (apActor->pCurrentProcess) {
             const float fnewValue = afOriginalValue + afDelta;
-            float undamagedValue = apActor->GetActorValueModifier(AVM_TEMPORARY, arInfo);
+            float undamagedValue = apActor->GetModifier(AVM_TEMPORARY, arInfo);
             undamagedValue += apActor->GetUncachedPermanentActorValue(arInfo);
             bool damaged = !(afDelta >= 0.0f) && !(fnewValue >= undamagedValue);
             bool restored = afDelta > 0.0f && !(fnewValue < undamagedValue);

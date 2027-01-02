@@ -991,7 +991,7 @@ public:
 class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {
 public:
   bhkNPCollisionObjectUnlinked() {}
-  virtual void UnlinkedPlaceholder();
+  virtual void IsNode();
 };
 
 struct BSTEventSourceArray {
@@ -1361,7 +1361,7 @@ public:
     virtual void v31();
     virtual void v32();
     virtual void v33();
-    virtual void SetLinearVelocity(const hkVector4& velocity, bool activate, bool wake);
+    virtual void SetPositionImpl(const hkVector4& velocity, bool activate, bool wake);
 
     void bhkCharacterController_SetPosition_NiPoint3(const NiPoint3& velocity);
 };
@@ -1375,7 +1375,7 @@ void bhkCharacterController::bhkCharacterController_SetPosition_NiPoint3(const N
 #endif
     hkVector4 hkp(scale * arPos.x, scale * arPos.y, scale * arPos.z, 0.0f);
     bool activate = true;
-    SetLinearVelocity(hkp, activate, activate);
+    SetPositionImpl(hkp, activate, activate);
 }
 }   // namespace ns_bhkCharacterController_SetPosition_NiPoint3
 
@@ -1596,7 +1596,7 @@ struct bhkCharacterController
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
-    virtual void vf54();
+    virtual void ClearPreviousStepCachedDataImpl();
     uint8_t pad8[0x388];
     Object4* spSupportBody; // +0x390
     uint8_t pad398[0x8];
@@ -1656,7 +1656,7 @@ void bhkCharacterController::ClearPreviousStepCachedData()
             value3->DeleteThis();
         }
     }
-    vf54();
+    ClearPreviousStepCachedDataImpl();
 }
 }   // namespace ns_bhkCharacterController_ClearPreviousStepCachedData
 
@@ -2142,7 +2142,7 @@ public:
 	virtual void V73();
 	virtual void V74();
 	virtual void V75();
-	virtual void V76();
+	virtual void ClearCollectorDataImpl();
 public:
     void ReleaseCachedCollisionObjects();
 };
@@ -2152,7 +2152,7 @@ void bhkCharacterController_ClearPreviousStepCachedData();
 void bhkCharacterController::ReleaseCachedCollisionObjects()
 {
 	bhkCharacterController_ClearPreviousStepCachedData();
-	V76();
+	ClearCollectorDataImpl();
 }
 }   // namespace ns_bhkCharacterController_ReleaseCachedCollisionObjects
 
@@ -2557,7 +2557,7 @@ public:
 	virtual void v61();
 	virtual void v62();
 	virtual void v63();
-	virtual Info* GetInfo();
+	virtual Info* GetWorldImpl();
 	virtual void GetResult(Result* result);
 
 	void* bhkCharacterController_GetBSReference(uint32_t id);
@@ -2565,7 +2565,7 @@ public:
 
 void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t aiKey)
 {
-	void* pworld = GetInfo() ? GetInfo()->handle : 0;
+	void* pworld = GetWorldImpl() ? GetWorldImpl()->handle : 0;
 	Result body;
 	GetResult(&body);
 	if (pworld)
@@ -2666,7 +2666,7 @@ public:
     virtual void GetTransformImpl();
     virtual void SetTransformImpl();
     virtual void GetLinearVelocityImpl();
-    virtual void SetLinearVelocity(const hkVector4f& velocity);
+    virtual void SetLinearVelocityImpl(const hkVector4f& velocity);
     MOVE_RESULTS Move(MoveData& arData);
     void ClearHurtfulHits();
     MOVE_RESULTS MoveImmobile(MoveData& arData, bool abAllowFalling);
@@ -2694,7 +2694,7 @@ MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllow
         arData.Displacement.z = NiPoint3_ZERO_z;
         result = Move(arData);
     } else {
-        SetLinearVelocity(g_vectorfConstants_2_m128_f32_0);
+        SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
         ClearHurtfulHits();
     }
     return result;
@@ -3587,7 +3587,7 @@ public:
     virtual void FinishMoveImpl();
     virtual void CheckSupportImpl();
     virtual void SetWorldImpl();
-    virtual WorldHolder* GetWorldHolder();
+    virtual WorldHolder* GetWorldImpl();
 
 protected:
     void SetSupportMaterial(const hknpCharacterProxy::Contact& point);
@@ -3605,7 +3605,7 @@ void bhkCharacterController::SetSupportMaterial(const hknpCharacterProxy::Contac
 {
     if (eSupportMaterial == 0 && arResultC.m_bodyB != 0x7fffffff)
     {
-        hknpBSWorld* pworld = (*GetWorldHolder()).world;
+        hknpBSWorld* pworld = (*GetWorldImpl()).world;
         int32_t index = arResultC.m_bodyB;
         std::atomic_signal_fence(std::memory_order_seq_cst);
 
@@ -7022,7 +7022,7 @@ public:
     virtual void V01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual unsigned int GetShapeType() const;
+    virtual unsigned int getType() const;
 
     unsigned __int64 m_pad08;
     unsigned __int64 m_pad10;
@@ -7067,8 +7067,8 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
         return BSVisit::Continue;
     }
 
-    if (ptestShape->GetShapeType() == 3 ||
-        (ptestShape->GetShapeType() == 11 && ptestShape->pChild && ptestShape->pChild->GetShapeType() == 3))
+    if (ptestShape->getType() == 3 ||
+        (ptestShape->getType() == 11 && ptestShape->pChild && ptestShape->pChild->getType() == 3))
     {
         if (spBumper.m_pObject)
             bMultipleBumpers = true;

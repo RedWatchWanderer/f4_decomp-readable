@@ -438,7 +438,7 @@ public:
   virtual void InitDefaultWornImpl();
   virtual void HasKeywordHelper();
   virtual void PlayPickUpSound();
-  virtual float GetAimHeading() const;
+  virtual float GetHeading() const;
 };
 class PlayerCharacter : public Actor {};
 
@@ -469,7 +469,7 @@ void AimModel::ApplyAimAdjust(NiPoint2 &arRecoilEulerRad) {
   arRecoilEulerRad = CurrentRecoilRad - PrevRecoilRad;
   if (&rActor == TESObjectREFR_pPlayerRefr) {
     float fcurrentPitch = -pPlayer->GetLooking();
-    float fcurrentYaw = pPlayer->GetAimHeading();
+    float fcurrentYaw = pPlayer->GetHeading();
     float fcurrentRecoilSqLength = CurrentRecoilRad.SqrLength();
     float ftargetRecoilSqLength = TargetRecoilRad.SqrLength();
     if (fcurrentRecoilSqLength < 0.0001f && ftargetRecoilSqLength < 0.0001f) {

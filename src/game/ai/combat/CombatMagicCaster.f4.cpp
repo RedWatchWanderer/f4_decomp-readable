@@ -396,7 +396,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // reasoned name: slot 1, called when the count drops to zero
+    virtual void DeleteThis();  // reasoned name: slot 1, called when the count drops to zero
 
     unsigned int uiRefCount;  // +08
 };
@@ -408,7 +408,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1606,7 +1606,7 @@ public:
     virtual void VirtualSlot07();
     virtual void VirtualSlot08();
     virtual float CalcMagicHoldTime(const CombatController* apCombatController) const;    // slot 9
-    virtual CombatHandlePtrProxy<Actor> VirtualSlot10(const CombatController* apCombatController) const;    // slot 10: the cast target
+    virtual CombatHandlePtrProxy<Actor> GetMagicTarget(const CombatController* apCombatController) const;    // slot 10: the cast target
 };
 
 
@@ -1629,7 +1629,7 @@ public:
 float CombatMagicCasterOffensive::CalcMagicHoldTime(const CombatController* apCombatController) const
 {
     CombatHandlePtr<Actor> spattacker(apCombatController->GetAttacker());
-    CombatHandlePtr<Actor> sptarget(VirtualSlot10(apCombatController));
+    CombatHandlePtr<Actor> sptarget(GetMagicTarget(apCombatController));
     return CombatAIFormulas::CalcCastOffensiveImmediateMagicHoldTime(spattacker, sptarget);
 }
 }   // namespace ns_CombatMagicCasterOffensive_CalcMagicHoldTime
@@ -2594,7 +2594,7 @@ public:
     virtual void CalcCastMagicChance();                                               // 40
     virtual void CalcMagicHoldTime();                                               // 48
     // src: reasoned name (the actor the caster aims its spell at)
-    virtual CombatHandlePtr<Actor> GetTarget(const CombatController* apCombatController);  // 50
+    virtual CombatHandlePtr<Actor> GetMagicTarget(const CombatController* apCombatController);  // 50
 
     long m_uiRefCount;                                          // 08
     NiPointer<CombatInventoryItemMagic> spMagicItem;            // 10
@@ -2633,7 +2633,7 @@ bool CombatMagicCasterRestore::CheckStopCast(const CombatController* apCombatCon
             return true;
     }
     // Stop once the target no longer needs restoring.
-    CombatHandlePtrProxy<Actor> target(GetTarget(apCombatController));
+    CombatHandlePtrProxy<Actor> target(GetMagicTarget(apCombatController));
     BSScopedHandleRef<Actor> sptarget(target.spObject.m_pObject);
     // Q14: the effect is taken into a reference first; written inside the call, its loads go through r8 after the
     // controller is moved to rcx.
@@ -3310,9 +3310,9 @@ public:
   virtual void CasterMethod7();
   virtual void CasterMethod8();
   virtual void CasterMethod9();
-  virtual ActorSource GetTarget(const CombatController *apCombatController) const;
+  virtual ActorSource GetMagicTarget(const CombatController *apCombatController) const;
   ActorSource GetTargetNoThrow(const CombatController *apCombatController) const throw() {
-    return GetTarget(apCombatController);
+    return GetMagicTarget(apCombatController);
   }
   char caster[0x18];
 };
@@ -3329,7 +3329,7 @@ protected:
 void CombatMagicCasterRestore::CheckTotalMagnitude(const CombatController *apCombatController,
                                                    float afAdditionalMagnitude) {
   CombatHandlePtr_Actor spattacker(apCombatController->Attacker());
-  CombatHandlePtr_Actor sptarget(GetTarget(apCombatController));
+  CombatHandlePtr_Actor sptarget(GetMagicTarget(apCombatController));
   Actor *pTarget = sptarget.pObject;
   if (pTarget) {
     ActorValue &rActorValue = BSTSingletonImplicit<ActorValue>::QInstance();
@@ -4395,7 +4395,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     unsigned int uiRefCount;  // +08
 };
@@ -4407,7 +4407,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 

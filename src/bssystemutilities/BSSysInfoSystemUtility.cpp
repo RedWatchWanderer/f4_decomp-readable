@@ -42,7 +42,7 @@ class BSSysInfoSystemUtility {
 public:
     virtual void Unk00();
     virtual void DoInitialize();
-    virtual void Notify();  // slot 2
+    virtual void DoDestroy();  // slot 2
     uint32_t eLanguage;  // 08
 public:
     void Destroy();
@@ -52,7 +52,7 @@ public:
 void BSSysInfoSystemUtility::Destroy()
 {
     eLanguage = ::BSSysInfoSystemUtility::LANGUAGE_UNKNOWN;
-    Notify();
+    DoDestroy();
 }
 }   // namespace ns_BSSysInfoSystemUtility_Destroy
 

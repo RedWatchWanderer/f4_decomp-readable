@@ -244,7 +244,7 @@ class TESObjectREFR
 public:
     virtual void V000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
     virtual void V005(); virtual void V006(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
-    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void SetFlags(uint32_t flags); virtual void RemoveChange();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(uint32_t flags); virtual void RemoveChange();
     virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
     virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
@@ -373,7 +373,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
                 uint32_t handle;
                 ExtraDataList_SetOpenCloseActivateRef(list, TESObjectREFR_GetHandle(apActionRef, &handle));
             }
-            SetFlags(0x80000000);
+            AddChange(0x80000000);
             if (!bsnapped)
                 return;
             if (pocform) {
@@ -1108,7 +1108,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v08b();
-    virtual NiRefObject* GetTarget();     // 0x460
+    virtual NiRefObject* Get3D();     // 0x460
     void BGSOpenCloseForm_SnapHavokTo3D();
 };
 
@@ -1116,7 +1116,7 @@ void ProcessForwardableRequest(void*, void*);
 
 void TESObjectREFR::BGSOpenCloseForm_SnapHavokTo3D()
 {
-    NiRefObject* t = GetTarget();
+    NiRefObject* t = Get3D();
     if (t)
     {
         _InterlockedIncrement(&t->m_uiRefCount);

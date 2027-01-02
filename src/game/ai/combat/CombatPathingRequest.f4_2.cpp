@@ -48,7 +48,7 @@ class BSPathingStreamRead {
     virtual void Slot3();
     virtual void Slot4();
     virtual void ReadInt(int &arValue);
-    virtual void ReadTriangle(unsigned short &arValue);
+    virtual void DoRead(unsigned short &arValue);
     virtual void Slot7();
     virtual void ReadByte(unsigned char &arValue);
     virtual void Slot9();
@@ -107,7 +107,7 @@ static inline void ReadLocation(BSPathingStreamRead &stream, NiPoint3 &location)
 
 static inline void ReadPoint(BSPathingStreamRead &stream, BSNavmeshTriLocation &point) {
     ReadInfo(stream, point.pNavMeshInfo);
-    stream.ReadTriangle(point.usTriangle);
+    stream.DoRead(point.usTriangle);
     ReadLocation(stream, point.Location);
 }
 
@@ -205,7 +205,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
         for (unsigned j = 0; j < n; ++j) {
             BSNavmeshEdgeHandle *edge = &(*ppathData)->InvalidEdgeArray.Items()[j];
             ReadInfo(stream, edge->pNavMeshInfo);
-            stream.ReadTriangle(edge->usTriangle);
+            stream.DoRead(edge->usTriangle);
             stream.ReadInt(edge->iEdgeIndex);
         }
 

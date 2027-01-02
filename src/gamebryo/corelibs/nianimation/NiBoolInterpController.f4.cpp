@@ -79,12 +79,12 @@ public:
   virtual void VSlot61();
   virtual void VSlot62();
   virtual void VSlot63();
-  virtual void GetBoolValue(bool* out);
+  virtual void GetTargetBoolValue(bool* out);
   virtual NiInterpolator* CreatePoseInterpolator(unsigned short usIndex);
 };
 NiInterpolator* NiBoolInterpController::CreatePoseInterpolator(unsigned short usIndex)
 {
   bool bValue;
-  GetBoolValue(&bValue);
+  GetTargetBoolValue(&bValue);
   return new NiBoolInterpolator(bValue);
 }

@@ -19357,7 +19357,7 @@ namespace Render
         };
 
         virtual int GetFormat() const;
-        virtual int GetFormatNoConv() const;
+        virtual int Release() const;
         virtual ImageType GetImageType() const;
     };
 

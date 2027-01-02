@@ -1971,7 +1971,7 @@ struct MemoryHeap {
     virtual void v4()=0; virtual void v5()=0; virtual void v6()=0; virtual void v7()=0;
     virtual void v8()=0; virtual void v9()=0; virtual void DestroyArena()=0; virtual void v11()=0;
     virtual void v12()=0; virtual void v13()=0;
-    virtual Obj_t* create(void*, uint32_t, int*) = 0;
+    virtual Obj_t* AllocAutoHeap(void*, uint32_t, int*) = 0;
 };
 
 struct Spill {
@@ -2016,7 +2016,7 @@ void Scaleform_Render_TreeNode_DisableBatching(void* source, bool flag)
     } else {
         MemoryHeap* alloc = Scaleform_Memory_pGlobalHeap;
         int state = 2;
-        object = alloc->create(source, 0x28, &state);
+        object = alloc->AllocAutoHeap(source, 0x28, &state);
         if (object != 0) {
             object->vptr = &Scaleform_RefCountImplCore_vftable;
             object->RefCount = 1;

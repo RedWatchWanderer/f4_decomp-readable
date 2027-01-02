@@ -319,17 +319,17 @@ public:
     virtual void addToWorld() {}
     virtual void removeFromWorld() {}
     virtual void setCollisionFilterInfo() {}
-    virtual void updateWheelState(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
+    virtual void wheelCollideCallback(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
                                   CollisionDetectionWheelOutput& cdInfoOut) {}
     virtual hkBool castSingleWheel(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
                                    hknpWorld* world, hknpCollisionResult& linearCastOutput) {
         return false;
     }
-    virtual void calcSingleWheelGroundContact(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
+    virtual void getCollisionOutputFromCastResult(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
                                               const hknpCollisionResult& linearCastOutput,
                                               hknpWorld* world,
                                               CollisionDetectionWheelOutput& cdInfoOut) {}
-    virtual void updateWheelNotTouchingGround(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
+    virtual void getCollisionOutputWithoutHit(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
                                               CollisionDetectionWheelOutput& cdInfoOut) {}
 };
 
@@ -345,11 +345,11 @@ void hknpVehicleLinearCastWheelCollide::collideWheels(
         CollisionDetectionWheelOutput& currentWheelInfo = cdInfoOut[wheelNum];
         hknpCollisionResult linearCastOutput;
         if (castSingleWheel(vehicle, wheelNum, world, linearCastOutput)) {
-            calcSingleWheelGroundContact(vehicle, wheelNum, linearCastOutput, world, currentWheelInfo);
+            getCollisionOutputFromCastResult(vehicle, wheelNum, linearCastOutput, world, currentWheelInfo);
         } else {
-            updateWheelNotTouchingGround(vehicle, wheelNum, currentWheelInfo);
+            getCollisionOutputWithoutHit(vehicle, wheelNum, currentWheelInfo);
         }
-        updateWheelState(vehicle, wheelNum, currentWheelInfo);
+        wheelCollideCallback(vehicle, wheelNum, currentWheelInfo);
     }
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_collideWheels

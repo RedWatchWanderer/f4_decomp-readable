@@ -528,7 +528,7 @@ struct BSPathingStreamRead
     virtual void slot08();
     virtual void slot10();
     virtual void slot18();
-    virtual void getCount(uint32_t* count);
+    virtual void DoRead(uint32_t* count);
     bool Read(BSTArray* dest);
 };
 
@@ -539,7 +539,7 @@ extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead*
 bool BSPathingStreamRead::Read(BSTArray* arRetVal)
 {
     uint32_t count;
-    getCount(&count);
+    DoRead(&count);
 
     BSTArray_SetSize_BSPathingDoor(arRetVal, count);
 

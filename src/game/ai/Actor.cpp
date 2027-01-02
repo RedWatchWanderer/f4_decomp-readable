@@ -458,7 +458,7 @@ public:
     virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate(); virtual void DoUpdatePathingRequest();
     virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
     virtual void DoGetSprinting(); virtual void DoIsHovering();
-    virtual void SetWeaponDrawn(bool abDrawn);   // slot 33, name is a guess
+    virtual void SetWeaponMagicDrawn(bool abDrawn);   // slot 33, name is a guess
 
     WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>(uiWeaponState); }
 
@@ -540,7 +540,7 @@ void WeaponHandlerHelper::WeaponDrawHandler(Actor& arActor)
                 pprocess->SetProcessingForceEquip(false);
         }
     }
-    arActor.SetWeaponDrawn(true);
+    arActor.SetWeaponMagicDrawn(true);
     if (pprocess)
     {
         {
@@ -2539,7 +2539,7 @@ public:
     virtual void UnknownVirtual300();
     virtual void UnknownVirtual301();
     virtual void UnknownVirtual302();
-    virtual void UnknownVirtual303();
+    virtual void DestroyActorMover();
 
     void CleanUpOtherMobileObjects();
     void ClearMagicCasters();
@@ -2729,7 +2729,7 @@ void Actor::Predestroy() // src: PC_PDB_2019 0x140d6f440
         Set3D(0, true);
     }
 
-    UnknownVirtual303();
+    DestroyActorMover();
 
     if (pCurrentProcess)
         DestroyActorAllocation(pCurrentProcess);
@@ -4365,7 +4365,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk139();
-    virtual NiAVObject* Unk140();
+    virtual NiAVObject* Get3D();
 
     uint8_t unk08[0xc8];
     NiPoint3 position;
@@ -4387,7 +4387,7 @@ void Actor::PlayPickUpSound(TESForm* form, bool abPickUp, bool abUse)
         BSSoundHandle soundHand;
         float fdistance = BSAudioManager_QInstance()->GetListenerDistance(position);
         BSAudioManager_QInstance()->GetSoundHandle(soundHand, &sound->descriptor, fdistance, 0x10, 0);
-        soundHand.SetObjectToFollow(Unk140());
+        soundHand.SetObjectToFollow(Get3D());
         soundHand.Play();
     }
 }
@@ -5044,7 +5044,7 @@ struct Actor {
     virtual void GetLookingAtLocation();
     virtual void GetMagicCaster();
     virtual void GetMagicTarget();
-    virtual bool IsDisabled();
+    virtual bool IsChild();
     virtual void GetTemplateActorBase();
     virtual void SetTemplateActorBase();
     virtual void GetFaceNodeSkinned();
@@ -5063,7 +5063,7 @@ struct Actor {
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual FormFlags* GetForm();
+    virtual FormFlags* GetVisualsRace();
     void* GetBloodSprayModel(BGSImpactDataSet* source, uint32_t index);
 };
 
@@ -5073,12 +5073,12 @@ void* Actor_GetBloodImpactMaterial(Actor* owner, uint32_t index);
 // Resolves the target for the given index through the owner and returns its component query result.
 void* Actor::GetBloodSprayModel(BGSImpactDataSet* pWeaponImpactDataSet, uint32_t aeDamagedLimb)
 {
-    if (IsDisabled()) {
+    if (IsChild()) {
         return 0;
     }
     void* presult = 0;
     if (pWeaponImpactDataSet) {
-        if (!GetForm()->IsDeleted()) {
+        if (!GetVisualsRace()->IsDeleted()) {
             void* pmat = Actor_GetBloodImpactMaterial(this, aeDamagedLimb);
             if (pmat) {
                 Target* pdata = BGSImpactDataSet_GetImpactData_BGSMaterialType(pWeaponImpactDataSet, pmat);
@@ -6602,7 +6602,7 @@ public:
     virtual void UpdateAlpha();
     virtual void SetAlpha();
     virtual void GetAlpha();
-    virtual bool IsInCombatOverride();
+    virtual bool IsInCombat();
 
     uint8_t unk08[0x2f8];
     CombatController* combat;
@@ -6612,7 +6612,7 @@ public:
 
 bool CombatActor::Actor_IsFightingOrAlarmed() {
     bool bretval = false;
-    if (IsInCombatOverride()) {
+    if (IsInCombat()) {
         bretval = true;
     } else {
         CombatController* controller = combat;
@@ -8822,7 +8822,7 @@ public:
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual Race* GetRace();
+    virtual Race* GetVisualsRace();
 
     char pad08[0xe0 - 0x8];
     TESNPC* data_pObjectReference;            // 0xe0
@@ -8833,7 +8833,7 @@ public:
 int Actor::Actor_GetAnimationSex()
 {
     int esex = 0;
-    Race* prace = GetRace();
+    Race* prace = GetVisualsRace();
     if (!prace || !prace->IsFlagged())
     {
         esex = data_pObjectReference->GetSex();
@@ -9400,7 +9400,7 @@ public:
   virtual void VMethod119();
   virtual void VMethod120();
   virtual void VMethod121();
-  virtual void AddObjectToContainer(TESBoundObject *apObject, BSTSmartPointer<ExtraDataList> aspExtra, int aiCount, TESObjectREFR *apOldContainer, int aeReason);
+  virtual void AddObjecttoContainer(TESBoundObject *apObject, BSTSmartPointer<ExtraDataList> aspExtra, int aiCount, TESObjectREFR *apOldContainer, int aeReason);
   virtual void VMethod123();
   virtual void VMethod124();
   virtual void VMethod125();
@@ -9478,7 +9478,7 @@ bool Actor::UpdateSkyCellSkin() {
         return false;
       pCurrentProcess->SetFarGeometry(true);
       if (GetInventoryObjectCount(pSkin) == 0)
-        AddObjectToContainer(pSkin, BSTSmartPointer<ExtraDataList>(), 1, 0, 0);
+        AddObjecttoContainer(pSkin, BSTSmartPointer<ExtraDataList>(), 1, 0, 0);
       if (Get3D()) {
         GetNPC()->InitParts(this, GetBiped(), true);
         ModelLoader::GetSingleton()->QueueReference(this, TES::GetSingleton()->GetCellPriority(pParentCell, 0), true);
@@ -12213,7 +12213,7 @@ public:
     virtual void unresolved_vfunc_189();
     virtual void unresolved_vfunc_190();
     virtual void unresolved_vfunc_191();
-    virtual bool unresolved_vfunc_192(bool abArg);   // slot 192 (+0x600)
+    virtual bool IsDead(bool abArg);   // slot 192 (+0x600)
 
     char cData08[0x110 - 0x08];
 };
@@ -12304,7 +12304,7 @@ bool Actor::DoDamage(float afHealthDamage, Actor* apSource)
         DamageActorValue(*ActorValue::QInstance().pHealth, ftotalDamage, apSource);
         TaskQueueInterface_pInstance->QueueScriptFunctionCall(0x116c, this, static_cast<double>(afHealthDamage));
     }
-    return unresolved_vfunc_192(false);
+    return IsDead(false);
 }
 }   // namespace ns_Actor_DoDamage
 
@@ -13340,7 +13340,7 @@ public:
     virtual void SetSpeakingDone();
     virtual void CalculateLOSLocation();
     virtual void CreateMovementController();
-    virtual bool IsStateA();
+    virtual bool ShouldPivotToFaceCamera();
     virtual void GetSpeakingAnimArchType();
     virtual void KillImpl();
     virtual void DoReparentWeapon();
@@ -13354,7 +13354,7 @@ public:
     virtual void SetSneaking();
     virtual void ResetHavokPhysics();
     virtual void ShouldDoCharacterUpdate();
-    virtual bool IsStateB();
+    virtual bool GetAnimationCanBeInterpolated();
 
     bool Actor_IsGraphSetGraphDriven();
     bool IsGraphDriven();
@@ -13362,7 +13362,7 @@ public:
 
 bool Actor::IsGraphDriven()
 {
-    return Actor_IsGraphSetGraphDriven() && !IsStateA() && !IsStateB() && bAllowGraphDrivenS_uValue_str;
+    return Actor_IsGraphSetGraphDriven() && !ShouldPivotToFaceCamera() && !GetAnimationCanBeInterpolated() && bAllowGraphDrivenS_uValue_str;
 }
 }   // namespace ns_Actor_IsGraphDriven
 
@@ -15228,7 +15228,7 @@ public:
     virtual void UpdateAlpha();
     virtual void SetAlpha();
     virtual void GetAlpha();
-    virtual bool IsInRunOnceAI();
+    virtual bool IsInCombat();
     char pad[0x300 - 8];
     AIProcess* pCurrentProcess;
     char pad2[0x380 - 0x308];
@@ -15242,7 +15242,7 @@ BSPointerHandle Actor::GetCurrentTarget()
 {
     BSPointerHandle result;
     if (pCurrentProcess) {
-        if (IsInRunOnceAI() && (!pCurrentProcess->IsRunningRunOnce() || IsFleeing())) {
+        if (IsInCombat() && (!pCurrentProcess->IsRunningRunOnce() || IsFleeing())) {
             result = hCurrentCombatTarget;
         } else {
             AIProcess_GetTarget(pCurrentProcess, &result);
@@ -17102,12 +17102,12 @@ public:
     virtual void G014();
     virtual void G015();
     virtual void G016();
-    virtual bool GetGraphVariableImplBool(unsigned int auiVariable, bool& arbValue) const;   // 88
+    virtual bool GetGraphVariableImpl(unsigned int auiVariable, bool& arbValue) const;   // 88
 
     bool GetGraphVariableBool(unsigned int auiVariable) const
     {
         bool bValue = false;
-        GetGraphVariableImplBool(auiVariable, bValue);
+        GetGraphVariableImpl(auiVariable, bValue);
         return bValue;
     }
 };
@@ -17394,7 +17394,7 @@ public:
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
-    virtual bool GetMaxSpeeds(Movement::MaxSpeeds& arSpeeds) const;     // 50
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arSpeeds) const;     // 50
 };
 
 class ActorState : public IMovementState
@@ -17442,7 +17442,7 @@ float Actor::GetMoveModeSpeed() const
         bmaxSpeedsFound = pbaseMovementType && pRace->GetMaxSpeedsForMovementType(pbaseMovementType, maxSpeeds);
     }
     if (!bmaxSpeedsFound)
-        bmaxSpeedsFound = GetMaxSpeeds(maxSpeeds);
+        bmaxSpeedsFound = DoGetCurrentMaxSpeeds(maxSpeeds);
     float fSpeed = 0.0f;
     if (bmaxSpeedsFound)
         fSpeed = MovementUtils::DenormalizeSpeed(GetNormalizedSpeedFromMoveMode(bforceFast, bSneaking), maxSpeeds, false);
@@ -18826,7 +18826,7 @@ public:
     virtual void Disable(); virtual void ResetInventory(); virtual void GetCurrent3D(); virtual void v598(); virtual void v5a0(); virtual void v5a8(); virtual void v5b0(); virtual void OnAddCellPerformQueueReference();
     virtual void DoMoveToHigh(); virtual void TryMoveToMiddleLow(); virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry(); virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest(); virtual void GetSaveParentCell(); virtual void SetParentCell();
     virtual void IsDead(); virtual void ProcessInWater(); virtual void ApplyCurrent(); virtual void GetDecalGroup(); virtual void InitDefaultWornImpl(); virtual void HasKeywordHelper(); virtual void PlayPickUpSound();
-    virtual float GetEyeHeading() const;
+    virtual float GetHeading() const;
     virtual void SetAvoidanceDisabled(); virtual void DrawWeaponMagicHands(); virtual void SetPosition(); virtual void KillDying(); virtual void Resurrect(); virtual void PutActorInChairBedQuick(); virtual void PutActorOnMountQuick(); virtual void Update();
     virtual void UpdateNoAI(); virtual void UpdateMotionDrivenState(); virtual void UpdateCharacterControllerSimulationSettings(); virtual void PotentiallyFixRagdollState(); virtual void UpdateNonRenderSafe(); virtual void ShouldHandleEquipNow(); virtual void SetCrimeGoldValue(); virtual void ModCrimeGoldValue();
     virtual void RemoveCrimeGoldValue(); virtual void GetCrimeGoldValue(); virtual void GoToPrison(); virtual void ServePrisonTime(); virtual void PayFine(); virtual void GetCurrentEyeLevel(); virtual void SetInDialoguewithPlayer(); virtual void GetCannibal();
@@ -18857,7 +18857,7 @@ void Actor::GetEyeVector(NiPoint3& aOrigin, NiPoint3& aDirection, bool) const
     const float fEyeLevel = GetEyeLevel();
     NiPoint3* __restrict pOrigin = &aOrigin;
     pOrigin->z += fEyeLevel;
-    NiMatrix3 rot(DirectX::XMMatrixRotationZ(-GetEyeHeading()));
+    NiMatrix3 rot(DirectX::XMMatrixRotationZ(-GetHeading()));
     DirectX::XMVECTOR v = rot.GetRowV(1);
     aDirection.x = _mm_cvtss_f32(v);
     aDirection.y = _mm_cvtss_f32(_mm_shuffle_ps(v, v, _MM_SHUFFLE(1, 1, 1, 1)));
@@ -19969,7 +19969,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void v10();
-    virtual bool GetGraphVariableImplBool(uint32_t aeVar, bool& abValue) const;
+    virtual bool GetGraphVariableImpl(uint32_t aeVar, bool& abValue) const;
 };
 
 struct ActorBasePad
@@ -19989,11 +19989,11 @@ bool Actor::IsAnimationDriven() const
 {
     bool bresult = false;
     bool bgraphVariableValue = false;
-    if (GetGraphVariableImplBool(1, bgraphVariableValue) && bgraphVariableValue)
+    if (GetGraphVariableImpl(1, bgraphVariableValue) && bgraphVariableValue)
     {
         bresult = true;
     }
-    else if (GetGraphVariableImplBool(0, bgraphVariableValue) && bgraphVariableValue)
+    else if (GetGraphVariableImpl(0, bgraphVariableValue) && bgraphVariableValue)
     {
         bresult = true;
     }
@@ -20594,7 +20594,7 @@ struct Actor
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void Unk8B();
-	virtual SearchContainer* GetContainer();
+	virtual SearchContainer* Get3D();
 
 	void Actor_GetDogNose();
 };
@@ -20602,7 +20602,7 @@ struct Actor
 // Looks FixedStrings_strDogNose up in the owner's container and, when something is found, calls its virtual slot 4.
 void Actor::Actor_GetDogNose()
 {
-	NiObject* found = BSUtilities_GetObjectByName(GetContainer(), &FixedStrings_strDogNose, true, true);
+	NiObject* found = BSUtilities_GetObjectByName(Get3D(), &FixedStrings_strDogNose, true, true);
 	if (found)
 		found->IsNode();
 }
@@ -25380,7 +25380,7 @@ public:
     virtual void vi137() const = 0;
     virtual void vi138() const = 0;
     virtual void vi139() const = 0;
-    virtual NiAVObject* getDefaultFireNode() const = 0;  // vtable +0x460
+    virtual NiAVObject* Get3D() const = 0;  // vtable +0x460
     virtual void vi141() const = 0;
     virtual void vi142() const = 0;
     virtual void vi143() const = 0;
@@ -25402,7 +25402,7 @@ public:
     virtual void vi159() const = 0;
     virtual void vi160() const = 0;
     virtual void vi161() const = 0;
-    virtual BipedRef const& getBiped() const = 0;         // vtable +0x510
+    virtual BipedRef const& GetBiped() const = 0;         // vtable +0x510
     char pad[0x2f8];                   // up to +0x300
     AIProcess* pCurrentProcess;        // +0x300
     NiAVObject* GetFireNode(BGSEquipIndex aEquipIndex) const throw();
@@ -25415,11 +25415,11 @@ NiAVObject* Actor::GetFireNode(BGSEquipIndex aEquipIndex) const throw()
     if (pCurrentProcess && pCurrentProcess->GetEquippedWeapon(aEquipIndex, weapon)) {
         pfireNode = weapon.spData.m_pObject->cachedFireNode;
         if (!pfireNode) {
-            BipedRef const& biped = getBiped();
+            BipedRef const& biped = GetBiped();
             NiNode* bone = pCurrentProcess->GetWeaponBone(*this, biped, aEquipIndex);
             if (bone) {
                 TESObjectWEAP* fireWeapon = (TESObjectWEAP*)weapon.Item.pObject;
-                pfireNode = fireWeapon->GetFireNode(getDefaultFireNode(), bone, true);
+                pfireNode = fireWeapon->GetFireNode(Get3D(), bone, true);
             } else pfireNode = 0;
             weapon.spData.m_pObject->cachedFireNode = pfireNode;
         }
@@ -29199,7 +29199,7 @@ public:
     virtual void SetBeenAttacked();
     virtual void UseSkill();
     virtual void IsAtPoint();
-    virtual bool CheckObject(void* object);   // slot 266
+    virtual bool IsInFaction(void* object);   // slot 266
 
     void Refresh();
     void Actor_ClearCachedFactionFightReaction_bool(bool force);
@@ -29216,7 +29216,7 @@ void Actor::Refresh()
     Actor_ClearCachedFactionFightReaction_bool(true);
     void* found = Actor_GetCrimeTrackingFaction();
     void* object = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->object;
-    if (object && CheckObject(object) && found)
+    if (object && IsInFaction(object) && found)
         m_uFlags |= 0x40000000;
     if (pCurrentProcess && pCurrentProcess->pCachedValues)
         pCurrentProcess->pCachedValues->iFlags &= ~0x08000000;

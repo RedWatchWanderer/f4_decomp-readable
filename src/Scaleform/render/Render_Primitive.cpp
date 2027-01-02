@@ -6247,7 +6247,7 @@ class CacheablePrimitive
 {
 public:
     virtual void v0();
-    virtual void RemoveItem(uint64_t index);
+    virtual void uncachePrimitive(uint64_t index);
     void Remove(uint64_t index, uint64_t count);
 
     char pad[0x28];
@@ -6258,7 +6258,7 @@ public:
 void CacheablePrimitive::Remove(uint64_t index, uint64_t count)
 {
     for (uint64_t i = index; i < count; i++)
-        RemoveItem(i);
+        uncachePrimitive(i);
     PrimitiveArea.RemoveMultipleAt(index, count);
 }
 
@@ -7763,7 +7763,7 @@ struct ResourceSlot
 struct CacheablePrimitive
 {
     virtual ~CacheablePrimitive();
-    virtual void ResetState(uint32_t flags);
+    virtual void uncachePrimitive(uint32_t flags);
 
     uint64_t ownerState[2];
     uint32_t Caching;
@@ -7784,7 +7784,7 @@ void CacheablePrimitive::Scaleform_Render_CacheablePrimitive_SetCacheResults(uin
     }
 
     if (state == 0)
-        return ResetState(0);
+        return uncachePrimitive(0);
 }
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_SetCacheResults
 

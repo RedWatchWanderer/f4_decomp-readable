@@ -353,7 +353,7 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void BGSProcedureUseIdleMarker_InitExecState(BGSProcessContext* context);
+    virtual void InitExecState(BGSProcessContext* context);
     virtual void InitActorLocation();
     virtual void InitActorAnimPose();
     virtual void Process(BGSProcessContext& context);
@@ -368,7 +368,7 @@ void BGSProcedureUseIdleMarker::Process(BGSProcessContext& arContext)
         BGSProcedureUseIdleMarkerExecState_Process(rexecState, &arContext);
         return;
     }
-    BGSProcedureUseIdleMarker_InitExecState(&arContext);
+    InitExecState(&arContext);
     if (IsHandleValid(rexecState->markerHandle))
         BGSProcedureUseIdleMarkerExecState_Process(rexecState, &arContext);
     else
@@ -1706,13 +1706,16 @@ class BSTCreateFactoryManager;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

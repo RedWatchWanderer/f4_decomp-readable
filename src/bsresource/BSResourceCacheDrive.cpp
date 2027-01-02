@@ -562,7 +562,7 @@ class Task : public BSIntrusiveRefCounted {
 public:
     virtual ~Task() throw();
     virtual void VSlot1() throw();
-    virtual void VSlot2() throw();
+    virtual void OnAccumulateTotalsComplete() throw();
     void AccumulateTotals(unsigned __int64& arRunningTotal) throw();
 private:
     void SortOps() throw();
@@ -594,7 +594,7 @@ void Task::AccumulateTotals(unsigned __int64& arRunningTotal) throw()
             arRunningTotal += sourceInfo.uiFileSize;
         }
     }
-    VSlot2();
+    OnAccumulateTotalsComplete();
 }
 
 }
@@ -686,7 +686,7 @@ public:
     virtual void Run();
     virtual void Unk2();
     virtual void Unk3();
-    virtual void Sort();
+    virtual void OnValidateSpaceComplete();
     uint32_t uiRefCount;
     BSTArray<BSTSmartPointer<Op, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> Ops;
     const char *pCleanFilesList;
@@ -736,7 +736,7 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
     Ops.Remove(uiIndex, 1);
     it = Ops.at(uiIndex);
   }
-  Sort();
+  OnValidateSpaceComplete();
   return Ops.size != 0;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_ValidateSpace
@@ -833,7 +833,7 @@ public:
     virtual void Slot04();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Slot07();
+    virtual void OnInitialCachingComplete();
     char unk08[0x31];
     bool bInitialCachingCompleted;  // 39
 public:
@@ -844,7 +844,7 @@ public:
 void Task::InitialCachingComplete()
 {
     if (!bInitialCachingCompleted) {
-        Slot07();
+        OnInitialCachingComplete();
         bInitialCachingCompleted = true;
     }
 }
@@ -1086,7 +1086,7 @@ class AsyncStream {
 public:
     virtual ~AsyncStream();
     virtual int DoOpen();                                                     // +0x08
-    virtual void NotifyUnlocked();                                               // +0x10
+    virtual void DoClose();                                               // +0x10
     virtual void v18();
     virtual void v20();
     virtual void v28();
@@ -1130,7 +1130,7 @@ public:
             if (_InterlockedCompareExchange(&uiFlags, old & 0xfffffff1, old) == old)
                 break;
         }
-        NotifyUnlocked();
+        DoClose();
     }
 
     uint32_t uiTotalSize;           // 0x08
@@ -1169,7 +1169,7 @@ public:
     virtual void v08();
     virtual void OnInit(LocalCacheDrive* apDrive);                           // +0x10
     virtual void OnPacketWrite(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
-    virtual void Finish(LocalCacheDrive* apDrive);                          // +0x20
+    virtual void OnComplete(LocalCacheDrive* apDrive);                          // +0x20
 
     uint64_t pad08;
     uint64_t pad10;
@@ -1202,7 +1202,7 @@ public:
     virtual void v10();
     virtual void v18();
     virtual void v20();
-    virtual void ReportProgress(uint64_t auiBytes);      // +0x28
+    virtual void OnUpdateTotalProcessed(uint64_t auiBytes);      // +0x28
 
     int CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_AsyncStream& arspDest,
                         const AsyncFunctor& arFunctor, const BSTSmartPointer_BSResource_CacheDrive_Op& arspOp);
@@ -1247,7 +1247,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
                 result = arspDest->DoWait(uiwritten, true);
                 uibytesWritten += uireadSize[1 - current];
                 if (!bInitialCachingCompleted)
-                    ReportProgress(uiwritten);
+                    OnUpdateTotalProcessed(uiwritten);
                 arspOp->OnPacketWrite(arCtx.rCacheDrive, uiwritten);
             }
             if (result == 0) {
@@ -1289,7 +1289,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
         if (result == 0 && !bCancel) {
             BSResource_CacheDrive_VMessage(">>>>>>>- OnComplete: '%s'\r\n", BSFixedString_QString(&arspOp->kName));
             BSResource_CacheDrive_FlushCache(arCtx.rCacheDrive);
-            arspOp->Finish(arCtx.rCacheDrive);
+            arspOp->OnComplete(arCtx.rCacheDrive);
         }
     }
     arspDest->Unlock();
@@ -2505,8 +2505,8 @@ public:
   public:
     virtual ~Op();
     virtual void Cancel() = 0;
-    virtual void OnStart(CacheDrive &) = 0;
-    virtual void OnProgress(CacheDrive &, ByteCount) = 0;
+    virtual void OnInit(CacheDrive &) = 0;
+    virtual void OnPacketWrite(CacheDrive &, ByteCount) = 0;
     virtual void OnComplete(CacheDrive &) = 0;
     virtual void OnError(CacheDrive &) = 0;
     unsigned uiRefCount;
@@ -2538,13 +2538,13 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
     ByteCount uicopy = arFunctor.uiStreamSize;
     ByteCount bufferSize = arCtx.uiBufferSize;
     ByteCount uiread = 0, uiwrite = 0;
-    arspOp->OnStart(arCtx.rCacheDrive);
+    arspOp->OnInit(arCtx.rCacheDrive);
     while (uicopy && errorcode == Success && !bCancel) {
       if (!(arFunctor.spSource->flags & 1) &&
           arFunctor.spSource->DoRead(arCtx.pBuffer, bufferSize, uiread) == Success &&
           (arspDest->flags & 1) &&
           arspDest->DoWrite(arCtx.pBuffer, uiread, uiwrite) == Success && uiwrite == uiread) {
-        arspOp->OnProgress(arCtx.rCacheDrive, uiread);
+        arspOp->OnPacketWrite(arCtx.rCacheDrive, uiread);
         uicopy -= uiread;
         if (!bInitialCachingCompleted) ReportProgress(uiread);
       } else {
@@ -4051,14 +4051,14 @@ public:
         virtual void Unk04();
         virtual void Unk05();
         virtual void Unk06();
-        virtual void Finish();
+        virtual void OnInitialCachingComplete();
 
         void AccumulateTotals(unsigned __int64& arRunningTotal);
         bool ValidateFiles(ValidateContext& arCtx);
         bool ValidateSpace(ValidateContext& arCtx);
         void Complete() {
             if (!bInitialCachingCompleted) {
-                Finish();
+                OnInitialCachingComplete();
                 bInitialCachingCompleted = true;
             }
         }

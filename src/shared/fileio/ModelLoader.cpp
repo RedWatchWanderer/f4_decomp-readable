@@ -597,7 +597,7 @@ struct QueuedReference
     virtual void QueueModels();
     virtual void DoAttach();
     virtual void Slot24();
-    virtual void SetCloned3D(NiObject* object);
+    virtual void AttachDistant3D(NiObject* object);
     virtual void UseDistant3D();
 };
 
@@ -632,7 +632,7 @@ void QueuedReference::UseDistant3D()
                   if (pfn != 0)
                       BSFadeNode_SetLODMultType(pfn, LOD_MULT_DISTANTLOD);
               }
-              SetCloned3D(clone);
+              AttachDistant3D(clone);
           }
         }
 
@@ -1422,7 +1422,7 @@ class BackgroundProcessThread : public BSTaskThread
 {
 public:
     BackgroundProcessThread();
-    virtual void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_ctor();
+    virtual void ThreadProc();
 
     unsigned char m_pad08[0xF8];      // +0x0008
     IOManager::ProcessQueue ProcessTaskQueue; // +0x0100
@@ -2614,7 +2614,7 @@ struct QueuedActor
     virtual void Unused19();
     virtual void Unused20();
     virtual void Unused21();
-    virtual void RequestReferenceHandles();
+    virtual void QueueModels();
 
     void DoRequestHandles();
 
@@ -2645,7 +2645,7 @@ void QueuedActor::DoRequestHandles()
                     ModelLoader_uiTextureLoadLevel = 0;
                 else if (!pactor->CheckHighDetail())
                     ModelLoader_uiTextureLoadLevel = GetDesiredDegradeLevel(spref.m_pObject->position, 0.0f);
-                RequestReferenceHandles();
+                QueueModels();
                 ModelLoader_uiTextureLoadLevel = savedDegradeLevel;
             }
         }
@@ -2698,7 +2698,7 @@ class QueuedReference :  // src: RTTI
 public:
 	QueuedReference(BSPointerHandle<TESObjectREFR> a_handle, IO_TASK_PRIORITY a_priority);
 	virtual ~QueuedReference();
-	virtual void QueueChildren();  // first virtual added by QueuedReference
+	virtual void DoOnCanceled();  // first virtual added by QueuedReference
 
 	uint8_t unk68[0x2C0];
 };
