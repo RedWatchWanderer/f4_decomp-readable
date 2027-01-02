@@ -106,7 +106,7 @@ struct ID3D11DeviceContext;
 
 struct BSEventFlag
 {
-    HANDLE handle;
+    HANDLE hEvent;
 };
 
 namespace BSGraphics
@@ -160,7 +160,7 @@ void WaitBufferUntilReady(Buffer const* apBuffer, ID3D11DeviceContext* apContext
         BSD3DResourceCreator_Flush(BSGraphics_pData->creator, apContext);
 
     if (apBuffer->PendingRequests > 0)
-        WaitForSingleObjectEx(apBuffer->pRequestEventToWait->handle, 0xFFFFFFFF, FALSE);
+        WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, 0xFFFFFFFF, FALSE);
 }
 }
 }   // namespace ns_BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext
@@ -9026,7 +9026,7 @@ namespace BSGraphics
 struct TextureHeader
 {
     unsigned char pad0[4];
-    unsigned char ucMipCount;
+    unsigned char uiMipCount;
     unsigned char pad5[3];
 };
 
@@ -9055,7 +9055,7 @@ bool Renderer::CreateStreamingTextureArraySlice(Texture* apTexture, const BSText
     arOutDesc.usChunkCount = arInDesc.ucChunkCount;
     arOutDesc.usDataFileIndex = arInDesc.ucDataFileIndex;
     unsigned int uilastChunk = arInDesc.ucChunkCount - 1;
-    unsigned int mips = apTexture->Header.ucMipCount - 1;
+    unsigned int mips = apTexture->Header.uiMipCount - 1;
     unsigned int level = const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[uilastChunk].usMipLast;
     mips = BSMIN(level, mips);
     while (uilastChunk != 0)

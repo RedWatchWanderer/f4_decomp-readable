@@ -294,7 +294,7 @@ struct BSAutoReadLock {
 
 struct ExtraDataList {
     uint64_t unk00;
-    uint8_t table[0x18];
+    uint8_t ExtraData[0x18];
     uint8_t lock[8];
 };
 
@@ -311,7 +311,7 @@ struct TESObjectREFR {
 TableEntry* TESObjectREFR::TESObjectREFR_GetExtraData(bool aType) {
     ExtraDataList* locked = spExtraList;
     BSAutoReadLock guard(reinterpret_cast<BSReadWriteLock*>(locked->lock));
-    return BaseExtraList_GetExtraData(locked->table, aType);
+    return BaseExtraList_GetExtraData(locked->ExtraData, aType);
 }
 }   // namespace ns_TESObjectREFR_GetExtraData
 

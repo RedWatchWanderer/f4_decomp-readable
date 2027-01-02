@@ -217,7 +217,7 @@ public:
 class PlayerCharacter : public Actor {
 public:
     uint8_t unk490[0xcc4 - 0x490];
-    uint32_t uiGroupCount;
+    uint32_t uiActiveCombatantCount;
 };
 CombatTargetLocation* CombatTargetMap_GetReservedTargetLocation(const CombatTargetMap* pMap, uint32_t auiID, const ActorHandle& arHandle);
 ActorHandle* BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(ActorHandle* apOut, const Actor* apActor);
@@ -237,7 +237,7 @@ public:
 float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
 {
     float fMult = real_3f800000;
-    if (apActor->hCurrentCombatTarget == hPlayer && pPlayer->uiGroupCount > 1) {
+    if (apActor->hCurrentCombatTarget == hPlayer && pPlayer->uiActiveCombatantCount > 1) {
         TESCombatStyle* pcombatStyle = Actor_GetCombatStyle(apActor);
         if (pcombatStyle->fOffensiveMult < fMult) {
             float fCone = DEG_1_CombatAIFormulas * fCombatGroupOffensiveMultMinimumAngle_uValue_str * 2.0f;
@@ -247,11 +247,11 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
                 CombatTargetLocation* ptargetLocation = CombatTargetMap_GetReservedTargetLocation(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiPlayerID, *BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(&kHandle, apActor));
                 if (ptargetLocation) {
                     if (!CombatTargetLocation_CheckAngle(ptargetLocation, pPlayer->kLocation, apActor->kLocation, fMult))
-                        return powf(pcombatStyle->fOffensiveMult, (float)pPlayer->uiGroupCount - fMult);
+                        return powf(pcombatStyle->fOffensiveMult, (float)pPlayer->uiActiveCombatantCount - fMult);
                 }
                 return fMult;
             }
-            return powf(pcombatStyle->fOffensiveMult, (float)pPlayer->uiGroupCount - fMult);
+            return powf(pcombatStyle->fOffensiveMult, (float)pPlayer->uiActiveCombatantCount - fMult);
         } else {
             return fMult;
         }

@@ -1291,10 +1291,10 @@ class BGSSaveLoadGame
 {
 public:
     // src: reasoned name (flag bit 2 of the save/load manager)
-    bool GetSaveAnimationGraphs() const { return (m_flags >> 2) & 1; }
+    bool GetSaveAnimationGraphs() const { return (iGlobalFlags >> 2) & 1; }
 
     uint8_t pad000[0x360];
-    uint32_t m_flags;       // 360
+    uint32_t iGlobalFlags;       // 360
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager

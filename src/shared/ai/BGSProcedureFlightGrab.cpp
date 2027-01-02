@@ -692,7 +692,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -794,7 +794,7 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     T* m_pointer;
@@ -861,7 +861,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     apSaveGameBuffer->Write(bInitInFlight);
     apSaveGameBuffer->Write(bGrabStarted);
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }

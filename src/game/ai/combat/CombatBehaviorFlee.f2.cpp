@@ -48,7 +48,7 @@ template<class A, class B> struct BSTTuple { A first; B second; };
 class ActorValue {
 public:
     unsigned char pad[0x98];
-    ActorValueInfo* pTarget;   // 0x98
+    ActorValueInfo* pCONFIDENCE;   // 0x98
 };
 
 class BGSWorldLocation {
@@ -376,7 +376,7 @@ int CombatBehaviorFlee_lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TES
         if (pally && !arRef.IsDead(false) && &arRef != (TESObjectREFR*)(Actor*)self->spattacker->pObject && &arRef != (TESObjectREFR*)(Actor*)self->sptarget->pObject) {
             pally = arRef.cFormType == 0x41 ? (Actor*)&arRef : 0;
             if (!pally->IsFleeing()) {
-                const ActorValueInfo& rAV = *BSTSingletonImplicit<ActorValue>::QInstance().pTarget;
+                const ActorValueInfo& rAV = *BSTSingletonImplicit<ActorValue>::QInstance().pCONFIDENCE;
                 if (pally->owner.GetActorValue(rAV) > 0.0f) {
                     BGSWorldLocation allyWorldLoc = pally->GetWorldLocation();
                     float fsquaredDistance = self->attackerWorldLoc->GetDistanceSquared(allyWorldLoc);

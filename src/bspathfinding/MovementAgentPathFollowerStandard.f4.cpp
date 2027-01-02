@@ -2188,7 +2188,7 @@ public:
     unsigned char requestData[0x90];
     float normalizedSpeedAtGoal;
     unsigned char goalData[0x6c];
-    const IMovementParameters* speedParameters;
+    const IMovementParameters* spDefaultParameters;
 };
 
 class MovementAgentPathFollowerStandard {
@@ -2244,7 +2244,7 @@ void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerSt
                 fNextActionSpeed = speed;
                 return;
             }
-            fNextActionSpeed = spRequest->speedParameters->GetMaxSpeed();
+            fNextActionSpeed = spRequest->spDefaultParameters->GetMaxSpeed();
             return;
         }
     }

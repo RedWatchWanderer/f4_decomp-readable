@@ -1520,7 +1520,7 @@ public:
     std::aligned_storage<0x6c, 4>::type searchParameters;
     unsigned char traversal;
     std::aligned_storage<0x20, 1>::type smoothingParameters;
-    BSTSmartPointer<MovementParameters> movementParameters;
+    BSTSmartPointer<MovementParameters> spDefaultParameters;
 };
 
 class BSPathingSolution {
@@ -1643,7 +1643,7 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
         spParameters.ptr->acceleration = 0.0f;
         spParameters.ptr->deceleration = 0.0f;
     } else {
-        BSTSmartPointer<MovementParameters> parameters(request->movementParameters);
+        BSTSmartPointer<MovementParameters> parameters(request->spDefaultParameters);
         spParameters = parameters;
     }
 

@@ -182,13 +182,13 @@ struct NiTriIntersect {
     NiPoint3 m_kD;
     NiPoint3 m_kW;
     unsigned char triangleState[136];
-    NiPoint3 edge0, edge1;
+    NiPoint3 m_kE0, m_kE1;
     NiPoint3 m_kN;
     unsigned char axisData[40];
     float m_fNdF0, m_fNdF1, m_fNdF2;
     float m_fNdD, m_fNdW;
     unsigned char intervalData[60];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     unsigned char motionData[184];
     float m_fTime;
     bool TestN();
@@ -196,10 +196,10 @@ struct NiTriIntersect {
 
 bool NiTriIntersect::TestN()
 {
-    NiPoint3 normal = edge0.Cross(edge1);
+    NiPoint3 normal = m_kE0.Cross(m_kE1);
     m_kN = normal;
-    m_fNdF0 = normal.Dot(otherEdge0);
-    m_fNdF1 = m_kN.Dot(otherEdge1);
+    m_fNdF0 = normal.Dot(m_kF0);
+    m_fNdF1 = m_kN.Dot(m_kF1);
     m_fNdD = m_kN.Dot(m_kD);
     m_fNdW = m_kN.Dot(m_kW);
 
@@ -244,9 +244,9 @@ struct NiTriIntersect {
     unsigned char initialState[0x40];
     NiPoint3 m_kD, m_kW;              // 0x40, 0x4c
     unsigned char firstTriangleState[0x88];
-    NiPoint3 edge0, edge1;                        // 0xe0, 0xec
+    NiPoint3 m_kE0, m_kE1;                        // 0xe0, 0xec
     unsigned char secondTriangleState[0x84];
-    NiPoint3 edgeA, edgeB;                        // 0x17c, 0x188
+    NiPoint3 m_kF0, m_kF1;                        // 0x17c, 0x188
     NiPoint3 m_kM;                                // 0x194
     unsigned char axisState[0x28];
     float m_fMdE0, m_fMdE1;       // 0x1c8, 0x1cc
@@ -261,10 +261,10 @@ struct NiTriIntersect {
 // src: PC_PDB_2019 0x141bf4e00 (NiTriIntersect::TestM; the TestMxF1 sibling 0x141bf5bc0 also subtracts an extent)
 bool NiTriIntersect::TestM()
 {
-    NiPoint3 normal = edgeA.Cross(edgeB);
+    NiPoint3 normal = m_kF0.Cross(m_kF1);
     m_kM = normal;
-    m_fMdE0 = normal.Dot(edge0);
-    m_fMdE1 = m_kM.Dot(edge1);
+    m_fMdE0 = normal.Dot(m_kE0);
+    m_fMdE1 = m_kM.Dot(m_kE1);
     m_fMdD = m_kM.Dot(m_kD);
     m_fMdW = m_kM.Dot(m_kW);
 
@@ -376,9 +376,9 @@ struct NiTriIntersect {
     unsigned char initialState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char firstTriangleState[0x88];
-    NiPoint3 edge0, edge1;
+    NiPoint3 m_kE0, m_kE1;
     unsigned char secondTriangleState[0x84];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     NiPoint3 m_kM;
     NiPoint3 sideAxes[3];
     float m_fMdM;
@@ -397,10 +397,10 @@ struct NiTriIntersect {
 bool NiTriIntersect::TestMxF0()
 {
     m_fMdM = m_kM.Dot(m_kM);
-    NiPoint3 normal = m_kM.Cross(otherEdge0);
+    NiPoint3 normal = m_kM.Cross(m_kF0);
     sideAxes[0] = normal;
-    m_fMxF0dE0 = normal.Dot(edge0);
-    m_fMxF0dE1 = sideAxes[0].Dot(edge1);
+    m_fMxF0dE0 = normal.Dot(m_kE0);
+    m_fMxF0dE1 = sideAxes[0].Dot(m_kE1);
     m_fMxF0dD = sideAxes[0].Dot(m_kD);
     m_fMxF0dW = sideAxes[0].Dot(m_kW);
 
@@ -513,14 +513,14 @@ struct NiTriIntersect {
     unsigned char boxState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char triangleState[0x88];
-    NiPoint3 edge0, edge1, m_kN, sideAxes[3];
+    NiPoint3 m_kE0, m_kE1, m_kN, sideAxes[3];
     float m_fNdN;
     unsigned char axisProjections[0x14];
     float m_fNxE0dD, otherBaseProjections[2];
     float m_fNxE0dW, otherVelocityProjections[2];
     float m_fNxE0dF0, m_fNxE0dF1;
     unsigned char otherSideProjections[0x1c];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     unsigned char motionData[0xb8];
     float m_fTime;
     bool TestNxE0();
@@ -529,10 +529,10 @@ struct NiTriIntersect {
 bool NiTriIntersect::TestNxE0()
 {
     m_fNdN = this->m_kN.Dot(this->m_kN);
-    NiPoint3 normal = this->m_kN.Cross(edge0);
+    NiPoint3 normal = this->m_kN.Cross(m_kE0);
     sideAxes[0] = normal;
-    m_fNxE0dF0 = normal.Dot(otherEdge0);
-    m_fNxE0dF1 = sideAxes[0].Dot(otherEdge1);
+    m_fNxE0dF0 = normal.Dot(m_kF0);
+    m_fNxE0dF1 = sideAxes[0].Dot(m_kF1);
     m_fNxE0dD = sideAxes[0].Dot(m_kD);
     m_fNxE0dW = sideAxes[0].Dot(m_kW);
 
@@ -575,7 +575,7 @@ struct NiTriIntersect {
     unsigned char boxState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char triangleState[0x88];
-    NiPoint3 edge0, edge1, m_kN, sideAxes[3];
+    NiPoint3 m_kE0, m_kE1, m_kN, sideAxes[3];
     float m_fNdN;
     unsigned char axisProjections[0x18];
     float m_fNxE1dD, otherBaseProjections[2];
@@ -583,7 +583,7 @@ struct NiTriIntersect {
     float faceProjections[2];
     float m_fNxE1dF0, m_fNxE1dF1;
     unsigned char otherSideProjections[0x10];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     unsigned char motionData[0xb8];
     float m_fTime;
     bool TestNxE1();
@@ -591,10 +591,10 @@ struct NiTriIntersect {
 
 bool NiTriIntersect::TestNxE1()
 {
-    NiPoint3 normal = this->m_kN.Cross(edge1);
+    NiPoint3 normal = this->m_kN.Cross(m_kE1);
     sideAxes[1] = normal;
-    m_fNxE1dF0 = normal.Dot(otherEdge0);
-    m_fNxE1dF1 = sideAxes[1].Dot(otherEdge1);
+    m_fNxE1dF0 = normal.Dot(m_kF0);
+    m_fNxE1dF1 = sideAxes[1].Dot(m_kF1);
     m_fNxE1dD = sideAxes[1].Dot(m_kD);
     m_fNxE1dW = sideAxes[1].Dot(m_kW);
 

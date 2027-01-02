@@ -5016,7 +5016,7 @@ class PlayerCharacter
 {
 public:
     char cData000[0xb90];
-    float fDefaultEyeHeight;   // 0xb90
+    float fEyeHeight;   // 0xb90
 };
 
 extern PlayerCharacter* pPlayer;   // the player
@@ -5192,7 +5192,7 @@ float Actor::CalculateCachedEyeLevel() const
     float fEyeLevel = (p3d ? GetLookingAtLocation() : NiPoint3(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z)).z;
     if (!p3d || fEyeLevel == 0.0f)
     {
-        const float fDefaultHeight = pPlayer->fDefaultEyeHeight;
+        const float fDefaultHeight = pPlayer->fEyeHeight;
         fEyeLevel = fDefaultHeight * GetScale();
     }
     else

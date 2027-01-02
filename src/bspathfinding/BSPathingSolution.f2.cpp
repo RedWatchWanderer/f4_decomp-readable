@@ -992,17 +992,17 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path,
 // @f4 0x1424a0f20  bspathfinding/BSPathingSpline.h:438
 namespace ns_BSPathingSpline_FindClosestPointOnSpline {
 struct BSPathingSpline {
-    NiPoint3 cubic, quadratic, linear, origin;
+    NiPoint3 c3, c2, c1, c0;
     NiPoint3 SplineDelta;
     float fOneOverDeltaSqrXYLength;
 
     void evaluate(float t, NiPoint3 &point) const {
-        point = ((cubic * t + quadratic) * t + linear) * t;
+        point = ((c3 * t + c2) * t + c1) * t;
         if (fOneOverDeltaSqrXYLength != FLT_MAX)
             point.z = (point.x * SplineDelta.x + point.y * SplineDelta.y) * SplineDelta.z * fOneOverDeltaSqrXYLength;
-        point.x += origin.x;
-        point.y += origin.y;
-        point.z += origin.z;
+        point.x += c0.x;
+        point.y += c0.y;
+        point.z += c0.z;
     }
 };
 extern void BSPathingSpline_Interpolate(const BSPathingSpline *, float, NiPoint3 &);
@@ -1012,7 +1012,7 @@ void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline *path, Curve
                    unsigned segments, float &arfReturnParameter, NiPoint3 &arReturnPoint, float &arfReturnDistance) {
     float fsmallestParameter = -1.0f;
     float fsmallestDistance = FLT_MAX;
-    NiPoint3 closestPoint = path->origin;
+    NiPoint3 closestPoint = path->c0;
     if (segments < 1) segments = 1;
     else if (segments > 1000) segments = 1000;
     float fparamIncrement = 1.0f / segments;

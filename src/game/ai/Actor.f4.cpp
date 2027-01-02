@@ -9981,7 +9981,7 @@ public:
 class ActorValue {
 public:
   char pad00[0x278];
-  ActorValueInfo *pAV278;
+  ActorValueInfo *pWAITING_FOR_PLAYER;
 };
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance() throw();
 
@@ -10044,7 +10044,7 @@ void Actor::InitiateCommandModeActivatePackage(TESObjectREFR *apRef, COMMAND_TYP
     pCurrentProcess->StopCurrentIdle(*this, false, true);
     pCurrentProcess->SetCommandType(aeType);
     pCurrentProcess->SetPCapLineFired(true);
-    const ActorValueInfo &rInfo = *BSTSingletonImplicit_ActorValue_QInstance().pAV278;
+    const ActorValueInfo &rInfo = *BSTSingletonImplicit_ActorValue_QInstance().pWAITING_FOR_PLAYER;
     kActorValueOwner.SetActorValue(rInfo, 0.0f);
     if (cFlags134 & 0xe)
       ppack->iPackFlags |= 0x800000;
@@ -13308,7 +13308,7 @@ public:
     void SetAIControlledPackage(bool abAIControlled);
 
     uint8_t pad448[0x9f8 - 0x448];
-    TESPackage* pInterruptedPackage;  // +0x9f8
+    TESPackage* pClosestConversation;  // +0x9f8
 };
 
 class BGSScene
@@ -13356,8 +13356,8 @@ void Actor::EndInterruptPackage(bool bNotRunOnceDialogue)
                 AIProcess_SetAlert(reinterpret_cast<unsigned char*>(pCurrentProcess), false);
         }
         TESPackage* ppack = pCurrentProcess->CurrentPackage_pPackage;
-        if (ppack == pPlayer->pInterruptedPackage)
-            pPlayer->pInterruptedPackage = NULL;
+        if (ppack == pPlayer->pClosestConversation)
+            pPlayer->pClosestConversation = NULL;
         if (!IsInActiveCombat())
             GetCurrentActorMover()->ClearLookAtTarget();
         TESPackage* prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess);
@@ -20807,7 +20807,7 @@ extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 class ActorValue {
 public:
   char data[0x250];
-  ActorValueInfo *pInfo250;
+  ActorValueInfo *pSUSPICIOUS;
 };
 template <class T> struct BSTSingletonImplicit {
   static T &QInstance();
@@ -21464,7 +21464,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
     pPlayer->ClearCachedFactionFightReaction(true);
   uiFlags &= ~0x800;
   const ActorValueInfo *pInfo =
-      BSTSingletonImplicit<ActorValue>::QInstance().pInfo250;
+      BSTSingletonImplicit<ActorValue>::QInstance().pSUSPICIOUS;
   SetActorValue(*pInfo, 0.0f);
   if (pCurrentProcess) {
     pCurrentProcess->ActivateLastDoor(this);
@@ -21674,11 +21674,11 @@ public:
 
     bool HasPowerArmor() {
         BSAutoLock<BSReadWriteLock, ReadLockPolicy> read(lock);
-        return extraList.HasExtra(EXTRA_POWER_ARMOR);
+        return ExtraData.HasExtra(EXTRA_POWER_ARMOR);
     }
 
     uint64_t intrusiveRefCount;
-    BaseExtraList extraList;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
 };
 
@@ -23722,7 +23722,7 @@ class PlayerCharacter
 {
 public:
     char cPad000[0xcb0];
-    int iLoadedActorCount;      // cb0
+    int iTeammateCount;      // cb0
 };
 extern PlayerCharacter* pPlayer;
 
@@ -23762,7 +23762,7 @@ void Actor::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (TESObjectREFR::Get3D() && (!pCurrentProcess || pCurrentProcess->IsMiddleLowOrLow()))
         Set3D(0, true);
     if (QFlag26())
-        ++pPlayer->iLoadedActorCount;
+        ++pPlayer->iTeammateCount;
     if (Get3D() && !(apLoadGameBuffer->iChangeFlags & 0x8000020))
     {
         if (apLoadGameBuffer->QFlag3() || (apLoadGameBuffer->iOldChangeFlags & 0x8000020))

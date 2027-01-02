@@ -5754,7 +5754,7 @@ class PlayerCharacter : public Actor
 {
 public:
     char pad000[0xD00];
-    BGSCharacterTint::Entries* pTintingEntries;  // 0xD00
+    BGSCharacterTint::Entries* pTintingData;  // 0xD00
 };
 
 extern PlayerCharacter* pPlayer;
@@ -5789,7 +5789,7 @@ unsigned int BGSChargenUtils::GetFaceExtraColorIndex(unsigned int aGroupIndex, u
                 unsigned int uiColor;
                 if (pPlayer->GetNPC() == pTargetNPC)
                 {
-                    const BGSCharacterTint::Entries* pPlayerTints = pPlayer->pTintingEntries;
+                    const BGSCharacterTint::Entries* pPlayerTints = pPlayer->pTintingData;
                     const BGSCharacterTint::Entry* pTint = pPlayerTints->GetEntryByID(pPalette->usUniqueID);
                     if (pTint)
                         uiColor = pTint->uiColor;

@@ -2539,7 +2539,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
     char pad0[0xa8];
-    ActorValueInfo* damageType;
+    ActorValueInfo* pDAMAGE_RESISTANCE;
 };
 
 
@@ -2600,7 +2600,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
 
     float ftypedDamage = (float)amount * (*source->unk08) * factor;
     void* compared = apForm->damageType;
-    void* singletonField = ((ActorValue*)&BSTSingletonImplicit<ActorValue>::QInstance())->damageType;
+    void* singletonField = ((ActorValue*)&BSTSingletonImplicit<ActorValue>::QInstance())->pDAMAGE_RESISTANCE;
     if (compared == singletonField)
         ftypedDamage += *source->unk10;
 

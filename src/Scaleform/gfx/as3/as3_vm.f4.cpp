@@ -16568,8 +16568,8 @@ class VM
 {
 public:
     char pad[0x30];
-    MemoryHeap* pHeap; // +0x30
-    MemoryHeap* GetMemoryHeap() const { return pHeap; }
+    MemoryHeap* MHeap; // +0x30
+    MemoryHeap* GetMemoryHeap() const { return MHeap; }
 };
 
 class GASRefCountBase

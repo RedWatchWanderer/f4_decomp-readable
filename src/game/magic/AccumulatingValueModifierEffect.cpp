@@ -209,7 +209,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
     char pad[0x270];
-    ActorValueInfo* pValue;
+    ActorValueInfo* pWARD_POWER;
 };
 
 
@@ -273,7 +273,7 @@ void AccumulatingValueModifierEffect::Start()
     if (this->pTarget) {
         Actor* ptargetActor = this->pTarget->GetTargetAsActor();
         if (ptargetActor) {
-            if (this->pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
+            if (this->pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pWARD_POWER) {
                 float fMax = -1.0f;
                 ActiveEffectList* pList = this->pTarget->GetActiveEffectList();
                 if (pList) {
@@ -285,7 +285,7 @@ void AccumulatingValueModifierEffect::Start()
                         for (; first != last; ++first) {
                             if (*first && (*first)->QEffectSetting()->data_eArchetype == 0x20) {
                                 ActiveEffect* pEffect = *first;
-                                if (pEffect->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
+                                if (pEffect->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pWARD_POWER) {
                                     float fLast = pEffect->fMagnitude;
                                     if (fLast > fMax) fMax = fLast;
                                 }

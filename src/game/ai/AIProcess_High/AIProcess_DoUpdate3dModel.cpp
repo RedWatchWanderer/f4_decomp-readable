@@ -224,7 +224,7 @@ struct BSAutoReadLock
 class ExtraDataList : public BSIntrusiveRefCounted
 {
 public:
-    BaseExtraList list;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
 
     ExtraRefractionProperty* GetRefractionPropertyExtra();
@@ -355,7 +355,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
             ExtraAnimGraphPreload* preload;
             {
                 BSAutoReadLock locker(&extras->lock);
-                preload = static_cast<ExtraAnimGraphPreload*>(extras->list.GetExtraData(EXTRA_ANIM_GRAPH_PRELOAD));
+                preload = static_cast<ExtraAnimGraphPreload*>(extras->ExtraData.GetExtraData(EXTRA_ANIM_GRAPH_PRELOAD));
             }
             if (preload && preload->bUse)
             {

@@ -576,7 +576,7 @@ struct ActorValue
 {
     uint8_t pad00[0x340];
     ActorValueInfo* powerGenerated; // +0x340
-    ActorValueInfo* powerRequired;  // +0x348
+    ActorValueInfo* pPOWER_RADIATION;  // +0x348
 };
 
 struct ActorValueOwner
@@ -705,7 +705,7 @@ void HandleReferenceDestructionEvent(TESObjectREFR& arWorkshop, TESObjectREFR& a
     Workshop_HandleReferenceEvent(arWorkshop, arReference, aDestroyed);
 
     if (arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().powerGenerated) > 0.0f ||
-        arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().powerRequired) > 0.0f)
+        arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().pPOWER_RADIATION) > 0.0f)
     {
         Workshop_CalculatePowerRating(arWorkshop);
         Workshop_RecalculateResourcesALock.LockForWrite();

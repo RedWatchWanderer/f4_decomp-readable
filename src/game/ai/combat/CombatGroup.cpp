@@ -359,15 +359,15 @@ static inline float Higher(float current, float update)
 
 class CombatTarget {
 public:
-    uint32_t targetHandle;
-    float level, stealthPoints;
-    uint32_t state;
+    uint32_t hActor;
+    float fWeightedDPS, fCombatStrength;
+    uint32_t Flags;
     DetectionLevels detection;
-    float minimumValue;
-    BGSWorldLocation lastKnown, location30, location48, location60, location78, location90;
-    AITimeStamp pairedLocationTime, location30Time, lastKnownTime, location78Time, location90Time;
-    AITimeStamp timeBC, timeC0;
-    uint32_t attackedMember;
+    float fStealthPoints;
+    BGSWorldLocation lastKnown, LastDetectedLocation, LastSeenLocation, LastVisibleLocation, LastAttackLocation, LastDetectedEventLocation;
+    AITimeStamp fLastSeenTimeStamp, fLastDetectedTimeStamp, fLastKnownTimeStamp, fLastAttackTimeStamp, fLastDetectedEventTimeStamp;
+    AITimeStamp fSuspectedTimeStamp, fLostTimeStamp;
+    uint32_t hDetectingMember;
     uint16_t attackerCount, flags;
 
     void Merge(const CombatTarget& incoming);
@@ -377,39 +377,39 @@ public:
 // CommonLib's CombatTarget and BGSWorldLocation names describe the corresponding record types.
 void CombatTarget::Merge(const CombatTarget& arCombatTarget)
 {
-    level = Higher(level, arCombatTarget.level);
-    stealthPoints = Higher(stealthPoints, arCombatTarget.stealthPoints);
+    fWeightedDPS = Higher(fWeightedDPS, arCombatTarget.fWeightedDPS);
+    fCombatStrength = Higher(fCombatStrength, arCombatTarget.fCombatStrength);
     DetectionLevels_Merge(&detection, arCombatTarget.detection);
-    if (!(arCombatTarget.minimumValue >= minimumValue))
-        minimumValue = arCombatTarget.minimumValue;
+    if (!(arCombatTarget.fStealthPoints >= fStealthPoints))
+        fStealthPoints = arCombatTarget.fStealthPoints;
 
-    if (arCombatTarget.location30Time.IsNewerThan(location30Time)) {
-        location30Time = arCombatTarget.location30Time;
-        location30 = arCombatTarget.location30;
+    if (arCombatTarget.fLastDetectedTimeStamp.IsNewerThan(fLastDetectedTimeStamp)) {
+        fLastDetectedTimeStamp = arCombatTarget.fLastDetectedTimeStamp;
+        LastDetectedLocation = arCombatTarget.LastDetectedLocation;
     }
-    if (arCombatTarget.pairedLocationTime.IsNewerThan(pairedLocationTime)) {
-        pairedLocationTime = arCombatTarget.pairedLocationTime;
-        location48 = arCombatTarget.location48;
-        location60 = arCombatTarget.location60;
+    if (arCombatTarget.fLastSeenTimeStamp.IsNewerThan(fLastSeenTimeStamp)) {
+        fLastSeenTimeStamp = arCombatTarget.fLastSeenTimeStamp;
+        LastSeenLocation = arCombatTarget.LastSeenLocation;
+        LastVisibleLocation = arCombatTarget.LastVisibleLocation;
     }
-    if (arCombatTarget.lastKnownTime.IsNewerThan(lastKnownTime)) {
-        lastKnownTime = arCombatTarget.lastKnownTime;
+    if (arCombatTarget.fLastKnownTimeStamp.IsNewerThan(fLastKnownTimeStamp)) {
+        fLastKnownTimeStamp = arCombatTarget.fLastKnownTimeStamp;
         lastKnown = arCombatTarget.lastKnown;
     }
-    if (arCombatTarget.timeBC.IsNewerThan(timeBC))
-        timeBC = arCombatTarget.timeBC;
-    if (arCombatTarget.timeC0.IsNewerThan(timeC0))
-        timeC0 = arCombatTarget.timeC0;
-    if (arCombatTarget.location78Time.IsNewerThan(location78Time)) {
-        location78Time = arCombatTarget.location78Time;
-        location78 = arCombatTarget.location78;
+    if (arCombatTarget.fSuspectedTimeStamp.IsNewerThan(fSuspectedTimeStamp))
+        fSuspectedTimeStamp = arCombatTarget.fSuspectedTimeStamp;
+    if (arCombatTarget.fLostTimeStamp.IsNewerThan(fLostTimeStamp))
+        fLostTimeStamp = arCombatTarget.fLostTimeStamp;
+    if (arCombatTarget.fLastAttackTimeStamp.IsNewerThan(fLastAttackTimeStamp)) {
+        fLastAttackTimeStamp = arCombatTarget.fLastAttackTimeStamp;
+        LastAttackLocation = arCombatTarget.LastAttackLocation;
     }
-    if (arCombatTarget.location90Time.IsNewerThan(location90Time)) {
-        location90Time = arCombatTarget.location90Time;
-        location90 = arCombatTarget.location90;
+    if (arCombatTarget.fLastDetectedEventTimeStamp.IsNewerThan(fLastDetectedEventTimeStamp)) {
+        fLastDetectedEventTimeStamp = arCombatTarget.fLastDetectedEventTimeStamp;
+        LastDetectedEventLocation = arCombatTarget.LastDetectedEventLocation;
     }
     attackerCount += arCombatTarget.attackerCount;
-    state = arCombatTarget.state;
+    Flags = arCombatTarget.Flags;
 }
 }   // namespace ns_CombatTarget_MergeData
 
@@ -2194,7 +2194,7 @@ struct Actor
 // CombatTarget: only the leading handle is used here. // src: PDB 1.10.155
 struct CombatTarget
 {
-    unsigned int handle;
+    unsigned int hActor;
     char pad[0xcc];
 };
 
@@ -2233,7 +2233,7 @@ bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2
                 break;
             CombatTarget* target = (CombatTarget*)group2->TargetArray.allocator.data + i;
             BSPointerHandle_Actor handle;
-            handle.iBits = target->handle;
+            handle.iBits = target->hActor;
             CombatHandlePtr_Actor sptarget;
             sptarget.m_pObject = nullptr;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &sptarget);
@@ -2261,7 +2261,7 @@ bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2
                 break;
             CombatTarget* target = (CombatTarget*)apCombatGroup1->TargetArray.allocator.data + i;
             BSPointerHandle_Actor handle;
-            handle.iBits = target->handle;
+            handle.iBits = target->hActor;
             CombatHandlePtr_Actor sptarget;
             sptarget.m_pObject = nullptr;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &sptarget);

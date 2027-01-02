@@ -12272,7 +12272,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // stand-in: the player character (only the teammate count is used here)
 struct PlayerCharacter {
     uint8_t pad00[0xcb0];
-    uint32_t m_teammateCount;           // cb0
+    uint32_t iTeammateCount;           // cb0
 };
 
 extern PlayerCharacter* pPlayer;              // the player
@@ -12281,7 +12281,7 @@ extern PlayerCharacter* pPlayer;              // the player
 bool Cmd_GetPlayerTeammateCount_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer->m_teammateCount;
+    afReturnValue = (float)pPlayer->iTeammateCount;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player teammate count  >> %d", (int)afReturnValue);
     return true;
@@ -17427,7 +17427,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // stand-in: the player character (only the jail sentence is used here)
 struct PlayerCharacter {
     uint8_t pad00[0xa30];
-    uint32_t m_daysInJail;              // a30
+    uint32_t iJailSentence;              // a30
 };
 
 extern PlayerCharacter* pPlayer;              // the player
@@ -17439,7 +17439,7 @@ bool Cmd_GetDaysInJail_Eval(ConditionCheckParams& arData, void* apParam1, void* 
     if (arData.pActionRef) {
         Actor* actor = arData.pActionRef->AsActor();
         if (actor)
-            afReturnValue = (float)pPlayer->m_daysInJail;
+            afReturnValue = (float)pPlayer->iJailSentence;
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player will serve %0.2f days in jail", afReturnValue);
     }
@@ -19805,7 +19805,7 @@ namespace ns_Script_GetPlayerDialogueInPutConditionFunction {
 // stand-in: the player character (only the dialogue input is used here)
 struct PlayerCharacter {
     uint8_t pad00[0xd3c];
-    int32_t m_dialogueInput;            // d3c
+    int32_t ePlayerDialogueInput;            // d3c
 };
 
 extern PlayerCharacter* pPlayer;              // the player
@@ -19818,7 +19818,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetPlayerDialogueInput_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer->m_dialogueInput;
+    afReturnValue = (float)pPlayer->ePlayerDialogueInput;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Input was  %0.f", afReturnValue);
     return true;

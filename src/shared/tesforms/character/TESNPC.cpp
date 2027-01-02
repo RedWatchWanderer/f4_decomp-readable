@@ -8838,7 +8838,7 @@ class PlayerCharacter : public Actor {
     unsigned char opaquePlayerData[0xd10];
 
 public:
-    TESRace* pCharacterGenRace;
+    TESRace* pCharGenRace;
 };
 
 extern PlayerCharacter* pPlayer;
@@ -8850,7 +8850,7 @@ bool TESNPC::QUsingAlternateHeadPartList() const
     if (formID == 7 && pPlayer) {
         BSTArray<BGSHeadPart*>* parray = 0;
         TESNPC_AlternateHeadPartListMap_at_8.GetAt(pPlayer->GetNPC(), parray);
-        const TESRace* race = pPlayer->pCharacterGenRace;
+        const TESRace* race = pPlayer->pCharGenRace;
         return race && race != pRace && parray;
     }
     return pOriginalRace && pOriginalRace != pRace;

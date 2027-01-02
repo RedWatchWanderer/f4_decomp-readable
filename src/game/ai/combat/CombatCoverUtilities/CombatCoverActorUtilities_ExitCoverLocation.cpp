@@ -47,7 +47,7 @@ public:
     uintptr_t unk98;
     uintptr_t unkA0;
     ACTOR_STANCE eActorStance;
-    unsigned int uiFlags;
+    unsigned int Flags;
 };
 
 
@@ -101,7 +101,7 @@ void ExitCoverLocation(Actor* apActor)
     {
         if (pcombatController->pCombatBlackboard->Get(CombatCurrentCoverLocationKey, spcoverLocation))
         {
-            spcoverLocation->uiFlags &= ~0x2000u;
+            spcoverLocation->Flags &= ~0x2000u;
             pcombatController->pCombatBlackboard->Remove(CombatCurrentCoverLocationKey);
             pcombatController->ForceStance(COMBAT_STANCE_NORMAL);
             *reinterpret_cast<unsigned int*>(apActor->m_uFlags) &= ~0x10u;

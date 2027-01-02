@@ -106,9 +106,9 @@ extern const float fCombatMusicStopTime_uValue_str;
 
 class BGSSaveLoadGame {
 public:
-    bool IsFlagSet() const { return (uiFlags >> 1) & 1; }
+    bool IsFlagSet() const { return (iGlobalFlags >> 1) & 1; }
     unsigned char pad_000[0x360];
-    unsigned int uiFlags;  // 0x360
+    unsigned int iGlobalFlags;  // 0x360
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
 

@@ -513,7 +513,7 @@ public:
     uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint64_t unk438;
-    uint32_t flags440;           // +0x440
+    uint32_t uiMoreFlags;           // +0x440
 };
 
 
@@ -621,7 +621,7 @@ void PipboyStatusData::Populate(bool abNewGame)
     rStatusObject->members.Find(PipboyStatusData_IsDataUnavailableKeySC)->Set(false);
     PlayerCharacter* player = pPlayer;
     rStatusObject->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->IsDead(0));
-    bool flag = (pPlayer->flags440 >> 3) & 1;
+    bool flag = (pPlayer->uiMoreFlags >> 3) & 1;
     rStatusObject->members.Find(PipboyStatusData_IsPlayerInDialogueKeySC)->Set(flag);
     PipboyBoolValue* v = rStatusObject->members.Find(PipboyStatusData_IsInAnimationKeySC);
     v->Set(IsInAnimation());
